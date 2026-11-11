@@ -1,0 +1,34 @@
+/*
+ * logo.css
+ * Imported by: components/shared/Logo/Logo.jsx
+ * Styles: the Vartiq brand logo ("V" + chat-bubble mark and wordmark) and the standalone LogoMark icon
+ * Shown on: Header.jsx (top nav), Footer.jsx, AuthLayout.jsx (auth pages) and AppSidebar.jsx (LogoMark only)
+ */
+
+/* .logo – the home link wrapping the mark + "Vartiq" wordmark (Logo.jsx) */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+/* .logo-mark – the gradient "V" + chat-bubble SVG icon (LogoMark in Logo.jsx; also used in AppSidebar.jsx) */
+.logo-mark {
+  flex-shrink: 0;
+  transition: transform 0.5s var(--ease-out);
+}
+
+/* .logo:hover .logo-mark – mouse over the logo: the mark tilts and grows slightly */
+.logo:hover .logo-mark {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+/* .logo.is-light – white wordmark for dark backgrounds, applied by <Logo light /> (Logo.jsx; no page passes `light` yet) */
+.logo.is-light {
+  color: var(--on-night);
+}

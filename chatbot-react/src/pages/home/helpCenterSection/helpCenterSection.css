@@ -1,0 +1,200 @@
+/*
+ * helpCenterSection.css
+ * Imported by: src/pages/home/helpCenterSection/HelpCenterSection.jsx
+ * Styles the "Help center / The best conversation is the one nobody had to start" section of the home page
+ * (id="help-center", rendered by Home.jsx after Omnichannel and before the industry Solutions section).
+ * Left column = numbered step tabs, right column = a mock help-center portal that changes with the active step.
+ * Not to be confused with the real Help Center page (pages/helpCenter), which has its own hc-* classes.
+ */
+
+/* .hc-grid – two-column layout: heading + step tabs on the left, portal mock-up on the right (HelpCenterSection.jsx) */
+.hc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+/* Tighter gap under the section heading when it sits inside the left column */
+.hc-grid .section-heading {
+  margin-bottom: 32px;
+}
+
+/* .hc-steps – vertical tab list (role="tablist") of help-center steps (HelpCenterSection.jsx) */
+.hc-steps {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+/* .hc-step – one clickable step tab <button>: number + title (+ description when active) (HelpCenterSection.jsx) */
+.hc-step {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+}
+
+/* Step number "01", "02"… on the left of each tab (grey until active) */
+.hc-step > span {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted-2);
+}
+
+/* Step title (muted until the tab is active) */
+.hc-step strong {
+  font-size: 17px;
+  color: var(--muted);
+}
+
+/* Step description – only rendered for the active tab */
+.hc-step p {
+  margin-top: 6px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* Active tab (.is-active set from React state): number turns brand colour… */
+.hc-step.is-active > span {
+  color: var(--brand);
+}
+
+/* …and the title turns full ink colour */
+.hc-step.is-active strong {
+  color: var(--ink);
+}
+
+/* .hc-cta – spacing above the "Visit our help center" outline button (HelpCenterSection.jsx) */
+.hc-cta {
+  margin-top: 24px;
+}
+
+/* .hc-portal – the fake browser window showing a help-center portal (<div className="hc-portal card">) */
+.hc-portal {
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+/* .hc-portal-bar – fake browser address bar with lock icon and https://help.parcelvane.com URL */
+.hc-portal-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Green padlock icon in the address bar */
+.hc-portal-bar svg {
+  color: var(--green);
+}
+
+/* .hc-portal-hero – dark gradient banner of the portal with brand row, "How can we help?" and search box */
+.hc-portal-hero {
+  padding: 20px 24px 32px;
+  background: var(--grad-night);
+  color: var(--on-night);
+}
+
+/* .hc-portal-brand – top row of the banner: "Parcelvane" name on the left, language pills on the right */
+.hc-portal-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+/* Wrapper for the language pills (en, es, fr, de, ja) */
+.hc-portal-brand div {
+  display: flex;
+  gap: 4px;
+}
+
+/* One language pill (dimmed by default) */
+.hc-portal-brand span {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* Selected language pill ("en") – highlighted background, full opacity */
+.hc-portal-brand span.is-active {
+  background: rgba(255, 255, 255, 0.2);
+  opacity: 1;
+}
+
+/* "How can we help?" heading in the portal banner */
+.hc-portal-hero h3 {
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  letter-spacing: -0.03em;
+}
+
+/* .hc-portal-search – fake white search box (shows a typed question when the "search" step is active) */
+.hc-portal-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--white);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* .hc-portal-grid – 2x2 grid of article category tiles (shown when the "search" step is NOT active) */
+.hc-portal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 20px;
+}
+
+/* One category tile: category name + article count */
+.hc-portal-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* "8 articles" style count under each category name */
+.hc-portal-grid span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* .hc-portal-answer – AI answer panel shown for the "search" step; pops in using the global pop-in keyframes */
+.hc-portal-answer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 20px 24px 28px;
+  animation: pop-in 0.2s ease;
+}
+
+/* AI answer paragraph text */
+.hc-portal-answer p {
+  line-height: 1.6;
+}
+
+/* Tablet and below (≤991px): step tabs and portal stack in one column */
+@media (max-width: 991px) {
+  .hc-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title><%= title %></title>
+  </head>
+  <body style="margin: 0; padding: 24px; background: #f8f9fb; font-family: Inter, Arial, sans-serif; color: #1c2024">
+    <main style="max-width: 480px; margin: 48px auto; padding: 32px; background: #ffffff; border: 1px solid #e4e7ec; border-radius: 14px">
+      <h1 style="margin: 0 0 12px; font-size: 22px"><%= title %></h1>
+      <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: #3b4148"><%= message %></p>
+      <% if (token) { %>
+        <form method="post" action="/v1/contacts/unsubscribe">
+          <input type="hidden" name="token" value="<%= token %>" />
+          <button type="submit" style="padding: 10px 18px; border: 0; border-radius: 8px; background: #7c5cff; color: #ffffff; font-size: 15px; font-weight: 600; cursor: pointer">
+            Unsubscribe
+          </button>
+        </form>
+      <% } %>
+    </main>
+  </body>
+</html>

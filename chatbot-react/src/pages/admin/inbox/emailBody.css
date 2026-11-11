@@ -1,0 +1,252 @@
+/*
+ * emailBody.css
+ * Imported by: pages/admin/inbox/EmailBody.jsx
+ * Styles: an email message inside a thread bubble: the HTML body (wide content scrolls inside the bubble), blocked pictures, the
+ * folded quote, signature, attachment list, header details and the Reply / Reply all / Forward links.
+ */
+
+.email-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* .email-html – the cleaned mail HTML; nothing in it can be wider than the bubble (tables and code scroll sideways in their own box) */
+.email-html {
+  /* Mail is written for a white page, so it is shown on one in the dark theme too; the tokens below keep the quiet parts readable on it. */
+  --text: #1f2430;
+  --muted: #5b6070;
+  --line: #d9dce6;
+  --surface: #f3f4f8;
+  --accent: #1d4ed8;
+  max-width: 100%;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--text);
+  overflow-x: auto;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.email-html p,
+.email-html div,
+.email-html li {
+  max-width: 100%;
+}
+
+.email-html img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* A picture that is not loaded (outside address, tracking-safe) or too large keeps a quiet placeholder instead of a broken icon */
+.email-html img.is-blocked {
+  display: inline-block;
+  min-width: 48px;
+  min-height: 24px;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.3;
+  vertical-align: middle;
+}
+
+/* A picture that was allowed but could not be fetched (removed, expired or refused by its server) keeps the same quiet box */
+.email-html img.is-failed {
+  opacity: 0.7;
+}
+
+.email-html table {
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+.email-html td,
+.email-html th {
+  overflow-wrap: anywhere;
+}
+
+.email-html pre {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+.email-html blockquote {
+  margin: 6px 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+
+/* One link colour, like plain messages */
+.email-html a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* The sender's signature (as marked by Gmail / Thunderbird) is toned down */
+.email-html .gmail_signature,
+.email-html .moz-signature {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Small text-style buttons used all over an email message */
+.email-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.email-link-btn:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.email-link-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Brand bubble (a teammate's reply) keeps links readable */
+.message.is-agent:not(.is-private) .email-link-btn,
+.message.is-agent:not(.is-private) .email-html a {
+  color: inherit;
+}
+
+.email-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.email-details {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 12px;
+}
+
+.email-details div {
+  display: flex;
+  gap: 8px;
+}
+
+.email-details dt {
+  flex: 0 0 52px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.email-details dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.email-notice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--amber-line);
+  border-radius: 10px;
+  background: var(--amber-soft);
+  font-size: 12px;
+}
+
+/* "•••" button that folds the quoted earlier mails */
+.email-quote-toggle {
+  align-self: flex-start;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.email-quoted {
+  padding-left: 10px;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+
+.email-files {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.email-file {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.email-file-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.email-file-name {
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.email-file-size,
+.email-file-skipped {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.email-file-preview {
+  display: block;
+  max-width: 100%;
+  max-height: 320px;
+  margin-top: 8px;
+  border-radius: 8px;
+}
+
+.email-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}

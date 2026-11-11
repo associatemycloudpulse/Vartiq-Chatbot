@@ -1,0 +1,12 @@
+campaign_key,campaign_name,objective,ad_set_name,email_subject,message,schedule
+spring-sale,Spring Sale,promotion,VIP customers,"A little early access, {{contact_first_name}}","Hi {{contact_name}},
+
+Our spring sale starts this weekend and you get a first look.
+
+See you there!",
+spring-sale,Spring Sale,promotion,Everyone else,Our spring sale starts today,"Hi {{contact_name}},
+
+Our spring sale is on. Come and see what is new.",2030-01-15 09:30
+new-menu,New Menu Launch,announcement,Launch announcement,We have a new menu,"Hi {{contact_name}},
+
+Our new menu is here. We would love to hear what you think.",

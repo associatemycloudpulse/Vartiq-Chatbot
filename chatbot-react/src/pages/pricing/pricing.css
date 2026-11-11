@@ -1,0 +1,166 @@
+/*
+ * pricing.css – styles for the public "Pricing" page.
+ * Imported by: pages/pricing/Pricing.jsx (route urls.pricing).
+ * Sections styled here: plan cards, "Compare plans" table and the FAQ layout.
+ * The monthly/yearly .segmented toggle and .page-hero are shared classes from assets/css/style.css.
+ */
+
+/* ===== Plan cards ===== */
+
+/* .pricing-plans-section – the section holding the plan cards; less top padding so it sits close to the hero (Pricing.jsx) */
+.pricing-plans-section {
+  padding-top: 8px;
+}
+
+/* .pricing-plans – 4-column grid of plan cards, all stretched to equal height (Pricing.jsx) */
+.pricing-plans {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* .plan – one plan card (name, description, price, CTA button, features list) (Pricing.jsx) */
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px 24px;
+}
+
+/* .is-highlighted – the recommended plan: thick brand border and a brand-tinted shadow */
+.plan.is-highlighted {
+  border: 2px solid var(--brand);
+  box-shadow: 0 20px 40px rgb(var(--brand-rgb) / 0.15);
+}
+
+/* .plan-ribbon – "Most popular" pill sitting on the top edge of the highlighted card (Pricing.jsx) */
+.plan-ribbon {
+  position: absolute;
+  top: -13px;
+  left: 24px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--brand);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--on-brand);
+}
+
+/* Plan name heading */
+.plan h2 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+/* .plan-price – price row; fixed min-height keeps buttons aligned across cards (Pricing.jsx) */
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 52px;
+}
+
+/* Big price amount (or "Custom") */
+.plan-price strong {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5vw, 44px);
+  letter-spacing: -0.04em;
+}
+
+/* Small muted suffix after the price ("/ agent / month" or "forever") */
+.plan-price span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* .plan-features – checklist of included features at the bottom of a card, with a divider line above (Pricing.jsx) */
+.plan-features {
+  padding-top: 16px;
+  border-top: 1px solid var(--line-2);
+  font-size: 14px;
+}
+
+/* ===== "Compare plans" table ===== */
+
+/* .cmp-table – feature comparison table; min-width makes it scroll sideways on small screens inside .table-wrap (Pricing.jsx) */
+.cmp-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+/* All header and body cells – padded, centered, with a divider line below */
+.cmp-table th,
+.cmp-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line-2);
+  text-align: center;
+}
+
+/* First column (feature names) is left-aligned */
+.cmp-table th:first-child,
+.cmp-table td:first-child {
+  text-align: left;
+}
+
+/* Header row with the plan names – tinted background and bold text */
+.cmp-table thead th {
+  background: var(--surface);
+  font-weight: 700;
+}
+
+/* No divider under the last row (the card border already closes it) */
+.cmp-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Check / minus icons inside cells sit inline so they center with the text */
+.cmp-table svg {
+  display: inline-block;
+}
+
+/* .cmp-yes – brand-colored check icon for an included feature (Pricing.jsx) */
+.cmp-yes {
+  color: var(--brand);
+}
+
+/* .cmp-no – grey minus icon for a feature that is not included (Pricing.jsx) */
+.cmp-no {
+  color: var(--muted-2);
+}
+
+/* ===== FAQ ===== */
+
+/* .pricing-faq – two columns: FAQ heading on the left, questions list on the right (Pricing.jsx) */
+.pricing-faq {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 56px;
+  align-items: start;
+}
+
+/* Smaller laptops (≤1100px): plan cards go to 2 per row */
+@media (max-width: 1100px) {
+  .pricing-plans {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tablets (≤991px): FAQ heading stacks above the questions */
+@media (max-width: 991px) {
+  .pricing-faq {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* Phones (≤640px): plan cards become a single column */
+@media (max-width: 640px) {
+  .pricing-plans {
+    grid-template-columns: 1fr;
+  }
+}

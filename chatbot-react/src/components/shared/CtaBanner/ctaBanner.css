@@ -1,0 +1,71 @@
+/*
+ * ctaBanner.css
+ * Imported by: components/shared/CtaBanner/CtaBanner.jsx
+ * Styles: the dark "Start your free trial / Request a demo" call-to-action banner near the bottom of marketing pages
+ * Shown on: Home (pages/home/Home.jsx), Features (pages/features/Features.jsx),
+ *           Solutions (pages/solutions/Solutions.jsx) and Pricing (pages/pricing/Pricing.jsx)
+ */
+
+/* .cta-banner – dark gradient rounded box: title/text on the left, buttons on the right (CtaBanner.jsx) */
+.cta-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 56px;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: var(--grad-night);
+  color: var(--on-night);
+  box-shadow: var(--shadow-lg);
+}
+
+/* .cta-banner::after – decorative grid-line pattern fading in from the right edge */
+.cta-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grid-lines);
+  -webkit-mask-image: linear-gradient(to left, #000, transparent 70%);
+  mask-image: linear-gradient(to left, #000, transparent 70%);
+  pointer-events: none;
+}
+
+/* .cta-banner > * – keeps the text and buttons above the grid-line pattern */
+.cta-banner > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* .cta-banner .display-2 – the banner headline (title prop) */
+.cta-banner .display-2 {
+  max-width: 620px;
+  color: var(--on-night);
+}
+
+/* .cta-banner p – the supporting sentence under the headline (text prop) */
+.cta-banner p {
+  margin-top: 12px;
+  font-size: 17px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* .cta-banner-actions – "Start your free trial" and "Request a demo" buttons (CtaBanner.jsx) */
+.cta-banner-actions {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* @media (max-width: 900px) – tablets/phones: text and buttons stack vertically with less padding */
+@media (max-width: 900px) {
+  /* .cta-banner – column layout, left aligned, smaller padding */
+  .cta-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 36px 28px;
+  }
+}

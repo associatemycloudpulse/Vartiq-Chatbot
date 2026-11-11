@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Browser auto-translate rewrites text nodes, which breaks React's DOM updates ("insertBefore" NotFoundError). The app has its own language switcher. -->
+    <meta name="google" content="notranslate" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f7fc" />
+    <!-- Installable app (PWA): manifest, home-screen icons and the iOS / Android "standalone" hints. The service worker
+         (public/sw.js) is registered by src/helpers/serviceWorker.js in production builds. -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.avif" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Vartiq" />
+    <meta
+      name="description"
+      content="Vartiq — a customer support platform: a shared inbox for website chat and Messenger, and a help center, in one place."
+    />
+    <script>
+      // Must match THEME_KEY in src/utils/constants/Constants.js. Runs before paint so a reload never flashes the wrong theme.
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('chatbot-ai-theme')
+          // 'light' and 'dark' are explicit choices; anything else (nothing saved, or 'system') follows the operating system.
+          var theme = saved === 'light' || saved === 'dark' ? saved : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.dataset.theme = theme
+          if (theme === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#090d18')
+        } catch (e) {}
+      })()
+    </script>
+    <title>Vartiq — conversations made simpler</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+/*
+ * media.css – responsive overrides for the shared classes in style.css
+ * (sections, headings, feature cards, container, lead text, forms, large buttons).
+ * Imported in src/App.jsx right after style.css so these rules win on smaller screens.
+ * Component-specific breakpoints live in each component's own .css file.
+ */
+
+/* ===== Tablet and below (max-width 991px): tablets, small laptops, phones ===== */
+@media (max-width: 991px) {
+  /* .section – less vertical padding on marketing page sections */
+  .section {
+    padding: 72px 0;
+  }
+
+  /* .section-heading – smaller gap below centred section titles */
+  .section-heading {
+    margin-bottom: 40px;
+  }
+
+  /* .feature-cards – stack the 3-column card grid into one column (AgentSection, Omnichannel, Solutions) */
+  .feature-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Mobile (max-width 640px): phones ===== */
+@media (max-width: 640px) {
+  /* .container – narrower side gutters (16px each side) */
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  /* .section – tighter vertical padding on phones */
+  .section {
+    padding: 56px 0;
+  }
+
+  /* .section-tight – tighter padding for compact sections */
+  .section-tight {
+    padding: 44px 0;
+  }
+
+  /* .lead – smaller intro paragraph text */
+  .lead {
+    font-size: 16px;
+  }
+
+  /* .form-row – two-column form fields stack into one column */
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* .btn-lg – slightly shorter large buttons */
+  .btn-lg {
+    height: 48px;
+    font-size: 15px;
+  }
+}

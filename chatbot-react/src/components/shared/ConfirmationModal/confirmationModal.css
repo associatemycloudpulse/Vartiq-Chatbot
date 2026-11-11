@@ -1,0 +1,188 @@
+/*
+ * confirmationModal.css
+ * Imported by: components/shared/ConfirmationModal/ConfirmationModal.jsx
+ * Styles: the confirmation dialog (dim backdrop, rounded white card, warning icon, record name, affected records, red delete button).
+ * Red is only used for destructive actions (.is-danger, .confirm-danger, .confirm-irreversible, .confirm-error).
+ */
+
+/* .confirm-backdrop – dim overlay above every other dialog (an editor dialog can open this one) */
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(16 24 40 / 0.5);
+  backdrop-filter: blur(2px);
+  animation: fade-in 0.15s ease;
+}
+
+/* .confirm-modal – the dialog card */
+.confirm-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(460px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-lg);
+  animation: pop-in 0.18s ease;
+}
+
+/* .confirm-head – icon + title */
+.confirm-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 24px 4px;
+}
+
+.confirm-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.confirm-kind {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* .confirm-icon – round icon badge; red only for a destructive action */
+.confirm-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--line-2, #eef2f7);
+  color: var(--muted);
+}
+
+.confirm-icon.is-danger {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.confirm-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 24px 4px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.confirm-body p {
+  margin: 0;
+}
+
+/* .confirm-record – the name of the record about to change */
+.confirm-record {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--line-2, #f6f8fb);
+  font-weight: 700;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* .confirm-impact – the records that are affected too */
+.confirm-impact {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.confirm-impact strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.confirm-impact ul,
+.confirm-reasons {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.confirm-impact ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.confirm-count {
+  display: inline-block;
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--line-2, #eef2f7);
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink);
+}
+
+.confirm-irreversible {
+  font-weight: 600;
+  color: var(--red);
+}
+
+/* .confirm-type – "type the name to confirm" field */
+.confirm-type {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.confirm-error {
+  padding: 10px 12px;
+  border: 1px solid var(--red-line);
+  border-radius: var(--radius);
+  background: var(--red-soft);
+  font-weight: 600;
+  color: var(--red);
+}
+
+/* .confirm-actions – Cancel and the confirm button */
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 18px 24px 22px;
+}
+
+/* .confirm-danger – the solid red Delete button */
+.confirm-danger {
+  border-color: var(--red);
+  background: var(--red);
+  color: #fff;
+}
+
+.confirm-danger:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+.confirm-danger:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.confirm-danger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

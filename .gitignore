@@ -1,0 +1,69 @@
+
+# Dependencies
+**/node_modules/
+
+# Environment variables
+**/.env
+**/.env.*
+
+# Build files
+**/dist/
+**/build/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/
+
+# Dependencies - all projects
+**/node_modules/
+
+# Package managers
+**/.pnp
+**/.pnp.js
+**/.yarn/install-state.gz
+
+# Testing
+**/coverage/
+
+# Next.js
+**/.next/
+**/out/
+
+# Production builds
+**/build/
+**/dist/
+
+# Misc
+.DS_Store
+*.pem
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files
+**/.env
+**/.env.*
+!**/.env.example
+
+# Vercel
+**/.vercel/
+
+# TypeScript
+*.tsbuildinfo
+**/next-env.d.ts
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db

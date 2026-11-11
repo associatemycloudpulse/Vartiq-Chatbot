@@ -1,0 +1,426 @@
+/*
+ * dashboardLayout.css
+ * Imported by: layouts/AdminLayout.jsx
+ * Styles: the admin panel shell (sidebar + header + content) and shared admin page pieces
+ *         (.page, .page-header, stat cards, data tables, toolbar, hide-sm / hide-xs helpers)
+ * Shown on: all /admin/* routes – wired up in routes/index.jsx
+ */
+
+/* .dashboard – 2-column grid: fixed 264px sidebar + main content, full screen height (AdminLayout.jsx) */
+.dashboard {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  background: var(--white);
+}
+
+/* .dashboard-main – column: admin header + scrollable/fill content (AdminLayout.jsx) */
+.dashboard-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* .availability – the agent's "● Online ⌄" pill and its Online / Busy / Offline menu, pushed to the right like the
+   language button it comes before (components/admin/AvailabilitySwitch.jsx) */
+.availability {
+  position: relative;
+  margin-left: auto;
+}
+
+.availability-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.availability-trigger:hover,
+.availability-trigger[aria-expanded='true'] {
+  border-color: var(--brand);
+}
+
+.availability-trigger:focus-visible {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgb(var(--brand-rgb) / 0.15);
+}
+
+/* The pill takes its status colour: green Online, yellow Busy, red Offline (listed after :hover so the colour stays) */
+.availability-trigger.is-online {
+  border-color: color-mix(in srgb, var(--green) 45%, transparent);
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.availability-trigger.is-busy {
+  border-color: var(--amber-line);
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.availability-trigger.is-offline {
+  border-color: var(--red-line);
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+/* The coloured dot says which status is which, in the pill and in the menu */
+.availability-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.is-online > .availability-dot {
+  background: #22c55e;
+}
+
+.is-busy > .availability-dot {
+  background: #eab308;
+}
+
+.is-offline > .availability-dot {
+  background: var(--red);
+}
+
+/* .availability-menu – the three options, opening below the pill and ending at its right edge so it never leaves the screen */
+.availability-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  min-width: 232px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.availability-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.availability-option:hover,
+.availability-option:focus-visible {
+  outline: none;
+  background: var(--surface);
+}
+
+/* The option's word, with a small explanation under "Online" (it turns Busy by itself during a chat) */
+.availability-option-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.availability-option small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* The check mark of the current option sits at the end of the row */
+.availability-option svg {
+  margin-left: auto;
+  color: var(--brand);
+}
+
+/* .admin-content – area where nested admin pages render via <Outlet /> */
+.admin-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Inbox fills the content pane; avoid nested scrollbars */
+.admin-content:has(.inbox) {
+  overflow: hidden;
+}
+
+/* .page – padded wrapper of a dashboard page (Contacts, Reports, HelpCenterAdmin, Settings .jsx) */
+.page {
+  padding: 28px 32px 48px;
+}
+
+/* .page-header – page title/subtitle on the left, action buttons on the right (same dashboard pages) */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* .page-header h1 – the dashboard page title */
+.page-header h1 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: var(--fs-page);
+  font-weight: var(--fw-bold);
+}
+
+/* .page-header p – short description under the page title */
+.page-header p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* .page-header-actions – button group on the right of the page header (HelpCenterAdmin.jsx) */
+.page-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* .stat-grid – 4-column row of KPI/stat cards (Reports.jsx, HelpCenterAdmin.jsx) */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* .stat-card – a single KPI card inside .stat-grid */
+.stat-card {
+  padding: 18px 20px;
+}
+
+/* .stat-card span – the small grey stat label above the number */
+.stat-card span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* .stat-card strong – the big stat number */
+.stat-card strong {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: -0.03em;
+}
+
+/* .table-card – card that wraps a toolbar + data table, clipping it to rounded corners (Contacts, Reports, HelpCenterAdmin .jsx) */
+.table-card {
+  overflow: hidden;
+}
+
+/* .table-wrap – lets wide tables scroll sideways on small screens (Contacts, Reports, HelpCenterAdmin, Pricing .jsx) */
+.table-wrap {
+  overflow-x: auto;
+}
+
+/* .table – shared data table style (Contacts, Reports, HelpCenterAdmin .jsx and the Contacts tab of ProductPreview.jsx) */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+/* .table th – uppercase grey column headings */
+.table th {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* .table td – body cells with a light divider line */
+.table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line-2);
+  vertical-align: middle;
+}
+
+/* .table tbody tr:last-child td – removes the divider under the last row */
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* .table tbody tr.is-clickable – rows that open something when clicked show a pointer (Contacts.jsx, HelpCenterAdmin.jsx) */
+.table tbody tr.is-clickable {
+  cursor: pointer;
+}
+
+/* tr.is-clickable:hover / tr.is-selected – row highlight on mouse over, and for the selected contact (Contacts.jsx) */
+.table tbody tr.is-clickable:hover,
+.table tbody tr.is-selected {
+  background: var(--brand-softer);
+}
+
+/* .cell-user – table cell with avatar + name + subtitle (Contacts.jsx, Reports.jsx, ProductPreview.jsx) */
+.cell-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* .cell-user div – stacks the name above the email */
+.cell-user div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* .cell-user strong – the person's name */
+.cell-user strong {
+  font-weight: 600;
+}
+
+/* .cell-user div span – the smaller grey email/subtitle line */
+.cell-user div span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* .table .nowrap – keeps a cell (dates, phone numbers, categories) on one line (Contacts.jsx, HelpCenterAdmin.jsx) */
+.table .nowrap {
+  white-space: nowrap;
+}
+
+/* .toolbar – search/filter bar above a table inside .table-card (Contacts.jsx, HelpCenterAdmin.jsx) */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* .toolbar .input-icon – the search box (input with icon) that grows to fill the toolbar */
+.toolbar .input-icon {
+  flex: 1;
+  min-width: 200px;
+  max-width: 360px;
+}
+
+/* .toolbar .input / .select – compact 36px-high inputs and dropdowns in the toolbar */
+.toolbar .input,
+.toolbar .select {
+  height: 36px;
+  font-size: 14px;
+}
+
+/* .toolbar .select – filter dropdowns only as wide as their content */
+.toolbar .select {
+  width: auto;
+}
+
+/* @media (max-width: 1100px) – small laptops/tablets: stat cards go 2 per row */
+@media (max-width: 1100px) {
+  /* .stat-grid – 2-column stat grid */
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* @media (max-width: 991px) – tablets: sidebar collapses to a 68px icon-only rail */
+@media (max-width: 991px) {
+  /* .dashboard – narrow sidebar column */
+  .dashboard {
+    grid-template-columns: 68px minmax(0, 1fr);
+  }
+}
+
+/* @media (max-width: 760px) – small tablets/phones: hide less important table columns */
+@media (max-width: 760px) {
+  /* .hide-sm – helper class on table cells to hide below 760px (Contacts.jsx, HelpCenterAdmin.jsx) */
+  .hide-sm {
+    display: none;
+  }
+}
+
+/* @media (max-width: 480px) – small phones: hide even more table columns */
+@media (max-width: 480px) {
+  /* .hide-xs – helper class on table cells to hide below 480px (Contacts.jsx) */
+  .hide-xs {
+    display: none;
+  }
+}
+
+/* @media (max-width: 640px) – phones: sidebar moves to a bottom tab bar, page padding shrinks */
+@media (max-width: 640px) {
+  /* .dashboard – single column; row 1 = content, row 2 = bottom nav bar */
+  .dashboard {
+    /* minmax(0, …) lets the column shrink to the screen; a plain 1fr grows to the bottom tab bar's width and cuts the page off */
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  /* .dashboard-main – content sits in the first row and fills remaining height */
+  .dashboard-main {
+    grid-row: 1;
+    height: auto;
+    min-height: 0;
+  }
+
+  /* Phones: the pill shrinks to its coloured dot and arrow (the status word is in its accessible name and the menu) */
+  .availability-label {
+    display: none;
+  }
+
+  /* .page – smaller page padding */
+  .page {
+    padding: 20px 16px 32px;
+  }
+
+  /* .stat-grid – tighter gap between stat cards */
+  .stat-grid {
+    gap: 10px;
+  }
+}
+
+/* .segmented inside the admin panel: the control sits on the soft background, and the chosen option is tinted with the accent
+   colour (the shared raised-white chip is invisible here, where cards and the control are both white). */
+.admin-panel .segmented {
+  background: var(--surface2);
+}
+
+.admin-panel .segmented button.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-soft-ink);
+  box-shadow: none;
+}
+
+.admin-panel .segmented button:hover:not(.is-active) {
+  color: var(--text);
+}

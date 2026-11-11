@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= heading %></title>
+  </head>
+  <body style="margin: 0; padding: 24px; background: #f8f9fb; font-family: Inter, Arial, sans-serif; color: #1c2024">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="560" cellspacing="0" cellpadding="0" style="background: #ffffff; border: 1px solid #e4e7ec; border-radius: 14px">
+            <tr>
+              <td style="padding: 24px 32px; border-bottom: 1px solid #eff1f4; font-size: 20px; font-weight: 700">
+                Vartiq
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 32px">
+                <h1 style="margin: 0 0 16px; font-size: 22px"><%= heading %></h1>
+                <div style="font-size: 15px; line-height: 1.6; color: #3b4148"><%- content %></div>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 20px 32px; border-top: 1px solid #eff1f4; font-size: 13px; color: #8b8d98">
+                <%- footer || 'You received this email because of activity on your Vartiq account.' %>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

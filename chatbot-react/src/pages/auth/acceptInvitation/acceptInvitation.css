@@ -1,0 +1,57 @@
+/*
+ * acceptInvitation.css
+ * Imported by: pages/auth/acceptInvitation/AcceptInvitation.jsx
+ * Styles: the wider card and the locked password step of the invitation page (the verification cards are in components/shared/Verification).
+ */
+
+/* .auth-card-wide – the invitation card is wider than the sign-in card: it holds two verification cards and a password form */
+.auth-card.auth-card-wide {
+  width: min(560px, 100%);
+}
+
+.invite-password {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.invite-password h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* The fieldset is only a way to disable every field at once: no border or padding of its own. */
+.invite-fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.invite-fieldset:disabled {
+  opacity: 0.55;
+}
+
+.invite-rules {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+.invite-rules li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.invite-rules li.is-ok {
+  color: var(--green);
+}

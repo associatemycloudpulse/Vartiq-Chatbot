@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p C:/Users/Admin/AppData/Local/Temp/claude/d--MyCloudPlus-Projects-chatbot-ai/2ad61039-1888-409d-ae23-c8fb126ed54b/scratchpad/orig)",
+      "Bash(cd \"d:/MyCloudPlus/Projects/chatbot-ai\")",
+      "Bash(cp --parents chatbot-server/helpers/constant.js chatbot-server/models/user.model.js chatbot-server/services/authService.js chatbot-react/src/routes/url.js C:/Users/Admin/AppData/Local/Temp/claude/d--MyCloudPlus-Projects-chatbot-ai/2ad61039-1888-409d-ae23-c8fb126ed54b/scratchpad/orig/)",
+      "Bash(ls -R C:/Users/Admin/AppData/Local/Temp/claude/d--MyCloudPlus-Projects-chatbot-ai/2ad61039-1888-409d-ae23-c8fb126ed54b/scratchpad/orig)",
+      "Bash(MONGO_URI=mongodb://x JWT_SECRET=test node --input-type=module -e ' *)",
+      "Bash(cd \"D:/MyCloudPlus/Projects/chatbot-ai/chatbot-server\" && cat -n config/db.js; grep -n \"fetch\\(\\\\|AbortSignal\\\\|timeout\\\\|createTransport\\\\|Timeout\" -r helpers services controllers | head -30; cat node_modules/express-rate-limit/package.json | grep '\"version\"'; grep -n \"too_many\\\\|duplicate\\\\|\\\\\"common\\\\\"\" -A0 locales/en.json; ls node_modules/.cache 2>/dev/null; ls ~/.cache/mongodb-binaries 2>/dev/null)",
+      "Read(//c/Users/Admin/.cache/mongodb-binaries/**)",
+      "Bash(node -e ' *)"
+    ]
+  }
+}

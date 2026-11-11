@@ -1,0 +1,242 @@
+/*
+ * appSidebar.css
+ * Imported by: components/sidebar/AppSidebar.jsx
+ * Styles: the admin panel's left navigation: brand + role, grouped page links (Inbox shows the unattended count) and the user card.
+ * Shown on: every admin page, rendered by layouts/AdminLayout.jsx
+ *           (collapses to an icon rail on tablets and a bottom tab bar on phones)
+ */
+
+/* .app-sidebar – the sidebar column: brand at top, grouped nav in the middle, user card pinned at the bottom (AppSidebar.jsx) */
+.app-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100vh;
+  padding: 16px 12px;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+}
+
+/* .app-sidebar-brand – logo mark + workspace name + the current role; goes to the user's start page */
+.app-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  color: var(--text);
+}
+
+.app-sidebar-brand:hover {
+  background: var(--surface2);
+}
+
+.app-sidebar-brand div,
+.app-sidebar-user div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-sidebar-brand strong,
+.app-sidebar-user strong {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Small muted lines under the brand name and the user name (one line, cut with "…") */
+.app-sidebar-brand span,
+.app-sidebar-user span:not(.avatar) {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* .app-sidebar-nav – the groups of links; scrolls on its own when the window is short */
+.app-sidebar-nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.app-sidebar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* .app-sidebar-group-label – small uppercase muted group name, with an optional "Admin" chip */
+.app-sidebar-group-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0 10px 8px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.app-sidebar-chip {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--accent-soft-ink);
+}
+
+/* .app-sidebar-nav a – one link (icon + label + optional count), at least 40px tall */
+.app-sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  transition: background 0.15s, color 0.15s;
+}
+
+.app-sidebar-nav a svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.app-sidebar-nav a:hover {
+  background: var(--surface2);
+}
+
+.app-sidebar-nav a:focus-visible,
+.app-sidebar-brand:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* .app-sidebar-nav a.is-active – the current page (NavLink also sets aria-current="page") */
+.app-sidebar-nav a.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-soft-ink);
+  font-weight: 600;
+}
+
+.app-sidebar-nav a.is-active svg {
+  color: var(--accent-soft-ink);
+}
+
+/* .app-sidebar-count – the Unattended number on Inbox, in the warning colours */
+.app-sidebar-count {
+  margin-left: auto;
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--warn-soft);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--warn);
+}
+
+/* .app-sidebar-user – card pinned to the bottom: avatar, name, shield + access level */
+.app-sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface2);
+}
+
+.app-sidebar-user span:not(.avatar) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* @media (max-width: 991px) – tablets: sidebar becomes a narrow icon-only rail (text labels, counts and names hidden) */
+@media (max-width: 991px) {
+  .app-sidebar {
+    align-items: center;
+    padding: 16px 10px;
+  }
+
+  .app-sidebar-brand div,
+  .app-sidebar-label,
+  .app-sidebar-group-label,
+  .app-sidebar-user div {
+    display: none;
+  }
+
+  .app-sidebar-nav a {
+    position: relative;
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+  }
+
+  /* the count becomes a small dot on the icon */
+  .app-sidebar-count {
+    position: absolute;
+    top: 2px;
+    right: 0;
+    min-width: 0;
+    padding: 0 5px;
+    font-size: 10px;
+  }
+
+  .app-sidebar-user {
+    padding: 6px;
+    border: 0;
+    background: none;
+  }
+}
+
+/* @media (max-width: 640px) – phones: sidebar turns into a horizontal bottom tab bar */
+@media (max-width: 640px) {
+  .app-sidebar {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    grid-row: 2;
+    flex-direction: row;
+    justify-content: space-around;
+    min-width: 0;
+    height: auto;
+    padding: 6px 8px;
+    border-top: 1px solid var(--line);
+    border-right: 0;
+  }
+
+  .app-sidebar-brand,
+  .app-sidebar-user {
+    display: none;
+  }
+
+  /* the groups sit side by side in one row that scrolls sideways when there are many tabs */
+  .app-sidebar-nav {
+    flex-direction: row;
+    gap: 4px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .app-sidebar-group {
+    flex-direction: row;
+    flex-shrink: 0;
+  }
+}

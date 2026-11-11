@@ -1,0 +1,201 @@
+diff --git a/src/pages/admin/profile/PasswordSection.jsx b/src/pages/admin/profile/PasswordSection.jsx
+index 7027037..385619e 100644
+--- a/src/pages/admin/profile/PasswordSection.jsx
++++ b/src/pages/admin/profile/PasswordSection.jsx
+@@ -8,6 +8,7 @@ import { useDispatch } from 'react-redux'
+ import PasswordInput from 'components/shared/Form/PasswordInput'
+ import { ButtonSpinner } from 'components/shared/Loader/Loader'
+ import { useAsyncAction } from 'helpers/asyncAction'
++import { setAuthToken } from 'services/authToken'
+ import { changePassword } from 'store/thunks/authThunk'
+ import { PASSWORD_REGEX } from 'utils/constants/regexVariables'
+ import { validationMessage } from 'utils/constants/validationMessage'
+@@ -39,7 +40,9 @@ export default function PasswordSection() {
+   // Saves this section, one save at a time (`saving` drives the button spinner); a refusal shows under the form.
+   const [save, saving] = useAsyncAction(
+     async () => {
+-      await dispatch(changePassword(form)).unwrap()
++      const data = await dispatch(changePassword(form)).unwrap()
++      // Cross-site setup (TOKEN_IN_BODY=true): the change signs out every older token, so keep the new one the server returns.
++      if (data?.token) setAuthToken(data.token)
+       setForm(EMPTY)
+       successToast(t('profile.passwordChanged'))
+     },
+diff --git a/src/pages/auth/acceptInvitation/AcceptInvitation.jsx b/src/pages/auth/acceptInvitation/AcceptInvitation.jsx
+index a258118..aa884f5 100644
+--- a/src/pages/auth/acceptInvitation/AcceptInvitation.jsx
++++ b/src/pages/auth/acceptInvitation/AcceptInvitation.jsx
+@@ -40,7 +40,8 @@ export default function AcceptInvitation() {
+   const [params] = useSearchParams()
+   const token = params.get('token') ?? ''
+   // null while loading; 'invalid' when the link is unknown / expired / used; else the server's state.
+-  const [state, setState] = useState(null)
++  // A link without a token is invalid from the first render, so no effect has to set it.
++  const [state, setState] = useState(token ? null : 'invalid')
+   const [form, setForm] = useState({ password: '', confirmPassword: '' })
+   const [errors, setErrors] = useState({})
+   const [serverError, setServerError] = useState('')
+@@ -61,12 +62,8 @@ export default function AcceptInvitation() {
+   )
+ 
+   useEffect(() => {
+-    // No token in the link: nothing to load.
+-    if (!token) {
+-      setState('invalid')
+-      return
+-    }
+-    load()
++    // No token in the link: nothing to load (the state already says 'invalid').
++    if (token) load()
+   }, [token, load])
+ 
+   const [save, saving] = useAsyncAction(
+diff --git a/src/pages/customer/CustomerInbox.jsx b/src/pages/customer/CustomerInbox.jsx
+index e381988..8ef1185 100644
+--- a/src/pages/customer/CustomerInbox.jsx
++++ b/src/pages/customer/CustomerInbox.jsx
+@@ -1,7 +1,7 @@
+ // Customer inbox preview: sample conversations on the left and the open one on the right. The reply box is shown locked: a demo
+ // account can look at how the inbox works but cannot send anything. All data is sample data from /v1/customer/inbox.
+ // Styled by layouts/customerLayout.css (.customer-*). Rendered by routes/index.jsx at urls.customerInbox.
+-import { useEffect, useState } from 'react'
++import { useState } from 'react'
+ import { Lock } from 'lucide-react'
+ import { useTranslation } from 'react-i18next'
+ import { useSearchParams } from 'react-router-dom'
+@@ -23,11 +23,9 @@ export default function CustomerInbox() {
+   const { t } = useTranslation()
+   const [params, setParams] = useSearchParams()
+   const list = useCustomerData(fetchCustomerInbox, undefined)
+-  const [openId, setOpenId] = useState(params.get('open'))
+-  // Once the list is here and nothing is open yet, the first conversation opens.
+-  useEffect(() => {
+-    if (!openId && list.data?.length) setOpenId(list.data[0].id)
+-  }, [openId, list.data])
++  const [chosenId, setOpenId] = useState(params.get('open'))
++  // Nothing chosen yet: the first conversation of the list is the open one (derived during render, no extra effect + render).
++  const openId = chosenId ?? list.data?.[0]?.id ?? null
+   const thread = useCustomerData(fetchCustomerThread, openId)
+ 
+   if (!list.data) return <CustomerState error={list.error} onRetry={list.reload} />
+diff --git a/src/pages/logout/Logout.jsx b/src/pages/logout/Logout.jsx
+index 7c9607b..406a66c 100644
+--- a/src/pages/logout/Logout.jsx
++++ b/src/pages/logout/Logout.jsx
+@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom'
+ import LazyLoader from 'components/shared/Loader/LazyLoader'
+ import { loginFor } from 'routes/url'
+ import { clearAuthToken } from 'services/authToken'
++import { resetAgentSocket } from 'services/socket'
+ import { logout } from 'store/slices/authSlice'
+ import { logoutUser } from 'store/thunks/authThunk'
+ import { dismissToast } from 'utils/toastMessage'
+@@ -27,6 +28,8 @@ export default function Logout() {
+     dispatch(logoutUser()).finally(() => {
+       if (!active) return
+       clearAuthToken()
++      // The next sign-in (maybe another person, same tab) must open its own socket with its own token.
++      resetAgentSocket()
+       dispatch(logout())
+       // Messages about the session that just ended no longer apply.
+       dismissToast()
+diff --git a/src/services/socket.js b/src/services/socket.js
+index b77a1d1..cf694cb 100644
+--- a/src/services/socket.js
++++ b/src/services/socket.js
+@@ -60,11 +60,30 @@ const socketOptions = (auth) => ({
+ export function connectAgentSocket(signedIn) {
+   if (!signedIn) return null
+   // `token` is only present in the cross-site setup (services/authToken.js); otherwise the sign-in cookie identifies the agent.
+-  if (!agentSocket) agentSocket = io(socketOrigin(), socketOptions(getAuthToken() ? { token: getAuthToken() } : {}))
++  // `auth` is a function so Socket.IO reads the CURRENT token on every connect and reconnect, never the one saved when the
++  // socket was first created (after a logout and a sign-in as someone else in the same tab, that one belongs to the old user).
++  if (!agentSocket) {
++    agentSocket = io(
++      socketOrigin(),
++      socketOptions((cb) => {
++        const token = getAuthToken()
++        cb(token ? { token } : {})
++      }),
++    )
++  }
+   if (!agentSocket.connected) agentSocket.connect()
+   return agentSocket
+ }
+ 
++/**
++ * Closes the agent socket and forgets it, so the next sign-in starts a fresh connection.
++ * Used in: pages/logout/Logout.jsx.
++ */
++export function resetAgentSocket() {
++  agentSocket?.disconnect()
++  agentSocket = null
++}
++
+ /**
+  * Returns the shared visitor socket for `visitorToken` (creating it once). When the token changes
+  * (new chat), forces a fresh handshake so the server joins the new conversation room.
+diff --git a/src/services/socket.test.js b/src/services/socket.test.js
+new file mode 100644
+index 0000000..b4fd9e0
+--- /dev/null
++++ b/src/services/socket.test.js
+@@ -0,0 +1,58 @@
++// Regression test: after a logout and a sign-in as someone else in the same tab, the agent socket must hand the NEW
++// token to the server, never the token of the account that signed out.
++import { beforeEach, expect, test, vi } from 'vitest'
++
++const store = {}
++globalThis.localStorage = {
++  getItem: (key) => store[key] ?? null,
++  setItem: (key, value) => (store[key] = String(value)),
++  removeItem: (key) => delete store[key],
++}
++
++// A fake socket that records the auth the server would receive on each connect (Socket.IO calls `auth` when it is a function).
++vi.mock('socket.io-client', () => ({
++  io: (url, options) => ({
++    auth: options.auth,
++    connected: false,
++    handshakes: [],
++    connect() {
++      this.connected = true
++      if (typeof this.auth === 'function') this.auth((data) => this.handshakes.push(data))
++      else this.handshakes.push({ ...this.auth })
++    },
++    disconnect() {
++      this.connected = false
++    },
++  }),
++}))
++
++beforeEach(() => {
++  for (const key of Object.keys(store)) delete store[key]
++})
++
++test('a new sign-in in the same tab connects the socket with the new token', async () => {
++  const { setAuthToken, clearAuthToken } = await import('./authToken')
++  const { connectAgentSocket, disconnectAgentSocket } = await import('./socket')
++
++  setAuthToken('token-of-admin')
++  connectAgentSocket(true)
++  disconnectAgentSocket()
++  clearAuthToken()
++
++  setAuthToken('token-of-agent')
++  const socket = connectAgentSocket(true)
++  expect(socket.handshakes.at(-1)).toEqual({ token: 'token-of-agent' })
++})
++
++test('resetAgentSocket drops the instance so the next sign-in gets a fresh socket', async () => {
++  const { setAuthToken } = await import('./authToken')
++  const { connectAgentSocket, resetAgentSocket } = await import('./socket')
++
++  setAuthToken('first')
++  const first = connectAgentSocket(true)
++  resetAgentSocket()
++  setAuthToken('second')
++  const second = connectAgentSocket(true)
++  expect(second).not.toBe(first)
++  expect(second.handshakes).toEqual([{ token: 'second' }])
++})

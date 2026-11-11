@@ -1,0 +1,496 @@
+/* hero.css - home hero and product-tour frame. Imported by Hero.jsx. */
+.hero {
+  isolation: isolate;
+  background: var(--grad-night);
+  color: #fff;
+  padding: 88px 0 96px;
+  position: relative;
+  overflow: hidden;
+}
+.hero:before {
+  content: "";
+  z-index: -1;
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: radial-gradient(circle, #10b98159, #0000 65%);
+  border-radius: 50%;
+  width: 60%;
+  animation: 14s ease-in-out infinite alternate glow-drift;
+  position: absolute;
+  top: -30%;
+  left: -10%;
+}
+.hero-grid-floor {
+  z-index: -1;
+  background: var(--grid-lines);
+  transform-origin: top;
+  pointer-events: none;
+  position: absolute;
+  inset: 45% -20% -30%;
+  transform: perspective(600px) rotateX(58deg);
+  -webkit-mask-image: linear-gradient(#0000, #000 30% 60%, #0000);
+  mask-image: linear-gradient(#0000, #000 30% 60%, #0000);
+}
+@keyframes glow-drift {
+  to {
+    translate: 20% 10%;
+  }
+}
+.hero-inner {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+  display: grid;
+}
+.hero-copy {
+  flex-direction: column;
+  align-items: flex-start;
+  display: flex;
+}
+.hero-copy > * {
+  animation: rise-in 0.8s var(--ease-out) both;
+}
+.hero-copy > :nth-child(2) {
+  animation-delay: 80ms;
+}
+.hero-copy > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+.hero-copy > :nth-child(4) {
+  animation-delay: 0.24s;
+}
+.hero-copy > :nth-child(5) {
+  animation-delay: 0.32s;
+}
+.hero-copy > :nth-child(6) {
+  animation-delay: 0.4s;
+}
+.hero-announce {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  background: #ffffff0d;
+  border: 1px solid #ffffff29;
+  border-radius: 999px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  padding: 5px 14px 5px 5px;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    border-color 0.25s,
+    background 0.25s;
+  display: inline-flex;
+}
+.hero-announce:hover {
+  background: #10b9811f;
+  border-color: #34d39999;
+}
+.hero-announce svg {
+  transition: transform 0.25s var(--ease-out);
+}
+.hero-announce:hover svg {
+  transform: translate(3px);
+}
+.hero-announce-tag {
+  background: var(--grad-brand);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.hero-title {
+  max-width: 620px;
+  font-family: var(--font-display);
+  letter-spacing: -0.05em;
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 800;
+  line-height: 1;
+}
+.hero-lead {
+  color: #ffffffad;
+  max-width: 520px;
+  margin: 24px 0 36px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.hero-demo-btn {
+  padding-left: 8px;
+}
+.hero-play {
+  background: var(--grad-brand);
+  width: 34px;
+  height: 34px;
+  transition: box-shadow 0.3s var(--ease-out);
+  border-radius: 50%;
+  place-items: center;
+  display: grid;
+  box-shadow: 0 0 0 6px #10b9812e;
+}
+.hero-demo-btn:hover .hero-play {
+  box-shadow: 0 0 0 9px #10b98138;
+}
+
+.hero-stage {
+  min-height: 460px;
+  animation: fade-in 1s 0.2s var(--ease-out) both;
+  padding: 48px 24px 32px 40px;
+  position: relative;
+}
+.hero-chat {
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  background: linear-gradient(#ffffff12, #ffffff05);
+  border: 1px solid #ffffff1a;
+  border-radius: 22px;
+  flex-direction: column;
+  max-width: 440px;
+  min-height: 400px;
+  margin-left: auto;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  transform: rotate(-2deg);
+  box-shadow:
+    0 40px 80px #00000073,
+    inset 0 1px #ffffff14;
+}
+.hero-chat-head {
+  border-bottom: 1px solid #ffffff14;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  display: flex;
+}
+.hero-chat-head div {
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+.hero-chat-head strong {
+  font-size: 15px;
+}
+.hero-chat-head div span {
+  color: #ffffff8c;
+  font-size: 12px;
+}
+.hero-chat-avatar {
+  background: var(--grad-brand);
+  border-radius: 12px;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  font-weight: 800;
+  display: grid;
+  position: relative;
+}
+.hero-chat-avatar:after {
+  content: "";
+  background: #22c55e;
+  border: 2px solid #0f172a;
+  border-radius: 50%;
+  width: 11px;
+  height: 11px;
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+}
+.hero-live {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4ade80;
+  background: #22c55e1a;
+  border: 1px solid #22c55e59;
+  border-radius: 999px;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+}
+.hero-live i {
+  background: currentColor;
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  animation: 1.6s ease-in-out infinite pulse-dot;
+}
+@keyframes pulse-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+.hero-chat-body {
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+  padding: 18px;
+  display: flex;
+}
+.hero-msg {
+  max-width: 82%;
+  animation: pop-in 0.45s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 0.9s + 0.3s);
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.hero-msg.is-customer {
+  color: #ffffffe0;
+  background: #ffffff14;
+  border-bottom-left-radius: 4px;
+  align-self: flex-start;
+}
+.hero-msg.is-bot {
+  background: var(--grad-brand);
+  border-bottom-right-radius: 4px;
+  align-self: flex-end;
+  box-shadow: 0 8px 24px #10b98159;
+}
+.hero-typing {
+  animation: pop-in 0.45s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 0.9s + 0.3s);
+  background: #ffffff14;
+  border-radius: 16px;
+  align-self: flex-end;
+  gap: 4px;
+  padding: 12px 14px;
+  display: inline-flex;
+}
+.hero-typing i {
+  background: #ffffffb3;
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  animation: 1s ease-in-out infinite typing;
+}
+.hero-typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.hero-typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes typing {
+  0%,
+  80%,
+  to {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+.hero-chat-input {
+  color: #ffffff73;
+  background: #00000040;
+  border: 1px solid #ffffff1a;
+  border-radius: 14px;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 14px 14px;
+  padding: 8px 8px 8px 16px;
+  font-size: 13px;
+  display: flex;
+}
+.hero-chat-send {
+  color: #0f172a;
+  background: #fff;
+  border-radius: 10px;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  display: grid;
+}
+.hero-chip {
+  z-index: 2;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition:
+    border-color 0.4s,
+    box-shadow 0.4s,
+    scale 0.4s var(--ease-out);
+  background: #0f172abf;
+  border: 1px solid #ffffff1f;
+  border-radius: 999px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  animation: 6s ease-in-out infinite float;
+  display: inline-flex;
+  position: absolute;
+  box-shadow: 0 12px 30px #00000059;
+}
+.hero-chip i {
+  background: var(--chip-color);
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 10px var(--chip-color);
+  border-radius: 50%;
+}
+.hero-chip.is-active {
+  border-color: var(--chip-color);
+  scale: 1.08;
+  box-shadow:
+    0 0 0 4px #ffffff0a,
+    0 12px 34px #0006;
+}
+.hero-chip.is-website {
+  --chip-color: #22c55e;
+  top: 0;
+  left: 16%;
+}
+.hero-chip.is-messenger {
+  --chip-color: #10b981;
+  animation-delay: -2s;
+  top: 40px;
+  right: 0;
+}
+
+.hero-product .section-heading {
+  margin-bottom: 40px;
+}
+@media (width<=1100px) {
+  .hero-stage {
+    padding-left: 24px;
+  }
+  
+}
+@media (width<=991px) {
+  .hero {
+    padding: 56px 0 72px;
+  }
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .hero-title {
+    max-width: 680px;
+  }
+  .hero-stage {
+    width: min(560px, 100%);
+    margin-inline: auto;
+  }
+  .hero-chat {
+    margin-inline: auto;
+    transform: none;
+  }
+}
+@media (width<=640px) {
+  .hero {
+    padding: 40px 0 56px;
+  }
+  .hero-announce {
+    margin-bottom: 22px;
+    font-size: 13px;
+  }
+  .hero-lead {
+    margin: 18px 0 28px;
+    font-size: 16px;
+  }
+  .hero-copy .btn-row {
+    width: 100%;
+  }
+  .hero-copy .btn-row .btn {
+    flex: 200px;
+  }
+  
+  
+  .hero-stage {
+    min-height: 0;
+    padding: 44px 0 0;
+  }
+  .hero-chat {
+    min-height: 360px;
+  }
+  .hero-chip {
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+  .hero-chip.is-website {
+    left: 0;
+  }
+  .hero-chip.is-messenger {
+    top: 0;
+    right: 0;
+  }
+  
+}
+
+/* ---------- Trust note under the buttons ---------- */
+.hero-trust-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 0;
+  font-size: 0.875rem;
+  color: #ffffff8c;
+}
+.hero-trust-note svg {
+  color: #4ade80;
+  flex: none;
+}
+
+/* ---------- Soft glow behind the chat card ---------- */
+.hero-glow {
+  position: absolute;
+  inset: 10% 5%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #10b98147, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+.hero-chat {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Product tour: browser-style frame ---------- */
+.hero-browser {
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.1));
+  background: var(--surface, #ffffff);
+  box-shadow: 0 30px 70px rgba(15, 23, 42, 0.14);
+}
+.hero-browser-bar {
+  display: flex;
+  gap: 6px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border, rgba(15, 23, 42, 0.08));
+  background: var(--surface-muted, #f8fafc);
+}
+.hero-browser-bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #cbd5e1;
+}
+.hero-browser-bar i:nth-child(1) {
+  background: #f87171;
+}
+.hero-browser-bar i:nth-child(2) {
+  background: #fbbf24;
+}
+.hero-browser-bar i:nth-child(3) {
+  background: #4ade80;
+}
+
+/* ---------- Mobile: keep floating cards inside the screen ---------- */
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-chip,
+.hero:before {
+    animation: none;
+  }
+}

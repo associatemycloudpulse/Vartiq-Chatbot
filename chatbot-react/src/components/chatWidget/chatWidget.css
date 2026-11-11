@@ -1,0 +1,443 @@
+/*
+ * chatWidget.css
+ * Imported by: components/chatWidget/ChatWidget.jsx
+ * Styles: the floating "Chat with us" support widget (launcher button + chat panel)
+ * Shown on: every public page (bottom-right corner), rendered by layouts/PublicLayout.jsx
+ */
+
+/* .chat-widget – fixed bottom-right wrapper that stacks the chat panel above the launcher button (ChatWidget.jsx) */
+.chat-widget {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+/* .chat-widget-launcher – round chat-bubble icon button that opens/closes the chat panel (ChatWidget.jsx) */
+.chat-widget-launcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--grad-accent);
+  color: #fff;
+  box-shadow: 0 12px 30px rgb(var(--accent-rgb) / 0.4);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out);
+}
+
+/* .chat-widget-launcher::after – invisible ring layered over the launcher that runs the pulsing glow animation */
+.chat-widget-launcher::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / 0.5);
+  animation: launcher-pulse 2.6s ease-out infinite;
+  pointer-events: none;
+}
+
+/* @keyframes launcher-pulse – expanding, fading ring around the launcher; used by .chat-widget-launcher::after */
+@keyframes launcher-pulse {
+  70%,
+  100% {
+    box-shadow: 0 0 0 14px rgb(var(--accent-rgb) / 0);
+  }
+}
+
+/* .chat-widget-launcher:hover – mouse over the launcher: lifts it up with a stronger shadow */
+.chat-widget-launcher:hover {
+  box-shadow: 0 16px 38px rgb(var(--accent-rgb) / 0.5);
+  transform: translateY(-2px);
+}
+
+/* .chat-widget-launcher:active – while the launcher is being pressed: shrinks slightly as click feedback */
+.chat-widget-launcher:active {
+  transform: scale(0.96);
+}
+
+/* .chat-widget-panel – the open chat window (role="dialog") with header, messages, quick replies and input (ChatWidget.jsx) */
+.chat-widget-panel {
+  display: flex;
+  flex-direction: column;
+  width: 370px;
+  height: min(560px, calc(100vh - 120px));
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: var(--shadow-lg);
+  transform-origin: bottom right;
+  animation: pop-in 0.3s var(--ease-out);
+}
+
+/* .chat-widget-header – brand-coloured top bar of the panel with bot avatar, title and minimise button (ChatWidget.jsx) */
+.chat-widget-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--grad-brand);
+  color: var(--on-brand);
+}
+
+/* .chat-widget-header div – text block holding "Vartiq" title and the "replies instantly" line */
+.chat-widget-header div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* .chat-widget-header strong – the "Vartiq" title in the panel header */
+.chat-widget-header strong {
+  font-size: 15px;
+}
+
+/* .chat-widget-header span – "<agent> replies instantly" status line under the title (skips the avatar span) */
+.chat-widget-header span:not(.avatar) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* .chat-widget-header .icon-btn – the minimise (chevron down) button in the panel header */
+.chat-widget-header .icon-btn {
+  color: var(--on-brand);
+}
+
+/* .chat-widget-header .icon-btn:hover – mouse over the minimise button: faint white background */
+.chat-widget-header .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--on-brand);
+}
+
+/* .online-dot – small green "online" dot before the agent status text (ChatWidget.jsx) */
+.online-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+}
+
+/* .chat-widget-thread – scrollable message list inside the panel (ChatWidget.jsx) */
+.chat-widget-thread {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  overflow-y: auto;
+  background: var(--surface);
+}
+
+/* .widget-bubble – a single chat message bubble in the thread (ChatWidget.jsx) */
+.widget-bubble {
+  max-width: 82%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* .widget-bubble.is-agent – support team reply bubble: left aligned, white with a border */
+.widget-bubble.is-agent {
+  align-self: flex-start;
+  border: 1px solid var(--line);
+  border-bottom-left-radius: 4px;
+  background: var(--white);
+}
+
+/* .widget-bubble.is-contact – visitor's own message bubble: right aligned, brand coloured */
+.widget-bubble.is-contact {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+/* List markers inside the visitor's brand-coloured bubble use the text colour */
+.widget-bubble.is-contact li::marker {
+  color: currentColor;
+}
+
+/* .is-pending – visitor message still being sent: slightly faded */
+.widget-bubble.is-pending {
+  opacity: 0.65;
+}
+
+/* .is-failed – visitor message that could not be sent: red outline */
+.widget-bubble.is-failed {
+  outline: 2px solid var(--red);
+}
+
+/* .widget-author – agent name above a support reply (ChatWidget.jsx) */
+.widget-author {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brand-dark);
+}
+
+/* .widget-time – small clock time (or "Not sent") under a message (ChatWidget.jsx) */
+.widget-time {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+/* .widget-notice – centred note under a resolved conversation with a "start a new chat" link (ChatWidget.jsx) */
+.widget-notice {
+  align-self: center;
+  max-width: 92%;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* .widget-notice button – inline text link that starts a new chat */
+.widget-notice button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+/* .chat-widget-loading – centred "Loading your chat…" text while a saved chat is restored */
+.chat-widget-loading {
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* .chat-widget-team – headset avatar in the panel header (support team, not a bot) */
+.chat-widget-team {
+  background: rgb(255 255 255 / 0.18);
+  color: var(--on-brand);
+}
+
+/* .chat-widget-start – pre-chat form (name, email, first message) shown before the chat starts (ChatWidget.jsx) */
+.chat-widget-start {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  overflow-y: auto;
+  background: var(--surface);
+}
+
+/* .chat-widget-intro – greeting text at the top of the pre-chat form */
+.chat-widget-intro {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* .chat-widget-start label – field label with its input and error stacked */
+.chat-widget-start label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* .chat-widget-start textarea – message box: vertical resize only */
+.chat-widget-start textarea {
+  height: auto;
+  padding-top: 10px;
+  resize: vertical;
+}
+
+/* .chat-widget-unread – red badge on the launcher with the number of new agent replies */
+.chat-widget-unread {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--red);
+  font-size: 12px;
+  color: #fff;
+}
+
+/* .chat-widget-composer – bottom form with the message input and send button (ChatWidget.jsx) */
+.chat-widget-composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  background: var(--white);
+}
+
+/* .chat-widget-composer input – the borderless "Type your message…" text field */
+.chat-widget-composer input {
+  flex: 1;
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+}
+
+/* .chat-widget-composer .icon-btn – the send (paper plane) button */
+.chat-widget-composer .icon-btn {
+  color: var(--brand);
+}
+
+/* .chat-widget-composer .icon-btn:disabled – send button greyed out when the input is empty or a reply is sending */
+.chat-widget-composer .icon-btn:disabled {
+  color: var(--muted-2);
+  cursor: not-allowed;
+}
+
+/* @media (max-width: 520px) – phones: widget sits closer to the edge, panel fills the screen width */
+@media (max-width: 520px) {
+  /* .chat-widget – smaller gap from the screen corner */
+  .chat-widget {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  /* .chat-widget-panel – full width minus 16px margins on each side */
+  .chat-widget-panel {
+    width: calc(100vw - 32px);
+  }
+}
+
+/* ===== "Support is typing" dots and the rating card (ChatWidget.jsx, ChatRating.jsx) ===== */
+
+/* .widget-typing – agent-side bubble holding three bouncing dots */
+.widget-typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 12px 14px;
+}
+
+.widget-typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted-2);
+  animation: widget-typing-dot 1.2s infinite ease-in-out;
+}
+
+.widget-typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.widget-typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes widget-typing-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .widget-typing i {
+    animation: none;
+  }
+}
+
+/* .widget-rating – card under a resolved chat asking for 1–5 stars and an optional comment (ChatRating.jsx) */
+.widget-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  padding: 14px;
+  border: 1px solid var(--brand-line);
+  border-radius: var(--radius);
+  background: var(--brand-softer);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* .is-done – thank-you line once rated */
+.widget-rating.is-done {
+  color: var(--muted);
+}
+
+.widget-rating textarea {
+  width: 100%;
+  font-size: 13px;
+  resize: none;
+}
+
+/* Row of five star buttons; filled up to the hovered / chosen one */
+.widget-rating-stars {
+  display: flex;
+  gap: 2px;
+}
+
+.widget-rating-stars button {
+  display: grid;
+  place-items: center;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  color: var(--line-strong);
+  transition: transform 0.15s var(--ease-out), color 0.15s;
+}
+
+.widget-rating-stars button:hover {
+  transform: scale(1.12);
+}
+
+.widget-rating-stars button.is-on {
+  color: var(--amber);
+}
+
+.widget-rating-stars button.is-on svg {
+  fill: currentColor;
+}
+
+.widget-rating-stars button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* .widget-rating-caption – word for the hovered / chosen score */
+.widget-rating-caption {
+  min-height: 18px;
+  font-size: 12px;
+  color: var(--muted);
+}

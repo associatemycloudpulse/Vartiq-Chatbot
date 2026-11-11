@@ -1,0 +1,125 @@
+/*
+ * adminHeader.css
+ * Imported by: components/admin/AdminHeader.jsx
+ * Styles: the admin top bar (breadcrumb, Live pill, bell) — it wraps onto a second row on small screens.
+ */
+
+/* .topbar – surface bar with a bottom border; wraps when there is not enough width */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  flex-shrink: 0;
+  padding: 10px 28px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+/* .topbar-crumbs – [workspace chip] / page title */
+.topbar-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.topbar-crumbs h1 {
+  margin: 0;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--text);
+  font-size: var(--fs-card);
+  font-weight: var(--fw-semi);
+}
+
+.topbar-chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-soft-ink);
+}
+
+/* .topbar-actions – Live pill, bell and the profile button, pushed to the right */
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.topbar-actions .availability {
+  margin-left: 0;
+}
+
+/* .topbar-live – green "Live" pill with a dot */
+.topbar-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--ok-soft);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ok);
+}
+
+.topbar-live > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+/* .topbar-bell – round 44px button; it switches the notification sound on or off */
+.topbar-bell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.topbar-bell:hover {
+  background: var(--surface2);
+}
+
+.topbar-bell:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* the sound is off: a quieter, struck-through look */
+.topbar-bell.is-muted {
+  color: var(--muted);
+}
+
+.topbar-bell:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* @media (max-width: 900px) – smaller side padding */
+@media (max-width: 900px) {
+  .topbar {
+    padding: 10px 16px;
+  }
+}
+
+/* @media (max-width: 640px) – phones: the Live pill is hidden to save room */
+@media (max-width: 640px) {
+  .topbar-live {
+    display: none;
+  }
+}

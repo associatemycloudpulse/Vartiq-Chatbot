@@ -1,0 +1,33 @@
+// Small helpers that turn an audit entry into text for the Activity log page (kept apart so they can be tested).
+// Imported by: pages/admin/activityLog/ActivityLog.jsx.
+
+// A MongoDB id: 24 hex characters. Used in: this file (shortId).
+const OBJECT_ID = /^[0-9a-f]{24}$/i
+
+/**
+ * Translation key of an action name: 'agent.deleted' -> 'audit.actions.agent_deleted' (locales/en.json).
+ * Used in: pages/admin/activityLog/ActivityLog.jsx (rows and the action filter).
+ */
+export const actionKey = (action) => `audit.actions.${String(action).replace('.', '_')}`
+
+/**
+ * The part of an action before the dot ('agent.deleted' -> 'agent'), which groups the actions.
+ * Used in: pages/admin/activityLog/ActivityLog.jsx (badge).
+ */
+export const categoryOf = (action) => String(action).split('.')[0]
+
+/**
+ * A long id as '…' plus its last 6 characters (an id means little to read in full); any other text is returned as it is.
+ * Used in: this file (metaParts).
+ */
+export const shortId = (value) => (typeof value === 'string' && OBJECT_ID.test(value) ? `…${value.slice(-6)}` : value)
+
+/**
+ * The extra facts of an entry as [{ key, value }]: text, a number, a yes / no, or a list of text. Ids are shortened. Empty
+ * or missing facts give an empty list.
+ * Used in: pages/admin/activityLog/ActivityLog.jsx (details of a row).
+ */
+export const metaParts = (meta) =>
+  Object.entries(meta ?? {})
+    .filter(([, value]) => value !== undefined)
+    .map(([key, value]) => ({ key, value: Array.isArray(value) ? value.map(shortId) : shortId(value) }))

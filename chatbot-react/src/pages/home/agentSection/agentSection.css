@@ -1,0 +1,236 @@
+/*
+ * agentSection.css
+ * Imported by: src/pages/home/agentSection/AgentSection.jsx
+ * Styles the "Team inbox" section of the home page (id="team-inbox", rendered by Home.jsx right after Hero and
+ * before Omnichannel).
+ * Parts: step tabs + sample visual (inbox / reply / notes / resolve) and the outcome bars some pages reuse.
+ * The feature cards at the bottom use global .feature-card styles.
+ * Note: .agent-bar-track is also reused by the dashboard Reports.jsx (reports.css adds its own overrides).
+ */
+
+/* ===== Step tabs + visual ===== */
+
+/* .agent-steps – two-column layout: step tab list on the left, visual card on the right (AgentSection.jsx) */
+.agent-steps {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
+/* .agent-step-list – vertical tab list (role="tablist") of the 4 agent steps (AgentSection.jsx) */
+.agent-step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* .agent-step – one clickable step tab <button>: number + title + description (AgentSection.jsx) */
+.agent-step {
+  display: flex;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  text-align: left;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+/* Hover on a step tab: light surface background */
+.agent-step:hover {
+  background: var(--surface);
+}
+
+/* Selected step tab (.is-active from React state): bordered white card with shadow */
+.agent-step.is-active {
+  border-color: var(--line);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+/* .agent-step-num – "01", "02"… number at the left of each step tab (grey by default) */
+.agent-step-num {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--muted-2);
+}
+
+/* Number turns brand colour on the active step */
+.agent-step.is-active .agent-step-num {
+  color: var(--brand);
+}
+
+/* Text wrapper (last <span>) holding the step title and description, stacked */
+.agent-step > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Step title */
+.agent-step strong {
+  font-size: 17px;
+  color: var(--ink);
+}
+
+/* Step description text (inner <span> inside the text wrapper) */
+.agent-step span span {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* .agent-visual – right-hand card (<div className="agent-visual card">) that centres the StepVisual (AgentSection.jsx) */
+.agent-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 380px;
+  padding: 32px;
+  background:
+    radial-gradient(circle at 20% 0%, rgb(var(--brand-rgb) / 0.08), transparent 50%),
+    var(--surface);
+}
+
+/* The current StepVisual root: capped width, pops in (global pop-in keyframes) whenever the step changes */
+.agent-visual > div {
+  width: min(420px, 100%);
+  animation: pop-in 0.2s ease;
+}
+
+/* ===== "learn" step visual: list of synced knowledge sources ===== */
+
+/* .agent-visual-list – vertical list of source documents (AgentSection.jsx, learn step) */
+.agent-visual-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* .agent-source – one source row: file/globe icon, name + page count, status badge */
+.agent-source {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+/* FileText / Globe icon in brand colour */
+.agent-source > svg {
+  color: var(--brand);
+}
+
+/* Name + page-count wrapper; flex: 1 pushes the status badge to the right */
+.agent-source div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* "12 pages" page-count text */
+.agent-source div span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Shared white card look for the respond / remember / suggest step visuals (AgentSection.jsx) */
+.agent-visual-notes,
+.agent-visual-suggest {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+/* ===== "respond" step visual: mini chat ===== */
+
+/* ===== "remember" step visual: contact + saved notes ===== */
+
+/* .agent-contact – customer header (Avatar, name, "Customer since…") with divider below */
+.agent-contact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Name + "Customer since" wrapper, stacked */
+.agent-contact div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* "Customer since 2024" text; :not(.avatar) skips the Avatar component's span */
+.agent-contact span:not(.avatar) {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* .agent-note – one saved note row on an amber background: sticky-note icon, text, date */
+.agent-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--amber-soft);
+  font-size: 14px;
+}
+
+/* StickyNote icon (amber, never shrinks) */
+.agent-note svg {
+  flex-shrink: 0;
+  color: var(--amber);
+}
+
+/* Note text fills the middle of the row */
+.agent-note span {
+  flex: 1;
+}
+
+/* "Noted · Mar 12" date on the right (non-italic <em>) */
+.agent-note em {
+  font-size: 12px;
+  font-style: normal;
+  color: var(--muted);
+}
+
+/* ===== "suggest" step visual: draft FAQ card ===== */
+
+/* .agent-visual-suggest – left-align the badge, question, answer and Approve/Dismiss buttons */
+.agent-visual-suggest {
+  align-items: flex-start;
+}
+
+/* Suggested FAQ question */
+.agent-visual-suggest strong {
+  font-size: 17px;
+}
+
+/* Suggested FAQ answer text */
+.agent-visual-suggest p {
+  color: var(--muted);
+}
+
+/* Tablet and below (≤991px): step tabs/visual and outcome card stack in one column;
+   the visual loses its min-height and gets smaller padding */
+@media (max-width: 991px) {
+  .agent-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .agent-visual {
+    min-height: 0;
+    padding: 20px;
+  }
+}
+

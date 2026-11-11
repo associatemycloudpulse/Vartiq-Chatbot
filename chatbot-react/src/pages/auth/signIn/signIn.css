@@ -1,0 +1,234 @@
+/*
+ * signIn.css
+ * Imported by: pages/auth/signIn/SignIn.jsx
+ * Styles: the white sign-in card (role toggle, heading, form extras, 6-digit step) and the "Back to website" link.
+ * Spacing follows an 8 / 16 / 24 px scale. Colours were picked for at least 4.5:1 text contrast in light and dark mode.
+ */
+
+/* --role-purple – the solid colour of the selected role and the Sign in button (white text on it is 4.7:1); the name is from when it was purple */
+.signin {
+  --role-purple: #07845a;
+  --role-purple-ring: rgb(7 132 90 / 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: min(440px, 100%);
+}
+
+/* .signin-card – the white form card: 16px corners, soft shadow, 32px padding (SignIn.jsx) */
+.signin-card {
+  width: 100%;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  animation: rise-in 0.6s var(--ease-out) both;
+}
+
+/* .signin-head – stacks both roles' heading blocks in one cell so the card is always as tall as the taller one
+   (the admin block has the extra "Secure admin access" line); only .is-active is visible */
+.signin-head {
+  display: grid;
+}
+
+.signin-head-role {
+  grid-area: 1 / 1;
+}
+
+.signin-head-role:not(.is-active) {
+  visibility: hidden;
+}
+
+/* .signin-card h1 – "Admin sign in" / "Agent sign in" */
+.signin-card h1 {
+  margin-top: 24px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* .signin-sub – hint line under the heading (also on the code step) */
+.signin-sub {
+  margin: 8px 0 0;
+  color: var(--ink-2);
+}
+
+/* .signin-secure – small lock + "Secure admin access" line, admin tab only */
+.signin-secure {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.signin-card .form {
+  margin-top: 24px;
+}
+
+/* ---------- Role toggle (RoleToggle.jsx) ---------- */
+
+/* .role-toggle – two equal segments in a grey track */
+.role-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--line);
+}
+
+/* .role-option – one segment; the real radio input inside is hidden but still focusable */
+.role-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.role-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.role-option:hover {
+  color: var(--ink);
+}
+
+/* Selected role: solid purple with white text */
+.role-option.is-active {
+  background: var(--role-purple);
+  color: #fff;
+}
+
+/* Keyboard focus: a ring around the segment that holds the focused radio */
+.role-option:has(input:focus-visible) {
+  outline: 3px solid var(--role-purple-ring);
+  outline-offset: 1px;
+}
+
+.role-option:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* ---------- Form pieces (LoginForm.jsx) ---------- */
+
+/* Fields in this card: purple border and a soft ring on focus */
+.signin-card .input:focus,
+.signin-card .otp-box:focus {
+  border-color: var(--role-purple);
+  box-shadow: 0 0 0 3px var(--role-purple-ring);
+}
+
+/* Links in this card use the darker brand tint, which passes 4.5:1 on the card in both themes */
+.signin-card .link {
+  color: var(--brand-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.signin-card .field-error {
+  display: block;
+  margin-top: 4px;
+}
+
+/* .signin-remember – "Remember me" row */
+.signin-remember {
+  align-items: center;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.signin-remember input:focus-visible {
+  outline: 3px solid var(--role-purple-ring);
+  outline-offset: 2px;
+}
+
+/* .signin-live – always-present polite live region; takes no space until it holds a message */
+.signin-live:empty {
+  display: none;
+}
+
+/* .signin-alert – form-level error (wrong email or password, locked, server problem) */
+.signin-alert {
+  margin: 0;
+  padding: 8px 16px;
+  border: 1px solid var(--red);
+  border-radius: 8px;
+  background: var(--red-soft);
+  font-size: 14px;
+  color: var(--red);
+}
+
+/* .signin-submit – the main button: flat purple so white text keeps 4.5:1 (the brand gradient does not) */
+.signin-submit {
+  background: var(--role-purple);
+  color: #fff;
+  box-shadow: none;
+}
+
+.signin-submit:hover:not(:disabled) {
+  background: #5a37f0;
+}
+
+.signin-submit:focus-visible {
+  outline: 3px solid var(--role-purple-ring);
+  outline-offset: 2px;
+}
+
+.signin-submit:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+/* .signin-back – "Back" button on the code step */
+.signin-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand-dark);
+  cursor: pointer;
+}
+
+.signin-back:focus-visible {
+  outline: 3px solid var(--role-purple-ring);
+  outline-offset: 2px;
+}
+
+/* Phones: a bit less card padding so the fields keep their width */
+@media (max-width: 480px) {
+  .signin-card {
+    padding: 24px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signin-card {
+    animation: none;
+  }
+}

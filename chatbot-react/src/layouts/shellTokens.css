@@ -1,0 +1,55 @@
+/*
+ * shellTokens.css
+ * Imported by: layouts/AdminLayout.jsx
+ * Styles: the colour, font and shadow tokens of the admin panel (sidebar, top bar, profile menu, dashboard and every admin page).
+ * Dark values sit under the same names, switched by the app's `data-theme='dark'` attribute (helpers/theme.js).
+ * --bg / --surface / --line / --muted deliberately replace the site-wide values inside .admin-panel only; --white (the
+ * card colour older admin pages use) follows --surface so every card matches.
+ */
+
+/* .admin-panel – root of the admin shell (layouts/AdminLayout.jsx): font, size and the light tokens */
+.admin-panel {
+  --bg: #f4f5fb;
+  --bg-rgb: 244 245 251;
+  --surface: #ffffff;
+  --surface2: #f7f8fc;
+  --line: #e6e8f2;
+  --text: #14162b;
+  --muted: #5c6280;
+  --accent: #07845a;
+  --accent-ink: #ffffff;
+  --accent-soft: #dcf7ec;
+  --accent-soft-ink: #0a6b4a;
+  --ok: #0b6b49;
+  --ok-soft: #ddf5ea;
+  --warn: #9a4506;
+  --warn-soft: #fdebd7;
+  --shadow-card: 0 1px 2px rgb(20 22 43 / 0.05), 0 8px 24px rgb(20 22 43 / 0.05);
+  --radius-card: 16px;
+  --white: var(--surface);
+
+  font-family: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+/* Dark theme: the same names with dark values */
+[data-theme='dark'] .admin-panel {
+  --bg: #0e1020;
+  --bg-rgb: 14 16 32;
+  --surface: #161830;
+  --surface2: #1c1f3a;
+  --line: #2a2d4d;
+  --text: #eceefb;
+  --muted: #a3a8c8;
+  --accent: #34d399;
+  --accent-ink: #06231a;
+  --accent-soft: #0f2f27;
+  --accent-soft-ink: #6ee7b7;
+  --ok: #4ade9e;
+  --ok-soft: #12352a;
+  --warn: #f4a152;
+  --warn-soft: #3a2812;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+}

@@ -1,0 +1,98 @@
+/*
+ * solutions.css – styles for the public "Solutions" (industries) page.
+ * Imported by: pages/solutions/Solutions.jsx (route urls.solutions).
+ * Also tweaks the shared IndustryShowcase component (components/industries/IndustryShowcase.jsx) when shown on this page.
+ */
+
+/* .solutions-stats – 4-column strip of key numbers in the page hero; the 1px gap + line background draws the dividers (Solutions.jsx) */
+.solutions-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  width: min(820px, 100%);
+  margin-top: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--line);
+}
+
+/* One stat cell (value + label) */
+.solutions-stats div {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  background: var(--white);
+}
+
+/* Big stat number */
+.solutions-stats strong {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: -0.03em;
+}
+
+/* Small muted label under the stat number */
+.solutions-stats span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* .solutions-industries – 4-column grid of industry picker tiles above the showcase (Solutions.jsx) */
+.solutions-industries {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+/* .solution-tile – one clickable industry card (icon, name, first point) that selects the industry (Solutions.jsx) */
+.solution-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 22px;
+  text-align: left;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+/* Industry icon in brand color */
+.solution-tile svg {
+  color: var(--brand);
+}
+
+/* Industry name */
+.solution-tile strong {
+  font-size: 17px;
+}
+
+/* Short muted description under the industry name */
+.solution-tile span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Hover: tile lifts up slightly */
+.solution-tile:hover {
+  transform: translateY(-2px);
+}
+
+/* .is-active – the currently selected industry tile gets a brand border and soft glow ring */
+.solution-tile.is-active {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgb(var(--brand-rgb) / 0.12);
+}
+
+/* Hides IndustryShowcase's own tab buttons on this page, because the tiles above already act as the tabs */
+.solutions-industries + .industry .industry-tabs {
+  display: none;
+}
+
+/* Tablets and below (≤991px): stats strip and industry tiles both drop to 2 columns */
+@media (max-width: 991px) {
+  .solutions-stats,
+  .solutions-industries {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
