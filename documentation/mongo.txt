@@ -1,6 +1,0 @@
-Username
-atulkumarpandey37340_db_user
-Password
-PNYKxSO6NaBSiWo5
-
-mongodb+srv://atulkumarpandey37340_db_user:PNYKxSO6NaBSiWo5@cluster0.cc5cdnq.mongodb.net/
