@@ -67,3 +67,5 @@ yarn-error.log*
 
 # OS
 Thumbs.db
+# Dependencies
+**/documentation/
