@@ -1,69 +1,78 @@
 /*
  * adminHeader.css
  * Imported by: components/admin/AdminHeader.jsx
- * Styles: the admin top bar (breadcrumb, Live pill, bell) — it wraps onto a second row on small screens.
+ * Styles: the admin top bar – one fixed-height row: breadcrumb on the left; Live pill, theme toggle, bell and profile on the right.
+ * It never wraps: the breadcrumb shortens with "…" and the less important items are hidden on small screens.
  */
 
-/* .topbar – surface bar with a bottom border; wraps when there is not enough width */
+/* .topbar – fixed-height bar with a bottom border */
 .topbar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 20px;
   flex-shrink: 0;
-  padding: 10px 28px;
+  align-items: center;
+  gap: 16px;
+  height: var(--topbar-h);
+  padding: 0 24px;
   border-bottom: 1px solid var(--line);
   background: var(--surface);
 }
 
-/* .topbar-crumbs – [workspace chip] / page title */
+/* .topbar-crumbs – workspace / page title (takes the free width and truncates) */
 .topbar-crumbs {
   display: flex;
+  flex: 1;
   align-items: center;
-  gap: 10px;
-  color: var(--muted);
+  gap: 8px;
+  min-width: 0;
+  color: var(--muted-2);
 }
 
 .topbar-crumbs h1 {
+  min-width: 0;
   margin: 0;
+  overflow: hidden;
   font-family: inherit;
   font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0;
-  color: var(--text);
-  font-size: var(--fs-card);
-  font-weight: var(--fw-semi);
-}
-
-.topbar-chip {
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  font-size: 12px;
   font-weight: 600;
-  color: var(--accent-soft-ink);
+  letter-spacing: 0;
+  line-height: 1.3;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-/* .topbar-actions – Live pill, bell and the profile button, pushed to the right */
+/* The workspace name is plain muted text, not a pill */
+.topbar-chip {
+  flex-shrink: 1;
+  max-width: 180px;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* .topbar-actions – Live pill, theme toggle, bell and the profile button, on the right */
 .topbar-actions {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
-  gap: 10px;
-  margin-left: auto;
+  gap: 8px;
 }
 
 .topbar-actions .availability {
   margin-left: 0;
 }
 
-/* .topbar-live – green "Live" pill with a dot */
+/* .topbar-live – small green "Live" status with a dot */
 .topbar-live {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 28px;
-  padding: 0 10px;
-  border-radius: 999px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
   background: var(--ok-soft);
   font-size: 12px;
   font-weight: 600;
@@ -71,28 +80,31 @@
 }
 
 .topbar-live > span {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--ok);
 }
 
-/* .topbar-bell – round 44px button; it switches the notification sound on or off */
+/* Theme toggle and bell share one look: 36px square icon buttons */
+.topbar-actions .theme-toggle,
 .topbar-bell {
-  position: relative;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--text);
+  width: var(--control-md);
+  height: var(--control-md);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
   cursor: pointer;
 }
 
+.topbar-actions .theme-toggle:hover,
 .topbar-bell:hover {
   background: var(--surface2);
+  color: var(--text);
 }
 
 .topbar-bell:focus-visible {
@@ -100,9 +112,9 @@
   outline-offset: 2px;
 }
 
-/* the sound is off: a quieter, struck-through look */
+/* the sound is off: a quieter look */
 .topbar-bell.is-muted {
-  color: var(--muted);
+  color: var(--muted-2);
 }
 
 .topbar-bell:disabled {
@@ -113,13 +125,19 @@
 /* @media (max-width: 900px) – smaller side padding */
 @media (max-width: 900px) {
   .topbar {
-    padding: 10px 16px;
+    padding: 0 16px;
   }
 }
 
-/* @media (max-width: 640px) – phones: the Live pill is hidden to save room */
+/* @media (max-width: 640px) – phones: only the page title stays on the left; Live pill and workspace name are hidden */
 @media (max-width: 640px) {
-  .topbar-live {
+  .topbar {
+    gap: 8px;
+  }
+
+  .topbar-live,
+  .topbar-chip,
+  .topbar-crumbs > span[aria-hidden='true'] {
     display: none;
   }
 }

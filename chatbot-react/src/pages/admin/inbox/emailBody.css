@@ -42,6 +42,12 @@
   height: auto;
 }
 
+/* A picture with no size of its own (app-store badges, logos, icons) would stretch to the full width of the mail: cap it, while pictures that
+   carry a width / height (banners, product photos) keep the size the sender chose */
+.email-html img:not([width]):not([height]):not([style*='width']) {
+  max-width: min(100%, 240px);
+}
+
 /* A picture that is not loaded (outside address, tracking-safe) or too large keeps a quiet placeholder instead of a broken icon */
 .email-html img.is-blocked {
   display: inline-block;

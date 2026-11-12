@@ -65,7 +65,7 @@ export default function AppSidebar() {
   return (
     <aside className="app-sidebar">
       <Link to={homePath} className="app-sidebar-brand" title={isAdmin ? t('admin.nav.goDashboard') : t('admin.nav.goInbox')}>
-        <LogoMark size={32} />
+        <LogoMark size={28} />
         <div>
           <strong>{user?.workspace ?? 'Vartiq'}</strong>
           <span>{roleLabel}</span>
@@ -80,7 +80,7 @@ export default function AppSidebar() {
               {group.adminChip && <span className="app-sidebar-chip">{t('roles.admin')}</span>}
             </p>
             {group.items.map(({ to, label, icon: Icon, count }) => (
-              <NavLink key={to} to={to} title={label} className={({ isActive }) => (isActive ? 'is-active' : '')}>
+              <NavLink key={to} to={to} end={to === urls.dashboard} title={label} className={({ isActive }) => (isActive ? 'is-active' : '')}>
                 <Icon size={18} aria-hidden="true" />
                 <span className="app-sidebar-label">{label}</span>
                 {count > 0 && (
@@ -95,11 +95,15 @@ export default function AppSidebar() {
       </nav>
 
       <div className="app-sidebar-user">
-        <Avatar name={user?.name ?? t('common.you')} src={user?.avatar} size="sm" />
+        <Avatar name={user?.name ?? t('common.you')} src={user?.avatar} size="md" />
         <div>
           <strong>{user?.name ?? t('common.you')}</strong>
-          <span>
-            <ShieldCheck size={13} aria-hidden="true" /> {isAdmin ? t('admin.nav.adminAccess') : t('admin.nav.agentAccess')}
+          <span title={user?.email}>
+            {user?.email ?? (
+              <>
+                <ShieldCheck size={13} aria-hidden="true" /> {isAdmin ? t('admin.nav.adminAccess') : t('admin.nav.agentAccess')}
+              </>
+            )}
           </span>
         </div>
       </div>

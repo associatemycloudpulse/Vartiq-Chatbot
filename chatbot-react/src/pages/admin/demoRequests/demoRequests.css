@@ -3,7 +3,9 @@
 /* .demo-filters – All / New / Contacted tabs at the right of the toolbar */
 .demo-filters {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
+  min-width: 0;
 }
 
 /* .demo-list – the stack of requests */
