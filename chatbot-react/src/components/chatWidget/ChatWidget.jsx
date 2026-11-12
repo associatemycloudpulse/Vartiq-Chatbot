@@ -1,8 +1,8 @@
 // ChatWidget: the floating "Chat with us" launcher and pop-up live chat with the support team, shown on every public page.
 // Visitors leave their name, email and a message; agents reply from the dashboard inbox and replies arrive live (Socket.IO).
 // Nothing here is answered by AI. Styled by `components/chatWidget/chatWidget.css`. Rendered by `layouts/PublicLayout.jsx`.
-import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, Headset, MessageCircle, Send } from 'lucide-react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { ChevronDown, Headset, MessageCircle, Send, X } from 'lucide-react'
 import { Trans, useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import { ButtonSpinner } from 'components/shared/Loader/Loader'
@@ -49,6 +49,11 @@ export default function ChatWidget() {
   // Pre-chat form values and their validation errors.
   const [form, setForm] = useState(EMPTY_FORM)
   const [errors, setErrors] = useState({})
+  // Prefix for the form's element ids (labels, error messages), so two widgets on a page could never share one.
+  const formId = useId()
+  // True from the moment the form is submitted until the request ends: a second tap in the same instant cannot send it twice
+  // (the Redux `starting` flag only flips after the dispatch).
+  const submittingRef = useRef(false)
   // Text typed in the composer once the chat has started.
   const [text, setText] = useState('')
   // Ref to the scrollable message thread, used to auto-scroll to the bottom.
@@ -137,15 +142,19 @@ export default function ChatWidget() {
    * Used in: this file (pre-chat form onSubmit).
    */
   const startChat = async () => {
+    if (submittingRef.current) return
     const nextErrors = validateForm(form)
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length || starting) return
+    submittingRef.current = true
     try {
       await dispatch(startWidgetChat(withKey({ name: form.name.trim(), email: form.email.trim(), text: form.text.trim() }))).unwrap()
       renew()
       setForm(EMPTY_FORM)
     } catch (message) {
       errorToast(message)
+    } finally {
+      submittingRef.current = false
     }
   }
 
@@ -181,23 +190,30 @@ export default function ChatWidget() {
   }
 
   return (
-    <div className="chat-widget">
+    <div className={open ? 'chat-widget is-open' : 'chat-widget'}>
       {open && (
-        <div className="chat-widget-panel" role="dialog" aria-label={t('widget.chatWithUs')}>
-          {/* Section: panel header with avatar and minimise button */}
+        <div
+          className="chat-widget-panel"
+          role="dialog"
+          aria-label={t('widget.chatWithUs')}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') dispatch(toggleWidget())
+          }}
+        >
+          {/* Section: panel header – support icon, title, online status and the close button */}
           <div className="chat-widget-header">
-            <span className="avatar chat-widget-team" aria-hidden="true">
-              <Headset size={18} />
+            <span className="chat-widget-team" aria-hidden="true">
+              <Headset size={20} />
             </span>
-            <div>
+            <div className="chat-widget-header-text">
               <strong>{t('widget.title')}</strong>
-              <span>
-                <i className="online-dot" />
-                {t('widget.hereToHelp')}
+              <span className="chat-widget-status">
+                <i className="online-dot" aria-hidden="true" />
+                {t('widget.online')} · {t('widget.hereToHelp')}
               </span>
             </div>
-            <button type="button" className="icon-btn" aria-label={t('widget.minimise')} onClick={() => dispatch(toggleWidget())}>
-              <ChevronDown size={20} />
+            <button type="button" className="chat-widget-close" aria-label={t('widget.minimise')} onClick={() => dispatch(toggleWidget())}>
+              <X size={18} aria-hidden="true" />
             </button>
           </div>
 
@@ -270,46 +286,86 @@ export default function ChatWidget() {
             <form
               className="chat-widget-start"
               noValidate
+              aria-busy={starting}
               onSubmit={(event) => {
                 event.preventDefault()
                 startChat()
               }}
             >
-              <p className="chat-widget-intro">
-                {t('widget.intro')}
-              </p>
-              <label>
-                {t('common.name')}
-                <input className="input" value={form.name} onChange={updateField('name')} placeholder={t('widget.namePlaceholder')} maxLength={80} />
-                {errors.name && <span className="field-error">{t(errors.name)}</span>}
-              </label>
-              <label>
-                {t('common.email')}
+              {/* Only the fields scroll; the Start conversation button stays pinned in the footer, so it is never cut off by error messages */}
+              <div className="chat-widget-start-body">
+              <div className="chat-widget-welcome">
+                <h2>{t('widget.welcomeTitle')}</h2>
+                <p>{t('widget.intro')}</p>
+              </div>
+              <div className="chat-widget-field">
+                <label htmlFor={`${formId}-name`}>{t('common.name')}</label>
                 <input
-                  className="input"
+                  id={`${formId}-name`}
+                  className={errors.name ? 'input has-error' : 'input'}
+                  value={form.name}
+                  onChange={updateField('name')}
+                  placeholder={t('widget.namePlaceholder')}
+                  autoComplete="name"
+                  maxLength={80}
+                  disabled={starting}
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? `${formId}-name-error` : undefined}
+                />
+                {errors.name && (
+                  <span id={`${formId}-name-error`} className="field-error" role="alert">
+                    {t(errors.name)}
+                  </span>
+                )}
+              </div>
+              <div className="chat-widget-field">
+                <label htmlFor={`${formId}-email`}>{t('common.email')}</label>
+                <input
+                  id={`${formId}-email`}
+                  className={errors.email ? 'input has-error' : 'input'}
                   type="email"
                   value={form.email}
                   onChange={updateField('email')}
                   placeholder="you@example.com"
+                  autoComplete="email"
+                  inputMode="email"
+                  disabled={starting}
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? `${formId}-email-error` : undefined}
                 />
-                {errors.email && <span className="field-error">{t(errors.email)}</span>}
-              </label>
-              <label>
-                {t('thread.message')}
+                {errors.email && (
+                  <span id={`${formId}-email-error`} className="field-error" role="alert">
+                    {t(errors.email)}
+                  </span>
+                )}
+              </div>
+              <div className="chat-widget-field is-grow">
+                <label htmlFor={`${formId}-text`}>{t('thread.message')}</label>
                 <textarea
-                  className="input"
-                  rows={3}
+                  id={`${formId}-text`}
+                  className={errors.text ? 'input has-error' : 'input'}
+                  rows={4}
                   value={form.text}
                   onChange={updateField('text')}
                   placeholder={t('widget.howHelp')}
                   maxLength={1000}
+                  disabled={starting}
+                  aria-invalid={Boolean(errors.text)}
+                  aria-describedby={errors.text ? `${formId}-text-error` : undefined}
                 />
-                {errors.text && <span className="field-error">{t(errors.text)}</span>}
-              </label>
-              <button type="submit" className="btn btn-primary" disabled={starting}>
-                {starting ? <ButtonSpinner /> : <Send size={16} />}
-                <span>{starting ? t('widget.starting') : t('widget.start')}</span>
-              </button>
+                {errors.text && (
+                  <span id={`${formId}-text-error`} className="field-error" role="alert">
+                    {t(errors.text)}
+                  </span>
+                )}
+              </div>
+              </div>
+              <div className="chat-widget-start-footer">
+                <button type="submit" className="btn btn-primary btn-block chat-widget-submit" disabled={starting}>
+                  {starting ? <ButtonSpinner /> : <Send size={16} aria-hidden="true" />}
+                  <span>{starting ? t('widget.starting') : t('widget.start')}</span>
+                </button>
+              </div>
             </form>
           )}
         </div>

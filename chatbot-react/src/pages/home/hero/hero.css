@@ -103,6 +103,8 @@
 }
 .hero-title {
   max-width: 620px;
+  /* the hero is a dark panel in both themes: the headline must not take the page text colour (dark in light mode) */
+  color: var(--on-night);
   font-family: var(--font-display);
   letter-spacing: -0.05em;
   font-size: clamp(42px, 6vw, 76px);

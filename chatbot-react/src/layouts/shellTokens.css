@@ -13,7 +13,7 @@
   --sidebar-w: 240px;
   --sidebar-rail-w: 64px;
   --topbar-h: 56px;
-  --tabbar-h: 57px;
+  --tabbar-h: calc(57px + env(safe-area-inset-bottom, 0px));
 
   --surface: var(--white);
   --surface2: var(--surface-2);
