@@ -1,5 +1,5 @@
 // Customer login: the sign-in page for approved demo (customer) accounts. It is its own page with its own server endpoint
-// (POST /v1/auth/customer/login): no Admin / Agent toggle, and nobody is sent to the staff sign-in pages from here. After signing in
+// (POST /v1/auth/customer/login): it is never connected to the staff sign-in, and nobody is sent there from here. After signing in
 // a customer lands on their own dashboard (urls.customerDashboard).
 // Styled by pages/auth/signIn/signIn.css and layouts/authLayout.css. Rendered by routes/index.jsx at urls.customerLogin (guest only).
 import { useEffect } from 'react'

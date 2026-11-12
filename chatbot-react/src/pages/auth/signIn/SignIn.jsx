@@ -1,40 +1,26 @@
-// Sign-in page: Admin / Agent toggle and the email + password form.
-// Styled by ./signIn.css (and layouts/authLayout.css for the page shell). Rendered at /dashboard (visitors), /admin/login and
-// /agent/login inside AuthLayout (guest only). The dark panel on the right follows the chosen role through AuthLayout.
-import { useEffect, useState } from 'react'
-import { Lock } from 'lucide-react'
+// Staff sign-in page: one heading and the email + password form, the same for admins and agents. The server decides the role; this
+// page only opens the start page of the role the server returned.
+// Styled by ./signIn.css (and layouts/authLayout.css for the page shell). Rendered at /dashboard (visitors) and /dashboard/login
+// inside AuthLayout (guest only).
 import { useTranslation } from 'react-i18next'
 import { useDispatch } from 'react-redux'
-import { Link, useLocation, useNavigate, useOutletContext } from 'react-router-dom'
-import { ADMIN_ROLE, homeFor, urls } from 'routes/url'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { ADMIN_ROLE, homeFor, normalizeRole, urls } from 'routes/url'
 import { sessionStarted } from 'store/slices/authSlice'
 import { ROLE_COPY } from 'utils/constants/authContent'
 import { successToast } from 'utils/toastMessage'
 import LoginForm from './LoginForm'
-import RoleToggle from './RoleToggle'
 import './signIn.css'
 
 /**
- * Sign-in for admins and agents. Props: `initialRole` ('admin' | 'agent'): which tab is open first (/agent/login opens
- * Agent). The server still decides the real role, so picking the wrong tab with a correct account is refused by login().
- * Used in: pages/auth/adminLogin/AdminLogin.jsx, pages/auth/agentLogin/AgentLogin.jsx and routes/index.jsx (the /dashboard sign-in).
+ * Sign-in for admins and agents. Takes no props. A customer (demo) account is refused by login() and uses /customer/login.
+ * Used in: routes/index.jsx (the /dashboard sign-in and /dashboard/login).
  */
-export default function SignIn({ initialRole = 'admin', onRoleChange }) {
+export default function SignIn() {
   const { t } = useTranslation()
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const location = useLocation()
-  // The role is published to AuthLayout through the outlet, or through `onRoleChange` when the layout wraps this page directly (/dashboard).
-  const outletContext = useOutletContext()
-  const publishRole = onRoleChange ?? outletContext?.setRole
-  const [role, setRole] = useState(initialRole)
-  const [busy, setBusy] = useState(false)
-
-  // Tell AuthLayout which role is open so its right-hand panel shows that role's points.
-  useEffect(() => {
-    publishRole?.(role)
-  }, [role, publishRole])
-
   /**
    * Starts the session in Redux and opens the page the person came from (admins) or their start page.
    * Used in: this file (LoginForm onSignedIn).
@@ -43,41 +29,20 @@ export default function SignIn({ initialRole = 'admin', onRoleChange }) {
     dispatch(sessionStarted(user))
     successToast(t('auth.welcomeBack', { name: user.name.split(' ')[0] }))
     // Admins return to the dashboard page they were sent here from (else the dashboard); agents always open the inbox.
+    // Only an internal admin path is followed: anything else in the saved state is ignored.
     const from = location.state?.from
     const openedApp = from === urls.dashboard || from?.startsWith(`${urls.admin}/`) || from === urls.admin
-    navigate(user.role === ADMIN_ROLE && openedApp ? from : homeFor(user), { replace: true })
+    navigate(normalizeRole(user.role) === ADMIN_ROLE && openedApp ? from : homeFor(user), { replace: true })
   }
 
   return (
     <div className="signin">
       <div className="signin-card">
-        <>
-            <RoleToggle role={role} onChange={setRole} disabled={busy} />
-            {/* Both roles' headings sit in one grid cell (only the open one is visible), so the card keeps the
-                height of the taller one and does not jump when the role is switched. */}
-            <div className="signin-head">
-              {Object.entries(ROLE_COPY).map(([key, { title, subtitle }]) => (
-                <div key={key} className={`signin-head-role${key === role ? ' is-active' : ''}`}>
-                  <h1>{t(title)}</h1>
-                  <p className="signin-sub">{t(subtitle)}</p>
-                  {key === 'admin' && (
-                    <p className="signin-secure">
-                      <Lock size={14} aria-hidden="true" /> {t('auth.secureAdmin')}
-                    </p>
-                  )}
-                </div>
-              ))}
-            </div>
-            <LoginForm role={role} onSignedIn={finish} onBusyChange={setBusy} />
-        </>
+        <div className="signin-head signin-head-center">
+          <h1>{t(ROLE_COPY.staff.title)}</h1>
+        </div>
+        <LoginForm role="staff" onSignedIn={finish} />
       </div>
-
-      {/* A demo customer has their own sign-in page; this is a plain link to it, not a redirect. */}
-      <p className="signin-sub">
-        <Link to={urls.customerLogin} className="link">
-          {t('auth.customerLink')}
-        </Link>
-      </p>
     </div>
   )
 }

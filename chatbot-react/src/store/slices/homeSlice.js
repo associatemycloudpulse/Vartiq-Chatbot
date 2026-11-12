@@ -108,8 +108,15 @@ const HomeSlice = createSlice({
         state.widget.status = 'loading'
       })
       .addCase(loadWidgetChat.fulfilled, (state, action) => {
+        // Not refreshed (the network or server failed): keep what is on screen.
+        if (action.payload?.stale) {
+          state.widget.status = 'ready'
+          return
+        }
         const { messages, ...conversation } = action.payload
-        Object.assign(state.widget, { status: 'ready', conversation, messages })
+        // What the server holds, plus the messages typed here that it has not confirmed yet (still sending, or not sent) so a refresh never drops them.
+        const unconfirmed = state.widget.messages.filter((message) => (message.pending || message.failed) && !messages.some((item) => item.id === message.id))
+        Object.assign(state.widget, { status: 'ready', conversation, messages: [...messages, ...unconfirmed] })
       })
       .addCase(loadWidgetChat.rejected, (state) => {
         Object.assign(state.widget, emptyChat, { status: 'ready' })

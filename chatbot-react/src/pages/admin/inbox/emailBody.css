@@ -38,6 +38,9 @@
 }
 
 .email-html img {
+  /* The app's reset makes every <img> a block (one per line); mail is written for inline pictures, so social icons and logos sit side by side. */
+  display: inline-block;
+  vertical-align: middle;
   max-width: 100%;
   height: auto;
 }

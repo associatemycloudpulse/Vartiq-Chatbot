@@ -69,3 +69,7 @@ yarn-error.log*
 Thumbs.db
 # Documentation
 /documentation/
+# -work
+/-work/
+# .claude
+/.claude/

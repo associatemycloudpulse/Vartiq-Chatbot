@@ -7,7 +7,7 @@ import { ChevronDown, ChevronUp, Download, Eye, Forward, ImageOff, Paperclip, Re
 import { useTranslation } from 'react-i18next'
 import MessageText from 'components/shared/MessageText/MessageText'
 import './emailBody.css'
-import { AUTO_IMAGE_BYTES, cleanForDisplay, formatBytes, isTrackingPixel, isTrustedSender, splitSignature, trustSender } from 'helpers/emailView'
+import { AUTO_IMAGE_BYTES, cleanForDisplay, formatBytes, hasOwnSize, isTrackingPixel, isTrustedSender, mailImageSize, splitSignature, trustSender } from 'helpers/emailView'
 import { formatDateTime } from 'helpers/formatTime'
 import { pathObj } from 'services/apiPath'
 import { apiDownload } from 'services/httpServices'
@@ -27,6 +27,26 @@ const fetchFile = async (id, inline) => (await apiDownload(pathObj.CONVERSATION_
  * "Name <address>" (or just the address) for a header entry. Used in: this file (Details).
  */
 const person = (entry) => (entry?.name ? `${entry.name} <${entry.address}>` : (entry?.address ?? ''))
+
+/**
+ * Gives a picture that has loaded a sensible size when the sender set none (see mailImageSize); runs now if it is already loaded,
+ * otherwise once it has loaded. Used in: this file (HtmlView).
+ */
+function fitWhenLoaded(img) {
+  if (hasOwnSize(img)) return
+  const fit = () => {
+    const size = mailImageSize(img.naturalWidth, img.naturalHeight)
+    if (!size) return
+    if (size.width) {
+      img.style.width = `${size.width}px`
+      img.style.height = 'auto'
+    }
+    // Over the fallback cap in emailBody.css: a big picture may use the width of the mail.
+    img.style.maxWidth = '100%'
+  }
+  if (img.complete && img.naturalWidth) fit()
+  else img.addEventListener('load', fit, { once: true })
+}
 
 /**
  * Cleaned mail HTML. After it is drawn, pictures get their address: files that came with the mail (up to AUTO_IMAGE_BYTES, with
@@ -63,6 +83,7 @@ function HtmlView({ html, attachments, showRemote }) {
             const url = URL.createObjectURL(blob)
             urls.push(url)
             img.src = url
+            fitWhenLoaded(img)
           })
           .catch(() => {})
       } else if (img.dataset.remoteSrc) {
@@ -73,6 +94,7 @@ function HtmlView({ html, attachments, showRemote }) {
           // A picture the sender's server no longer serves falls back to the same quiet placeholder instead of a broken icon.
           img.addEventListener('error', () => img.classList.add('is-blocked', 'is-failed'), { once: true })
           img.src = img.dataset.remoteSrc
+          fitWhenLoaded(img)
         } else {
           img.classList.add('is-blocked')
         }

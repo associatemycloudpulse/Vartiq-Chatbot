@@ -13,8 +13,7 @@
     "privacyPolicy": "Privacy policy",
     "terms": "Terms of service",
     "login": "Sign in",
-    "adminLogin": "Admin sign in",
-    "agentLogin": "Agent sign in",
+    "staffLogin": "Staff sign in",
     "forgotPassword": "Reset password",
     "dashboard": "Dashboard",
     "inbox": "Inbox",
@@ -179,6 +178,9 @@
     "newMessageFrom": "New message from {{name}}",
     "search": "Search conversations",
     "live": "Live",
+    "connecting": "Connecting…",
+    "reconnecting": "Reconnecting…",
+    "offline": "Offline",
     "notifications": "Notifications",
     "breadcrumb": "Breadcrumb",
     "profileMenu": {
@@ -227,30 +229,20 @@
       "answer": "Hi Priya! It is out for delivery and should reach you by 5 PM today. Here is your tracking link.",
       "resolved": "Resolved by your team in 12 seconds"
     },
-    "admin": {
-      "title": "Admin sign in",
-      "subtitle": "Manage your workspace, team and reports.",
-      "bullet1": "Team and permissions control",
-      "bullet2": "Analytics and reports",
-      "bullet3": "Secure admin dashboard access"
-    },
-    "agent": {
-      "title": "Agent sign in",
-      "subtitle": "Open your shared inbox and reply to customers.",
+    "staff": {
+      "title": "Sign in to Vartiq",
+      "subtitle": "Open your inbox, team and reports.",
       "bullet1": "One shared inbox for website chat and Messenger",
-      "bullet2": "Fast replies with saved responses",
-      "bullet3": "Resolve chats in seconds"
+      "bullet2": "Team and permissions control",
+      "bullet3": "Secure dashboard access"
     },
-    "signInAs": "Sign in as",
-    "secureAdmin": "Secure admin access",
     "forgotPassword": "Forgot password?",
     "passwordPlaceholder": "Enter your password",
     "rememberMe": "Remember me",
     "tryAgainIn": "Try again in {{seconds}}s",
     "tooManyAttempts": "Too many failed attempts. Please wait before trying again.",
     "invalidCredentials": "Incorrect email or password.",
-    "wrongRoleAgent": "This is an agent account. Switch to Agent sign in.",
-    "wrongRoleAdmin": "This is an admin account. Switch to Admin sign in.",
+    "wrongRoleStaff": "This is a customer (demo) account. Use the customer sign in.",
     "welcomeBack": "Welcome back, {{name}}!",
     "showPassword": "Show password",
     "hidePassword": "Hide password",
@@ -292,7 +284,7 @@
       "invalidText": "It may have expired, already been used, or been copied wrongly. Ask your admin to send you a new invitation.",
       "toSignIn": "Go to sign in"
     },
-    "wrongRoleCustomer": "This is a customer (demo) sign-in. Use the Admin or Agent sign-in for staff accounts.",
+    "wrongRoleCustomer": "This is a customer (demo) sign-in. Use the staff sign-in for admin and agent accounts.",
     "customer": {
       "title": "Customer sign in",
       "subtitle": "Sign in to see your demo workspace.",
@@ -300,8 +292,7 @@
       "bullet1": "Look around a working dashboard, inbox and insights",
       "bullet2": "Sample data only: nothing is real and nothing can be changed",
       "bullet3": "Your demo has its own account and an end date"
-    },
-    "customerLink": "Demo customer? Sign in here"
+    }
   },
   "time": {
     "now": "now",
@@ -1643,6 +1634,8 @@
     "chatWithUs": "Chat with us",
     "title": "Vartiq Support",
     "online": "Online",
+    "reconnecting": "Reconnecting…",
+    "offline": "You are offline",
     "hereToHelp": "We’re here to help",
     "welcomeTitle": "Hi there, welcome to Vartiq",
     "minimise": "Minimize chat",

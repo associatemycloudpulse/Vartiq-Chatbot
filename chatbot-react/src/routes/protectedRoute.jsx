@@ -13,7 +13,7 @@ import { ADMIN_ROLE, DEMO_ROLE, STAFF_ROLES, homeFor, normalizeRole, urls } from
 
 /**
  * Admin / agent dashboard shell guard: staff only. A customer (approved demo account) who types a staff URL is sent to their own
- * customer dashboard, never to a sign-in page. A guest who opens /dashboard sees `guestPortal` (the Admin / Agent sign-in) right
+ * customer dashboard, never to a sign-in page. A guest who opens /dashboard sees `guestPortal` (the staff sign-in) right
  * there; a guest on any other dashboard page is sent to /dashboard (and comes back after signing in), so no page or data of the
  * dashboard renders for them. The API enforces the same on every request (401 / 403).
  * The saved user is checked with the server once per page load first; until then a loader is shown.
@@ -101,7 +101,7 @@ export const CustomerRoute = ({ children }) => {
 }
 
 /**
- * Pages for visitors who are not signed in (admin / agent / customer login, forgot password). A signed-in session never stays
+ * Pages for visitors who are not signed in (staff and customer sign-in, forgot password). A signed-in session never stays
  * on them: it is sent to its own start page (admin → dashboard, agent → inbox), but only after the server has confirmed the
  * saved role (a loader shows meanwhile); if that check fails the saved session is dropped and the page opens as for any guest.
  * A sign-in that just happened is already confirmed. The public website is NOT behind this guard: it works the same

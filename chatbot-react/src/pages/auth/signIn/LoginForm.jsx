@@ -42,12 +42,10 @@ const saveRemembered = (remember, email) => {
 }
 
 /**
- * Email and password sign-in for `role`. Props: `role` ('admin' | 'agent'), `onSignedIn(user)` (the account was let in),
- * `onBusyChange(busy)` (lets the page lock the role toggle while
- * a request runs).
+ * Email and password sign-in. Props: `role` ('staff' | 'customer': which door and which page copy), `onSignedIn(user)` (the account was let in).
  * Used in: pages/auth/signIn/SignIn.jsx.
  */
-export default function LoginForm({ role, onSignedIn, onBusyChange }) {
+export default function LoginForm({ role, onSignedIn }) {
   const { t } = useTranslation()
   const ids = useId()
   const emailId = `${ids}-email`
@@ -63,11 +61,6 @@ export default function LoginForm({ role, onSignedIn, onBusyChange }) {
   const cooldown = useLoginCooldown()
   const busy = submitting || cooldown.locked
 
-  const setBusy = (value) => {
-    setSubmitting(value)
-    onBusyChange?.(value)
-  }
-
   const update = (field, setter) => (event) => {
     setter(event.target.value)
     setFormError('')
@@ -81,7 +74,7 @@ export default function LoginForm({ role, onSignedIn, onBusyChange }) {
     const nextErrors = validateLogin({ email, password })
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length) return
-    setBusy(true)
+    setSubmitting(true)
     try {
       const result = await login(role, email, password)
       cooldown.reset()
@@ -91,7 +84,7 @@ export default function LoginForm({ role, onSignedIn, onBusyChange }) {
       if (err instanceof LoginError && err.kind === 'credentials') cooldown.recordFailure()
       setFormError(err instanceof LoginError ? err.message : 'common.somethingWrong')
     } finally {
-      setBusy(false)
+      setSubmitting(false)
     }
   }
 

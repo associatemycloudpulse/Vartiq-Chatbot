@@ -9,13 +9,51 @@ export const AUTO_IMAGE_BYTES = 1.5 * 1024 * 1024
 // Link types a mail may use. Used in: this file (cleanForDisplay).
 const LINKS = /^(https?:|mailto:|tel:)/i
 
+// The first "#rgb", "#rrggbb" or "rgb(r, g, b)" colour in a CSS value or bgcolor attribute, as [r, g, b]; null when there is none.
+// Used in: this file (backgroundOf).
+const parseColor = (value) => {
+  const text = String(value ?? '')
+  const hex = text.match(/#([0-9a-f]{3}|[0-9a-f]{6})\b/i)
+  if (hex) {
+    const digits = hex[1].length === 3 ? [...hex[1]].map((d) => d + d).join('') : hex[1]
+    return [0, 2, 4].map((i) => parseInt(digits.slice(i, i + 2), 16))
+  }
+  const rgb = text.match(/rgba?\(\s*(\d{1,3})\s*[, ]\s*(\d{1,3})\s*[, ]\s*(\d{1,3})/i)
+  return rgb ? [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])] : null
+}
+
+// The background colour a node sits on, from its own or the nearest ancestor's inline background or bgcolor attribute; null when none is set.
+// Used in: this file (the link hook below).
+const backgroundOf = (node) => {
+  for (let el = node; el && el.nodeType === 1; el = el.parentNode) {
+    const style = el.getAttribute('style') ?? ''
+    const fromStyle = style.match(/background(?:-color)?\s*:\s*([^;]+)/i)
+    const rgb = parseColor(fromStyle?.[1]) ?? parseColor(el.getAttribute('bgcolor'))
+    if (rgb) return rgb
+  }
+  return null
+}
+
+// Perceived brightness 0 (black) to 1 (white). Used in: this file (the link hook below).
+const brightness = ([r, g, b]) => (0.299 * r + 0.587 * g + 0.114 * b) / 255
+
 // One DOMPurify instance with its own hook, so no other part of the app is affected. Used in: this file (cleanForDisplay).
 const purifier = DOMPurify(typeof window === 'undefined' ? undefined : window)
+// A link may only be http, https, mailto or tel. This is checked on href alone: DOMPurify applies an ALLOWED_URI_REGEXP to EVERY attribute that is not
+// a known text one, so using it for this removed width, height, colspan, align and bgcolor from the mail, and with them the sender's sizes and layout.
+purifier.addHook?.('uponSanitizeAttribute', (node, data) => {
+  if (data.attrName === 'href' && !LINKS.test(String(data.attrValue).trim())) data.keepAttr = false
+})
 purifier.addHook?.('afterSanitizeAttributes', (node) => {
   // Every link leaves the app in a new tab without the opener or referrer.
   if (node.tagName === 'A' && node.getAttribute('href')) {
     node.setAttribute('target', '_blank')
     node.setAttribute('rel', 'noopener noreferrer nofollow')
+    // Buttons made from a link on a coloured cell ("Register now"): the sender's colour rules live in a <style> block that is removed,
+    // so the link would get the app's blue and vanish on a blue button. On a dark background with no colour of its own, it turns white.
+    const style = node.getAttribute('style') ?? ''
+    const background = /(^|;)\s*color\s*:/i.test(style) ? null : backgroundOf(node)
+    if (background && brightness(background) < 0.5) node.setAttribute('style', `${style}${style && !style.trim().endsWith(';') ? ';' : ''}color:#ffffff`)
   }
 })
 
@@ -30,8 +68,33 @@ export const cleanForDisplay = (html) =>
     FORBID_TAGS: ['style', 'form', 'input', 'button', 'textarea', 'select', 'iframe', 'object', 'embed', 'svg', 'math', 'link', 'meta', 'base'],
     FORBID_ATTR: ['src', 'srcset', 'srcdoc', 'background', 'ping', 'action', 'formaction'],
     ADD_ATTR: ['target', 'rel'],
-    ALLOWED_URI_REGEXP: LINKS,
   })
+
+/**
+ * How large to show a mail picture that came with no size of its own. The sender's style rules (which shrink icons, app-store badges
+ * and logos) are removed by the clean-up, so such a picture would otherwise appear at its full, often retina-sized, original size.
+ * Judged from the picture's natural size: an icon (longest side up to 192 px) is shown about 28 px, a logo or badge about half its
+ * size but never over 180 px, a very wide strip (a banner or a text line) at its own size up to 600 px, and a large picture
+ * (over 640 px: a photo or hero image) is left to use the width of the mail.
+ * Returns { width } in px, or { width: null } to let the picture use the full width, or null when the size is not known yet.
+ * Used in: pages/admin/inbox/EmailBody.jsx (HtmlView, when a picture has loaded).
+ */
+export const mailImageSize = (naturalWidth, naturalHeight) => {
+  const w = Number(naturalWidth)
+  const h = Number(naturalHeight)
+  if (!(w > 0 && h > 0)) return null
+  const longest = Math.max(w, h)
+  if (longest > 640) return { width: null }
+  if (w / h >= 5) return { width: Math.min(w, 600) }
+  if (longest <= 192) return { width: Math.round(w * Math.min(1, 28 / longest)) }
+  return { width: Math.max(28, Math.min(Math.round(w / 2), 180)) }
+}
+
+/**
+ * True for a picture the sender gave a size (a width / height attribute or an inline width / height), which must be left as it is.
+ * Used in: pages/admin/inbox/EmailBody.jsx (HtmlView).
+ */
+export const hasOwnSize = (img) => Boolean(img.getAttribute('width') || img.getAttribute('height') || /(^|;)\s*(max-)?(width|height)\s*:/i.test(img.getAttribute('style') ?? ''))
 
 /**
  * True for a picture too small to be anything but a tracking pixel (declared 2 px or less in either direction).

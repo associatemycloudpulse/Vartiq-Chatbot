@@ -10,18 +10,18 @@ import ShowcasePanel from './ShowcasePanel'
 import './authLayout.css'
 
 /**
- * Layout route for auth pages. `<Outlet />` renders the child page (`pages/auth/adminLogin/AdminLogin.jsx`,
- * `pages/auth/agentLogin/AgentLogin.jsx` or `pages/auth/forgotPassword/ForgotPassword.jsx`). Takes no props.
- * It keeps the open sign-in role (`setRole` is handed to the page through the outlet context) so the right-hand
- * panel shows that role's points, and keeps it while the person visits Forgot password.
- * It can also be used directly (not as a layout route) with a function as `children`, called with `setRole`: that is how
- * /dashboard shows the sign-in for a visitor who is not signed in.
+ * Layout route for auth pages. `<Outlet />` renders the child page (`pages/auth/signIn/SignIn.jsx`, the customer sign-in,
+ * `pages/auth/forgotPassword/ForgotPassword.jsx` ...). Takes no props.
+ * It keeps the open portal ('staff' or 'customer'; `setRole` is handed to the page through the outlet context) so the right-hand
+ * panel shows that portal's points, and keeps it while the person visits Forgot password.
+ * It can also be used directly (not as a layout route) with ordinary `children`: that is how /dashboard shows the staff
+ * sign-in for a visitor who is not signed in.
  * Used in: `routes/index.jsx`
  */
 export default function AuthLayout({ children }) {
   const location = useLocation()
-  // 'admin' | 'agent' | 'customer'. Starts from the portal a link passed along (Forgot password's "back" link), else admin.
-  const [role, setRole] = useState(['agent', 'customer'].includes(location.state?.portal) ? location.state.portal : 'admin')
+  // 'staff' | 'customer'. Starts from the portal a link passed along (Forgot password's "back" link), else staff.
+  const [role, setRole] = useState(location.state?.portal === 'customer' ? 'customer' : 'staff')
 
   return (
     <div className="auth-layout">
@@ -35,7 +35,7 @@ export default function AuthLayout({ children }) {
           </div>
         </div>
         <div className="auth-form-wrap">
-          {typeof children === 'function' ? children(setRole) : <Outlet context={{ role, setRole }} />}
+          {children ?? <Outlet context={{ role, setRole }} />}
         </div>
         <p className="auth-legal">
           <Trans

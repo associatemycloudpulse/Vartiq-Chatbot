@@ -31,12 +31,21 @@ describe('role lists', () => {
 })
 
 describe('loginFor', () => {
-  test('every role goes back to its own sign-in page, never the sign-in of another role', () => {
-    expect(loginFor('admin')).toBe(urls.adminLogin)
-    expect(loginFor('agent')).toBe(urls.agentLogin)
+  test('admins and agents go back to the one staff sign-in, a customer to the customer sign-in, never the other way round', () => {
+    expect(loginFor('admin')).toBe(urls.staffLogin)
+    expect(loginFor('agent')).toBe(urls.staffLogin)
+    expect(loginFor('Agent')).toBe(urls.staffLogin)
     expect(loginFor(DEMO_ROLE)).toBe(urls.customerLogin)
     expect(loginFor('user')).toBe(urls.loginOptions)
     expect(loginFor(undefined)).toBe(urls.loginOptions)
+  })
+})
+
+describe('old staff sign-in addresses', () => {
+  test('are all different from the one staff sign-in, so redirecting them to it can never loop', () => {
+    const old = [urls.legacyAdminLogin, urls.legacyAgentLogin, urls.legacyDashboardAdminLogin, urls.legacyDashboardAgentLogin, urls.legacySignIn, urls.legacyLogin, urls.legacyLoginOptions]
+    expect(old).not.toContain(urls.staffLogin)
+    expect(old).toContain('/dashboard/agent/login') // the link in invitation emails already sent
   })
 })
 
@@ -44,8 +53,7 @@ describe('dashboard URLs', () => {
   test('are the agreed addresses, all under /dashboard', () => {
     expect(urls.home).toBe('/')
     expect(urls.loginOptions).toBe('/dashboard')
-    expect(urls.adminLogin).toBe('/dashboard/admin/login')
-    expect(urls.agentLogin).toBe('/dashboard/agent/login')
+    expect(urls.staffLogin).toBe('/dashboard/login')
     expect(urls.admin).toBe('/dashboard/admin')
     expect(urls.agentInbox).toBe('/dashboard/agent/inbox')
   })
@@ -67,8 +75,9 @@ describe('dashboard URLs', () => {
     expect(isPanelPath(urls.agentInbox)).toBe(true)
     expect(isPanelPath(urls.campaigns)).toBe(true)
     expect(isPanelPath(urls.loginOptions)).toBe(false)
-    expect(isPanelPath(urls.adminLogin)).toBe(false)
-    expect(isPanelPath(urls.agentLogin)).toBe(false)
+    expect(isPanelPath(urls.staffLogin)).toBe(false)
+    expect(isPanelPath(urls.legacyDashboardAdminLogin)).toBe(false)
+    expect(isPanelPath(urls.legacyDashboardAgentLogin)).toBe(false)
     expect(isPanelPath('/features')).toBe(false)
   })
 })

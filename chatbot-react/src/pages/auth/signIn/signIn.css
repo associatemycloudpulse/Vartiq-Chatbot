@@ -27,10 +27,14 @@
   animation: rise-in 0.6s var(--ease-out) both;
 }
 
-/* .signin-head – stacks both roles' heading blocks in one cell so the card is always as tall as the taller one
-   (the admin block has the extra "Secure admin access" line); only .is-active is visible */
+/* .signin-head – the heading block of the card (one block; the customer page uses the same markup) */
 .signin-head {
   display: grid;
+}
+
+/* .signin-head-center – centres the heading on the staff sign-in card (SignIn.jsx) */
+.signin-head-center {
+  text-align: center;
 }
 
 .signin-head-role {
@@ -41,7 +45,7 @@
   visibility: hidden;
 }
 
-/* .signin-card h1 – "Admin sign in" / "Agent sign in" */
+/* .signin-card h1 – "Staff sign in" / "Customer sign in" */
 .signin-card h1 {
   margin-top: 24px;
   font-family: var(--font-display);
@@ -56,77 +60,8 @@
   color: var(--ink-2);
 }
 
-/* .signin-secure – small lock + "Secure admin access" line, admin tab only */
-.signin-secure {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 16px 0 0;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-2);
-}
-
 .signin-card .form {
   margin-top: 24px;
-}
-
-/* ---------- Role toggle (RoleToggle.jsx) ---------- */
-
-/* .role-toggle – two equal segments in a grey track */
-.role-toggle {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
-  padding: 4px;
-  border-radius: 12px;
-  background: var(--line);
-}
-
-/* .role-option – one segment; the real radio input inside is hidden but still focusable */
-.role-option {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 40px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink-2);
-  cursor: pointer;
-  transition:
-    background 0.15s,
-    color 0.15s;
-}
-
-.role-option input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-
-.role-option:hover {
-  color: var(--ink);
-}
-
-/* Selected role: solid purple with white text */
-.role-option.is-active {
-  background: var(--role-purple);
-  color: #fff;
-}
-
-/* Keyboard focus: a ring around the segment that holds the focused radio */
-.role-option:has(input:focus-visible) {
-  outline: 3px solid var(--role-purple-ring);
-  outline-offset: 1px;
-}
-
-.role-option:has(input:disabled) {
-  cursor: not-allowed;
-  opacity: 0.7;
 }
 
 /* ---------- Form pieces (LoginForm.jsx) ---------- */

@@ -34,7 +34,7 @@ export default function ForgotPassword() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const location = useLocation()
-  const signInUrl = { admin: urls.adminLogin, agent: urls.agentLogin, customer: urls.customerLogin }[location.state?.portal] ?? urls.loginOptions
+  const signInUrl = { staff: urls.staffLogin, customer: urls.customerLogin }[location.state?.portal] ?? urls.staffLogin
   // true while an auth thunk is running; disables the buttons and shows the spinner
   const loading = useSelector((store) => store.auth.status === 'loading')
   const [step, setStep] = useState('email')
