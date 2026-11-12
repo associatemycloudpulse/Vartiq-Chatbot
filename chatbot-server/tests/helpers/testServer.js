@@ -39,6 +39,9 @@ export async function startTestServer({ socketRedis = null } = {}) {
     EMAIL_HOST: '',
     EMAIL_USER: '',
     EMAIL_PASS: '',
+    // The Brevo API counts as "email configured" too (config/env.js), so a key in .env would make tests send real mail and wait for it.
+    BREVO_API_KEY: '',
+    EMAIL_FROM: '',
     // Rate-limit counters stay in memory, so tests never touch a Redis named in .env.
     REDIS_URL: '',
   })
