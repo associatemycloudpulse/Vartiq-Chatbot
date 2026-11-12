@@ -41,11 +41,19 @@ export function LogoMark({ size = 28 }) {
 }
 
 /**
- * Full logo (icon + wordmark) wrapped in a link. Props: `to` – link target (default '/'); `light` – adds `is-light` style.
+ * Full logo (icon + wordmark) wrapped in a link. Props: `to` – link target (default '/'; `null` shows the logo as plain, unclickable text); `light` – adds `is-light` style.
  * Used in: `components/header/Header.jsx`, `components/footer/Footer.jsx`, `layouts/AuthLayout.jsx`
  */
 export default function Logo({ to = '/', light = false }) {
   const { t } = useTranslation()
+  if (to === null) {
+    return (
+      <span className={light ? 'logo is-static is-light' : 'logo is-static'}>
+        <LogoMark />
+        <span>Vartiq</span>
+      </span>
+    )
+  }
   return (
     <Link to={to} className={light ? 'logo is-light' : 'logo'} aria-label={t('nav.logoHome')}>
       <LogoMark />

@@ -23,6 +23,11 @@
   transition: transform 0.5s var(--ease-out);
 }
 
+/* .logo.is-static – the logo that is not a link (staff sign-in): it does not react to the mouse */
+.logo.is-static:hover .logo-mark {
+  transform: none;
+}
+
 /* .logo:hover .logo-mark – mouse over the logo: the mark tilts and grows slightly */
 .logo:hover .logo-mark {
   transform: rotate(-8deg) scale(1.08);

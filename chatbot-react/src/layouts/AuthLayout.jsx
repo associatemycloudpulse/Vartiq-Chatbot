@@ -20,16 +20,17 @@ import './authLayout.css'
  */
 export default function AuthLayout({ children }) {
   const location = useLocation()
-  // 'staff' | 'customer'. Starts from the portal a link passed along (Forgot password's "back" link), else staff.
-  const [role, setRole] = useState(location.state?.portal === 'customer' ? 'customer' : 'staff')
+  // 'staff' | 'customer'. Starts from the customer sign-in address, or the portal a link passed along (Forgot password's "back" link), else staff.
+  const [role, setRole] = useState(location.pathname === urls.customerLogin || location.state?.portal === 'customer' ? 'customer' : 'staff')
 
   return (
     <div className="auth-layout">
       {/* Section: left column – logo, theme toggle, auth page (Outlet) and legal text */}
       <div className="auth-main">
         <div className="auth-top">
-          {/* The brand stays inside the dashboard portal: it never links out to the public website. */}
-          <Logo to={urls.dashboard} />
+          {/* The customer pages take the logo back to the landing page. The staff sign-in is its own closed portal: its logo does nothing,
+              so it never links out to the website or anywhere else. */}
+          <Logo to={role === 'customer' ? urls.home : null} />
           <div className="auth-top-actions">
             <ThemeToggle />
           </div>
