@@ -256,7 +256,8 @@
     justify-content: space-around;
     min-width: 0;
     height: auto;
-    padding: 6px 8px;
+    /* leaves room for the iPhone home indicator (the page uses viewport-fit=cover) */
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--line);
     border-right: 0;
   }

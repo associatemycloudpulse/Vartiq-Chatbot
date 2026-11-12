@@ -576,6 +576,7 @@
 .message.is-agent:not(.is-private) .message-author,
 .message.is-agent:not(.is-private) .message-time,
 .message.is-agent:not(.is-private) .message-delivery {
+  color: var(--on-brand);
   color: color-mix(in srgb, var(--on-brand) 80%, transparent);
 }
 
@@ -1366,10 +1367,10 @@
   }
 }
 
-/* Phones (≤640px): inbox is one bottom-tab-bar shorter than the screen to leave room for the sidebar's bottom tab bar (appSidebar.css) */
+/* Phones (≤640px): the inbox fills the content area (which already sits between the top bar and the bottom tab bar), so the composer is never pushed under the tab bar; it was one bottom-tab-bar shorter than the screen to leave room for the sidebar's bottom tab bar (appSidebar.css) */
 @media (max-width: 640px) {
   .inbox {
-    height: calc(100vh - var(--tabbar-h));
+    height: 100%;
   }
 }
 
@@ -1448,6 +1449,6 @@
 
 @media (max-width: 640px) {
   .inbox {
-    height: calc(100dvh - var(--tabbar-h));
+    height: 100%;
   }
 }
