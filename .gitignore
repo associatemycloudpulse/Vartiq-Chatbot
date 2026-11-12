@@ -1,27 +1,4 @@
-
 # Dependencies
-**/node_modules/
-
-# Environment variables
-**/.env
-**/.env.*
-
-# Build files
-**/dist/
-**/build/
-
-# Logs
-*.log
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# IDE settings
-.vscode/
-.idea/
-
-# Dependencies - all projects
 **/node_modules/
 
 # Package managers
@@ -29,47 +6,44 @@ Thumbs.db
 **/.pnp.js
 **/.yarn/install-state.gz
 
-# Testing
-**/coverage/
-
-# Next.js
-**/.next/
-**/out/
-
-# Production builds
-**/build/
-**/dist/
-
-# Misc
-.DS_Store
-*.pem
-
-# Debug logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Environment files
+# Environment variables (the example file stays in the repo)
 **/.env
 **/.env.*
 !**/.env.example
 
+# Build files
+**/dist/
+**/build/
+**/out/
+**/.next/
+**/next-env.d.ts
+*.tsbuildinfo
+
+# Testing
+**/coverage/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
 # Vercel
 **/.vercel/
 
-# TypeScript
-*.tsbuildinfo
-**/next-env.d.ts
+# Keys
+*.pem
 
-# IDE
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE / tool settings
 .vscode/
 .idea/
-
-# OS
-Thumbs.db
-# Documentation
-/documentation/
-# -work
-/-work/
-# .claude
+/.cursor/
 /.claude/
+
+# Local work files and documentation
+/_work/
+/documentation/
