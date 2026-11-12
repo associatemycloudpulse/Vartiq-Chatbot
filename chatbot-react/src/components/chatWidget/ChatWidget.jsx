@@ -9,6 +9,7 @@ import { ButtonSpinner } from 'components/shared/Loader/Loader'
 import MessageText from 'components/shared/MessageText/MessageText'
 import { formatClock } from 'helpers/formatTime'
 import { useIdempotencyKey } from 'helpers/idempotencyKey'
+import { useConnection } from 'helpers/useConnection'
 import { connectVisitorSocket, disconnectVisitorSocket, sendVisitorTyping } from 'services/socket'
 import { endWidgetChat, receiveWidgetMessage, setWidgetChatStatus, setWidgetTeamTyping, toggleWidget } from 'store/slices/homeSlice'
 import { loadWidgetChat, sendWidgetMessage, startWidgetChat } from 'store/thunks/homeThunk'
@@ -62,6 +63,9 @@ export default function ChatWidget() {
   const typingTimerRef = useRef(null)
   const conversationId = conversation?.id
   const resolved = conversation?.status === 'resolved'
+  // Whether the live connection to the support team is up; shown in the header while a chat is open.
+  const connection = useConnection('visitor')
+  const reconnecting = Boolean(conversation) && ['reconnecting', 'offline'].includes(connection)
 
   // Restore the visitor's chat after a refresh (only when this browser has a saved visitor token).
   useEffect(() => {
@@ -86,7 +90,28 @@ export default function ChatWidget() {
     }
     const onStatus = ({ status: next, canRate }) => dispatch(setWidgetChatStatus({ status: next, canRate }))
     const onTeamTyping = ({ typing }) => dispatch(setWidgetTeamTyping(typing))
-    const onReconnect = () => dispatch(loadWidgetChat())
+    // After a drop, read the chat again to pick up what the team wrote meanwhile. If that read fails (the network is still shaky) it is tried
+    // again a few times, a little later each time, and the chat stays on screen meanwhile.
+    let retryTimer = null
+    const refreshChat = (attempt = 0) => {
+      dispatch(loadWidgetChat())
+        .unwrap()
+        .then((result) => {
+          if (result?.stale && attempt < 4) retryTimer = setTimeout(() => refreshChat(attempt + 1), 2000 * 2 ** attempt)
+        })
+        .catch(() => {})
+    }
+    // Every connect after the first is a reconnect (the "connect" event, not the manager's "reconnect" one, which a quick reconnect started by
+    // services/socket.js does not fire).
+    let connectedBefore = socket.connected
+    const onConnect = () => {
+      if (!connectedBefore) {
+        connectedBefore = true
+        return
+      }
+      clearTimeout(retryTimer)
+      refreshChat()
+    }
     const onConnectError = (err) => {
       console.warn('Visitor socket connection error:', err.message)
     }
@@ -95,14 +120,15 @@ export default function ChatWidget() {
     socket.on('widget:status', onStatus)
     socket.on('widget:typing', onTeamTyping)
     socket.on('connect_error', onConnectError)
-    socket.io.on('reconnect', onReconnect)
+    socket.on('connect', onConnect)
 
     return () => {
+      clearTimeout(retryTimer)
       socket.off('widget:message', onMessage)
       socket.off('widget:status', onStatus)
       socket.off('widget:typing', onTeamTyping)
       socket.off('connect_error', onConnectError)
-      socket.io.off('reconnect', onReconnect)
+      socket.off('connect', onConnect)
       disconnectVisitorSocket()
     }
   }, [dispatch, conversationId])
@@ -208,8 +234,8 @@ export default function ChatWidget() {
             <div className="chat-widget-header-text">
               <strong>{t('widget.title')}</strong>
               <span className="chat-widget-status">
-                <i className="online-dot" aria-hidden="true" />
-                {t('widget.online')} · {t('widget.hereToHelp')}
+                <i className={reconnecting ? 'online-dot is-down' : 'online-dot'} aria-hidden="true" />
+                {reconnecting ? t(connection === 'offline' ? 'widget.offline' : 'widget.reconnecting') : `${t('widget.online')} · ${t('widget.hereToHelp')}`}
               </span>
             </div>
             <button type="button" className="chat-widget-close" aria-label={t('widget.minimise')} onClick={() => dispatch(toggleWidget())}>

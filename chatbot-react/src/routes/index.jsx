@@ -22,8 +22,6 @@ const Article = lazy(() => import('pages/helpCenter/article/Article'))
 const Legal = lazy(() => import('pages/legal/Legal'))
 
 const SignIn = lazy(() => import('pages/auth/signIn/SignIn'))
-const AdminLogin = lazy(() => import('pages/auth/adminLogin/AdminLogin'))
-const AgentLogin = lazy(() => import('pages/auth/agentLogin/AgentLogin'))
 const ForgotPassword = lazy(() => import('pages/auth/forgotPassword/ForgotPassword'))
 const CustomerLogin = lazy(() => import('pages/auth/customerLogin/CustomerLogin'))
 const CustomerLayout = lazy(() => import('layouts/CustomerLayout'))
@@ -54,8 +52,8 @@ const withSuspense = (element) => <Suspense fallback={<LazyLoader />}>{element}<
 
 /**
  * `/` is the public homepage and works the same signed in or out. The dashboard is a separate area that nothing on the website links
- * to: people type `/dashboard`, which shows the Admin / Agent sign-in to a visitor and the dashboard to signed-in staff (direct
- * pages: `/admin/login`, `/agent/login`). There is no sign-up page. The API repeats every role check, so these routes only
+ * to: people type `/dashboard`, which shows the staff sign-in to a visitor and the dashboard to signed-in staff (direct
+ * page: `/dashboard/login`; the old `/admin/login`, `/agent/login` and `/dashboard/{admin,agent}/login` redirect there). There is no sign-up page. The API repeats every role check, so these routes only
  * decide what to render.
  */
 export const ChatbotRoutes = () => {
@@ -73,7 +71,7 @@ export const ChatbotRoutes = () => {
         <Route path={urls.acceptInvitation} element={withSuspense(<AcceptInvitation />)} />
       </Route>
 
-      {/* Direct links that open the same sign-in page on the Admin (/dashboard/admin/login) or the Agent (/dashboard/agent/login) tab. */}
+      {/* The one staff sign-in (admins and agents). Outside ProtectedRoute, so a guest can open it. */}
       <Route
         element={
           <GuestRoute>
@@ -81,8 +79,7 @@ export const ChatbotRoutes = () => {
           </GuestRoute>
         }
       >
-        <Route path={urls.adminLogin} element={withSuspense(<AdminLogin />)} />
-        <Route path={urls.agentLogin} element={withSuspense(<AgentLogin />)} />
+        <Route path={urls.staffLogin} element={withSuspense(<SignIn />)} />
       </Route>
 
       {/* The customer (approved demo) sign-in, opened from the public website: its own page, never connected to the staff dashboard.
@@ -100,8 +97,10 @@ export const ChatbotRoutes = () => {
       <Route path={urls.legacySignIn} element={<Navigate to={urls.loginOptions} replace />} />
       <Route path={urls.legacyLogin} element={<Navigate to={urls.loginOptions} replace />} />
       <Route path={urls.legacyLoginOptions} element={<Navigate to={urls.loginOptions} replace />} />
-      <Route path={urls.legacyAdminLogin} element={<Navigate to={urls.adminLogin} replace />} />
-      <Route path={urls.legacyAgentLogin} element={<Navigate to={urls.agentLogin} replace />} />
+      {/* Every older staff sign-in address (also in invitation emails already sent) goes to the one staff sign-in. */}
+      {[urls.legacyAdminLogin, urls.legacyAgentLogin, urls.legacyDashboardAdminLogin, urls.legacyDashboardAgentLogin].map((path) => (
+        <Route key={path} path={path} element={<Navigate to={urls.staffLogin} replace />} />
+      ))}
 
       <Route path={urls.logout} element={withSuspense(<Logout />)} />
 
@@ -122,11 +121,11 @@ export const ChatbotRoutes = () => {
       </Route>
 
       {/* DASHBOARD — everything under /dashboard requires a signed-in admin or agent. A visitor who opens /dashboard sees the
-          Admin / Agent sign-in there; any other dashboard URL sends them to /dashboard. */}
+          staff sign-in there; any other dashboard URL sends them to /dashboard. */}
       <Route
         element={
           <ProtectedRoute
-            guestPortal={withSuspense(<AuthLayout>{(setRole) => <SignIn onRoleChange={setRole} />}</AuthLayout>)}
+            guestPortal={withSuspense(<AuthLayout><SignIn /></AuthLayout>)}
           >
             {withSuspense(<AdminLayout />)}
           </ProtectedRoute>

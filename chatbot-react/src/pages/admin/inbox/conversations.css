@@ -468,17 +468,24 @@
   width: auto;
   min-width: 0;
   max-width: 180px;
-  height: 34px;
+  height: 36px;
   padding-right: 28px;
-  border-color: transparent;
-  border-radius: 999px;
-  background-color: var(--surface);
+  border-color: var(--line);
+  border-radius: var(--radius);
+  background-color: var(--white);
+  color: var(--ink);
   font-size: 13px;
+  font-weight: 500;
+}
+
+.inbox-assign:hover:not(:disabled) {
+  border-color: var(--line-strong);
 }
 
 /* The header's Resolve / Reopen buttons match the pills */
 .inbox-thread-actions .btn {
-  border-radius: 999px;
+  height: 36px;
+  border-radius: var(--radius);
 }
 
 /* .inbox-messages – scrollable list of message bubbles (ConversationThread.jsx) */
@@ -685,7 +692,7 @@
 .composer {
   margin: 0 20px 20px;
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: var(--radius-lg);
   background: var(--white);
   box-shadow: var(--shadow-sm);
 }
@@ -698,6 +705,7 @@
 
 /* .is-note – "Private note" mode: composer turns light amber */
 .composer.is-note {
+  border-color: var(--amber-line);
   background: var(--amber-softer);
 }
 
@@ -1057,26 +1065,28 @@
 }
 
 .inbox-priority.is-low {
-  border-color: var(--green);
+  border-color: var(--green-soft);
+  background-color: var(--green-soft);
   color: var(--green);
 }
 
 .inbox-priority.is-medium {
-  border-color: var(--brand-line);
-  color: var(--brand-dark);
+  border-color: var(--brand-soft);
+  background-color: var(--brand-soft);
+  color: var(--brand-text);
 }
 
 .inbox-priority.is-high {
-  border-color: var(--amber-line);
-  background-color: var(--amber-softer);
+  border-color: var(--amber-soft);
+  background-color: var(--amber-soft);
   color: var(--amber);
 }
 
 .inbox-priority.is-urgent {
-  border-color: var(--red-line);
+  border-color: var(--red-soft);
   background-color: var(--red-soft);
   color: var(--red);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* .tag-editor – removable tag chips plus an "add tag" input (ContactPanel.jsx) */

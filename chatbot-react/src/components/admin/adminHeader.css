@@ -1,7 +1,7 @@
 /*
  * adminHeader.css
  * Imported by: components/admin/AdminHeader.jsx
- * Styles: the admin top bar – one fixed-height row: breadcrumb on the left; Live pill, theme toggle, bell and profile on the right.
+ * Styles: the admin top bar – one fixed-height row: breadcrumb on the left; Live pill, bell and profile on the right.
  * It never wraps: the breadcrumb shortens with "…" and the less important items are hidden on small screens.
  */
 
@@ -53,7 +53,7 @@
   white-space: nowrap;
 }
 
-/* .topbar-actions – Live pill, theme toggle, bell and the profile button, on the right */
+/* .topbar-actions – Live pill, bell and the profile button, on the right */
 .topbar-actions {
   display: flex;
   flex-shrink: 0;
@@ -86,8 +86,28 @@
   background: var(--ok);
 }
 
-/* Theme toggle and bell share one look: 36px square icon buttons */
-.topbar-actions .theme-toggle,
+/* Not live: the first connection is being made, or it dropped and is being retried (amber), or the browser has no network (red) */
+.topbar-live.is-connecting,
+.topbar-live.is-reconnecting {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.topbar-live.is-connecting > span,
+.topbar-live.is-reconnecting > span {
+  background: var(--warn);
+}
+
+.topbar-live.is-offline {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.topbar-live.is-offline > span {
+  background: var(--red);
+}
+
+/* The bell is a square icon button */
 .topbar-bell {
   display: grid;
   place-items: center;
@@ -101,7 +121,6 @@
   cursor: pointer;
 }
 
-.topbar-actions .theme-toggle:hover,
 .topbar-bell:hover {
   background: var(--surface2);
   color: var(--text);
@@ -129,13 +148,13 @@
   }
 }
 
-/* @media (max-width: 640px) – phones: only the page title stays on the left; Live pill and workspace name are hidden */
+/* @media (max-width: 640px) – phones: only the page title stays on the left; the workspace name is hidden, and so is the Live pill – unless the connection is down, which the agent must see */
 @media (max-width: 640px) {
   .topbar {
     gap: 8px;
   }
 
-  .topbar-live,
+  .topbar-live.is-live,
   .topbar-chip,
   .topbar-crumbs > span[aria-hidden='true'] {
     display: none;

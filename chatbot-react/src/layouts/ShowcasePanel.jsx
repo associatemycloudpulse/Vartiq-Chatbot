@@ -1,5 +1,5 @@
 // ShowcasePanel: the dark right-hand panel of the auth pages – a sample chat that plays one message at a time and three
-// points that change with the sign-in role. It shows no customer quote: no real customer has agreed to be quoted here.
+// points that change with the portal (staff or customer). It shows no customer quote: no real customer has agreed to be quoted here.
 // Styled by `layouts/authLayout.css` (.auth-aside and the .auth-preview / .auth-points rules).
 import { CircleCheck } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -7,7 +7,7 @@ import Avatar from 'components/shared/Avatar/Avatar'
 import { ROLE_COPY } from 'utils/constants/authContent'
 
 /**
- * Decorative panel (hidden from screen readers). Prop: `role` ('admin' | 'agent') picks the three points.
+ * Decorative panel (hidden from screen readers). Prop: `role` ('staff' | 'customer') picks the three points.
  * The chat lines and the green "Resolved" line fade in one after another (CSS animation, `--step` sets the order);
  * with "reduce motion" turned on everything is simply shown.
  * Used in: layouts/AuthLayout.jsx.

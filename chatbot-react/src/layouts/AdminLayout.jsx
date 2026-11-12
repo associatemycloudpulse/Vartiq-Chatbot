@@ -164,10 +164,14 @@ export default function AdminLayout() {
 
     // Runs on the first connect and on every reconnect. Pushes sent before this socket was connected (a chat
     // started between the REST list load and the handshake, or during a network drop) are missed, so a list that
-    // already loaded is fetched again.
+    // already loaded is fetched again. The "list was read a moment ago" shortcut only applies to the first connect: after a drop,
+    // whatever was pushed while the socket was down is missing however recent the last read was.
+    let connectedBefore = false
     const onConnect = () => {
+      const reconnected = connectedBefore
+      connectedBefore = true
       joinConversation(socket, activeIdRef.current)
-      if (store.getState().conversation.status === 'succeeded' && Date.now() - loadedAtRef.current > FRESH_LIST_MS) {
+      if (store.getState().conversation.status === 'succeeded' && (reconnected || Date.now() - loadedAtRef.current > FRESH_LIST_MS)) {
         dispatch(fetchConversations())
         dispatch(fetchOverview())
         if (activeIdRef.current) dispatch(fetchMessages({ conversationId: activeIdRef.current }))

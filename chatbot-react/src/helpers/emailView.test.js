@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, test } from 'vitest'
-import { cleanForDisplay, formatBytes, isTrackingPixel, isTrustedSender, parseAddresses, replyAllRecipients, splitSignature, trustSender } from './emailView'
+import { cleanForDisplay, formatBytes, hasOwnSize, isTrackingPixel, isTrustedSender, mailImageSize, parseAddresses, replyAllRecipients, splitSignature, trustSender } from './emailView'
 
 describe('cleanForDisplay', () => {
   test('removes scripts, handlers, frames, forms, styles and every src, keeping wording and our own data attributes', () => {
@@ -19,8 +19,66 @@ describe('cleanForDisplay', () => {
     expect(out).toContain('href="mailto:a@b.co"')
   })
 
+  test('a link on a dark button turns white, but only when the sender gave it no colour and the background is dark', () => {
+    const dark = cleanForDisplay('<table><tr><td style="background-color:#0065ff"><a href="https://x.co/">Register now</a></td></tr></table>')
+    expect(dark).toMatch(/<a [^>]*style="color:#ffffff"/)
+    expect(cleanForDisplay('<table><tr><td bgcolor="#0065ff"><a href="https://x.co/">Register now</a></td></tr></table>')).toMatch(/<a [^>]*style="color:#ffffff"/)
+    const inline = cleanForDisplay('<a href="https://x.co/" style="background-color: rgb(0, 82, 204); padding: 8px">Go</a>')
+    expect(inline).toContain('color:#ffffff')
+    expect(cleanForDisplay('<table><tr><td style="background:#eaecf0"><a href="https://x.co/">Read</a></td></tr></table>')).not.toContain('color:#ffffff')
+    // the nearest background wins: a light cell inside a dark one keeps the normal link colour
+    expect(cleanForDisplay('<table><tr><td style="background:#0065ff"><table><tr><td style="background:#ffffff"><a href="https://x.co/">x</a></td></tr></table></td></tr></table>')).not.toContain('color:#ffffff')
+    expect(cleanForDisplay('<table><tr><td style="background:#0065ff"><a href="https://x.co/" style="color:#ffe600">Go</a></td></tr></table>')).not.toContain('#ffffff')
+    expect(cleanForDisplay('<p><a href="https://x.co/">plain</a></p>')).not.toContain('style=')
+  })
+
+  test('the senders sizes and table layout survive (width, height, colspan, align, bgcolor), while a link is still only http, https, mailto or tel', () => {
+    const out = cleanForDisplay('<table width="600" bgcolor="#eaecf0"><tr><td colspan="2" align="center"><img data-remote-src="https://i/a.png" width="40" height="24"></td></tr></table><a href="javascript:alert(1)">x</a><a href="/relative">y</a><a href="HTTPS://ok.example/">z</a>')
+    expect(out).toContain('width="600"')
+    expect(out).toContain('bgcolor="#eaecf0"')
+    expect(out).toContain('colspan="2"')
+    expect(out).toContain('align="center"')
+    expect(out).toMatch(/<img [^>]*width="40"[^>]*height="24"/)
+    expect(out).not.toContain('javascript')
+    expect(out).not.toContain('href="/relative"')
+    expect(out).toContain('href="HTTPS://ok.example/"')
+  })
+
   test('svg and math are removed', () => {
     expect(cleanForDisplay('<svg onload="a()"><circle/></svg><math><mi>x</mi></math>ok')).toBe('ok')
+  })
+})
+
+describe('mailImageSize', () => {
+  test('icons are shown small, logos and badges moderate, banners as they are, big pictures at full width', () => {
+    expect(mailImageSize(96, 96)).toEqual({ width: 28 }) // retina icon
+    expect(mailImageSize(120, 60)).toEqual({ width: 28 }) // arrow, wide icon: longest side 28
+    expect(mailImageSize(20, 20)).toEqual({ width: 20 }) // already tiny: never enlarged
+    expect(mailImageSize(540, 160)).toEqual({ width: 180 }) // app-store badge
+    expect(mailImageSize(300, 80)).toEqual({ width: 150 }) // logo: half its size
+    expect(mailImageSize(600, 100)).toEqual({ width: 600 }) // wide strip keeps its size
+    expect(mailImageSize(1200, 600)).toEqual({ width: null }) // hero image: full width
+  })
+
+  test('an unknown size gives nothing', () => {
+    expect(mailImageSize(0, 0)).toBeNull()
+    expect(mailImageSize(undefined, 10)).toBeNull()
+  })
+})
+
+describe('hasOwnSize', () => {
+  const img = (attrs) => {
+    const el = document.createElement('img')
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value)
+    return el
+  }
+  test('a width / height attribute or an inline size counts, nothing else does', () => {
+    expect(hasOwnSize(img({ width: '40' }))).toBe(true)
+    expect(hasOwnSize(img({ height: '40' }))).toBe(true)
+    expect(hasOwnSize(img({ style: 'border:0; width: 50px' }))).toBe(true)
+    expect(hasOwnSize(img({ style: 'max-width:100%' }))).toBe(true)
+    expect(hasOwnSize(img({ style: 'border:0' }))).toBe(false)
+    expect(hasOwnSize(img({ alt: 'x' }))).toBe(false)
   })
 })
 

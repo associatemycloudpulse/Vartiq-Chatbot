@@ -6,11 +6,11 @@ import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { useAsyncAction } from 'helpers/asyncAction'
+import { useConnection } from 'helpers/useConnection'
 import { formatDate } from 'helpers/formatTime'
 import { AGENT_ROLE, DEMO_ROLE, normalizeRole, urls } from 'routes/url'
 import { updatePreferences } from 'store/thunks/authThunk'
 import { successToast } from 'utils/toastMessage'
-import ThemeToggle from 'components/shared/ThemeToggle/ThemeToggle'
 import AvailabilitySwitch from './AvailabilitySwitch'
 import ProfileMenu from './ProfileMenu'
 import './adminHeader.css'
@@ -51,6 +51,9 @@ export default function AdminHeader() {
   const user = useSelector((store) => store.auth.user)
   const { pathname } = useLocation()
   const role = normalizeRole(user?.role) || 'user'
+  // Live while the socket is up; "Connecting…", "Reconnecting…" or "Offline" otherwise (a demo account opens no socket and keeps "Live").
+  const connection = useConnection('agent')
+  const liveState = { connecting: 'connecting', reconnecting: 'reconnecting', offline: 'offline' }[connection] ?? 'live'
   // Whether the sound for new customer messages is on (the same switch as Profile → Notifications; on unless the user turned it off).
   const soundOn = user?.notificationSound?.enabled ?? true
 
@@ -80,10 +83,9 @@ export default function AdminHeader() {
           <span className="badge badge-amber">{t('admin.demoUntil', { date: formatDate(user.demoExpiresAt) })}</span>
         )}
         {role === AGENT_ROLE && <AvailabilitySwitch />}
-        <span className="topbar-live">
-          <span aria-hidden="true" /> {t('admin.live')}
+        <span className={`topbar-live is-${liveState}`} role="status">
+          <span aria-hidden="true" /> {t(`admin.${liveState}`)}
         </span>
-        <ThemeToggle />
         <button
           type="button"
           className={soundOn ? 'topbar-bell' : 'topbar-bell is-muted'}

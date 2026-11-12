@@ -143,6 +143,12 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--on-brand) 25%, transparent);
 }
 
+/* The connection dropped: the dot loses its ring and turns a hollow amber-ish outline so it no longer reads as "online" */
+.online-dot.is-down {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--on-brand);
+}
+
 /* .chat-widget-close – 32px close / minimise button in the header */
 .chat-widget-close {
   display: grid;

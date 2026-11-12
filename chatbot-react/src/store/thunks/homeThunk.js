@@ -27,15 +27,21 @@ export const startWidgetChat = createApiThunk('home/startWidgetChat', async (bod
 
 /**
  * Reloads the visitor's saved chat (needs the visitor token); if the chat no longer exists the token is removed
- * so the pre-chat form shows again. API: GET widget/chat (pathObj.WIDGET_CHAT).
- * Used in: components/chatWidget/ChatWidget.jsx (on mount when a visitor token is saved).
+ * so the pre-chat form shows again. A network or server hiccup is different: the chat may well still exist, so the answer is
+ * { stale: true } ("not refreshed") and the chat on screen stays as it is; the caller can try again.
+ * API: GET widget/chat (pathObj.WIDGET_CHAT).
+ * Used in: components/chatWidget/ChatWidget.jsx (on mount when a visitor token is saved, and after the live connection came back).
  */
 export const loadWidgetChat = createApiThunk('home/loadWidgetChat', async () => {
   try {
     return await apiGet(pathObj.WIDGET_CHAT)
   } catch (err) {
-    if ([401, 404].includes(err.response?.status)) localStorage.removeItem(VISITOR_TOKEN)
-    throw err
+    if ([401, 404].includes(err.response?.status)) {
+      localStorage.removeItem(VISITOR_TOKEN)
+      throw err
+    }
+    // createApiThunk reads res.data.data, so the marker is wrapped the way a reply is.
+    return { data: { data: { stale: true } } }
   }
 })
 

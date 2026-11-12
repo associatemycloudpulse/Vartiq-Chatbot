@@ -2,7 +2,7 @@
 // Styled by global `.input-group` / `.input` / `.icon-btn` classes in `assets/css/style.css` (no own CSS file).
 // Rendered by `pages/auth/signIn/LoginForm.jsx`, `pages/auth/forgotPassword/ForgotPassword.jsx`, `pages/admin/profile/PasswordSection.jsx` and `pages/admin/team/AgentFormModal.jsx`.
 import { useState } from 'react'
-import { Eye, EyeOff } from 'lucide-react'
+import { LockKeyhole, LockKeyholeOpen } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 /**
@@ -25,7 +25,7 @@ export default function PasswordInput({ hasError, ...props }) {
         aria-label={visible ? t('auth.hidePassword') : t('auth.showPassword')}
         onClick={() => setVisible((current) => !current)}
       >
-        {visible ? <EyeOff size={16} /> : <Eye size={16} />}
+        {visible ? <LockKeyholeOpen size={16} /> : <LockKeyhole size={16} />}
       </button>
     </div>
   )

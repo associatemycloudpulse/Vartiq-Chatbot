@@ -73,7 +73,7 @@ export default function AcceptInvitation() {
     async () => {
       await dispatch(setInvitationPassword({ token, ...form })).unwrap()
       successToast(t('auth.invitation.done'))
-      navigate(urls.agentLogin, { replace: true })
+      navigate(urls.staffLogin, { replace: true })
     },
     { onError: setServerError },
   )
@@ -84,7 +84,7 @@ export default function AcceptInvitation() {
       <div className="auth-card">
         <h1>{t('auth.invitation.invalidTitle')}</h1>
         <p>{t('auth.invitation.invalidText')}</p>
-        <Link to={urls.agentLogin} className="btn btn-outline btn-block">
+        <Link to={urls.staffLogin} className="btn btn-outline btn-block">
           {t('auth.invitation.toSignIn')}
         </Link>
       </div>
