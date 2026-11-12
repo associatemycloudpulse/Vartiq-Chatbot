@@ -6,7 +6,7 @@
     <meta name="google" content="notranslate" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#f5f7fc" />
+    <meta name="theme-color" content="#f8fafc" />
     <!-- Installable app (PWA): manifest, home-screen icons and the iOS / Android "standalone" hints. The service worker
          (public/sw.js) is registered by src/helpers/serviceWorker.js in production builds. -->
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -26,7 +26,7 @@
           // 'light' and 'dark' are explicit choices; anything else (nothing saved, or 'system') follows the operating system.
           var theme = saved === 'light' || saved === 'dark' ? saved : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
           document.documentElement.dataset.theme = theme
-          if (theme === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#090d18')
+          if (theme === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111827')
         } catch (e) {}
       })()
     </script>

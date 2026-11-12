@@ -10,6 +10,7 @@ import { formatDate } from 'helpers/formatTime'
 import { AGENT_ROLE, DEMO_ROLE, normalizeRole, urls } from 'routes/url'
 import { updatePreferences } from 'store/thunks/authThunk'
 import { successToast } from 'utils/toastMessage'
+import ThemeToggle from 'components/shared/ThemeToggle/ThemeToggle'
 import AvailabilitySwitch from './AvailabilitySwitch'
 import ProfileMenu from './ProfileMenu'
 import './adminHeader.css'
@@ -82,6 +83,7 @@ export default function AdminHeader() {
         <span className="topbar-live">
           <span aria-hidden="true" /> {t('admin.live')}
         </span>
+        <ThemeToggle />
         <button
           type="button"
           className={soundOn ? 'topbar-bell' : 'topbar-bell is-muted'}

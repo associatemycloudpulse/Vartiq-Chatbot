@@ -179,6 +179,7 @@
   border-radius: 999px;
   background: var(--surface);
   font-size: 14px;
+  text-overflow: ellipsis;
 }
 
 .inbox-search .input:focus {
@@ -188,17 +189,18 @@
 
 /* .inbox-tabs – Mine / Unassigned / All as round pills; the open one is filled with the brand colour (ConversationList.jsx) */
 .tabs.inbox-tabs {
-  gap: 8px;
-  padding: 0 16px 12px;
+  gap: 4px;
+  padding: 0 12px 12px;
   border-bottom: 0;
 }
 
 .tabs.inbox-tabs button {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  flex-shrink: 0;
+  gap: 4px;
   height: 32px;
-  padding: 0 14px;
+  padding: 0 8px;
   border-radius: 999px;
   background: var(--surface);
   font-size: 13px;
@@ -221,7 +223,7 @@
 /* .inbox-tab-count – small pill with the number of conversations next to each tab label (ConversationList.jsx) */
 .inbox-tab-count {
   margin-left: 0;
-  padding: 1px 7px;
+  padding: 1px 6px;
   border-radius: 999px;
   background: var(--line-2);
   font-size: 11px;
@@ -509,7 +511,7 @@
 .message-bubble {
   padding: 10px 14px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   background: var(--white);
   min-width: 0;
   max-width: 100%;
@@ -567,14 +569,14 @@
 /* A teammate's public reply: solid brand bubble with white text, time and ticks (bot and private-note bubbles keep their own tints) */
 .message.is-agent:not(.is-private) .message-bubble {
   border-color: transparent;
-  background: var(--brand);
+  background: var(--brand-strong);
   color: var(--on-brand);
 }
 
 .message.is-agent:not(.is-private) .message-author,
 .message.is-agent:not(.is-private) .message-time,
 .message.is-agent:not(.is-private) .message-delivery {
-  color: rgb(255 255 255 / 0.78);
+  color: color-mix(in srgb, var(--on-brand) 80%, transparent);
 }
 
 .message.is-agent:not(.is-private) .message-delivery.is-read,
@@ -1364,10 +1366,10 @@
   }
 }
 
-/* Phones (≤640px): inbox is 58px shorter than the screen to leave room for the sidebar's bottom tab bar (appSidebar.css) */
+/* Phones (≤640px): inbox is one bottom-tab-bar shorter than the screen to leave room for the sidebar's bottom tab bar (appSidebar.css) */
 @media (max-width: 640px) {
   .inbox {
-    height: calc(100vh - 58px);
+    height: calc(100vh - var(--tabbar-h));
   }
 }
 
@@ -1435,7 +1437,7 @@
 
 .message.is-mail {
   width: 100%;
-  max-width: min(100%, 940px);
+  max-width: 100%;
 }
 
 .message.is-mail .message-bubble {
@@ -1446,6 +1448,6 @@
 
 @media (max-width: 640px) {
   .inbox {
-    height: calc(100dvh - 58px);
+    height: calc(100dvh - var(--tabbar-h));
   }
 }

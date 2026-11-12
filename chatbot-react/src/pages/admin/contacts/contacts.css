@@ -108,7 +108,7 @@
   margin: 0;
   padding: 10px 12px;
   border-radius: 8px;
-  background: var(--surface-2, #f6f7f9);
+  background: var(--surface-2);
   font-size: 13px;
   line-height: 1.45;
   color: var(--text);
@@ -133,7 +133,7 @@
   gap: 4px;
   padding: 10px 12px;
   border-radius: 8px;
-  background: var(--surface-2, #f6f7f9);
+  background: var(--surface-2);
   word-break: break-word;
 }
 
@@ -200,7 +200,7 @@
 }
 
 .import-required {
-  color: #d93025;
+  color: var(--red);
   font-weight: 700;
 }
 
@@ -211,7 +211,7 @@
   align-items: center;
   gap: 4px;
   padding: 22px 16px;
-  border: 2px dashed var(--border, #d0d5dd);
+  border: 2px dashed var(--line-strong);
   border-radius: 12px;
   cursor: pointer;
   text-align: center;
@@ -263,7 +263,7 @@
   flex-direction: column;
   gap: 2px;
   padding: 10px 12px;
-  border: 1px solid var(--border, #d0d5dd);
+  border: 1px solid var(--line-strong);
   border-radius: 10px;
 }
 
@@ -274,23 +274,23 @@
 
 .import-card span {
   font-size: 0.8rem;
-  color: var(--muted, #667085);
+  color: var(--muted);
 }
 
 .import-card-valid strong {
-  color: #1a7f4b;
+  color: var(--green);
 }
 
 .import-card-invalid strong {
-  color: #d93025;
+  color: var(--red);
 }
 
 .import-card-duplicate strong {
-  color: #b45309;
+  color: var(--amber);
 }
 
 .import-card-existing strong {
-  color: #1d4ed8;
+  color: var(--blue);
 }
 
 .import-filters {

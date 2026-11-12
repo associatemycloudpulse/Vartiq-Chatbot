@@ -38,7 +38,7 @@ export const getTheme = () => document.documentElement.dataset.theme ?? 'light'
 function applyTheme(preference) {
   const theme = resolveTheme(preference)
   document.documentElement.dataset.theme = theme
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#090d18' : '#f5f7fc')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#111827' : '#f8fafc')
   listeners.forEach((listener) => listener())
 }
 

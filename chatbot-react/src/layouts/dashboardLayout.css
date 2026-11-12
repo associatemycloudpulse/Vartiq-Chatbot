@@ -6,10 +6,10 @@
  * Shown on: all /admin/* routes – wired up in routes/index.jsx
  */
 
-/* .dashboard – 2-column grid: fixed 264px sidebar + main content, full screen height (AdminLayout.jsx) */
+/* .dashboard – 2-column grid: 240px sidebar + main content, full screen height (AdminLayout.jsx) */
 .dashboard {
   display: grid;
-  grid-template-columns: 264px minmax(0, 1fr);
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
   height: 100vh;
   height: 100dvh;
   background: var(--white);
@@ -153,11 +153,15 @@
   color: var(--brand);
 }
 
-/* .admin-content – area where nested admin pages render via <Outlet /> */
+/* .admin-content – the one scrolling area of the shell: nested admin pages render here via <Outlet />. Vertical scroll only; the
+   sidebar and top bar stay put, and a wide child can never add a sideways scrollbar to the page. */
 .admin-content {
   flex: 1;
+  min-width: 0;
   min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 /* Inbox fills the content pane; avoid nested scrollbars */
@@ -165,9 +169,12 @@
   overflow: hidden;
 }
 
-/* .page – padded wrapper of a dashboard page (Contacts, Reports, HelpCenterAdmin, Settings .jsx) */
+/* .page – the application container: padded wrapper of a dashboard page, centred and capped on very wide screens */
 .page {
-  padding: 28px 32px 48px;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 24px 32px 48px;
 }
 
 /* .page-header – page title/subtitle on the left, action buttons on the right (same dashboard pages) */
@@ -353,11 +360,11 @@
   }
 }
 
-/* @media (max-width: 991px) – tablets: sidebar collapses to a 68px icon-only rail */
+/* @media (max-width: 991px) – tablets: sidebar collapses to a 64px icon-only rail */
 @media (max-width: 991px) {
   /* .dashboard – narrow sidebar column */
   .dashboard {
-    grid-template-columns: 68px minmax(0, 1fr);
+    grid-template-columns: var(--sidebar-rail-w) minmax(0, 1fr);
   }
 }
 
