@@ -97,6 +97,29 @@ export const mailImageSize = (naturalWidth, naturalHeight) => {
 export const hasOwnSize = (img) => Boolean(img.getAttribute('width') || img.getAttribute('height') || /(^|;)\s*(max-)?(width|height)\s*:/i.test(img.getAttribute('style') ?? ''))
 
 /**
+ * The width (px) that makes a picture's box match the picture itself, or null when it already does. `boxWidth` x `boxHeight` is the space the
+ * picture has on the page after the caps in emailBody.css (max-width: 100%, max-height: 300px); when a cap squeezed one side only, the picture
+ * sits inside that box with empty bands beside or above it. Showing it at the returned width (with height: auto) removes the bands and keeps
+ * the original proportions. Never returns a width larger than the box, so a picture is only ever made smaller.
+ * Used in: pages/admin/inbox/EmailBody.jsx (HtmlView, when a picture has loaded).
+ */
+export const fittedImageWidth = (boxWidth, boxHeight, naturalWidth, naturalHeight) => {
+  const [bw, bh, nw, nh] = [boxWidth, boxHeight, naturalWidth, naturalHeight].map(Number)
+  if (!(bw > 0 && bh > 0 && nw > 0 && nh > 0)) return null
+  const scale = Math.min(bw / nw, bh / nh)
+  // Less than a pixel of difference is rounding, not a squeezed box.
+  if (bw - nw * scale < 1 && bh - nh * scale < 1) return null
+  return Math.max(1, Math.floor(nw * scale))
+}
+
+/**
+ * True for a loaded picture that is really 2 px or smaller both ways: a spacer or tracking image the sender stretched with a width / height.
+ * It has nothing to show, and stretched it would leave a large empty block in the mail.
+ * Used in: pages/admin/inbox/EmailBody.jsx (HtmlView, when a picture has loaded).
+ */
+export const isSpacerImage = (naturalWidth, naturalHeight) => Number(naturalWidth) > 0 && Number(naturalHeight) > 0 && Number(naturalWidth) <= 2 && Number(naturalHeight) <= 2
+
+/**
  * True for a picture too small to be anything but a tracking pixel (declared 2 px or less in either direction).
  * Used in: pages/admin/inbox/EmailBody.jsx (never loaded, even after "Load images").
  */

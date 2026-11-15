@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, test } from 'vitest'
-import { cleanForDisplay, formatBytes, hasOwnSize, isTrackingPixel, isTrustedSender, mailImageSize, parseAddresses, replyAllRecipients, splitSignature, trustSender } from './emailView'
+import { cleanForDisplay, fittedImageWidth, formatBytes, hasOwnSize, isSpacerImage, isTrackingPixel, isTrustedSender, mailImageSize, parseAddresses, replyAllRecipients, splitSignature, trustSender } from './emailView'
 
 describe('cleanForDisplay', () => {
   test('removes scripts, handlers, frames, forms, styles and every src, keeping wording and our own data attributes', () => {
@@ -63,6 +63,41 @@ describe('mailImageSize', () => {
   test('an unknown size gives nothing', () => {
     expect(mailImageSize(0, 0)).toBeNull()
     expect(mailImageSize(undefined, 10)).toBeNull()
+  })
+})
+
+describe('fittedImageWidth', () => {
+  test('a picture squeezed by the 300 px height cap is narrowed to its own proportions', () => {
+    expect(fittedImageWidth(600, 300, 1200, 800)).toBe(450) // declared 600 x 400, capped to 300 high
+    expect(fittedImageWidth(800, 300, 1000, 1000)).toBe(300) // square photo at the width of the mail
+  })
+
+  test('a picture squeezed by the width of the mail loses its empty band above and below', () => {
+    expect(fittedImageWidth(300, 200, 900, 300)).toBe(300) // height attribute 200, narrowed to a 300 px phone screen
+  })
+
+  test('a picture whose box already matches it is left alone, and nothing is ever enlarged', () => {
+    expect(fittedImageWidth(600, 400, 1200, 800)).toBeNull()
+    expect(fittedImageWidth(28, 28, 96, 96)).toBeNull() // small icon
+    expect(fittedImageWidth(135, 40.5, 270, 81)).toBeNull() // badge at half its size
+    expect(fittedImageWidth(450, 300.4, 1200, 800)).toBeNull() // under a pixel of rounding
+    expect(fittedImageWidth(600, 300, 1200, 800)).toBeLessThanOrEqual(600)
+  })
+
+  test('an unknown size gives nothing', () => {
+    expect(fittedImageWidth(0, 0, 100, 100)).toBeNull()
+    expect(fittedImageWidth(100, 100, 0, 0)).toBeNull()
+    expect(fittedImageWidth(undefined, 100, 100, 100)).toBeNull()
+  })
+})
+
+describe('isSpacerImage', () => {
+  test('only a loaded picture that is really 2 px or smaller both ways is a spacer', () => {
+    expect(isSpacerImage(1, 1)).toBe(true)
+    expect(isSpacerImage(2, 2)).toBe(true)
+    expect(isSpacerImage(600, 1)).toBe(false) // a divider line is kept
+    expect(isSpacerImage(96, 96)).toBe(false)
+    expect(isSpacerImage(0, 0)).toBe(false) // not loaded yet
   })
 })
 

@@ -35,11 +35,19 @@
   gap: 18px;
 }
 
-/* "Help center" eyebrow pill – translucent white version for the dark background */
+/* "Help center" eyebrow pill – brand-green tinted, fully rounded version for the dark background (a white tint read as a grey button) */
 .hc-hero .eyebrow {
-  border-color: rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.12);
+  padding: 6px 14px;
+  border-color: rgb(var(--brand-rgb) / 0.45);
+  border-radius: 999px;
+  background: rgb(var(--brand-rgb) / 0.16);
   color: var(--on-night);
+}
+
+/* Book icon in the brand green, so the pill reads as a label and not as a control */
+.hc-hero .eyebrow svg {
+  flex-shrink: 0;
+  color: var(--brand-light);
 }
 
 /* Hero heading in light text on the dark background */

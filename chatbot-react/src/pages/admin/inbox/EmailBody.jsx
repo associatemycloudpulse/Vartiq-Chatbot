@@ -7,7 +7,7 @@ import { ChevronDown, ChevronUp, Download, Eye, Forward, ImageOff, Paperclip, Re
 import { useTranslation } from 'react-i18next'
 import MessageText from 'components/shared/MessageText/MessageText'
 import './emailBody.css'
-import { AUTO_IMAGE_BYTES, cleanForDisplay, formatBytes, hasOwnSize, isTrackingPixel, isTrustedSender, mailImageSize, splitSignature, trustSender } from 'helpers/emailView'
+import { AUTO_IMAGE_BYTES, cleanForDisplay, fittedImageWidth, formatBytes, hasOwnSize, isSpacerImage, isTrackingPixel, isTrustedSender, mailImageSize, splitSignature, trustSender } from 'helpers/emailView'
 import { formatDateTime } from 'helpers/formatTime'
 import { pathObj } from 'services/apiPath'
 import { apiDownload } from 'services/httpServices'
@@ -29,20 +29,32 @@ const fetchFile = async (id, inline) => (await apiDownload(pathObj.CONVERSATION_
 const person = (entry) => (entry?.name ? `${entry.name} <${entry.address}>` : (entry?.address ?? ''))
 
 /**
- * Gives a picture that has loaded a sensible size when the sender set none (see mailImageSize); runs now if it is already loaded,
- * otherwise once it has loaded. Used in: this file (HtmlView).
+ * Sizes a picture once it has loaded (now if it already is): a stretched spacer is removed, a picture the sender gave no size gets a sensible
+ * one (see mailImageSize), and a picture squeezed by the caps in emailBody.css (max-width: 100%, max-height: 300px) is narrowed to its own
+ * proportions (see fittedImageWidth). A picture is only ever made smaller. Used in: this file (HtmlView).
  */
 function fitWhenLoaded(img) {
-  if (hasOwnSize(img)) return
+  const sized = hasOwnSize(img)
   const fit = () => {
-    const size = mailImageSize(img.naturalWidth, img.naturalHeight)
-    if (!size) return
-    if (size.width) {
-      img.style.width = `${size.width}px`
+    if (isSpacerImage(img.naturalWidth, img.naturalHeight)) {
+      img.remove()
+      return
+    }
+    const size = sized ? null : mailImageSize(img.naturalWidth, img.naturalHeight)
+    if (size) {
+      if (size.width) {
+        img.style.width = `${size.width}px`
+        img.style.height = 'auto'
+      }
+      // Over the fallback cap in emailBody.css: a big picture may use the width of the mail.
+      img.style.maxWidth = '100%'
+    }
+    const box = img.getBoundingClientRect()
+    const width = fittedImageWidth(box.width, box.height, img.naturalWidth, img.naturalHeight)
+    if (width) {
+      img.style.width = `${width}px`
       img.style.height = 'auto'
     }
-    // Over the fallback cap in emailBody.css: a big picture may use the width of the mail.
-    img.style.maxWidth = '100%'
   }
   if (img.complete && img.naturalWidth) fit()
   else img.addEventListener('load', fit, { once: true })
