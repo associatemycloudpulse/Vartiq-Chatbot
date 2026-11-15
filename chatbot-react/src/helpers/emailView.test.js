@@ -3,13 +3,21 @@ import { describe, expect, test } from 'vitest'
 import { cleanForDisplay, fittedImageWidth, formatBytes, hasOwnSize, isSpacerImage, isTrackingPixel, isTrustedSender, mailImageSize, parseAddresses, replyAllRecipients, splitSignature, trustSender } from './emailView'
 
 describe('cleanForDisplay', () => {
-  test('removes scripts, handlers, frames, forms, styles and every src, keeping wording and our own data attributes', () => {
+  test('removes scripts, handlers, frames, forms and every src, keeping wording and our own data attributes', () => {
     const out = cleanForDisplay(
       '<p onclick="x()">Hi <b>there</b></p><script>alert(1)</script><iframe src="https://evil"></iframe><form action="/x"><input></form><style>p{}</style><img src="https://t/p.gif" data-remote-src="https://t/p.gif" onerror="y()">',
     )
     expect(out).toContain('<p>Hi <b>there</b></p>')
     expect(out).toContain('data-remote-src="https://t/p.gif"')
-    expect(out).not.toMatch(/script|alert|onclick|onerror|iframe|<form|<input|<style|\ssrc=/i)
+    expect(out).not.toMatch(/script|alert|onclick|onerror|iframe|<form|<input|\ssrc=/i)
+  })
+
+  test("the mail's own style sheet, classes and sizes are kept for the mail frame, also when the sheet comes first", () => {
+    const out = cleanForDisplay('<style>p.MsoNormal{margin:0cm}@media (max-width:600px){.col{width:100% !important}}</style><p class="MsoNormal" id="first" style="padding:4px 8px">Hi</p>')
+    expect(out).toContain('<style>p.MsoNormal{margin:0cm}@media (max-width:600px){.col{width:100% !important}}</style>')
+    expect(out).toContain('<p class="MsoNormal" id="first" style="padding:4px 8px">Hi</p>')
+    // A link on a dark cell is left to the mail's own style sheet when it brought one.
+    expect(cleanForDisplay('<style>a{color:#ffe600}</style><table><tr><td style="background:#0065ff"><a href="https://x.co/">Go</a></td></tr></table>')).not.toContain('#ffffff')
   })
 
   test('links open in a new tab without the opener and only http, https, mailto and tel are kept', () => {

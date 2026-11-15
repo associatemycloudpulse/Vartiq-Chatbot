@@ -34,9 +34,12 @@ Vercel uses `headers` in `vercel.json`.
 The sign-in token is an httpOnly cookie set by `chatbot-server` (see its `.env.example`: `CLIENT_URL`, `COOKIE_SAMESITE`),
 so a script injected into the page cannot read it, and the app sends it with `withCredentials`. Serve the web app and the
 API on the same site (for example `app.example.com` and `api.example.com`) so browsers keep accepting the cookie. As a
-further layer against injected scripts (the app never renders untrusted HTML), send a Content-Security-Policy header from
-the same web server, for example `default-src 'self'; connect-src 'self' <API origin> wss://<API host>; img-src 'self' data:;
-style-src 'self' 'unsafe-inline'`, and test the site with it before enforcing.
+further layer against injected scripts, send a Content-Security-Policy header from the same web server, for example
+`default-src 'self'; connect-src 'self' <API origin> wss://<API host>; img-src 'self' data: blob: https: http:;
+style-src 'self' 'unsafe-inline'`, and test the site with it before enforcing. The only untrusted HTML the app shows is
+incoming mail, and that is drawn in a sandboxed frame with a stricter policy of its own (`src/helpers/emailFrame.js`). The
+app's policy applies inside that frame too, which is why it must allow inline styles and `blob:` / `https:` / `http:`
+pictures (mail pictures load only after the agent chooses "Load images").
 
 ## Installable app (PWA)
 

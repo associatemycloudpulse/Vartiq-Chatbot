@@ -1,5 +1,6 @@
 // Helpers for showing an email message in the inbox: a second, strict clean-up of the HTML the server already made safe
-// (defence in depth: the browser never trusts one layer), Reply All recipients, file sizes and the plain-text signature split.
+// (defence in depth: the browser never trusts one layer), picture sizing, Reply All recipients, file sizes and the plain-text
+// signature split. The page the cleaned mail is drawn in is built by helpers/emailFrame.js.
 // Imported by pages/admin/inbox/EmailBody.jsx and pages/admin/inbox/ConversationThread.jsx.
 import DOMPurify from 'dompurify'
 
@@ -49,30 +50,35 @@ purifier.addHook?.('afterSanitizeAttributes', (node) => {
   if (node.tagName === 'A' && node.getAttribute('href')) {
     node.setAttribute('target', '_blank')
     node.setAttribute('rel', 'noopener noreferrer nofollow')
-    // Buttons made from a link on a coloured cell ("Register now"): the sender's colour rules live in a <style> block that is removed,
-    // so the link would get the app's blue and vanish on a blue button. On a dark background with no colour of its own, it turns white.
+    // Buttons made from a link on a coloured cell ("Register now"): when the mail has no style sheet of its own (older mails had it
+    // removed), the link would get the default blue and vanish on a blue button. On a dark background with no colour of its own, it
+    // turns white. A mail that brought its style sheet colours its own links.
     const style = node.getAttribute('style') ?? ''
-    const background = /(^|;)\s*color\s*:/i.test(style) ? null : backgroundOf(node)
+    const background = /(^|;)\s*color\s*:/i.test(style) || node.ownerDocument?.querySelector?.('style') ? null : backgroundOf(node)
     if (background && brightness(background) < 0.5) node.setAttribute('style', `${style}${style && !style.trim().endsWith(';') ? ';' : ''}color:#ffffff`)
   }
 })
 
 /**
- * HTML ready for dangerouslySetInnerHTML. `src` is removed from everything, so nothing in the mail loads by itself: pictures
- * are given their address afterwards by EmailBody (attachments always, remote ones only after "Load images").
+ * Mail HTML ready for the mail frame (helpers/emailFrame.js). `src` is removed from everything, so nothing in the mail loads by
+ * itself: pictures are given their address afterwards by EmailBody (attachments always, remote ones only after "Load images").
+ * The mail's own <style> is kept (FORCE_BODY keeps one at the very start in place): it is only ever drawn inside the frame,
+ * which no style can leave.
  * Used in: pages/admin/inbox/EmailBody.jsx and helpers/emailView.test.js.
  */
 export const cleanForDisplay = (html) =>
   purifier.sanitize(String(html ?? ''), {
     USE_PROFILES: { html: true },
-    FORBID_TAGS: ['style', 'form', 'input', 'button', 'textarea', 'select', 'iframe', 'object', 'embed', 'svg', 'math', 'link', 'meta', 'base'],
+    FORBID_TAGS: ['form', 'input', 'button', 'textarea', 'select', 'iframe', 'object', 'embed', 'svg', 'math', 'link', 'meta', 'base'],
     FORBID_ATTR: ['src', 'srcset', 'srcdoc', 'background', 'ping', 'action', 'formaction'],
     ADD_ATTR: ['target', 'rel'],
+    FORCE_BODY: true,
   })
 
 /**
- * How large to show a mail picture that came with no size of its own. The sender's style rules (which shrink icons, app-store badges
- * and logos) are removed by the clean-up, so such a picture would otherwise appear at its full, often retina-sized, original size.
+ * How large to show a picture with no size of its own in a mail saved before the sender's layout was kept (no htmlVersion). Its style
+ * rules (which shrink icons, app-store badges and logos) are gone, so such a picture would otherwise appear at its full, often
+ * retina-sized, original size. Newer mails keep their own sizes and are never guessed.
  * Judged from the picture's natural size: an icon (longest side up to 192 px) is shown about 28 px, a logo or badge about half its
  * size but never over 180 px, a very wide strip (a banner or a text line) at its own size up to 600 px, and a large picture
  * (over 640 px: a photo or hero image) is left to use the width of the mail.
@@ -98,7 +104,7 @@ export const hasOwnSize = (img) => Boolean(img.getAttribute('width') || img.getA
 
 /**
  * The width (px) that makes a picture's box match the picture itself, or null when it already does. `boxWidth` x `boxHeight` is the space the
- * picture has on the page after the caps in emailBody.css (max-width: 100%, max-height: 300px); when a cap squeezed one side only, the picture
+ * picture has on the page after the caps of the mail frame (helpers/emailFrame.js: max-width 100%, max-height 300px); when a cap squeezed one side only, the picture
  * sits inside that box with empty bands beside or above it. Showing it at the returned width (with height: auto) removes the bands and keeps
  * the original proportions. Never returns a width larger than the box, so a picture is only ever made smaller.
  * Used in: pages/admin/inbox/EmailBody.jsx (HtmlView, when a picture has loaded).
@@ -113,8 +119,8 @@ export const fittedImageWidth = (boxWidth, boxHeight, naturalWidth, naturalHeigh
 }
 
 /**
- * True for a loaded picture that is really 2 px or smaller both ways: a spacer or tracking image the sender stretched with a width / height.
- * It has nothing to show, and stretched it would leave a large empty block in the mail.
+ * True for a loaded picture that is really 2 px or smaller both ways: a spacer the sender stretched with a width / height to hold
+ * a gap open. It has nothing to show, so it is left exactly as declared and never resized.
  * Used in: pages/admin/inbox/EmailBody.jsx (HtmlView, when a picture has loaded).
  */
 export const isSpacerImage = (naturalWidth, naturalHeight) => Number(naturalWidth) > 0 && Number(naturalHeight) > 0 && Number(naturalWidth) <= 2 && Number(naturalHeight) <= 2
