@@ -36,6 +36,7 @@ import { deliveryState } from './deliveryState'
 import EmailBody from './EmailBody'
 import PresenceBar from './PresenceBar'
 import QuickReplyPicker from './QuickReplyPicker'
+import useFollowNewest from './useFollowNewest'
 
 // "/word" being typed at the end of the draft (at the start or after a space). Used in: this file (quick reply picker).
 const SLASH_QUERY = /(^|\s)\/([\w-]*)$/
@@ -217,12 +218,10 @@ export default function ConversationThread({ conversation, onBack, layoutTools =
   }, [dispatch, conversationId])
 
   // Scroll to the newest message when the conversation changes, a newer message is added or the customer starts
-  // typing. Loading older messages above does not move the view (see loadEarlier).
+  // typing, and stay on it while a mail body or a picture is still getting its height. Loading older messages above
+  // does not move the view (see loadEarlier).
   const newestId = messages.at(-1)?.id
-  useEffect(() => {
-    const list = threadRef.current
-    if (list) list.scrollTop = list.scrollHeight
-  }, [conversationId, newestId, customerTyping])
+  useFollowNewest(threadRef, `${conversationId}|${newestId}|${customerTyping}`)
 
   /**
    * Loads the page of messages older than the oldest one shown and keeps the view on the message the agent was reading.

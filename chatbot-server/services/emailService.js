@@ -7,7 +7,7 @@
 import constant from '../helpers/constant.js'
 import { env } from '../config/env.js'
 import mongoose from 'mongoose'
-import { cleanEmailHtml } from '../helpers/emailHtml.js'
+import { attachmentIdsIn, cleanEmailHtml, HTML_VERSION } from '../helpers/emailHtml.js'
 import { mailbox } from '../helpers/mailbox.js'
 import Contact from '../models/contact.model.js'
 import Conversation from '../models/conversation.model.js'
@@ -28,6 +28,9 @@ const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024
 const MAX_MAIL_ATTACHMENT_BYTES = 12 * 1024 * 1024
 // Most attachments listed per mail. Used in: this file (keepAttachments).
 const MAX_ATTACHMENTS = 30
+// Picture types the inbox can show inside a mail body (the image types services/attachmentService.js serves for display).
+// Used in: this file (receiveEmail).
+const BODY_PICTURE = /^image\/(png|jpeg|gif|webp|avif|bmp)$/
 
 /**
  * The text a customer wrote, without the quoted earlier mails below it ("On Tue, X wrote:", "> ..." lines, "-----Original
@@ -68,7 +71,8 @@ const keepAttachments = (mail, conversationId) => {
     // Names and types come from the sender: kept short and plain.
     const filename = String(file.filename ?? 'attachment').replace(/[\u0000-\u001f\\/]/g, '_').slice(0, 200) || 'attachment'
     const contentType = /^[\w.+-]+\/[\w.+-]+$/.test(file.contentType ?? '') ? file.contentType.toLowerCase() : 'application/octet-stream'
-    listed.push({ _id, filename, contentType, size, inline: Boolean(file.inline && file.cid), skipped: !keep })
+    // `inline` is decided in receiveEmail, once the cleaned HTML shows which files the body really displays.
+    listed.push({ _id, filename, contentType, size, inline: false, skipped: !keep })
     if (keep) {
       total += size
       stored.push({ _id, conversation: conversationId, filename, contentType, size, data: file.content })
@@ -119,6 +123,11 @@ export const receiveEmail = async (mail, ownAddress) => {
 
   const { listed, stored, cids } = keepAttachments(mail, conversation._id)
   const { html, quotedHtml } = cleanEmailHtml(mail.html, cids)
+  // A file is part of the body only when the cleaned mail really shows it as a picture the inbox can display. Anything else
+  // the sender marked "inline" (a PDF from Apple Mail, a picture of a text-only mail) is listed as a normal attachment, so
+  // no file is ever hidden.
+  const shown = attachmentIdsIn(`${html}${quotedHtml}`)
+  for (const file of listed) file.inline = shown.has(String(file._id)) && BODY_PICTURE.test(file.contentType)
   const header = {
     from: mail.from,
     to: mail.to ?? [],
@@ -137,7 +146,7 @@ export const receiveEmail = async (mail, ownAddress) => {
       text,
       ...(mail.messageId && { externalId: mail.messageId }),
       mail: header,
-      ...(html && { html }),
+      ...(html && { html, htmlVersion: HTML_VERSION }),
       ...(quotedHtml && { quotedHtml }),
       ...(quoted && { quotedText: quoted }),
       ...(listed.length && { attachments: listed }),

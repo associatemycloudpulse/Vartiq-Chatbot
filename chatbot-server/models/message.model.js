@@ -21,7 +21,8 @@ const AttachmentSchema = new mongoose.Schema({
   filename: { type: String, default: 'attachment' },
   contentType: { type: String, default: 'application/octet-stream' },
   size: { type: Number, default: 0 },
-  // True for a picture shown inside the mail body (Content-ID), so the inbox does not list it again as a download.
+  // True for a picture the cleaned mail body really shows (services/emailService.js receiveEmail), so the inbox does not
+  // list it again as a download. Every other file, whatever the sender called it, is listed.
   inline: { type: Boolean, default: false },
   skipped: { type: Boolean, default: false },
 })
@@ -64,6 +65,9 @@ const MessageSchema = new mongoose.Schema({
   // earlier mails below it (quotedHtml), the quoted part of the plain text, the header details and the attached files.
   html: { type: String },
   quotedHtml: { type: String },
+  // How `html` was cleaned (helpers/emailHtml.js HTML_VERSION). 2: the sender's layout is kept; absent on older mails, whose
+  // sizes were removed (the inbox guesses picture sizes for those).
+  htmlVersion: { type: Number },
   quotedText: { type: String },
   mail: { type: MailSchema },
   // Email forward only: the customer's message this mail forwards (its text and files are sent along).
