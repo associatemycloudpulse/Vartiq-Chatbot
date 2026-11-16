@@ -184,6 +184,9 @@ const socketOptions = (auth) => ({
   // Lets the browser send the httpOnly sign-in cookie that logs an agent in (website visitors use their visitor token).
   withCredentials: true,
   autoConnect: false,
+  // Deployed build: long-polling only, because Render's free plan drops the WebSocket upgrade ("closed before the connection is established").
+  // Local development keeps both transports.
+  ...(import.meta.env.PROD && { transports: ['polling'] }),
   reconnection: true,
   reconnectionAttempts: Infinity,
   reconnectionDelay: 1000,
