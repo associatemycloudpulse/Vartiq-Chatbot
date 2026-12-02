@@ -1,0 +1,316 @@
+/*
+ * authLayout.css
+ * Imported by: layouts/AuthLayout.jsx
+ * Styles: the split-screen auth layout (form on the left, dark promo panel on the right) plus the shared
+ *         auth-card classes used by the forms inside it
+ * Shown on: the sign-in page (pages/auth/signIn, opened by adminLogin / agentLogin / the sign-in chooser URL) and
+ *           Forgot password (pages/auth/forgotPassword/ForgotPassword.jsx) – wired up in routes/index.jsx
+ */
+
+/* .authLayout – two equal columns, full screen height: form side + promo side (AuthLayout.jsx) */
+.authLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* .authMain – left column: logo bar, form area and legal text (AuthLayout.jsx) */
+.authMain {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 32px 48px;
+}
+
+/* .authTop – top row with the logo on the left and the theme toggle on the right (AuthLayout.jsx) */
+.authTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* .authTopActions – language and theme toggles side by side (AuthLayout.jsx) */
+.authTopActions {
+  display: flex;
+  gap: 8px;
+}
+
+/* .authFormWrap – centres the routed form page (<Outlet />) vertically and horizontally (AuthLayout.jsx) */
+.authFormWrap {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+/* .authCard – the form box on ForgotPassword.jsx (the sign-in page has its own .signinCard in pages/auth/signIn/signIn.css); slides up using the global riseIn animation */
+.authCard {
+  animation: riseIn 0.6s var(--easeOut) both;
+}
+
+/* .authCard – limits the form box to 420px wide */
+.authCard {
+  width: min(420px, 100%);
+}
+
+/* .authCard h1 – the form heading, e.g. "Sign in to Vartiq" */
+.authCard h1 {
+  font-family: var(--fontDisplay);
+  font-size: clamp(26px, 4vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+/* .authCard > p – the subtitle paragraph right under the heading */
+.authCard > p {
+  margin: 8px 0 28px;
+  color: var(--muted);
+}
+
+/* .authBack – "Back to sign in" ghost button on the forgot password page (ForgotPassword.jsx) */
+.authBack {
+  margin: 0 0 16px -12px;
+}
+
+/* .authRow – "Password" label on the left and "Forgot password?" link on the right, above the password input (Login.jsx) */
+.authRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+/* .authSteps – 3-segment progress bar for the forgot password flow: email, code, new password (ForgotPassword.jsx) */
+.authSteps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+/* One progress segment; filled with the brand gradient once that step is reached */
+.authSteps li {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line);
+  transition: background 0.3s var(--easeOut);
+}
+
+.authSteps li.isDone {
+  background: var(--gradBrand);
+}
+
+/* .authNote – the Resend code button under the verify button (ForgotPassword.jsx code step) */
+.authNote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* .authChange – centred "Change email" link-style button under the code form (ForgotPassword.jsx) */
+.authChange {
+  align-self: center;
+}
+
+/* .authLegal – "By continuing you agree to our Terms and Privacy policy" text at the bottom (AuthLayout.jsx) */
+.authLegal {
+  font-size: 13px;
+  text-align: center;
+  color: var(--ink2);
+}
+
+/* .authLegal a – underlined Terms / Privacy policy links */
+.authLegal a {
+  color: var(--ink2);
+  text-decoration: underline;
+}
+
+/* .authAside – right column: dark gradient promo panel (decorative, aria-hidden) (AuthLayout.jsx) */
+.authAside {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  overflow: hidden;
+  background: var(--gradNight);
+}
+
+/* .authAside::before – faint grid-line pattern over the promo panel, fading out towards the bottom */
+.authAside::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gridLines);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 80%);
+  mask-image: linear-gradient(to bottom, #000, transparent 80%);
+}
+
+/* .authAsideInner – content column of the promo panel (sample chat, selling points) (AuthLayout.jsx) */
+.authAsideInner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: min(460px, 100%);
+}
+
+/* .authPreview – card showing a sample customer/bot conversation (AuthLayout.jsx) */
+.authPreview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  box-shadow: var(--shadowLg);
+}
+
+/* .authPreviewRow – one message row (avatar + bubble) in the sample chat */
+.authPreviewRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+/* .authPreviewRow p – the message bubble text */
+.authPreviewRow p {
+  max-width: 80%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* .authPreviewRow.isContact p – customer's bubble: light grey (--line, because --line2 equals the card colour in dark mode) */
+.authPreviewRow.isContact p {
+  background: var(--line);
+}
+
+/* .authPreviewRow.isTeam – the team reply is aligned to the right */
+.authPreviewRow.isTeam {
+  justify-content: flex-end;
+}
+
+/* .authPreviewRow.isTeam p – the team's bubble: soft brand tint */
+.authPreviewRow.isTeam p {
+  background: var(--brandSoft);
+  color: var(--ink);
+}
+
+/* .authPreviewStatus – green "Resolved by your team in 12 seconds" line under the sample chat (AuthLayout.jsx) */
+.authPreviewStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+/* .authPoints – list of selling points (e.g. "One shared inbox", "14-day free trial") (AuthLayout.jsx) */
+.authPoints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+}
+
+/* .authPointsStack – every role's points in one cell, so the panel is as tall as the longest list (ShowcasePanel.jsx) */
+.authPointsStack {
+  display: grid;
+}
+
+.authPointsStack > .authPoints {
+  grid-area: 1 / 1;
+}
+
+.authPointsStack > .authPoints:not(.isActive) {
+  visibility: hidden;
+}
+
+/* .authPoints li – one selling point with its icon */
+.authPoints li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* .showcaseStep – a chat line (ShowcasePanel.jsx): hidden first, then fades in 0.5s after the one before it.
+   --step is 0, 1, 2 ...; the first line starts after 0.3s */
+.showcaseStep {
+  opacity: 0;
+  animation: showcaseIn 0.5s var(--easeOut) forwards;
+  animation-delay: calc(0.3s + var(--step) * 0.5s);
+}
+
+/* The points of the open role fade in again when the role changes */
+.authPoints {
+  animation: showcaseIn 0.4s var(--easeOut) both;
+}
+
+@keyframes showcaseIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Reduce motion: show the finished chat at once and skip the fades */
+@media (prefers-reduced-motion: reduce) {
+  .showcaseStep {
+    opacity: 1;
+    animation: none;
+  }
+
+  .authPoints {
+    animation: none;
+  }
+}
+
+/* @media (max-width: 991px) – small tablets: still two columns, with less padding so the form card keeps its width */
+@media (max-width: 991px) {
+  .authMain {
+    padding: 32px 24px;
+  }
+
+  .authAside {
+    padding: 32px 24px;
+  }
+}
+
+/* @media (max-width: 768px) – phones and portrait tablets: single column, the promo panel is hidden */
+@media (max-width: 768px) {
+  /* .authLayout – one column (form only) */
+  .authLayout {
+    grid-template-columns: 1fr;
+  }
+
+  /* .authAside – hide the right promo panel */
+  .authAside {
+    display: none;
+  }
+}
+
+/* @media (max-width: 520px) – phones: less padding and a smaller form heading */
+@media (max-width: 520px) {
+  /* .authMain – smaller side padding */
+  .authMain {
+    padding: 24px 20px;
+  }
+
+  /* .authCard h1 – smaller heading text */
+  .authCard h1 {
+    font-size: 28px;
+  }
+}

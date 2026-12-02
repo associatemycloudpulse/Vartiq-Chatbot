@@ -1,0 +1,38 @@
+/*
+ * features.css – page-specific tweaks for the public "Features" page.
+ * Imported by: pages/features/Features.jsx (route urls.features).
+ * Most of the page uses shared classes from assets/css/style.css (.pageHero, .split, .featureCard …);
+ * this file only adjusts the inbox split section and the feature card grid.
+ */
+
+/* .featuresInbox – the "One queue your whole team can work from" .split section; aligns copy and checklist to the bottom (Features.jsx) */
+.featuresInbox {
+  align-items: end;
+  margin-bottom: 40px;
+}
+
+/* .featuresGrid – 3-column grid of .featureCard items in the "Built for teams of every size" section (Features.jsx) */
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* Tablets (≤991px): feature grid drops to 2 columns */
+@media (max-width: 991px) {
+  .featuresGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Phones (≤640px): feature grid becomes a single column */
+@media (max-width: 640px) {
+  .featuresGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* .featureCard (anchor target) – a footer link such as /features#feature-contacts scrolls to the card; keep it clear of the sticky header */
+.featureCard {
+  scroll-margin-top: 96px;
+}

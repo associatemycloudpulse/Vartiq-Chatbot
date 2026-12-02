@@ -1,0 +1,942 @@
+/*
+ * Styles: admin dashboard (pages/admin/dashboard/Dashboard.jsx): welcome row, KPI cards, "Needs attention" and the Team table.
+ * Colours come from the admin panel tokens in layouts/shellTokens.css.
+ */
+
+/* The first chart colour follows the accent on this page; the second (orange) and the channel colours are the Insights ones. */
+.dashboardOverview .insights {
+  --viz1: var(--accent);
+}
+
+/* .dashboardOverview – page column, fills the content width, 32px padding and 24px between blocks */
+.dashboardOverview {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+/* .dashHead – welcome text on the left, "Open inbox" button on the right */
+.dashHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dashHead h2 {
+  margin: 0;
+  font-family: inherit;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  font-size: var(--fsPage);
+  font-weight: var(--fwBold);
+}
+
+.dashHead p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+/* .dashDate – small caps-style date line above the welcome heading */
+.dashDate {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* .dashPrimary – solid accent button, at least 44px tall, no gradient */
+.dashPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accentInk);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dashPrimary {
+  box-shadow: 0 1px 2px rgb(20 22 43 / 0.15);
+  transition: filter 0.15s, transform 0.15s;
+}
+
+.dashPrimary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.dashPrimary:active {
+  transform: none;
+}
+
+.dashPrimary:focus-visible,
+.kpiCard:focus-visible,
+.attentionList button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* .kpiGrid – auto-fit grid, 200px at the least per card */
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+/* .kpiCard – a KPI that is also a button opening the filtered inbox */
+.kpiCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 44px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radiusCard);
+  background: var(--surface);
+  box-shadow: var(--shadowCard);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.kpiCard:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kpiCard,
+  .kpiCard:hover,
+  .dashPrimary,
+  .dashPrimary:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* label on the left, tinted icon chip on the right */
+.kpiTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kpiLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.kpiIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--surface2);
+  color: var(--muted);
+}
+
+.kpiCard.isAccent .kpiIcon {
+  background: var(--accentSoft);
+  color: var(--accentSoftInk);
+}
+
+.kpiCard.isOk .kpiIcon {
+  background: var(--okSoft);
+  color: var(--ok);
+}
+
+.kpiCard.isWarn .kpiIcon {
+  background: var(--warnSoft);
+  color: var(--warn);
+}
+
+.kpiCard strong {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* the number turns warning-coloured only for Unattended / Unassigned above 0 */
+.kpiCard.isWarn strong {
+  color: var(--warn);
+}
+
+.kpiCard small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* .dashLower – "Needs attention" (narrower) beside the Team table (wider); wraps on small screens */
+.dashLower {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(0, 2.2fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* .isStacked – the admin dashboard: the waiting-customers table above the Team table, each the full width of the page */
+.dashLower.isStacked {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Both boxes are as tall as the taller one; the attention box is a column so its empty state / list fills the rest. */
+.dashAttention,
+.dashTeam {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dashAttention .dashEmpty,
+.dashAttention .attentionList {
+  flex: 1;
+}
+
+.dashAttention .dashEmpty {
+  justify-content: center;
+}
+
+/* Narrower than 1100px the two boxes stack, each full width. */
+@media (max-width: 1100px) {
+  .dashLower {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* .dashCard – card with a head row (title left, note right) */
+.dashCard {
+  border: 1px solid var(--line);
+  border-radius: var(--radiusCard);
+  background: var(--surface);
+  box-shadow: var(--shadowCard);
+  overflow: hidden;
+}
+
+.dashCardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.dashCardHead h2 {
+  margin: 0;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  font-size: var(--fsCard);
+  font-weight: var(--fwSemi);
+}
+
+.dashCardHead span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.dashNote {
+  margin: 0;
+  padding: 20px;
+  color: var(--muted);
+}
+
+/* .dashEmpty – the "All caught up" state: a green check circle and a sentence */
+.dashEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 32px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.dashEmpty svg {
+  box-sizing: content-box;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--okSoft);
+  color: var(--ok);
+}
+
+.dashEmpty p {
+  margin: 0;
+}
+
+/* .attentionList – waiting conversations; each row opens the conversation in the inbox */
+.attentionList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attentionList li + li {
+  border-top: 1px solid var(--line);
+}
+
+.attentionList button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 20px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.attentionList button:hover {
+  background: var(--surface2);
+}
+
+.attentionList button > svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+/* name with the company under it */
+.attentionWho {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.attentionWho strong,
+.attentionWho span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attentionWho span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* channel chip */
+.attentionChannel {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accentSoft);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accentSoftInk);
+}
+
+/* how long the customer has been waiting, in the warning colour */
+.attentionWait {
+  flex-shrink: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--warn);
+}
+
+/* .dashTableBox – scrolls sideways inside the card; the table keeps a sensible minimum width */
+.dashTableBox {
+  overflow-x: auto;
+}
+
+.dashTable {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+.dashTable th,
+.dashTable td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.dashTable th:first-child,
+.dashTable td:first-child {
+  padding-left: 20px;
+}
+
+.dashTable th:last-child,
+.dashTable td:last-child {
+  padding-right: 20px;
+}
+
+.dashTable thead th {
+  background: var(--surface2);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.dashTable tbody th {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.dashTable tbody tr:hover th,
+.dashTable tbody tr:hover td {
+  background: var(--surface2);
+}
+
+.dashTable thead th {
+  letter-spacing: 0.03em;
+}
+
+.dashTable tbody tr:last-child th,
+.dashTable tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.dashTable .isNumber {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashTable .isWarn {
+  font-weight: 700;
+  color: var(--warn);
+}
+
+/* teammate cell: avatar, name (and "(you)"), role chip */
+.teamWho {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.roleChip {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accentSoft);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accentSoftInk);
+  text-transform: capitalize;
+}
+
+.roleChip.isOk {
+  background: var(--okSoft);
+  color: var(--ok);
+}
+
+/* .kpiTrend – the "+3 vs yesterday" line under a card's number (arrow, change); green / amber only where a rise or fall means something */
+.kpiTrend {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface2);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.kpiTrend.isGood {
+  background: var(--okSoft);
+  color: var(--ok);
+}
+
+.kpiTrend.isBad {
+  background: var(--warnSoft);
+  color: var(--warn);
+}
+
+/* .dashChart – the 7-day chart card; the chart colours come from the .insights scope of reports.css */
+.dashChartBody {
+  padding: 16px 20px 20px;
+}
+
+/* .dashSearch – name filter in the Team card head */
+.dashSearch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 0 10px;
+  min-height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.dashSearch:focus-within {
+  border-color: var(--accent);
+}
+
+.dashSearch input {
+  width: 160px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+/* .thSort – a column header that is also a sort button; the arrow is quiet until the column is the one sorted */
+.thSort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.thSort svg {
+  opacity: 0.4;
+}
+
+.thSort:hover svg,
+.thSort.isActive svg {
+  opacity: 1;
+}
+
+.thSort.isActive {
+  color: var(--text);
+}
+
+.thSort:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.dashTable td.dashNote {
+  text-align: center;
+}
+
+/* Loading placeholders: grey blocks in the shape of the page, with a soft shimmer (a still block for reduced motion) */
+.skel {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--surface2) 25%, var(--line) 50%, var(--surface2) 75%);
+  background-size: 200% 100%;
+  animation: skelShimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes skelShimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skel {
+    animation: none;
+  }
+}
+
+.skelStack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skelText {
+  width: 240px;
+  max-width: 100%;
+  height: 14px;
+}
+
+.skelText.isShort {
+  width: 110px;
+}
+
+.skelTitle {
+  width: 280px;
+  max-width: 100%;
+  height: 28px;
+}
+
+.skelButton {
+  width: 130px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.skelNumber {
+  width: 64px;
+  height: 36px;
+}
+
+.skelChart {
+  width: 100%;
+  height: 200px;
+}
+
+.skelAvatar {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.skelRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+}
+
+.skelRow + .skelRow {
+  border-top: 1px solid var(--line);
+}
+
+.kpiCard.isSkeleton {
+  cursor: default;
+}
+
+.kpiCard.isSkeleton:hover {
+  border-color: var(--line);
+  transform: none;
+}
+
+/* Queue cards: a little tighter than before, so the numbers of the Insights row below carry the page */
+.kpiCard {
+  gap: 4px;
+  padding: 16px 18px;
+}
+
+.kpiCard strong {
+  font-size: 30px;
+}
+
+/* .dashInsights – the four Insights cards of the last 7 days */
+.dashInsights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.dashKpi {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radiusCard);
+  background: var(--surface);
+  box-shadow: var(--shadowCard);
+}
+
+.dashKpiLabel {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.dashKpiMain {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dashKpiMain strong {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+/* The small trend line takes the accent here, not the Insights ink */
+.dashKpi .sparkLine {
+  stroke: var(--accent);
+}
+
+.dashKpi .sparkDot {
+  fill: var(--accent);
+}
+
+.dashKpiFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.dashKpiFoot small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dashDelta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--surface2);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.dashDelta.isGood {
+  background: var(--okSoft);
+  color: var(--ok);
+}
+
+.dashDelta.isBad {
+  background: var(--warnSoft);
+  color: var(--warn);
+}
+
+.dashDelta.isNone {
+  background: none;
+  padding-left: 0;
+  font-weight: 500;
+}
+
+/* .dashSplit – the 7-day chart (wider) beside the channel share; stacked under 1100px */
+.dashSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 1100px) {
+  .dashSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dashChannels {
+  display: flex;
+  flex-direction: column;
+}
+
+.dashChannelsBody {
+  flex: 1;
+  padding: 16px 20px;
+}
+
+.dashCardFoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+}
+
+.dashGhost,
+.dashSolid {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dashGhost {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.dashGhost:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.dashGhost:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.dashSolid {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accentInk);
+}
+
+.dashSolid:hover {
+  filter: brightness(1.08);
+}
+
+.dashGhost:focus-visible,
+.dashSolid:focus-visible,
+.attentionOpen:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* .shareList – one row per channel: name and share, then a thin bar */
+.shareList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shareRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.shareName {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.shareValue small {
+  color: var(--muted);
+}
+
+.shareTrack {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface2);
+}
+
+.shareFill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.shareDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.shareFill.isSlot1,
+.shareDot.isSlot1 {
+  background: var(--viz1);
+}
+
+.shareFill.isSlot2,
+.shareDot.isSlot2 {
+  background: var(--viz2);
+}
+
+.shareFill.isSlot3,
+.shareDot.isSlot3 {
+  background: var(--viz3);
+}
+
+.shareFill.isSlot4,
+.shareDot.isSlot4 {
+  background: var(--viz4);
+}
+
+.shareFill.isSlot5,
+.shareDot.isSlot5 {
+  background: var(--viz5);
+}
+
+.shareFill.isOther,
+.shareDot.isOther {
+  background: var(--vizOther);
+}
+
+/* .attentionTable – waiting customers: the last words are cut to one line, the Open button is the only action */
+.attentionTable .attentionWait {
+  white-space: nowrap;
+}
+
+.attentionSnippet {
+  max-width: 360px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.attentionOpen {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accentSoft);
+  color: var(--accentSoftInk);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.attentionOpen:hover {
+  filter: brightness(0.96);
+}
+
+/* @media (max-width: 640px) – phones: less padding and a smaller heading */
+@media (max-width: 640px) {
+  .dashboardOverview {
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .dashHead h2 {
+    font-size: 22px;
+  }
+
+  .kpiGrid {
+    gap: 12px;
+  }
+}

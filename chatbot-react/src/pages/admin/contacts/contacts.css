@@ -1,0 +1,370 @@
+/*
+ * contacts.css – styles for the dashboard "Contacts" screen (contacts table + detail drawer + tag input).
+ * Imported by: pages/admin/contacts/Contacts.jsx (route urls.contacts).
+ * The table uses shared .table / .tableCard classes from assets/css/style.css.
+ */
+
+/* .contactsLayout – grid wrapper; by default only the contacts table column (Contacts.jsx) */
+.contactsLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+/* .hasDrawer – added when a contact is selected; adds a 340px column on the right for the drawer */
+.contactsLayout.hasDrawer {
+  grid-template-columns: minmax(0, 1fr) 340px;
+}
+
+/* .contactDrawer – the <aside> card with the selected contact's details; sticks to the top while scrolling.
+   Uses the popIn keyframes from assets/css/style.css to animate in (Contacts.jsx) */
+.contactDrawer {
+  position: sticky;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 28px 20px 20px;
+  text-align: center;
+  animation: popIn 0.18s ease;
+}
+
+/* .contactDrawerClose – the X button in the drawer's top-right corner (Contacts.jsx) */
+.contactDrawerClose {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+/* Contact name heading under the avatar */
+.contactDrawer h2 {
+  margin-top: 8px;
+  font-size: 18px;
+  font-size: var(--fsPanel);
+  font-weight: var(--fwSemi);
+}
+
+/* List of contact details (email, phone, city, company) with divider lines above and below */
+.contactDrawerDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin: 16px 0;
+  padding: 16px 0;
+  border-block: 1px solid var(--line2);
+  font-size: 14px;
+  text-align: left;
+  list-style: none;
+}
+
+/* One detail row: icon + value; long emails break onto the next line */
+.contactDrawerDetails li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  word-break: break-all;
+}
+
+/* Muted icon at the start of each detail row */
+.contactDrawerDetails li svg {
+  flex-shrink: 0;
+  color: var(--muted2);
+}
+
+/* Section blocks inside the drawer (tags, notes, history) */
+.contactDrawerSection {
+  width: 100%;
+  margin-top: 12px;
+  text-align: left;
+}
+
+.contactDrawerSection h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted2);
+}
+
+.contactDrawerSection h3 svg {
+  flex-shrink: 0;
+}
+
+/* .contactDrawerLabels – row of tag badges (Contacts.jsx) */
+.contactDrawerLabels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.contactDrawerNotes {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface2);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.contactHistoryList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  list-style: none;
+}
+
+.contactHistoryList li {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface2);
+  word-break: break-word;
+}
+
+.contactHistoryMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.contactHistoryPreview {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.contactDrawerActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line2);
+}
+
+.contactNotesInput {
+  resize: vertical;
+  min-height: 72px;
+}
+
+/* Smaller laptops/tablets (≤1100px): drawer moves above the table as a full-width, non-sticky card */
+@media (max-width: 1100px) {
+  .contactsLayout.hasDrawer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contactDrawer {
+    order: -1;
+    position: relative;
+    top: 0;
+  }
+}
+
+/* .contactsLoadMore – "Load more contacts" button under the last row (Contacts.jsx) */
+.contactsLoadMore {
+  display: flex;
+  margin: 14px auto;
+}
+
+/* Bulk contact upload dialog (ContactImportModal.jsx) */
+.importForm {
+  gap: 14px;
+}
+
+.importColumns {
+  margin-top: 10px;
+  font-size: 0.85rem;
+}
+
+.importRequired {
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* .importDrop – click / drop target for the file */
+.importDrop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 22px 16px;
+  border: 2px dashed var(--lineStrong);
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.importDrop:hover,
+.importDrop:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+}
+
+/* Step 2 of the upload (mapping): the example cell, the skipped-columns list and the preview */
+.importMap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.importSample {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.importUnmatched {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.importPreview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-x: auto;
+}
+
+/* Step 3 of the upload (preview): the five cards, the filter buttons and the status table */
+.importCards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.importCard {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--lineStrong);
+  border-radius: 10px;
+}
+
+.importCard strong {
+  font-size: 1.4rem;
+  line-height: 1.1;
+}
+
+.importCard span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.importCardValid strong {
+  color: var(--green);
+}
+
+.importCardInvalid strong {
+  color: var(--red);
+}
+
+.importCardDuplicate strong {
+  color: var(--amber);
+}
+
+.importCardExisting strong {
+  color: var(--blue);
+}
+
+.importFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.importDownload {
+  margin-left: auto;
+}
+
+.importStatusWrap {
+  max-height: 280px;
+  overflow: auto;
+}
+
+@media (max-width: 640px) {
+  .importCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.importProgress {
+  position: relative;
+  height: 24px;
+  border-radius: 12px;
+  background: rgb(var(--accentRgb) / 0.15);
+  overflow: hidden;
+}
+
+.importProgress div {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+.importProgress span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  mix-blend-mode: difference;
+  color: #fff;
+}
+
+.importErrors {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  max-height: 160px;
+  overflow: auto;
+  font-size: 0.85rem;
+}
+
+/* .contactsTable – on small phones (≤480px, Company / Phone / Location are hidden) the table is fixed-width: the Name column takes
+   what is left and long emails wrap, Last activity gets a set 108px, so nothing scrolls sideways or is cut off (Contacts.jsx) */
+@media (max-width: 480px) {
+  .contactsTable {
+    table-layout: fixed;
+  }
+
+  .contactsTable th:last-child,
+  .contactsTable td:last-child {
+    width: 108px;
+  }
+
+  .contactsTable th {
+    white-space: normal;
+  }
+
+  .contactsTable td.nowrap {
+    white-space: normal;
+  }
+}

@@ -1,0 +1,128 @@
+/*
+ * openSource.css
+ * Imported by: src/pages/home/openSource/OpenSource.jsx
+ * Styles the "Secure by design / Host it yourself and keep your data" section of the home page
+ * (rendered by Home.jsx after the industries section, just before the CtaBanner).
+ * Left column = copy + check-list + buttons, right column = fake dark terminal showing a docker deploy.
+ * The terminal uses fixed dark colours so it looks the same in light and dark theme.
+ */
+
+/* .ownData – two-column layout: copy on the left, terminal mock-up on the right (OpenSource.jsx) */
+.ownData {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+/* .ownDataCopy – left column stacking eyebrow, heading, lead, check-list and button row (OpenSource.jsx) */
+.ownDataCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* .ownDataTerminal – dark rounded terminal window on the right (OpenSource.jsx) */
+.ownDataTerminal {
+  overflow: hidden;
+  border-radius: var(--radiusLg);
+  background: #0f172a;
+  box-shadow: var(--shadowLg);
+}
+
+/* .ownDataTerminalBar – terminal title bar holding the three window dots and the "deploy.sh" label (OpenSource.jsx) */
+.ownDataTerminalBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #1e293b;
+}
+
+/* The three grey "traffic light" window dots (<i /> elements) in the title bar */
+.ownDataTerminalBar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #334155;
+}
+
+/* "deploy.sh" file name label in the title bar */
+.ownDataTerminalBar span {
+  margin-left: 8px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* <pre> block with the monospace docker compose output; scrolls sideways on narrow screens */
+.ownDataTerminal pre {
+  margin: 0;
+  padding: 20px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #e2e8f0;
+}
+
+/* Terminal text colours (OpenSource.jsx): .tMuted = the "$" prompt */
+.tMuted {
+  color: #64748b;
+}
+
+/* .tGreen – green "✔" ticks next to each started/healthy service */
+.tGreen {
+  color: #4ade80;
+}
+
+/* .tBlue – blue "→" arrow before the "Dashboard ready" line */
+.tBlue {
+  color: #60a5fa;
+}
+
+/* .ownDataStats – two-cell footer under the terminal ("3 regions" and "99.95% Uptime SLA") (OpenSource.jsx) */
+.ownDataStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid #1e293b;
+}
+
+/* One stat cell: icon, big value and small label stacked */
+.ownDataStats div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 20px;
+  color: #cbd5e1;
+}
+
+/* Divider line between the two stat cells */
+.ownDataStats div:first-child {
+  border-right: 1px solid #1e293b;
+}
+
+/* Server / ShieldCheck icons at the top of each stat cell */
+.ownDataStats svg {
+  margin-bottom: 6px;
+  color: #60a5fa;
+}
+
+/* Stat value ("3 regions", "99.95%") */
+.ownDataStats strong {
+  font-size: 18px;
+  color: var(--onNight);
+}
+
+/* Stat caption ("US, EU, India", "Uptime SLA") */
+.ownDataStats span {
+  font-size: 13px;
+}
+
+/* Tablet and below (≤991px): copy and terminal stack in one column */
+@media (max-width: 991px) {
+  .ownData {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}

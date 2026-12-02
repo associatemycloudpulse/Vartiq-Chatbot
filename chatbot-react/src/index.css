@@ -1,0 +1,186 @@
+/*
+ * index.css – global reset and base element styles (box sizing, body font/colours,
+ * images, form controls, links, headings, lists).
+ * Imported in src/main.jsx, so it loads before every other stylesheet.
+ * Colours come from the theme tokens (--ink, --bg) defined in src/assets/css/style.css.
+ */
+
+/* ===== Reset: consistent box model for every element ===== */
+
+/* Universal selector – padding and border are included in width/height everywhere */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ===== Base: page-level defaults ===== */
+
+/* <html> – smooth scrolling for in-page anchor links */
+html {
+  scroll-behavior: smooth;
+  /* stop iOS from inflating text when the phone is rotated */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* <body> – app-wide font, text/background colours (theme tokens) and a fade when the theme switches */
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh; /* real visible height on phones with a collapsing address bar */
+  overflow-x: clip; /* one wide element can never cause sideways page scroll */
+  font-family: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  transition: background-color 0.3s, color 0.3s;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Media: images and inline icons ===== */
+
+/* <img> and <svg> (incl. lucide icons) – block-level and never wider than their container */
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* <img> and <video> keep their aspect ratio when squeezed */
+img,
+video {
+  height: auto;
+  max-width: 100%;
+}
+
+/* Long words, emails and URLs wrap instead of pushing the layout wider */
+p,
+h1,
+h2,
+h3,
+h4,
+li,
+td {
+  overflow-wrap: break-word;
+}
+
+/* ===== Touch devices: taller form fields, no iOS focus-zoom ===== */
+
+@media (pointer: coarse) {
+  select,
+  input:not([type='checkbox']):not([type='radio']) {
+    min-height: 44px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}
+
+/* ===== Form controls: inherit page typography ===== */
+
+/* Buttons and fields – use the body font and colour instead of browser defaults */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* <button> – show the pointer cursor on every clickable button */
+button {
+  cursor: pointer;
+}
+
+/* ===== Links ===== */
+
+/* <a> – no default blue/underline; link styling comes from classes like .link in style.css */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===== Typography reset ===== */
+
+/* Headings and paragraphs – remove default margins; spacing is set by layout classes */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+/* Type scale – every size, weight and text colour in the app comes from these, so the same kind of text looks the same on every
+   page. Size follows importance: page title > panel title > card title > sub-heading > body > small > caption. */
+:root {
+  --fsPage: 26px; /* h1 of a page */
+  --fsPanel: 18px; /* dialog, drawer and profile titles */
+  --fsCard: 16px; /* card / chart / list-box titles (h2) */
+  --fsSub: 15px; /* block sub-headings (h3) */
+  --fsBody: 14px; /* normal text, table cells, form fields */
+  --fsSmall: 13px; /* secondary text, hints, meta */
+  --fsCaption: 12px; /* badges, small labels, timestamps */
+  --fwBold: 700; /* page titles and big numbers */
+  --fwSemi: 600; /* every other heading, buttons, labels */
+  --fwMedium: 500; /* names in lists, table headers */
+}
+
+/* Headings – one look for every <h1>–<h6> that a component does not restyle: heading font, tight leading, strong ink colour. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--fontDisplay, inherit);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+h1 {
+  font-size: var(--fsPage);
+  font-weight: var(--fwBold);
+}
+
+h2 {
+  font-size: var(--fsCard);
+  font-weight: var(--fwSemi);
+}
+
+h3 {
+  font-size: var(--fsSub);
+  font-weight: var(--fwSemi);
+}
+
+h4,
+h5,
+h6 {
+  font-size: var(--fsBody);
+  font-weight: var(--fwSemi);
+}
+
+/* <strong> is a semibold, not a heavy bold. (Paragraph colour is left to inherit, so text on coloured banners stays readable.) */
+strong,
+b {
+  font-weight: var(--fwSemi);
+}
+
+/* ===== Lists ===== */
+
+/* <ul> – no bullets or indent; lists are styled per component (e.g. .checkList) */
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

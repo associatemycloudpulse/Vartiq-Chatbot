@@ -1,0 +1,92 @@
+/*
+ * verification.css
+ * Imported by: components/shared/Verification/ChannelCard.jsx
+ */
+
+/* .verify-* – the Email & mobile verification section (components/shared/Verification/ChannelCard.jsx): independent cards, used on My profile and the invitation page */
+.verifyGrid {
+  display: grid;
+  gap: 16px;
+}
+
+.verifyCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radiusCard, 14px);
+  background: var(--surface);
+}
+
+.verifyCardHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.verifyCardHead > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.verifyCardHead h3 {
+  font-size: var(--fsSub);
+}
+
+.verifyCardHead p {
+  margin: 2px 0 0;
+  font-size: var(--fsSmall);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.verifyCardIcon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--accentSoft);
+  color: var(--accentSoftInk);
+}
+
+.verifyState {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.verifyForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.verifyCode {
+  display: flex;
+  gap: 10px;
+}
+
+.verifyCode .input {
+  max-width: 200px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.verifyActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.verifyNote {
+  margin: 0;
+  font-size: var(--fsSmall);
+  color: var(--muted);
+}

@@ -1,0 +1,43 @@
+/*
+ * loader.css
+ * Imported by: components/shared/Loader/Loader.jsx
+ * Styles: loading indicators – the inline spinner + label (<Loader />), the small button spinner (<ButtonSpinner />)
+ *         and the centred full-area wrapper (.lazyLoader, used by LazyLoader.jsx)
+ * Shown on: route loading fallback (routes/index.jsx), dashboard/help center lists while data loads,
+ *           and inside submit buttons on auth, contact, settings and dashboard forms
+ */
+
+/* .loader – spinner icon + "Loading…" text in a row (Loader.jsx; used in Conversations, Contacts, HelpCenterAdmin, HelpCenter .jsx) */
+.loader {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* .loader svg – the brand-coloured spinner icon inside the loader */
+.loader svg {
+  width: 20px;
+  height: 20px;
+  color: var(--brand);
+}
+
+/* .lazyLoader – centres the loader in a tall area (LazyLoader.jsx, plus Conversations, Contacts, HelpCenterAdmin, HelpCenter .jsx) */
+.lazyLoader {
+  display: grid;
+  place-items: center;
+  min-height: 50vh;
+}
+
+/* .spin – makes the spinner icon rotate forever (Loader and ButtonSpinner in Loader.jsx) */
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+
+/* @keyframes spin – one full 360° rotation; used by .spin */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

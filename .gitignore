@@ -1,0 +1,83 @@
+# Dependencies
+**/node_modules/
+
+# Package managers
+**/.pnp
+**/.pnp.js
+**/.yarn/install-state.gz
+
+# Environment variables (the example file stays in the repo)
+**/.env
+**/.env.*
+!**/.env.example
+
+# Build files
+**/dist/
+**/build/
+**/out/
+**/.next/
+**/next-env.d.ts
+*.tsbuildinfo
+
+# Testing
+**/coverage/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Vercel
+**/.vercel/
+
+# Keys, certificates and credentials
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+**/secrets/
+**/.secrets/
+**/*secret*.json
+**/*credentials*.json
+**/serviceAccount*.json
+**/service-account*.json
+**/firebase-adminsdk*.json
+.netrc
+
+# Local databases, dumps and uploads
+*.sqlite
+*.sqlite3
+*.db
+*.rdb
+*.sql
+*.bak
+**/uploads/
+
+# Process manager / temp
+.pm2/
+*.pid
+*.tmp
+tmp/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE / tool settings
+.vscode/
+.idea/
+/.cursor/
+/.claude/
+
+# Local work files and documentation
+/_work/
+# Local-only notes: anywhere in the repo, never pushed (they once held database credentials)
+documentation/
+mongo.txt

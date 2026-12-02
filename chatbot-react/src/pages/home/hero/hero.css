@@ -1,0 +1,496 @@
+/* hero.css - home hero and product-tour frame. Imported by Hero.jsx. */
+.hero {
+  isolation: isolate;
+  background: var(--gradNight);
+  color: #fff;
+  padding: 88px 0 96px;
+  position: relative;
+  overflow: hidden;
+}
+.hero:before {
+  content: "";
+  z-index: -1;
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: radial-gradient(circle, #10b98159, #0000 65%);
+  border-radius: 50%;
+  width: 60%;
+  animation: 14s ease-in-out infinite alternate glowDrift;
+  position: absolute;
+  top: -30%;
+  left: -10%;
+}
+.heroGridFloor {
+  z-index: -1;
+  background: var(--gridLines);
+  transform-origin: top;
+  pointer-events: none;
+  position: absolute;
+  inset: 45% -20% -30%;
+  transform: perspective(600px) rotateX(58deg);
+  -webkit-mask-image: linear-gradient(#0000, #000 30% 60%, #0000);
+  mask-image: linear-gradient(#0000, #000 30% 60%, #0000);
+}
+@keyframes glowDrift {
+  to {
+    translate: 20% 10%;
+  }
+}
+.heroInner {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+  display: grid;
+}
+.heroCopy {
+  flex-direction: column;
+  align-items: flex-start;
+  display: flex;
+}
+.heroCopy > * {
+  animation: riseIn 0.8s var(--easeOut) both;
+}
+.heroCopy > :nth-child(2) {
+  animation-delay: 80ms;
+}
+.heroCopy > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+.heroCopy > :nth-child(4) {
+  animation-delay: 0.24s;
+}
+.heroCopy > :nth-child(5) {
+  animation-delay: 0.32s;
+}
+.heroCopy > :nth-child(6) {
+  animation-delay: 0.4s;
+}
+.heroAnnounce {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  background: #ffffff0d;
+  border: 1px solid #ffffff29;
+  border-radius: 999px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  padding: 5px 14px 5px 5px;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    border-color 0.25s,
+    background 0.25s;
+  display: inline-flex;
+}
+.heroAnnounce:hover {
+  background: #10b9811f;
+  border-color: #34d39999;
+}
+.heroAnnounce svg {
+  transition: transform 0.25s var(--easeOut);
+}
+.heroAnnounce:hover svg {
+  transform: translate(3px);
+}
+.heroAnnounceTag {
+  background: var(--gradBrand);
+  letter-spacing: 0.06em;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.heroTitle {
+  max-width: 620px;
+  /* the hero is a dark panel in both themes: the headline must not take the page text colour (dark in light mode) */
+  color: var(--onNight);
+  font-family: var(--fontDisplay);
+  letter-spacing: -0.05em;
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 800;
+  line-height: 1;
+}
+.heroLead {
+  color: #ffffffad;
+  max-width: 520px;
+  margin: 24px 0 36px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.heroDemoBtn {
+  padding-left: 8px;
+}
+.heroPlay {
+  background: var(--gradBrand);
+  width: 34px;
+  height: 34px;
+  transition: box-shadow 0.3s var(--easeOut);
+  border-radius: 50%;
+  place-items: center;
+  display: grid;
+  box-shadow: 0 0 0 6px #10b9812e;
+}
+.heroDemoBtn:hover .heroPlay {
+  box-shadow: 0 0 0 9px #10b98138;
+}
+
+.heroStage {
+  min-height: 460px;
+  animation: fadeIn 1s 0.2s var(--easeOut) both;
+  padding: 48px 24px 32px 40px;
+  position: relative;
+}
+.heroChat {
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  background: linear-gradient(#ffffff12, #ffffff05);
+  border: 1px solid #ffffff1a;
+  border-radius: 22px;
+  flex-direction: column;
+  max-width: 440px;
+  min-height: 400px;
+  margin-left: auto;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  transform: rotate(-2deg);
+  box-shadow:
+    0 40px 80px #00000073,
+    inset 0 1px #ffffff14;
+}
+.heroChatHead {
+  border-bottom: 1px solid #ffffff14;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  display: flex;
+}
+.heroChatHead div {
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+.heroChatHead strong {
+  font-size: 15px;
+}
+.heroChatHead div span {
+  color: #ffffff8c;
+  font-size: 12px;
+}
+.heroChatAvatar {
+  background: var(--gradBrand);
+  border-radius: 12px;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  font-weight: 800;
+  display: grid;
+  position: relative;
+}
+.heroChatAvatar:after {
+  content: "";
+  background: #22c55e;
+  border: 2px solid #0f172a;
+  border-radius: 50%;
+  width: 11px;
+  height: 11px;
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+}
+.heroLive {
+  letter-spacing: 0.08em;
+  color: #4ade80;
+  background: #22c55e1a;
+  border: 1px solid #22c55e59;
+  border-radius: 999px;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+}
+.heroLive i {
+  background: currentColor;
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  animation: 1.6s ease-in-out infinite pulseDot;
+}
+@keyframes pulseDot {
+  50% {
+    opacity: 0.35;
+  }
+}
+.heroChatBody {
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+  padding: 18px;
+  display: flex;
+}
+.heroMsg {
+  max-width: 82%;
+  animation: popIn 0.45s var(--easeOut) both;
+  animation-delay: calc(var(--i) * 0.9s + 0.3s);
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.heroMsg.isCustomer {
+  color: #ffffffe0;
+  background: #ffffff14;
+  border-bottom-left-radius: 4px;
+  align-self: flex-start;
+}
+.heroMsg.isBot {
+  background: var(--gradBrand);
+  border-bottom-right-radius: 4px;
+  align-self: flex-end;
+  box-shadow: 0 8px 24px #10b98159;
+}
+.heroTyping {
+  animation: popIn 0.45s var(--easeOut) both;
+  animation-delay: calc(var(--i) * 0.9s + 0.3s);
+  background: #ffffff14;
+  border-radius: 16px;
+  align-self: flex-end;
+  gap: 4px;
+  padding: 12px 14px;
+  display: inline-flex;
+}
+.heroTyping i {
+  background: #ffffffb3;
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  animation: 1s ease-in-out infinite typing;
+}
+.heroTyping i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.heroTyping i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes typing {
+  0%,
+  80%,
+  to {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+.heroChatInput {
+  color: #ffffff73;
+  background: #00000040;
+  border: 1px solid #ffffff1a;
+  border-radius: 14px;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 14px 14px;
+  padding: 8px 8px 8px 16px;
+  font-size: 13px;
+  display: flex;
+}
+.heroChatSend {
+  color: #0f172a;
+  background: #fff;
+  border-radius: 10px;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  display: grid;
+}
+.heroChip {
+  z-index: 2;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition:
+    border-color 0.4s,
+    box-shadow 0.4s,
+    scale 0.4s var(--easeOut);
+  background: #0f172abf;
+  border: 1px solid #ffffff1f;
+  border-radius: 999px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  animation: 6s ease-in-out infinite float;
+  display: inline-flex;
+  position: absolute;
+  box-shadow: 0 12px 30px #00000059;
+}
+.heroChip i {
+  background: var(--chipColor);
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 10px var(--chipColor);
+  border-radius: 50%;
+}
+.heroChip.isActive {
+  border-color: var(--chipColor);
+  scale: 1.08;
+  box-shadow:
+    0 0 0 4px #ffffff0a,
+    0 12px 34px #0006;
+}
+.heroChip.isWebsite {
+  --chipColor: #22c55e;
+  top: 0;
+  left: 16%;
+}
+.heroChip.isMessenger {
+  --chipColor: #10b981;
+  animation-delay: -2s;
+  top: 40px;
+  right: 0;
+}
+
+.heroProduct .sectionHeading {
+  margin-bottom: 40px;
+}
+@media (width<=1100px) {
+  .heroStage {
+    padding-left: 24px;
+  }
+  
+}
+@media (width<=991px) {
+  .hero {
+    padding: 56px 0 72px;
+  }
+  .heroInner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .heroTitle {
+    max-width: 680px;
+  }
+  .heroStage {
+    width: min(560px, 100%);
+    margin-inline: auto;
+  }
+  .heroChat {
+    margin-inline: auto;
+    transform: none;
+  }
+}
+@media (width<=640px) {
+  .hero {
+    padding: 40px 0 56px;
+  }
+  .heroAnnounce {
+    margin-bottom: 22px;
+    font-size: 13px;
+  }
+  .heroLead {
+    margin: 18px 0 28px;
+    font-size: 16px;
+  }
+  .heroCopy .btnRow {
+    width: 100%;
+  }
+  .heroCopy .btnRow .btn {
+    flex: 200px;
+  }
+  
+  
+  .heroStage {
+    min-height: 0;
+    padding: 44px 0 0;
+  }
+  .heroChat {
+    min-height: 360px;
+  }
+  .heroChip {
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+  .heroChip.isWebsite {
+    left: 0;
+  }
+  .heroChip.isMessenger {
+    top: 0;
+    right: 0;
+  }
+  
+}
+
+/* ---------- Trust note under the buttons ---------- */
+.heroTrustNote {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 0;
+  font-size: 0.875rem;
+  color: #ffffff8c;
+}
+.heroTrustNote svg {
+  color: #4ade80;
+  flex: none;
+}
+
+/* ---------- Soft glow behind the chat card ---------- */
+.heroGlow {
+  position: absolute;
+  inset: 10% 5%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #10b98147, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+.heroChat {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Product tour: browser-style frame ---------- */
+.heroBrowser {
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.1));
+  background: var(--surface, #ffffff);
+  box-shadow: 0 30px 70px rgba(15, 23, 42, 0.14);
+}
+.heroBrowserBar {
+  display: flex;
+  gap: 6px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border, rgba(15, 23, 42, 0.08));
+  background: var(--surfaceMuted, #f8fafc);
+}
+.heroBrowserBar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #cbd5e1;
+}
+.heroBrowserBar i:nth-child(1) {
+  background: #f87171;
+}
+.heroBrowserBar i:nth-child(2) {
+  background: #fbbf24;
+}
+.heroBrowserBar i:nth-child(3) {
+  background: #4ade80;
+}
+
+/* ---------- Mobile: keep floating cards inside the screen ---------- */
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .heroChip,
+.hero:before {
+    animation: none;
+  }
+}

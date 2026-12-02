@@ -1,0 +1,71 @@
+/*
+ * ctaBanner.css
+ * Imported by: components/shared/CtaBanner/CtaBanner.jsx
+ * Styles: the dark "Start your free trial / Request a demo" call-to-action banner near the bottom of marketing pages
+ * Shown on: Home (pages/home/Home.jsx), Features (pages/features/Features.jsx),
+ *           Solutions (pages/solutions/Solutions.jsx) and Pricing (pages/pricing/Pricing.jsx)
+ */
+
+/* .ctaBanner – dark gradient rounded box: title/text on the left, buttons on the right (CtaBanner.jsx) */
+.ctaBanner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 56px;
+  overflow: hidden;
+  border-radius: var(--radiusXl);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: var(--gradNight);
+  color: var(--onNight);
+  box-shadow: var(--shadowLg);
+}
+
+/* .ctaBanner::after – decorative grid-line pattern fading in from the right edge */
+.ctaBanner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gridLines);
+  -webkit-mask-image: linear-gradient(to left, #000, transparent 70%);
+  mask-image: linear-gradient(to left, #000, transparent 70%);
+  pointer-events: none;
+}
+
+/* .ctaBanner > * – keeps the text and buttons above the grid-line pattern */
+.ctaBanner > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* .ctaBanner .display2 – the banner headline (title prop) */
+.ctaBanner .display2 {
+  max-width: 620px;
+  color: var(--onNight);
+}
+
+/* .ctaBanner p – the supporting sentence under the headline (text prop) */
+.ctaBanner p {
+  margin-top: 12px;
+  font-size: 17px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* .ctaBannerActions – "Start your free trial" and "Request a demo" buttons (CtaBanner.jsx) */
+.ctaBannerActions {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* @media (max-width: 900px) – tablets/phones: text and buttons stack vertically with less padding */
+@media (max-width: 900px) {
+  /* .ctaBanner – column layout, left aligned, smaller padding */
+  .ctaBanner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 36px 28px;
+  }
+}

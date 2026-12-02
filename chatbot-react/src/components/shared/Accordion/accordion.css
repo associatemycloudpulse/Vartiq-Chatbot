@@ -1,0 +1,53 @@
+/*
+ * accordion.css
+ * Imported by: components/shared/Accordion/Accordion.jsx
+ * Styles: the expandable question/answer list (one item open at a time)
+ * Shown on: Pricing page FAQ section (pages/pricing/Pricing.jsx, items from PRICING_FAQS)
+ */
+
+/* .accordion – outer list wrapper with a top divider line (Accordion.jsx) */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+/* .accordionItem – one question/answer row with a bottom divider (Accordion.jsx) */
+.accordionItem {
+  border-bottom: 1px solid var(--line);
+}
+
+/* .accordionTrigger – full-width question button that opens/closes the answer (Accordion.jsx) */
+.accordionTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 20px 0;
+  border: 0;
+  background: transparent;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+}
+
+/* .accordionTrigger svg – the chevron icon on the right of the question */
+.accordionTrigger svg {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+
+/* .accordionItem.isOpen .accordionTrigger svg – open item: chevron flips to point up */
+.accordionItem.isOpen .accordionTrigger svg {
+  transform: rotate(180deg);
+}
+
+/* .accordionPanel – the answer paragraph shown under an open question (Accordion.jsx) */
+.accordionPanel {
+  padding: 0 32px 20px 0;
+  line-height: 1.65;
+  color: var(--muted);
+}

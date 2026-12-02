@@ -1,0 +1,178 @@
+/*
+ * industryShowcase.css
+ * Imported by: components/industries/IndustryShowcase.jsx
+ * Styles: the industry picker – numbered tabs (from INDUSTRIES) + a card with copy, CTA buttons and a sample chat
+ * Shown on: Home page (pages/home/Home.jsx) and Solutions page (pages/solutions/Solutions.jsx)
+ */
+
+/* .industryTabs – 4-column row of industry tab buttons (role="tablist") (IndustryShowcase.jsx) */
+.industryTabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* .industryTabs button – a single industry tab, e.g. "01 E-commerce" */
+.industryTabs button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--muted);
+}
+
+/* .industryTabs button span – the small "01", "02"… number inside a tab */
+.industryTabs button span {
+  font-size: 12px;
+  color: var(--muted2);
+}
+
+/* .industryTabs button.isActive – the currently selected industry tab: brand border, tint and focus ring */
+.industryTabs button.isActive {
+  border-color: var(--brand);
+  background: var(--brandSofter);
+  box-shadow: 0 0 0 3px rgb(var(--brandRgb) / 0.1);
+  color: var(--ink);
+}
+
+/* .industryTabs button.isActive span – number of the selected tab turns brand colour */
+.industryTabs button.isActive span {
+  color: var(--brand);
+}
+
+/* .industryBody – the big card under the tabs: copy on the left, sample chat on the right (IndustryShowcase.jsx) */
+.industryBody {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  padding: 40px;
+}
+
+/* .industryCopy – left column: label, title, description, check list and buttons (IndustryShowcase.jsx) */
+.industryCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* .industryActions – "Book a demo" and "Explore <industry>" buttons row (IndustryShowcase.jsx) */
+.industryActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* .industryChat – right column: mock chat window for the selected industry (IndustryShowcase.jsx) */
+.industryChat {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radiusLg);
+  background: var(--surface);
+}
+
+/* .industryChatHead – chat header with the customer's avatar, name and channel (IndustryShowcase.jsx) */
+.industryChatHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+/* .industryChatHead div – stacks the customer name above "via <channel>" */
+.industryChatHead div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* .industryChatHead span – the small "via <channel>" text (skips the avatar span) */
+.industryChatHead span:not(.avatar) {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* .industryChatThread – list of sample messages; re-mounted per industry so they animate in again (IndustryShowcase.jsx) */
+.industryChatThread {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 16px;
+}
+
+/* .industryMsg – a customer message bubble, pops in using the global popIn animation (IndustryShowcase.jsx) */
+.industryMsg {
+  max-width: 82%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  font-size: 14px;
+  line-height: 1.5;
+  animation: popIn 0.25s ease both;
+}
+
+/* .industryMsg.isBot – AI agent reply bubble: right aligned, brand coloured */
+.industryMsg.isBot {
+  align-self: flex-end;
+  border-color: transparent;
+  background: var(--brand);
+  color: var(--onBrand);
+}
+
+/* .industryMsg:nth-child(2) – 2nd message pops in a little later */
+.industryMsg:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+/* .industryMsg:nth-child(3) – 3rd message pops in later still (staggered effect) */
+.industryMsg:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* .industryMsgAuthor – "<agent> · AI agent" label at the top of a bot bubble (IndustryShowcase.jsx) */
+.industryMsgAuthor {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+/* .industryChatStatus – green "Resolved by your team" footer of the chat (IndustryShowcase.jsx) */
+.industryChatStatus {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+/* @media (max-width: 991px) – tablets/phones: tabs go 2 per row and the card stacks copy above the chat */
+@media (max-width: 991px) {
+  /* .industryTabs – 2-column tab grid */
+  .industryTabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* .industryBody – single column with smaller padding */
+  .industryBody {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+}

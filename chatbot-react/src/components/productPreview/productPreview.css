@@ -1,0 +1,459 @@
+/*
+ * productPreview.css
+ * Imported by: components/productPreview/ProductPreview.jsx
+ * Styles: the interactive "app screenshot" mock-up – 4 tabs (Conversations, AI agent, Contacts, Help center)
+ *         above a fake app window showing the selected panel (all classes prefixed "pp-")
+ * Shown on: Home hero (pages/home/hero/Hero.jsx) and Features page (pages/features/Features.jsx)
+ */
+
+/* .productPreview – outer frosted-glass frame around the tabs and window (ProductPreview.jsx) */
+.productPreview {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radiusXl);
+  background: rgb(var(--cardRgb) / 0.8);
+  box-shadow: var(--shadowLg);
+  backdrop-filter: blur(6px);
+}
+
+/* .ppTabs – 4-column tab bar (role="tablist") above the preview window (ProductPreview.jsx) */
+.ppTabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radiusLg);
+  background: var(--surface);
+}
+
+/* .ppTabs button – a single tab (icon + label) with a divider on its right */
+.ppTabs button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* .ppTabs button:last-child – no divider after the last tab */
+.ppTabs button:last-child {
+  border-right: 0;
+}
+
+/* .ppTabs button.isActive – selected tab: white background with a brand underline */
+.ppTabs button.isActive {
+  background: var(--white);
+  box-shadow: inset 0 -2px 0 var(--brand);
+  color: var(--ink);
+}
+
+/* .ppTabIcon – square grey box holding the tab's icon (ProductPreview.jsx) */
+.ppTabIcon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius);
+  background: var(--line2);
+  color: var(--muted);
+}
+
+/* .ppTabs button.isActive .ppTabIcon – icon box of the selected tab turns brand coloured */
+.ppTabs button.isActive .ppTabIcon {
+  background: var(--brand);
+  color: var(--onBrand);
+}
+
+/* .ppWindow – fixed-height fake app window that shows the active panel (ProductPreview.jsx) */
+.ppWindow {
+  height: 420px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radiusLg);
+  background: var(--white);
+  font-size: 13px;
+  text-align: left;
+}
+
+/* Conversations */
+
+/* .ppConversations – Conversations tab: 3 columns = list | thread | contact details (ConversationsPanel in ProductPreview.jsx) */
+.ppConversations {
+  display: grid;
+  grid-template-columns: 260px 1fr 220px;
+  height: 100%;
+}
+
+/* .ppList – left column: list of recent conversations */
+.ppList {
+  overflow: hidden;
+  border-right: 1px solid var(--line);
+}
+
+/* .ppListHead – "Conversations" title + "Open" badge at the top of the list */
+.ppListHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* .ppListItem – one conversation row (avatar, inbox/time, name, last message) */
+.ppListItem {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line2);
+}
+
+/* .ppListItem.isActive – the first (selected) conversation: tinted with a brand bar on the left */
+.ppListItem.isActive {
+  background: var(--brandSofter);
+  box-shadow: inset 2px 0 0 var(--brand);
+}
+
+/* .ppListItem div – text block of a row; min-width 0 lets the text truncate */
+.ppListItem div {
+  min-width: 0;
+}
+
+/* .ppListItem p – last message preview, cut off with "…" on one line */
+.ppListItem p {
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* .ppMeta – tiny "inbox · time ago" line above the contact name */
+.ppMeta {
+  display: block;
+  font-size: 11px;
+  color: var(--muted2);
+}
+
+/* .ppThread – middle column: the open conversation */
+.ppThread {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* .ppThreadHead – thread header with avatar, contact name, conversation id and "Resolve" button */
+.ppThreadHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* .ppThreadHead div – stacks the contact name above "#id · inbox" */
+.ppThreadHead div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* .ppThreadHead span – the small "#id · inbox" line (skips the avatar span) */
+.ppThreadHead span:not(.avatar) {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* .ppResolve – fake outlined "Resolve" button in the thread header */
+.ppResolve {
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radiusSm);
+  font-weight: 600;
+}
+
+/* .ppMessages – message list of the open conversation */
+.ppMessages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  overflow: hidden;
+}
+
+/* .ppMsg – customer message bubble (grey, left) */
+.ppMsg {
+  max-width: 78%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--line2);
+  line-height: 1.45;
+}
+
+/* .ppMsg.isOut – agent/bot reply bubble (brand tint, right) */
+.ppMsg.isOut {
+  align-self: flex-end;
+  background: var(--brandSoft);
+}
+
+/* .ppDraft – dashed "Copilot draft" suggestion box pinned to the bottom of the messages */
+.ppDraft {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding: 10px 12px;
+  border: 1px dashed var(--brandLine);
+  border-radius: 10px;
+  background: var(--brandSofter);
+  color: var(--ink2);
+}
+
+/* .ppDraft svg – violet sparkle icon in the Copilot draft */
+.ppDraft svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--violet);
+}
+
+/* .ppContact – right column: contact profile (avatar, name, company, email, location) */
+.ppContact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 16px;
+  border-left: 1px solid var(--line);
+}
+
+/* .ppContact > span – the company name under the contact name (skips the avatar span) */
+.ppContact > span:not(.avatar) {
+  color: var(--muted);
+}
+
+/* .ppContact dl – Email / Location details list */
+.ppContact dl {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0 0;
+}
+
+/* .ppContact dt – small grey detail label ("Email", "Location") */
+.ppContact dt {
+  font-size: 11px;
+  color: var(--muted2);
+}
+
+/* .ppContact dd – detail value; long emails break onto new lines */
+.ppContact dd {
+  margin: 0 0 6px;
+  word-break: break-all;
+}
+
+/* Agent */
+
+/* .ppAgent – AI agent tab: stats row above a list of FAQs (AgentPanel in ProductPreview.jsx) */
+.ppAgent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  padding: 20px;
+}
+
+/* .ppAgentStats – 3 stat boxes: resolved by AI, handed to team, avg. reply time */
+.ppAgentStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+/* .ppAgentStats div – a single stat box */
+.ppAgentStats div {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* .ppAgentStats span – stat label */
+.ppAgentStats span {
+  color: var(--muted);
+}
+
+/* .ppAgentStats strong – big stat value (e.g. 62%) */
+.ppAgentStats strong {
+  display: block;
+  font-family: var(--fontDisplay);
+  font-size: 24px;
+}
+
+/* .ppAgentFaqs – bordered list of FAQs the AI agent has learned */
+.ppAgentFaqs {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* .ppFaq – one FAQ row: question/answer on the left, Approved/Suggested badge on the right */
+.ppFaq {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line2);
+}
+
+/* .ppFaq p – the answer text, cut off with "…" on one line */
+.ppFaq p {
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 560px;
+}
+
+/* Contacts */
+
+/* .ppContacts – Contacts tab: wrapper around a .table of contacts (ContactsPanel in ProductPreview.jsx) */
+.ppContacts {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* .ppContacts .table – slightly smaller text for the shared table style */
+.ppContacts .table {
+  font-size: 13px;
+}
+
+/* Help */
+
+/* .ppHelp – Help center tab: hero with search + category grid (HelpPanel in ProductPreview.jsx) */
+.ppHelp {
+  height: 100%;
+}
+
+/* .ppHelpHero – brand gradient banner with "How can we help?" and a fake search box */
+.ppHelpHero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 40px 20px;
+  background: var(--gradBrand);
+  color: var(--onBrand);
+}
+
+/* .ppHelpHero strong – the "How can we help?" heading */
+.ppHelpHero strong {
+  font-family: var(--fontDisplay);
+  font-size: 26px;
+}
+
+/* .ppHelpSearch – fake white "Search articles…" box */
+.ppHelpSearch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(420px, 100%);
+  padding: 11px 14px;
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--muted2);
+}
+
+/* .ppHelpGrid – 4-column grid of article categories */
+.ppHelpGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 20px;
+}
+
+/* .ppHelpGrid div – one category tile (name + description) */
+.ppHelpGrid div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* .ppHelpGrid span – category description text */
+.ppHelpGrid span {
+  color: var(--muted);
+}
+
+/* @media (max-width: 991px) – tablets: smaller centred tabs, contact column hidden, help grid 2 per row */
+@media (max-width: 991px) {
+  /* .ppTabs button – centred content and smaller text */
+  .ppTabs button {
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  /* .ppConversations – only list + thread columns */
+  .ppConversations {
+    grid-template-columns: 220px 1fr;
+  }
+
+  /* .ppContact – hide the contact details column */
+  .ppContact {
+    display: none;
+  }
+
+  /* .ppHelpGrid – 2-column category grid */
+  .ppHelpGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* @media (max-width: 640px) – phones: tabs become a 2x2 grid without icons, only the thread and 2 stats show */
+@media (max-width: 640px) {
+  /* .ppTabs – 2x2 tab grid */
+  .ppTabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* .ppTabs button:nth-child(2) – no right divider on the 2nd tab (end of first row) */
+  .ppTabs button:nth-child(2) {
+    border-right: 0;
+  }
+
+  /* .ppTabs button:nth-child(-n + 2) – bottom divider under the first-row tabs */
+  .ppTabs button:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* .ppTabIcon – hide tab icons to save space */
+  .ppTabIcon {
+    display: none;
+  }
+
+  /* .ppConversations – thread only, single column */
+  .ppConversations {
+    grid-template-columns: 1fr;
+  }
+
+  /* .ppList – hide the conversation list */
+  .ppList {
+    display: none;
+  }
+
+  /* .ppAgentStats – 2 stat boxes per row */
+  .ppAgentStats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* .ppAgentStats div:last-child – hide the 3rd stat (avg. reply time) */
+  .ppAgentStats div:last-child {
+    display: none;
+  }
+}

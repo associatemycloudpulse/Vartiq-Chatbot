@@ -1,0 +1,120 @@
+/* Styles for pages/admin/campaigns/* (Campaigns.jsx, CampaignDetail.jsx, AdSetFormModal.jsx, CampaignFormModal.jsx).
+   Tables, badges, buttons and modals come from assets/css/style.css. */
+
+/* .campaignName – campaign title link with an optional "Sending" badge, in the list */
+.campaignName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.campaignName a {
+  font-weight: 600;
+  color: inherit;
+}
+
+.campaignName a:hover {
+  color: var(--brand);
+}
+
+/* .campaignBack – "All campaigns" link above the detail header */
+.campaignBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+/* .campaignSubject – grey second line under an ad set name or status */
+.campaignSubject {
+  display: block;
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* .campaignAudience – tags and company of an ad set audience */
+.campaignAudience {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* .campaignProgress – delivery bar (sent in brand colour, failed in red) with a text line under it */
+.campaignProgress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 140px;
+}
+
+.campaignProgressBar {
+  display: flex;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--brandSoft);
+}
+
+.campaignProgressBar span {
+  display: block;
+  height: 100%;
+  transition: width 0.3s;
+}
+
+.campaignProgressBar .isSent {
+  background: var(--brand);
+}
+
+.campaignProgressBar .isFailed {
+  background: var(--red);
+}
+
+/* .campaignFailed – the "N failed" part of the delivery text */
+.campaignFailed {
+  font-weight: 600;
+  color: var(--red);
+}
+
+/* .campaignActions – launch / edit / cancel / delete buttons of one ad set row */
+.campaignActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+/* .campaignReach – "Reaches N contacts" hint under the audience fields */
+.campaignReach {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--brandDark);
+}
+
+/* .adsetForm – the New / Edit ad set dialog: tighter field spacing so it fits on screen without scrolling */
+.form.adsetForm {
+  gap: 14px;
+}
+
+/* .campaignTextarea – message / description boxes */
+.campaignTextarea {
+  height: auto;
+  min-height: 80px;
+  padding: 10px 12px;
+  line-height: 1.5;
+  resize: vertical;
+  font-family: inherit;
+}
+
+/* @media (max-width: 640px) – phones: row buttons wrap instead of overflowing; long subjects get shorter */
+@media (max-width: 640px) {
+  .campaignActions {
+    flex-wrap: wrap;
+  }
+
+  .campaignSubject {
+    max-width: 200px;
+  }
+}

@@ -1,0 +1,169 @@
+/*
+ * signIn.css
+ * Imported by: pages/auth/signIn/SignIn.jsx
+ * Styles: the white sign-in card (role toggle, heading, form extras, 6-digit step) and the "Back to website" link.
+ * Spacing follows an 8 / 16 / 24 px scale. Colours were picked for at least 4.5:1 text contrast in light and dark mode.
+ */
+
+/* --rolePurple – the solid colour of the selected role and the Sign in button (white text on it is 4.7:1); the name is from when it was purple */
+.signin {
+  --rolePurple: #07845a;
+  --rolePurpleRing: rgb(7 132 90 / 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: min(440px, 100%);
+}
+
+/* .signinCard – the white form card: 16px corners, soft shadow, 32px padding (SignIn.jsx) */
+.signinCard {
+  width: 100%;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  animation: riseIn 0.6s var(--easeOut) both;
+}
+
+/* .signinHead – the heading block of the card (one block; the customer page uses the same markup) */
+.signinHead {
+  display: grid;
+}
+
+/* .signinHeadCenter – centres the heading on the staff sign-in card (SignIn.jsx) */
+.signinHeadCenter {
+  text-align: center;
+}
+
+.signinHeadRole {
+  grid-area: 1 / 1;
+}
+
+.signinHeadRole:not(.isActive) {
+  visibility: hidden;
+}
+
+/* .signinCard h1 – "Staff sign in" / "Customer sign in" */
+.signinCard h1 {
+  margin-top: 24px;
+  font-family: var(--fontDisplay);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* .signinSub – hint line under the heading (also on the code step) */
+.signinSub {
+  margin: 8px 0 0;
+  color: var(--ink2);
+}
+
+.signinCard .form {
+  margin-top: 24px;
+}
+
+/* ---------- Form pieces (LoginForm.jsx) ---------- */
+
+/* Fields in this card: purple border and a soft ring on focus */
+.signinCard .input:focus,
+.signinCard .otpBox:focus {
+  border-color: var(--rolePurple);
+  box-shadow: 0 0 0 3px var(--rolePurpleRing);
+}
+
+/* Links in this card use the darker brand tint, which passes 4.5:1 on the card in both themes */
+.signinCard .link {
+  color: var(--brandDark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.signinCard .fieldError {
+  display: block;
+  margin-top: 4px;
+}
+
+/* .signinRemember – "Remember me" row */
+.signinRemember {
+  align-items: center;
+  color: var(--ink2);
+  cursor: pointer;
+}
+
+.signinRemember input:focus-visible {
+  outline: 3px solid var(--rolePurpleRing);
+  outline-offset: 2px;
+}
+
+/* .signinLive – always-present polite live region; takes no space until it holds a message */
+.signinLive:empty {
+  display: none;
+}
+
+/* .signinAlert – form-level error (wrong email or password, locked, server problem) */
+.signinAlert {
+  margin: 0;
+  padding: 8px 16px;
+  border: 1px solid var(--red);
+  border-radius: 8px;
+  background: var(--redSoft);
+  font-size: 14px;
+  color: var(--red);
+}
+
+/* .signinSubmit – the main button: flat purple so white text keeps 4.5:1 (the brand gradient does not) */
+.signinSubmit {
+  background: var(--rolePurple);
+  color: #fff;
+  box-shadow: none;
+}
+
+.signinSubmit:hover:not(:disabled) {
+  background: #5a37f0;
+}
+
+.signinSubmit:focus-visible {
+  outline: 3px solid var(--rolePurpleRing);
+  outline-offset: 2px;
+}
+
+.signinSubmit:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+/* .signinBack – "Back" button on the code step */
+.signinBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brandDark);
+  cursor: pointer;
+}
+
+.signinBack:focus-visible {
+  outline: 3px solid var(--rolePurpleRing);
+  outline-offset: 2px;
+}
+
+/* Phones: a bit less card padding so the fields keep their width */
+@media (max-width: 480px) {
+  .signinCard {
+    padding: 24px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signinCard {
+    animation: none;
+  }
+}

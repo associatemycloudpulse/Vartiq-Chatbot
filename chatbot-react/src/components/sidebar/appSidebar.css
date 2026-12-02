@@ -1,0 +1,457 @@
+/*
+ * appSidebar.css
+ * Imported by: components/sidebar/AppSidebar.jsx
+ * Styles: the admin panel's left navigation: brand + role, grouped page links (Inbox shows the unattended count) and the user area.
+ * Shown on: every admin page, rendered by layouts/AdminLayout.jsx
+ *           (240px column on desktop, a 64px icon rail on tablets, a bottom tab bar on phones)
+ */
+
+/* .appSidebar – the sidebar column: brand on top, grouped nav in the middle (the only part that scrolls), user area pinned at the bottom */
+.appSidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  padding: 12px;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+}
+
+/* .appSidebarBrand – logo mark + workspace name + the current role; goes to the user's start page */
+.appSidebarBrand {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 8px;
+  border-radius: var(--radius);
+  color: var(--text);
+}
+
+.appSidebarBrand:hover {
+  background: var(--surface2);
+}
+
+.appSidebarBrand div,
+.appSidebarUser div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.appSidebarBrand strong,
+.appSidebarUser strong {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Small muted lines under the brand name and the user name (one line, cut with "…") */
+.appSidebarBrand span,
+.appSidebarUser span:not(.avatar) {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* .appSidebarNav – the groups of links; scrolls on its own (thin bar) when the window is short, and never scrolls the page behind it */
+.appSidebarNav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  padding-block: 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lineStrong) transparent;
+}
+
+.appSidebarGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* .appSidebarGroupLabel – small muted group heading, with an optional "Admin" chip */
+.appSidebarGroupLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0 10px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.appSidebarChip {
+  padding: 1px 6px;
+  border-radius: var(--radiusSm);
+  background: var(--accentSoft);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--accentSoftInk);
+}
+
+/* .appSidebarNav a – one link (icon + label + optional count), 36px tall */
+.appSidebarNav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink2);
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.appSidebarNav a svg {
+  flex-shrink: 0;
+  width: var(--iconMd);
+  height: var(--iconMd);
+  color: var(--muted);
+}
+
+/* Subtle hover background */
+.appSidebarNav a:hover {
+  background: var(--surface2);
+  color: var(--text);
+}
+
+.appSidebarNav a:focus-visible,
+.appSidebarBrand:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* .appSidebarNav a.isActive – the current page (NavLink also sets aria-current="page"): tinted row + a 3px bar on its left edge */
+.appSidebarNav a.isActive {
+  background: var(--accentSoft);
+  color: var(--accentSoftInk);
+  font-weight: 600;
+}
+
+.appSidebarNav a.isActive::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.appSidebarNav a.isActive svg {
+  color: var(--accentSoftInk);
+}
+
+/* .appSidebarCount – the Unattended number on Inbox, in the warning colours */
+.appSidebarCount {
+  margin-left: auto;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: var(--radiusSm);
+  background: var(--warnSoft);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--warn);
+}
+
+/* .appSidebarUser – pinned to the bottom, separated by a hairline: avatar, name, email (or access level) */
+.appSidebarUser {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.appSidebarUser span:not(.avatar) {
+  display: block;
+}
+
+.appSidebarUser span svg {
+  display: inline-block;
+  margin-right: 4px;
+  vertical-align: -2px;
+}
+
+/* @media (max-width: 1200px) – tablets: sidebar becomes a 64px icon-only rail (labels, headings, counts and names hidden; groups are told apart by a hairline) */
+@media (max-width: 1200px) {
+  .appSidebar {
+    align-items: center;
+    padding: 12px 8px;
+  }
+
+  .appSidebarBrand div,
+  .appSidebarLabel,
+  .appSidebarGroupLabel,
+  .appSidebarUser div {
+    display: none;
+  }
+
+  .appSidebarNav {
+    align-items: center;
+    gap: 8px;
+  }
+
+  .appSidebarGroup + .appSidebarGroup {
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  .appSidebarNav a {
+    justify-content: center;
+    width: 40px;
+    padding: 0;
+  }
+
+  /* the count becomes a small badge on the icon (kept inside the nav box so the scroll area does not cut it) */
+  .appSidebarCount {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 16px;
+    padding: 0 4px;
+    font-size: 10px;
+    line-height: 16px;
+  }
+
+  .appSidebarUser {
+    padding: 12px 0 0;
+  }
+}
+
+/* @media (max-width: 640px) – phones: sidebar turns into a horizontal bottom tab bar (the active tab shows its bar on top) */
+@media (max-width: 640px) {
+  .appSidebar {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    grid-row: 2;
+    flex-direction: row;
+    justify-content: space-around;
+    min-width: 0;
+    height: auto;
+    /* leaves room for the iPhone home indicator (the page uses viewport-fit=cover) */
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line);
+    border-right: 0;
+  }
+
+  .appSidebarBrand {
+    display: none;
+  }
+
+  /* the groups sit side by side in one row that scrolls sideways when there are many tabs */
+  .appSidebarNav {
+    flex-direction: row;
+    gap: 4px;
+    padding-block: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .appSidebarGroup {
+    flex-direction: row;
+    flex-shrink: 0;
+    gap: 4px;
+  }
+
+  .appSidebarGroup + .appSidebarGroup {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .appSidebarNav a {
+    width: 44px;
+    min-height: 44px;
+  }
+
+  .appSidebarNav a.isActive::before {
+    top: 0;
+    right: 10px;
+    bottom: auto;
+    left: 10px;
+    width: auto;
+    height: 3px;
+    border-radius: 0 0 2px 2px;
+  }
+}
+
+/* ===== User card + its menu (SidebarUser.jsx) =====
+   The card at the bottom is a button; its menu opens above it with My profile, Password & security and Log out. */
+.sidebarProfile {
+  position: relative;
+  flex-shrink: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.appSidebarUser.isButton {
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.appSidebarUser.isButton:hover,
+.appSidebarUser.isButton[aria-expanded='true'] {
+  background: var(--surface2);
+}
+
+.appSidebarUser.isButton:focus-visible,
+.sidebarMenuItem:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sidebarProfileChevron {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.sidebarMenu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radiusLg);
+  background: var(--surface);
+  box-shadow: var(--shadowLg);
+  animation: popIn 0.15s var(--easeOut);
+}
+
+.sidebarMenuHead {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 4px;
+  padding: 8px 10px 10px;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.3;
+}
+
+.sidebarMenuHead strong {
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebarMenuHead small {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebarMenuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.sidebarMenuItem svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.sidebarMenuItem:hover {
+  background: var(--surface2);
+}
+
+.sidebarMenuItem.isCurrent {
+  background: var(--accentSoft);
+  color: var(--accentSoftInk);
+}
+
+.sidebarMenuItem.isCurrent svg {
+  color: var(--accentSoftInk);
+}
+
+.sidebarMenuItem.isLogout,
+.sidebarMenuItem.isLogout svg {
+  color: var(--red);
+}
+
+.sidebarMenuItem.isLogout {
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+/* Icon rail (≤1200px): only the picture shows; the menu opens to the right of the rail */
+@media (max-width: 1200px) {
+  .appSidebarUser.isButton {
+    justify-content: center;
+    width: auto;
+    padding: 6px;
+  }
+
+  .sidebarProfileChevron {
+    display: none;
+  }
+
+  .sidebarProfile {
+    padding-top: 8px;
+  }
+
+  .sidebarMenu {
+    right: auto;
+    bottom: 0;
+    left: calc(100% + 12px);
+    width: 232px;
+    max-width: calc(100vw - 88px);
+  }
+}
+
+/* Phones (≤640px): the bottom bar has no user card; the top bar's avatar opens the same menu (components/admin/ProfileMenu.jsx) */
+@media (max-width: 640px) {
+  .sidebarProfile {
+    display: none;
+  }
+}

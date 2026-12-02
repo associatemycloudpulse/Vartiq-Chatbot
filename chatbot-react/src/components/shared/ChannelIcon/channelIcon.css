@@ -1,0 +1,54 @@
+/*
+ * Styles for ChannelIcon (components/shared/ChannelIcon/ChannelIcon.jsx).
+ * Each channel has its own colour (--channelColor); the badge background is a light tint of it, so it works on the light
+ * and the dark theme.
+ */
+
+/* .channelChip – the badge plus an optional name, in one line */
+.channelChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* .channelIcon – round badge holding the icon; size comes from --channelSize */
+.channelIcon {
+  --channelColor: var(--brand);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--channelSize, 20px);
+  height: var(--channelSize, 20px);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--channelColor) 16%, transparent);
+  color: var(--channelColor);
+}
+
+.channelIcon.isWebsite {
+  --channelColor: #10b981;
+}
+
+.channelIcon.isWhatsapp {
+  --channelColor: #16a34a;
+}
+
+.channelIcon.isMessenger {
+  --channelColor: #0a7cff;
+}
+
+.channelIcon.isInstagram {
+  --channelColor: #d6336c;
+}
+
+.channelIcon.isEmail {
+  --channelColor: #64748b;
+}
+
+/* Channel name next to the badge */
+.channelName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

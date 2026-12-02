@@ -1,0 +1,105 @@
+/* Styles for pages/admin/demoRequests/DemoRequests.jsx. Cards, toolbar, badges and buttons come from assets/css/style.css. */
+
+/* .demoFilters – All / New / Contacted tabs at the right of the toolbar */
+.demoFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* .demoList – the stack of requests */
+.demoList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* .demoItem – one request; a brand-coloured edge marks the ones nobody answered yet */
+.demoItem {
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  border-left: 3px solid transparent;
+}
+
+.demoItem.isNew {
+  border-left-color: var(--brand);
+  background: var(--brandSofter);
+}
+
+/* .demoRow – avatar, name/company, date and status on one line */
+.demoRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* .demoSummary – the clickable name + company text that expands the message */
+.demoSummary {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.demoSummary span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* .demoDetail – expanded message and actions */
+.demoDetail {
+  margin: 12px 0 4px 44px;
+}
+
+.demoMessage {
+  margin: 0 0 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* @media (max-width: 640px) – phones: expanded message uses the full row width instead of indenting under the avatar */
+@media (max-width: 640px) {
+  .demoDetail {
+    margin-left: 0;
+  }
+}
+
+/* .demoLoadMore – "Load more requests" button under the last request */
+.demoLoadMore {
+  display: flex;
+  margin: 14px auto;
+}
+
+/* .demoReject – the reason box and confirm / cancel buttons under the actions of a request being rejected */
+.demoReject {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* .demoHistory – the audit trail of an expanded request: one line per recorded step, newest first */
+.demoHistory {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 14px;
+}
+
+.demoHistory ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demoHistory li {
+  padding: 2px 0;
+}

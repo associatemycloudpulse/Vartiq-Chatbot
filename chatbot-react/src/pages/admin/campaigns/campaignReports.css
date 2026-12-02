@@ -1,0 +1,169 @@
+/*
+ * campaignReports.css
+ * Imported by: pages/admin/campaigns/CampaignReports.jsx
+ * Styles: the campaign reports page: summary cards, the campaign / ad set table and the failure reasons.
+ * Colours come from the admin panel tokens in layouts/shellTokens.css.
+ */
+
+
+/* .reportCards – summary numbers, five across when there is room */
+.reportCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.reportCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radiusCard);
+  background: var(--surface);
+  box-shadow: var(--shadowCard);
+}
+
+.reportCard span {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.reportCard strong {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.reportCard small {
+  color: var(--muted);
+}
+
+/* .reportBox – a titled card that holds a table or list */
+.reportBox {
+  margin-bottom: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radiusCard);
+  background: var(--surface);
+  box-shadow: var(--shadowCard);
+  overflow: hidden;
+}
+
+.reportBoxHead {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.reportBoxHead h2 {
+  margin: 0;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  font-size: var(--fsCard);
+  font-weight: var(--fwSemi);
+}
+
+/* .reportTableBox – the table scrolls sideways inside its card */
+.reportTableBox {
+  overflow-x: auto;
+}
+
+.reportTable {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+}
+
+.reportTable th,
+.reportTable td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.reportTable thead th {
+  background: var(--surface2);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.reportTable tbody th {
+  font-weight: 500;
+}
+
+.reportTable tbody th small {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+}
+
+.reportTable tbody tr:last-child th,
+.reportTable tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.reportTable .isNumber {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.reportTable .isWarn {
+  font-weight: 700;
+  color: var(--warn);
+}
+
+.reportLink {
+  font-weight: 600;
+  color: var(--accentSoftInk);
+}
+
+.reportLink:hover {
+  text-decoration: underline;
+}
+
+.reportName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* .reportReasons – each failure reason with how many emails it hit */
+.reportReasons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reportReasons li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+}
+
+.reportReasons li + li {
+  border-top: 1px solid var(--line);
+}
+
+.reportReasons strong {
+  font-variant-numeric: tabular-nums;
+  color: var(--warn);
+}
+
+.reportNote {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .reportCards {
+    gap: 12px;
+  }
+}

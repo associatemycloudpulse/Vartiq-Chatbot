@@ -1,0 +1,193 @@
+/*
+ * emailBody.css
+ * Imported by: pages/admin/inbox/EmailBody.jsx
+ * Styles: an email message inside a thread bubble: the frame its HTML body is drawn in, the folded quote, attachment list, header
+ * details and the Reply / Reply all / Forward links. What is inside the frame is styled by helpers/emailFrame.js.
+ */
+
+.emailBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* .emailFrame – the sandboxed frame a mail's HTML is drawn in (helpers/emailFrame.js builds its page and holds the rules for what is
+   inside it: pictures, tables, quotes). Mail is written for a white page, so it is shown on one in the dark theme too. The height is
+   set by EmailBody.jsx to the mail's own height; the value here only shows until the page has loaded */
+.emailFrame {
+  display: block;
+  width: 100%;
+  height: 96px;
+  border: 0;
+  border-radius: 10px;
+  background: #ffffff;
+  color-scheme: light;
+}
+
+/* Small text-style buttons used all over an email message */
+.emailLinkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.emailLinkBtn:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.emailLinkBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Brand bubble (a teammate's reply) keeps links readable */
+.message.isAgent:not(.isPrivate) .emailLinkBtn {
+  color: inherit;
+}
+
+.emailHead {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.emailDetails {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 12px;
+}
+
+.emailDetails div {
+  display: flex;
+  gap: 8px;
+}
+
+.emailDetails dt {
+  flex: 0 0 52px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.emailDetails dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.emailNotice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--amberLine);
+  border-radius: 10px;
+  background: var(--amberSoft);
+  font-size: 12px;
+}
+
+/* "•••" button that folds the quoted earlier mails */
+.emailQuoteToggle {
+  align-self: flex-start;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.emailQuoted {
+  padding-left: 10px;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+
+.emailFiles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.emailFile {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.emailFileRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.emailFileIcon {
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+
+/* The file's name; a button when the file can be opened or downloaded */
+.emailFileName {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+button.emailFileName {
+  cursor: pointer;
+}
+
+button.emailFileName:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.emailFileSize,
+.emailFileSkipped {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.emailFilePreview {
+  display: block;
+  max-width: 100%;
+  max-height: 320px;
+  margin-top: 8px;
+  border-radius: 8px;
+}
+
+.emailActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}

@@ -1,0 +1,2526 @@
+{
+  "app": {
+    "title": "Vartiq — conversations made simpler",
+    "notifications": "Notifications Alt+T"
+  },
+  "pageTitle": {
+    "format": "{{page}} · Vartiq",
+    "features": "Features",
+    "solutions": "Solutions",
+    "pricing": "Pricing",
+    "contactUs": "Contact us",
+    "helpCenter": "Help center",
+    "privacyPolicy": "Privacy policy",
+    "terms": "Terms of service",
+    "login": "Sign in",
+    "staffLogin": "Staff sign in",
+    "forgotPassword": "Reset password",
+    "dashboard": "Dashboard",
+    "inbox": "Inbox",
+    "contacts": "Contacts",
+    "campaigns": "Campaigns",
+    "demoRequests": "Demo requests",
+    "insights": "Insights",
+    "agents": "Agents",
+    "settings": "Settings",
+    "profile": "My profile",
+    "activityLog": "Activity log",
+    "campaignReports": "Campaign reports",
+    "acceptInvitation": "Accept invitation",
+    "customerLogin": "Customer sign in",
+    "customerDashboard": "Demo dashboard",
+    "customerInbox": "Demo inbox",
+    "customerInsights": "Demo insights",
+    "customerProfile": "My account"
+  },
+  "common": {
+    "you": "You",
+    "email": "Email",
+    "password": "Password",
+    "back": "Back",
+    "close": "Close",
+    "loading": "Loading…",
+    "tryAgain": "Try again",
+    "somethingWrong": "Something went wrong. Please try again.",
+    "comingSoon": "Coming soon",
+    "name": "Name",
+    "fullName": "Full name",
+    "mobile": "Mobile number",
+    "optional": "Optional",
+    "remove": "Remove",
+    "saveChanges": "Save changes",
+    "cancel": "Cancel",
+    "yesDelete": "Yes, delete",
+    "no": "No",
+    "deleteName": "Delete {{name}}",
+    "preview": "Preview",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "confirm": "Confirm"
+  },
+  "availability": {
+    "label": "Your availability",
+    "hint": "Online turns Busy by itself while you are in a chat. Choose Busy or Offline to stop getting new chats.",
+    "onlineHint": "Busy automatically while you are in a chat",
+    "column": "Availability",
+    "online": "Online",
+    "busy": "Busy",
+    "offline": "Offline"
+  },
+  "roles": {
+    "admin": "Admin",
+    "agent": "Agent",
+    "user": "User",
+    "demo": "Demo"
+  },
+  "theme": {
+    "light": "Light theme",
+    "dark": "Dark theme",
+    "system": "System theme",
+    "switch": "{{current}}. Switch to {{next}}",
+    "palettes": {
+      "emerald": "Emerald",
+      "indigo": "Royal Indigo",
+      "sapphire": "Sapphire",
+      "amethyst": "Amethyst",
+      "rosewood": "Rosewood",
+      "champagne": "Champagne Gold",
+      "teal": "Teal Lagoon",
+      "graphite": "Graphite",
+      "custom": "Custom"
+    },
+    "panel": {
+      "title": "Theme",
+      "appearance": "Appearance",
+      "appearanceHint": "Light, dark, or follow this device. It applies to the website and the dashboard.",
+      "mode": { "light": "Light", "dark": "Dark", "system": "System" },
+      "palettes": "Colour palettes",
+      "palettesHint": "Each palette has a light and a dark version; text colours are adjusted so they stay easy to read.",
+      "custom": "Your own colours",
+      "customHint": "Pick a brand colour and a background for each mode. Backgrounds are kept light or dark so text stays clear.",
+      "brandColour": "Brand colour",
+      "lightBackground": "Light background",
+      "darkBackground": "Dark background",
+      "sampleTitle": "Sample card",
+      "sampleText": "This is how body text looks on a card.",
+      "sampleMuted": "Secondary text looks like this.",
+      "sampleButton": "Button",
+      "readability": "Text readability",
+      "check": {
+        "text": "Text on page",
+        "muted": "Secondary text on cards",
+        "button": "Text on buttons",
+        "link": "Brand-coloured text"
+      },
+      "reset": "Reset to default",
+      "done": "Done"
+    }
+  },
+  "channels": {
+    "website": "Website",
+    "whatsapp": "WhatsApp",
+    "messenger": "Messenger",
+    "instagram": "Instagram",
+    "email": "Email"
+  },
+  "nav": {
+    "product": "Product",
+    "solutions": "Solutions",
+    "pricing": "Pricing",
+    "helpCenter": "Help center",
+    "requestDemo": "Request a demo",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "myDashboard": "My dashboard",
+    "main": "Main",
+    "mobile": "Mobile",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "logoHome": "Vartiq home",
+    "more": "More options",
+    "displayPreferences": "Display preferences"
+  },
+  "footer": {
+    "blurb": "A customer support platform: a shared inbox for website chat, Messenger, Instagram, WhatsApp and email, plus a help center, in one place.",
+    "product": "Product",
+    "features": "Features",
+    "teamInbox": "Team inbox",
+    "omnichannel": "Omnichannel inbox",
+    "resources": "Resources",
+    "legal": "Legal",
+    "privacyPolicy": "Privacy policy",
+    "terms": "Terms of service",
+    "copyright": "© {{year}} Vartiq. All rights reserved.",
+    "privacy": "Privacy",
+    "termsShort": "Terms",
+    "help": "Help"
+  },
+  "cta": {
+    "title": "Give your team one inbox for every customer conversation",
+    "text": "Start a 14-day free trial. No card needed — set up your first inbox in minutes.",
+    "startTrial": "Start your free trial"
+  },
+  "errors": {
+    "crashTitle": "Something went wrong",
+    "crashText": "This page hit an unexpected error. Trying again usually fixes it.",
+    "reload": "Reload page",
+    "backHome": "Back to home",
+    "notFoundBadge": "Error 404",
+    "notFoundTitle": "This page wandered off",
+    "notFoundText": "The link may be broken, or the page may have moved. Try the help center or head home.",
+    "visitHelp": "Visit help center",
+    "timeout": "The server took too long to answer. Please try again.",
+    "network": "Could not reach the server. Check your connection and try again.",
+    "offline": "Live connection is offline.",
+    "noResponse": "The server did not respond. Please check your connection and try again.",
+    "sessionExpired": "Your session has ended. Please sign in again.",
+    "forbidden": "You do not have permission to do this.",
+    "tooLarge": "That is too large to send. Please shorten it and try again.",
+    "tooManyRequests": "Too many requests. Please wait a moment and try again.",
+    "server": "The server ran into a problem. Please try again in a moment.",
+    "loadFailed": "Couldn’t load this page"
+  },
+  "admin": {
+    "nav": {
+      "dashboard": "Dashboard",
+      "inbox": "Inbox",
+      "contacts": "Contacts",
+      "campaigns": "Campaigns",
+      "demoRequests": "Demo requests",
+      "insights": "Insights",
+      "helpCenter": "Help center",
+      "team": "Team",
+      "settings": "Settings",
+      "profile": "My profile",
+      "logout": "Logout",
+      "goDashboard": "Go to dashboard",
+      "goInbox": "Go to inbox",
+      "activityLog": "Activity log",
+      "groups": {
+        "work": "Work",
+        "grow": "Grow",
+        "analyze": "Analyze",
+        "configuration": "Configuration",
+        "support": "Support"
+      },
+      "unattendedCount": "{{count}} unattended",
+      "adminAccess": "Admin · full access",
+      "agentAccess": "Agent · limited access"
+    },
+    "demoUntil": "Demo access until {{date}}",
+    "workspace": "Workspace",
+    "enableNotifications": "Enable notifications",
+    "notificationsHint": "Get a desktop notification when a customer writes while you are in another tab",
+    "newMessageFrom": "New message from {{name}}",
+    "search": "Search conversations",
+    "live": "Live",
+    "connecting": "Connecting…",
+    "reconnecting": "Reconnecting…",
+    "offline": "Offline",
+    "notifications": "Notifications",
+    "breadcrumb": "Breadcrumb",
+    "profileMenu": {
+      "title": "Profile menu",
+      "adminAccess": "Full administrative access to all settings",
+      "agentAccess": "Restricted to personal profile & quick replies",
+      "darkMode": "Dark Mode",
+      "theme": "Theme",
+      "security": "Password & security"
+    },
+    "notificationSound": "Notification sound",
+    "soundIsOn": "Notification sound is on. Click to turn it off.",
+    "soundIsOff": "Notification sound is off. Click to turn it on.",
+    "soundOn": "Notification sound turned on",
+    "soundOff": "Notification sound turned off"
+  },
+  "validation": {
+    "enterName": "Please enter your name.",
+    "enterEmail": "Please enter your email.",
+    "validEmail": "Please enter a valid email address.",
+    "enterPassword": "Please enter your password.",
+    "enterNewPassword": "Please enter a new password.",
+    "passwordMismatch": "The two passwords do not match.",
+    "enterCode": "Enter the 6-digit code from the email.",
+    "validPassword": "Use 8 to 72 characters with an uppercase letter, a lowercase letter, a number and a special character (!@#$%^&*).",
+    "enterCompany": "Please enter your company name.",
+    "enterWorkspace": "Please enter a workspace name.",
+    "acceptTerms": "Please accept the terms of service to continue.",
+    "enterMessage": "Please tell us a little about what you need.",
+    "enterTitle": "Please enter a title.",
+    "enterBody": "Please write the article content.",
+    "bodyTooShort": "The article content is too short. Write at least 10 characters.",
+    "validUrl": "Please enter a valid URL.",
+    "enterAgentName": "Please enter the agent's name.",
+    "agentNameLength": "Name must be between 2 and 80 characters.",
+    "enterAgentEmail": "Please enter the agent's email address.",
+    "validPhone": "Please enter a valid phone number (digits, spaces, +, - and brackets).",
+    "tooLong": "This is too long. Please shorten it.",
+    "enterHost": "Please enter the server host.",
+    "validPort": "Enter a port between 1 and 65535.",
+    "enterMailPassword": "Please enter the mailbox password."
+  },
+  "auth": {
+    "legal": "By continuing you agree to our <terms>Terms</terms> and <privacy>Privacy policy</privacy>.",
+    "showcase": {
+      "question": "Where is my order #WH-8842? It says shipped.",
+      "answer": "Hi Priya! It is out for delivery and should reach you by 5 PM today. Here is your tracking link.",
+      "resolved": "Resolved by your team in 12 seconds"
+    },
+    "staff": {
+      "title": "Sign in to Vartiq",
+      "subtitle": "Open your inbox, team and reports.",
+      "bullet1": "One shared inbox for website chat and Messenger",
+      "bullet2": "Team and permissions control",
+      "bullet3": "Secure dashboard access"
+    },
+    "forgotPassword": "Forgot password?",
+    "passwordPlaceholder": "Enter your password",
+    "rememberMe": "Remember me",
+    "tryAgainIn": "Try again in {{seconds}}s",
+    "tooManyAttempts": "Too many failed attempts. Please wait before trying again.",
+    "invalidCredentials": "Incorrect email or password.",
+    "wrongRoleStaff": "This is a customer (demo) account. Use the customer sign in.",
+    "welcomeBack": "Welcome back, {{name}}!",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "otp": {
+      "digitOf": "Digit {{index}} of {{length}}"
+    },
+    "reset": {
+      "backToLogin": "Back to login",
+      "stepOf": "Step {{step}} of {{total}}",
+      "emailTitle": "Reset your password",
+      "emailSubtitle": "Enter the email you use for Vartiq and we will send you a 6-digit verification code.",
+      "codeTitle": "Check your email",
+      "codeSubtitle": "We sent a 6-digit code to <b>{{email}}</b>. It expires in {{minutes}} minutes.",
+      "passwordTitle": "Choose a new password",
+      "passwordSubtitle": "Use 8 to 72 characters with an uppercase letter, a lowercase letter, a number and a symbol.",
+      "sendCode": "Send verification code",
+      "codeLabel": "Verification code",
+      "verifyCode": "Verify code",
+      "checkSpam": "Didn't get it? Check your spam folder.",
+      "resend": "Resend code",
+      "resendIn": "Resend code in {{time}}",
+      "changeEmail": "Change email",
+      "newPassword": "New password",
+      "newPasswordPlaceholder": "At least 8 characters",
+      "confirmPassword": "Confirm new password",
+      "confirmPlaceholder": "Type the password again",
+      "savePassword": "Save new password",
+      "resent": "A new code is on its way. Use the latest email.",
+      "changed": "Password changed. Sign in with your new password."
+    },
+    "invitation": {
+      "title": "Welcome, {{name}}",
+      "subtitle": "Confirm that this email address and mobile number are yours, then choose a password. Each one has its own code.",
+      "passwordTitle": "Choose your password",
+      "locked": "Verify your email address to unlock this step.",
+      "save": "Set password and activate account",
+      "done": "Your account is active. Sign in with your new password.",
+      "invalidTitle": "This invitation link cannot be used",
+      "invalidText": "It may have expired, already been used, or been copied wrongly. Ask your admin to send you a new invitation.",
+      "toSignIn": "Go to sign in"
+    },
+    "wrongRoleCustomer": "This is a customer (demo) sign-in. Use the staff sign-in for admin and agent accounts.",
+    "customer": {
+      "title": "Customer sign in",
+      "subtitle": "Sign in to see your demo workspace.",
+      "note": "A read-only preview with sample data.",
+      "bullet1": "Look around a working dashboard, inbox and insights",
+      "bullet2": "Sample data only: nothing is real and nothing can be changed",
+      "bullet3": "Your demo has its own account and an end date"
+    }
+  },
+  "time": {
+    "now": "now",
+    "justNow": "just now",
+    "ago": "{{time}} ago",
+    "s": "{{value}}s",
+    "m": "{{value}}m",
+    "h": "{{value}}h",
+    "d": "{{value}}d"
+  },
+  "sla": {
+    "firstReplyOverdue": "First reply overdue",
+    "firstReplyLate": "First reply was late",
+    "resolutionOverdue": "Resolution overdue",
+    "replyIn": "Reply in {{time}}",
+    "resolveIn": "Resolve in {{time}}"
+  },
+  "snooze": {
+    "oneHour": "1 hour",
+    "threeHours": "3 hours",
+    "tomorrow": "Tomorrow, 9:00 AM",
+    "monday": "Next Monday, 9:00 AM",
+    "week": "In a week",
+    "until": "until {{time}}"
+  },
+  "contacts": {
+    "channelContact": "{{channel}} contact",
+    "subtitle_one": "{{count}} person who has talked to your team.",
+    "subtitle_other": "{{count}} people who have talked to your team.",
+    "add": "Add contact",
+    "edit": "Edit contact",
+    "save": "Save contact",
+    "searchPlaceholder": "Search name, email, company, city or tag",
+    "searchLabel": "Search contacts",
+    "loading": "Loading contacts…",
+    "noMatch": "No contacts match “{{search}}”",
+    "empty": "No contacts yet",
+    "company": "Company",
+    "phone": "Phone",
+    "location": "Location",
+    "lastActivity": "Last activity",
+    "city": "City",
+    "unsubscribed": "Unsubscribed",
+    "loadMore": "Load more contacts",
+    "history": "Conversation history",
+    "noHistory": "No conversations yet.",
+    "deleted": "{{name}} was deleted.",
+    "updated": "{{name}} was updated.",
+    "added": "{{name}} was added to your contacts.",
+    "namePlaceholder": "Enter name",
+    "emailOptional": "Email (optional)",
+    "companyPlaceholder": "Enter company name",
+    "cityPlaceholder": "e.g. Bengaluru, IN",
+    "addAnother": "Add another…",
+    "tagsPlaceholder": "e.g. vip, billing",
+    "addTag": "Add tag",
+    "notesPlaceholder": "Visible only to your team — never shown to the customer.",
+    "phoneInvalid": "Enter a valid phone number for the selected country.",
+    "contactContent": "Contact content (optional)",
+    "contactContentPlaceholder": "Any extra information about this customer.",
+    "record": "Contact",
+    "conversationNoun_one": "conversation",
+    "conversationNoun_other": "conversations",
+    "messageNoun_one": "message",
+    "messageNoun_other": "messages",
+    "deleteConsequence": "The contact and their conversation history are permanently removed from your workspace.",
+    "deleteConfirm": "Delete contact"
+  },
+  "campaignImport": {
+    "title": "Bulk upload campaigns",
+    "button": "Bulk upload",
+    "intro": "Upload an Excel (.xlsx) or CSV file with one ad set per row. Rows with the same campaign_key become one campaign. Start from a template so the column titles match, and replace its example rows. Every ad set is saved as a draft: the upload never sends or launches anything.",
+    "maxSize": "Maximum file size: 1 MB.",
+    "templateExcel": "Download Excel Template",
+    "templateCsv": "Download CSV Template",
+    "column": "Column",
+    "required": "Required?",
+    "requiredYes": "Required",
+    "requiredNo": "Optional",
+    "whatToEnter": "What to enter",
+    "fields": {
+      "campaign_key": {
+        "title": "campaign_key",
+        "help": "A short code you choose, such as spring-sale. Rows with the same key are grouped into one campaign (capitals do not matter)."
+      },
+      "campaign_name": {
+        "title": "campaign_name",
+        "help": "Name of the campaign. Use the same name on every row with this key."
+      },
+      "objective": {
+        "title": "objective",
+        "help": "One of: awareness, promotion, announcement, follow-up. Use the same objective on every row with this key."
+      },
+      "ad_set_name": {
+        "title": "ad_set_name",
+        "help": "Name of the ad set. Each row is one ad set."
+      },
+      "email_subject": {
+        "title": "email_subject",
+        "help": "Subject line of the email."
+      },
+      "message": {
+        "title": "message",
+        "help": "Body of the email."
+      },
+      "schedule": {
+        "title": "schedule",
+        "help": "Optional. When it should go out, as YYYY-MM-DD HH:mm in your time zone, for example 2030-01-15 09:30. The time is only saved; you still launch the ad set yourself. Leave it empty for no schedule."
+      }
+    },
+    "mapIntro": "Check which field each column goes to. Columns we could not match are skipped unless you pick a field.",
+    "fileColumn": "Column in your file",
+    "sample": "Example",
+    "mapTo": "Import as",
+    "mapColumn": "Field for column {{column}}",
+    "columnN": "Column {{number}}",
+    "skip": "Skip this column",
+    "mapMissing": "No column is mapped to: {{fields}}. Pick one in the list above.",
+    "unmatched_one": "{{count}} column will not be imported:",
+    "unmatched_other": "{{count}} columns will not be imported:",
+    "preview_one": "Preview of the first {{count}} ad set",
+    "preview_other": "Preview of the first {{count}} ad sets",
+    "back": "Choose another file",
+    "next": "Next: preview",
+    "backToMapping": "Back to mapping",
+    "previewIntro": "Review the file before anything is saved. Only valid rows are imported, as draft ad sets.",
+    "audienceNote": "Imported ad sets use the default audience, like a new ad set with no tags: every subscribed contact with an email address once it is launched. Check the audience of an ad set before you launch it.",
+    "existingHint": "Valid rows marked \"name exists\" belong to a campaign name you already have. The import still creates a new campaign, so uploading the same file twice makes two copies.",
+    "cards": {
+      "total": "Total rows",
+      "valid": "Valid",
+      "invalid": "Invalid",
+      "campaigns": "Campaigns",
+      "existing": "Name exists"
+    },
+    "filterLabel": "Filter the rows",
+    "filters": {
+      "all": "All ({{count}})",
+      "valid": "Valid ({{count}})",
+      "invalid": "Invalid ({{count}})",
+      "existing": "Name exists ({{count}})"
+    },
+    "downloadInvalid_one": "Download {{count}} invalid row (CSV)",
+    "downloadInvalid_other": "Download {{count}} invalid rows (CSV)",
+    "statusTable": {
+      "row": "Row",
+      "campaign": "Campaign",
+      "adSet": "Ad set",
+      "objective": "Objective",
+      "schedule": "Schedule",
+      "status": "Status",
+      "empty": "No rows match this filter."
+    },
+    "status": {
+      "valid": "Valid",
+      "existing": "Valid: name exists",
+      "invalid": "Invalid"
+    },
+    "showMore": "Showing {{shown}} of {{total}}. Show more",
+    "nothingValid": "No valid rows to import. Download the invalid rows, fix them and upload the file again.",
+    "drop": "Click to choose a file, or drop it here",
+    "dropHint": ".xlsx or .csv, one ad set per row",
+    "badType": "Only .xlsx and .csv files can be uploaded.",
+    "tooBig": "This file is larger than 1 MB. Maximum file size: 1 MB.",
+    "tooManyRows": "This file has more than 2,000 rows. Split it into smaller files.",
+    "unreadable": "This file could not be read. Check that it is a valid .xlsx or .csv file.",
+    "found_one": "{{count}} ad set found in the file.",
+    "found_other": "{{count}} ad sets found in the file.",
+    "noRows": "The file has no ad set rows.",
+    "start_one": "Import {{count}} ad set",
+    "start_other": "Import {{count}} ad sets",
+    "progress": "{{sent}} of {{total}}",
+    "campaignsCreated_one": "{{count}} campaign created",
+    "campaignsCreated_other": "{{count}} campaigns created",
+    "adSetsCreated_one": "{{count}} ad set saved as draft",
+    "adSetsCreated_other": "{{count}} ad sets saved as drafts",
+    "skipped_one": "{{count}} row skipped",
+    "skipped_other": "{{count}} rows skipped",
+    "errorRow": "Row {{row}}: {{reason}}",
+    "moreErrors_one": "…and {{count}} more skipped row.",
+    "moreErrors_other": "…and {{count}} more skipped rows.",
+    "stopped": "The import stopped at a request that failed. What was imported before it is listed below; you can try again with the same file.",
+    "done_one": "{{count}} ad set imported as a draft.",
+    "done_other": "{{count}} ad sets imported as drafts.",
+    "reason": {
+      "missing_campaign_key": "campaign_key is missing",
+      "campaign_key_too_long": "campaign_key is longer than 80 characters",
+      "missing_campaign_name": "campaign_name is missing",
+      "campaign_name_too_long": "campaign_name is longer than 120 characters",
+      "missing_objective": "objective is missing",
+      "invalid_objective": "objective must be awareness, promotion, announcement or follow-up",
+      "missing_ad_set_name": "ad_set_name is missing",
+      "ad_set_name_too_long": "ad_set_name is longer than 120 characters",
+      "missing_subject": "email_subject is missing",
+      "subject_too_long": "email_subject is longer than 150 characters",
+      "missing_message": "message is missing",
+      "message_too_long": "message is longer than 5,000 characters",
+      "invalid_schedule": "schedule must be a real date and time like 2030-01-15 09:30",
+      "schedule_in_past": "schedule must be in the future",
+      "campaign_conflict": "campaign_name or objective differs from the first row with this campaign_key",
+      "adset_limit_reached": "a campaign can hold at most 20 ad sets",
+      "campaign_limit_reached": "the campaign limit is reached; delete a campaign first",
+      "campaign_not_found": "the campaign was not found",
+      "campaign_not_created": "its campaign could not be created",
+      "failed": "could not be saved"
+    }
+  },
+  "contactImport": {
+    "title": "Bulk upload contacts",
+    "intro": "Upload an Excel (.xlsx) or CSV file with one contact per row. Start from a template so the column titles match. A contact whose email already exists is updated instead of duplicated.",
+    "templateExcel": "Excel template (.xlsx)",
+    "templateCsv": "CSV template (.csv)",
+    "column": "Column",
+    "required": "Required?",
+    "requiredYes": "Required",
+    "requiredNo": "Optional",
+    "whatToEnter": "What to enter",
+    "fields": {
+      "name": {
+        "title": "name",
+        "help": "Full name of the contact."
+      },
+      "email": {
+        "title": "email",
+        "help": "Email address campaigns are sent to. One row per email."
+      },
+      "phone": {
+        "title": "phone",
+        "help": "Mobile number, with country code if possible."
+      },
+      "notes": {
+        "title": "notes",
+        "help": "Private notes, visible only to your team."
+      }
+    },
+    "mapIntro": "Check which contact field each column goes to. Columns we could not match are skipped unless you pick a field.",
+    "fileColumn": "Column in your file",
+    "sample": "Example",
+    "mapTo": "Import as",
+    "mapColumn": "Field for column {{column}}",
+    "columnN": "Column {{number}}",
+    "skip": "Skip this column",
+    "mapMissing": "No column is mapped to: {{fields}}. Pick one in the list above.",
+    "unmatched_one": "{{count}} column will not be imported:",
+    "unmatched_other": "{{count}} columns will not be imported:",
+    "preview_one": "Preview of the first {{count}} contact",
+    "preview_other": "Preview of the first {{count}} contacts",
+    "back": "Choose another file",
+    "next": "Next: preview",
+    "backToMapping": "Back to mapping",
+    "previewIntro": "Review the file before anything is saved. Only valid contacts are imported; existing contacts are updated.",
+    "cards": {
+      "total": "Total rows",
+      "valid": "Valid",
+      "invalid": "Invalid",
+      "duplicates": "Duplicates",
+      "existing": "Existing"
+    },
+    "filterLabel": "Filter the rows",
+    "filters": {
+      "all": "All ({{count}})",
+      "valid": "Valid ({{count}})",
+      "invalid": "Invalid ({{count}})",
+      "duplicate": "Duplicates ({{count}})",
+      "existing": "Existing ({{count}})"
+    },
+    "downloadInvalid_one": "Download {{count}} invalid record (CSV)",
+    "downloadInvalid_other": "Download {{count}} invalid records (CSV)",
+    "statusTable": {
+      "row": "Row",
+      "status": "Status",
+      "empty": "No rows match this filter."
+    },
+    "status": {
+      "valid": "Valid",
+      "existing": "Existing: will update",
+      "invalid": "Invalid",
+      "duplicate": "Duplicate"
+    },
+    "showMore": "Showing {{shown}} of {{total}}. Show more",
+    "nothingValid": "No valid contacts to import. Download the invalid records, fix them and upload the file again.",
+    "drop": "Click to choose a file, or drop it here",
+    "dropHint": ".xlsx or .csv, up to 5 MB and 20,000 contacts",
+    "badType": "Only .xlsx and .csv files can be uploaded.",
+    "tooBig": "This file is larger than 5 MB. Split it into smaller files.",
+    "tooManyRows": "This file has more than 20,000 contacts. Split it into smaller files.",
+    "unreadable": "This file could not be read. Check that it is a valid .xlsx or .csv file.",
+    "missingColumns": "The file has no column for: {{columns}}. Use the template's column titles.",
+    "found_one": "{{count}} contact found in the file.",
+    "found_other": "{{count}} contacts found in the file.",
+    "noRows": "The file has no contacts.",
+    "tag": "Tag for these contacts (optional)",
+    "tagHint": "Every uploaded contact gets this tag. Use it to send a campaign to exactly this list.",
+    "start_one": "Import {{count}} contact",
+    "start_other": "Import {{count}} contacts",
+    "progress": "{{sent}} of {{total}}",
+    "created_one": "{{count}} added",
+    "created_other": "{{count}} added",
+    "updated_one": "{{count}} updated",
+    "updated_other": "{{count}} updated",
+    "skipped_one": "{{count}} skipped",
+    "skipped_other": "{{count}} skipped",
+    "errorRow": "Row {{row}} ({{email}}): {{reason}}",
+    "moreErrors_one": "…and {{count}} more skipped row.",
+    "moreErrors_other": "…and {{count}} more skipped rows.",
+    "reason": {
+      "missing_name": "name is missing",
+      "missing_email": "email is missing",
+      "missing_phone": "phone (mobile) is missing",
+      "invalid_email": "email is not valid",
+      "duplicate_in_file": "email appears earlier in the file"
+    },
+    "done_one": "{{count}} contact imported.",
+    "done_other": "{{count}} contacts imported.",
+    "button": "Bulk upload",
+    "forCampaign": "Upload contacts"
+  },
+  "priority": {
+    "none": "No urgency",
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "urgent": "Urgent"
+  },
+  "status": {
+    "open": "Open",
+    "pending": "Pending",
+    "snoozed": "Snoozed",
+    "resolved": "Resolved",
+    "all": "All"
+  },
+  "inbox": {
+    "resizeList": "Resize conversation list",
+    "resizeContact": "Resize contact details",
+    "hideContact": "Hide contact details",
+    "showContact": "Show contact details",
+    "resetLayout": "Reset layout",
+    "loading": "Loading conversations…",
+    "listLabel": "Conversation list",
+    "live": "Live conversations",
+    "filters": "Filters",
+    "title": "Conversations",
+    "filterStatus": "Filter by status",
+    "searchPlaceholder": "Search messages, people or tags",
+    "searchLabel": "Search conversations",
+    "filterTag": "Filter by tag",
+    "allTags": "All tags",
+    "filterUrgency": "Filter by urgency",
+    "urgency": "Urgency",
+    "urgencyFilter": "Urgency",
+    "sort": "Sort conversations",
+    "newest": "Newest",
+    "mostUrgent": "Most urgent",
+    "filterAd": "Filter by ad",
+    "allAds": "All ads",
+    "ad": "Ad: {{name}}",
+    "tabs": {
+      "mine": "Mine",
+      "unassigned": "Unassigned",
+      "all": "All"
+    },
+    "emptyTitle": "No conversations here",
+    "emptyText": "Try another tab, status, tag or urgency filter.",
+    "prefixBot": "Auto-reply: ",
+    "prefixNote": "Note: ",
+    "prefixYou": "You: ",
+    "loadMore": "Load more conversations"
+  },
+  "presence": {
+    "pair": "{{first}} and {{second}}",
+    "others_one": "{{names}} and {{count}} other",
+    "others_other": "{{names}} and {{count}} others",
+    "replying_one": "{{names}} is replying — hold on to avoid a double answer.",
+    "replying_other": "{{names}} are replying — hold on to avoid a double answer.",
+    "noting_one": "{{names}} is writing a private note.",
+    "noting_other": "{{names}} are writing a private note.",
+    "viewing_one": "{{names}} is also viewing.",
+    "viewing_other": "{{names}} are also viewing."
+  },
+  "delivery": {
+    "pending": "Sending…",
+    "sent": "Sent",
+    "delivered": "Delivered",
+    "read": "Read",
+    "failed": "Not delivered",
+    "retrying": "Retrying…",
+    "retry": "Retry"
+  },
+  "quickReplies": {
+    "title": "Quick replies",
+    "matching": "matching “{{query}}”",
+    "noMatch": "No quick reply starts with “/{{query}}”. Admins add them in Settings → Quick replies."
+  },
+  "thread": {
+    "autoResolve": "Auto-resolve",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "automatic": "Automatic message",
+    "emptyTitle": "Select a conversation",
+    "emptyText": "Pick a conversation from the list to read and reply.",
+    "reopened": "Conversation reopened",
+    "resolved": "Conversation resolved",
+    "openAgain": "Conversation is open again",
+    "assigned": "Conversation assigned",
+    "with": "Conversation with {{name}}",
+    "backToList": "Back to list",
+    "assignLabel": "Assign conversation",
+    "assign": "Assign",
+    "assignMe": "Assign to me",
+    "unsnooze": "Unsnooze",
+    "reopen": "Reopen",
+    "resolve": "Resolve",
+    "earlier": "Earlier messages",
+    "loadingMessages": "Loading messages…",
+    "typing": "{{name}} is typing",
+    "reply": "Reply",
+    "privateNote": "Private note",
+    "sendingVia": "Sending via",
+    "notePlaceholder": "Only your team can see private notes…",
+    "replyPlaceholder": "Type your reply… (Enter to send, Shift+Enter for a new line, / for quick replies)",
+    "message": "Message",
+    "insertQuickReply": "Insert a quick reply",
+    "quickReply": "Quick reply",
+    "addNote": "Add note",
+    "send": "Send"
+  },
+  "email": {
+    "details": "Details",
+    "hideDetails": "Hide details",
+    "from": "From",
+    "to": "To",
+    "cc": "Cc",
+    "bcc": "Bcc",
+    "subject": "Subject",
+    "date": "Date",
+    "imagesBlocked": "Pictures from outside are blocked to protect your privacy.",
+    "loadImages": "Load images",
+    "alwaysLoad": "Always load from this sender",
+    "imageTooLarge": "{{name}} ({{size}}) is large. Click to load it.",
+    "content": "Email content",
+    "showQuoted": "Show earlier messages",
+    "hideQuoted": "Hide earlier messages",
+    "attachments": "Attachments",
+    "download": "Download",
+    "open": "Open",
+    "preview": "Preview",
+    "hidePreview": "Hide preview",
+    "tooLarge": "Too large to keep",
+    "reply": "Reply",
+    "replyAll": "Reply all",
+    "forward": "Forward",
+    "cancel": "Cancel",
+    "addCcBcc": "Add Cc / Bcc",
+    "addressesPlaceholder": "name@example.com, other@example.com",
+    "invalidAddress": "\"{{value}}\" is not a valid email address.",
+    "forwardNeedsRecipient": "Add at least one address to forward this email to."
+  },
+  "tags": {
+    "title": "Tags",
+    "none": "No tags",
+    "noneYet": "No tags yet",
+    "conversationTags": "Conversation tags",
+    "invalid": "Tags may use letters, numbers, spaces, \"-\" and \"_\" (up to 30 characters).",
+    "tooMany": "A conversation can have up to {{max}} tags.",
+    "remove": "Remove tag {{tag}}",
+    "addPlaceholder": "Add a tag and press Enter",
+    "addLabel": "Add a conversation tag"
+  },
+  "rating": {
+    "outOf5": "{{score}} out of 5",
+    "customer": "Customer rating"
+  },
+  "contactPanel": {
+    "label": "Contact details",
+    "tabContact": "Contact Details",
+    "tabInfo": "Conversation Info",
+    "call": "Call",
+    "notes": "Private notes",
+    "noNotes": "No private notes yet.",
+    "conversation": "Conversation",
+    "status": "Status",
+    "assignee": "Assignee",
+    "started": "Started",
+    "previous": "Previous conversations",
+    "firstConversation": "This is their first conversation."
+  },
+  "units": {
+    "minutes": "minutes",
+    "hours": "hours",
+    "days": "days"
+  },
+  "settings": {
+    "subtitle": "Manage your workspace, inboxes, team and quick replies.",
+    "tabs": {
+      "general": "General",
+      "inboxes": "Inboxes"
+    },
+    "inboxes": {
+      "website": "Live chat widget",
+      "messenger": "Facebook Messenger",
+      "whatsapp": "WhatsApp Business",
+      "email": "Support email inbox",
+      "instagram": "Instagram DMs"
+    },
+    "connected": "Connected",
+    "manage": "Manage",
+    "connect": "Connect",
+    "templates": "Templates",
+    "disconnect": "Disconnect",
+    "connectedTo": "Connected to {{name}}",
+    "connectedAgo": "connected {{time}}",
+    "connectName": "Connect {{name}}",
+    "channelConnected": "{{name}} connected",
+    "channelDisconnected": "{{name}} disconnected",
+    "copied": "{{label}} copied",
+    "copy": "Copy {{label}}",
+    "copyFailed": "Could not copy. Select the text and copy it manually.",
+    "callbackUrl": "Callback URL",
+    "verifyToken": "Verify token",
+    "appSecret": "App secret",
+    "pasteNewToken": "Paste a new token to update",
+    "pasteNewValue": "Paste a new value to update",
+    "updateKeys": "Update keys",
+    "team": {
+      "manageHint": "To edit an agent, set a password or see deactivated agents, open <link>Team management</link>.",
+      "namePlaceholder": "Agent name",
+      "invite": "Invite teammate",
+      "invited": "Invite sent. They can set a password from the code in the email.",
+      "removed": "Agent removed",
+      "recordType": "Team member",
+      "removeTitle": "Remove this team member?",
+      "removeConsequence": "They will no longer be able to sign in."
+    },
+    "general": {
+      "loading": "Loading settings…",
+      "saved": "Settings saved",
+      "save": "Save settings",
+      "workspaceName": "Workspace name",
+      "language": "Language",
+      "nameShort": "Enter a workspace name of at least 2 characters.",
+      "wholeNumber": "Enter a whole number, 1 or more.",
+      "periodRange": "Choose between {{min}} minutes and {{max}} days.",
+      "slaInvalid": "Enter a whole number of minutes, hours or days (up to 30 days).",
+      "assignment": "Assignment",
+      "maxActive": "Most open conversations per agent",
+      "maxActiveHint": "Automatic and manual assignment stop once an agent holds this many open conversations; new ones wait in the unassigned inbox. An agent can have their own limit under Team.",
+      "maxActiveInvalid": "Enter a whole number from {{min}} to {{max}}.",
+      "autoResolveToggle": "Resolve open and pending conversations that nobody has written in for a while.",
+      "resolveAfter": "Resolve after",
+      "numberLabel": "Number of minutes, hours or days",
+      "unit": "Unit",
+      "number": "number",
+      "withoutMessage": "Without a new message from the customer or the team.",
+      "ignoreWaiting": "Keep conversations open while the customer is still waiting for a reply from the team.",
+      "closingMessage": "Message to the customer (optional)",
+      "closingHint": "Sent when a conversation is resolved. Leave it empty and the customer gets no automatic message; the conversation is just resolved.",
+      "slaToggle": "Track how fast the team replies and resolves. Conversations that miss a target are flagged in the inbox.",
+      "firstWithin": "First reply within",
+      "firstHint": "From the customer’s first message to the team’s first public reply.",
+      "resolveWithin": "Resolve within",
+      "resolveHint": "From the customer’s first message to the conversation being resolved."
+    },
+    "quick": {
+      "intro": "Agents type <code>/</code> in the reply box to pick one of these. Placeholders are filled in with the customer’s and agent’s names when the reply is inserted.",
+      "shortcut": "Shortcut",
+      "text": "Reply text",
+      "textPlaceholder": "Hi {{name}}, refunds reach your account within 5 business days.",
+      "add": "Add quick reply",
+      "added": "Quick reply added",
+      "updated": "Quick reply updated",
+      "deleted": "Quick reply deleted",
+      "edit": "Edit /{{shortcut}}",
+      "delete": "Delete /{{shortcut}}",
+      "loading": "Loading quick replies…",
+      "emptyTitle": "No quick replies yet",
+      "emptyText": "Add the answers your team sends most often.",
+      "shortcutInvalid": "Use 2–30 lower-case letters, numbers, \"-\" or \"_\", starting with a letter or number.",
+      "textEmpty": "Write the reply text.",
+      "textTooLong": "Keep it under {{max}} characters.",
+      "recordType": "Quick reply",
+      "deleteConsequence": "The shortcut stops working in the inbox for everyone on your team.",
+      "deleteConfirm": "Delete quick reply"
+    },
+    "messenger": {
+      "connectTitle": "Connect Facebook Messenger",
+      "pageId": "Page ID {{id}}",
+      "pageToken": "Page access token",
+      "connectPage": "Connect Page",
+      "missingKeys": "Enter the Page access token and the app secret.",
+      "disconnected": "Facebook Page disconnected",
+      "noPublicUrl": "PUBLIC_SERVER_URL is not set yet, so there is no webhook URL to give Meta.",
+      "step1": "<b>Make this server reachable by Meta.</b> Deploy the server, put its https address in <code>PUBLIC_SERVER_URL</code> in <code>chatbot-server/.env</code> and restart the server.",
+      "step2": "<b>Set up the webhook in your Meta app.</b> In <a>developers.facebook.com</a> open your app, add the Messenger product, and under Webhooks paste these values, then subscribe to <code>messages</code>.",
+      "step3": "<b>Copy your keys.</b> In Messenger API settings, generate a Page access token for your Facebook Page. Copy the App secret from App settings → Basic.",
+      "step4": "<b>Paste them below.</b> While the app is in Development mode, only people with a role on the app can message the Page and get replies."
+    },
+    "meta": {
+      "connectAccount": "Connect account",
+      "connectNumber": "Connect number",
+      "enterField": "Enter the {{field}}.",
+      "instagramAccount": "Instagram account",
+      "viaPage": "via Facebook Page {{page}}",
+      "whatsappNumber": "WhatsApp number",
+      "phoneNumberId": "Phone number ID",
+      "phoneNumberIdValue": "Phone number ID {{id}}",
+      "wabaId": "WhatsApp Business Account ID",
+      "accessToken": "Access token",
+      "instagram1": "<b>Check the account.</b> It must be an Instagram <em>professional</em> (business or creator) account, linked to a Facebook Page. In the Instagram app turn on <code>Allow access to messages</code> (Settings → Messages and story replies → Message controls → Connected tools), or no message will reach this inbox.",
+      "instagram2": "<b>Set up the webhook in your Meta app.</b> In <a>developers.facebook.com</a> open your app, add the Instagram product, and under Webhooks paste these values, then subscribe to <code>messages</code>.",
+      "instagram3": "<b>Copy your keys.</b> Generate a Page access token for the Facebook Page linked to the Instagram account (it needs <code>instagram_manage_messages</code> and <code>pages_manage_metadata</code>). Copy the App secret from App settings → Basic.",
+      "instagram4": "<b>Paste them below.</b> While the app is in Development mode, only people with a role on the app can message the account and get replies; send a test message from such an account.",
+      "whatsapp1": "<b>Open WhatsApp in your Meta app.</b> In <a>developers.facebook.com</a> add the WhatsApp product. API setup shows the <code>Phone number ID</code> and the <code>WhatsApp Business Account ID</code>: copy both.",
+      "whatsapp2": "<b>Set up the webhook.</b> Under WhatsApp → Configuration paste these values, then subscribe to <code>messages</code>.",
+      "whatsapp3": "<b>Create a permanent token.</b> The temporary token on the API setup page expires in 24 hours. In Business settings → System users, create a user, give it your app and the <code>whatsapp_business_messaging</code> and <code>whatsapp_business_management</code> permissions, and generate a token. Copy the App secret from App settings → Basic.",
+      "whatsapp4": "<b>Paste them below.</b> WhatsApp only allows free-form replies within 24 hours of the customer's last message (use Templates on the Inboxes tab to create and get message templates approved; sending them from the inbox is not built yet), and the test number only reaches phone numbers you added in Meta."
+    },
+    "email": {
+      "inboxTitle": "Email inbox",
+      "connectTitle": "Connect email",
+      "disconnected": "Mailbox disconnected",
+      "checkedAgo": "checked {{time}}",
+      "notChecked": "not checked yet",
+      "step1": "<b>Use a mailbox just for support</b> (for example support@yourcompany.com). The server reads new mail from it every minute and sends your replies from it. Mail that arrives before you connect is not imported, and nothing in the mailbox is marked read or deleted.",
+      "step2": "<b>Gmail and Outlook need an app password</b>, not your normal password (turn on 2-step verification, then create one in your account's security settings). Gmail: <code>imap.gmail.com</code> 993 and <code>smtp.gmail.com</code> 465.",
+      "address": "Support email address",
+      "login": "Login (if different)",
+      "loginPlaceholder": "same as the address",
+      "password": "Mailbox password",
+      "passwordAgain": "Enter it again to save changes",
+      "appPassword": "App password",
+      "imapHost": "IMAP host (reads mail)",
+      "imapPort": "IMAP port",
+      "imapSecure": "IMAP uses SSL/TLS (port 993). Untick for port 143.",
+      "smtpHost": "SMTP host (sends replies)",
+      "smtpPort": "SMTP port",
+      "smtpSecure": "SMTP uses SSL/TLS (port 465). Untick for port 587.",
+      "saveCheck": "Save and check",
+      "connectMailbox": "Connect mailbox"
+    }
+  },
+  "templates": {
+    "title": "WhatsApp templates",
+    "newTitle": "New WhatsApp template",
+    "intro": "WhatsApp lets you write to a customer first, or after 24 hours of silence, only with a template that Meta has approved. Approval usually takes a few minutes and can take up to a day: use Sync to see the result.",
+    "sync": "Sync with Meta",
+    "synced": "Templates updated from Meta",
+    "new": "New template",
+    "deleted": "Template deleted",
+    "empty": "No templates yet. Create one, or use Sync to load the ones you made in Meta Business Manager.",
+    "status": {
+      "APPROVED": "Approved",
+      "PENDING": "Waiting for Meta",
+      "IN_APPEAL": "In appeal",
+      "REJECTED": "Rejected",
+      "PAUSED": "Paused",
+      "DISABLED": "Disabled",
+      "unknown": "Unknown"
+    },
+    "category": {
+      "UTILITY": "Utility: order, account or delivery updates",
+      "MARKETING": "Marketing: offers and promotions"
+    },
+    "confirmDelete": "Delete at Meta too?",
+    "delete": "Delete template",
+    "rejected": "Meta rejected it: {{reason}}",
+    "unsupported": "Has a header or buttons, so it cannot be sent from the inbox yet.",
+    "enterName": "Enter a template name.",
+    "enterBody": "Write the message.",
+    "sent": "Template sent to Meta for approval",
+    "name": "Template name",
+    "nameHint": "Lower-case letters, digits and underscores. It cannot be changed later.",
+    "categoryLabel": "Category",
+    "bodyPlaceholder": "Hi {{one}}, your order {{two}} has shipped.",
+    "bodyHint": "Use {{one}}, {{two}} for details that change (a name, an order number). The message cannot start or end with one.",
+    "sampleFor": "Sample for {{variable}}",
+    "samplesHint": "Meta reviews the samples to see how the message will look; use realistic values.",
+    "footer": "Footer (optional)",
+    "submit": "Send for approval"
+  },
+  "profile": {
+    "subtitle": "Your details, notification sound and password.",
+    "details": "Personal details",
+    "saveDetails": "Save details",
+    "updated": "Profile updated",
+    "changePassword": "Change password",
+    "currentPassword": "Current password",
+    "samePassword": "Choose a password that is different from the current one.",
+    "passwordChanged": "Password changed. You were signed out of your other devices.",
+    "notifications": "Notifications",
+    "notificationsIntro": "Play a sound when a customer writes. It stays silent for the chat you have open.",
+    "soundToggle": "Play a sound for new customer messages",
+    "sound": "Sound",
+    "playFor": "Play for",
+    "playSample": "Play sample",
+    "enableDesktop": "Enable desktop notifications",
+    "backgroundOnly": "A desktop notification only shows while this tab is in the background.",
+    "saveNotifications": "Save notifications",
+    "notificationsSaved": "Notification settings saved",
+    "tones": {
+      "ding": "Ding",
+      "bell": "Bell",
+      "chime": "Chime"
+    },
+    "scopes": {
+      "mine": "Only my chats",
+      "mine-and-unassigned": "My chats and unassigned chats",
+      "all": "All chats"
+    },
+    "permission": {
+      "granted": "Desktop notifications are on for this browser.",
+      "denied": "Desktop notifications are blocked. Allow them in your browser's site settings.",
+      "unsupported": "This browser does not support desktop notifications."
+    },
+    "subtitleAdmin": "Your details, workspace name, notification sound and password.",
+    "subtitleAgent": "Your details, notification sound and password.",
+    "menu": {
+      "label": "Profile sections",
+      "details": "Personal details",
+      "notifications": "Notifications",
+      "password": "Password",
+      "signature": "Reply signature",
+      "verification": "Email"
+    },
+    "detailsIntro": "Your name and email address.",
+    "password": {
+      "intro": "Choose a strong password you do not use anywhere else. You stay signed in here and are signed out on your other devices.",
+      "rulesTitle": "Password strength",
+      "weak": "Weak",
+      "fair": "Almost there",
+      "strong": "Strong",
+      "ruleLength": "At least 8 characters",
+      "ruleLower": "A lowercase letter",
+      "ruleUpper": "An uppercase letter",
+      "ruleNumber": "A number",
+      "ruleSpecial": "A special character (!@#$%^&*)",
+      "match": "Passwords match"
+    },
+    "photo": {
+      "title": "Profile picture",
+      "hint": "JPEG, PNG or WebP. You can move and zoom it before saving.",
+      "view": "View profile picture",
+      "cropTitle": "Adjust your picture",
+      "cropHint": "Drag the picture to move it. Use the slider to zoom.",
+      "zoom": "Zoom",
+      "reset": "Reset",
+      "savePicture": "Save picture",
+      "upload": "Upload picture",
+      "change": "Change picture",
+      "remove": "Remove",
+      "saved": "Profile picture updated",
+      "removed": "Profile picture removed",
+      "badType": "Choose a JPEG, PNG or WebP picture.",
+      "tooBig": "This picture is too large. Choose a smaller one.",
+      "unreadable": "This picture could not be read."
+    },
+    "signature": {
+      "title": "Reply signature",
+      "intro": "A short text added under every reply you send to a customer. It is never added to private notes.",
+      "toggle": "Add my signature to my replies",
+      "label": "Signature",
+      "placeholder": "Thanks,\nYour name · Vartiq support",
+      "count": "{{count}} / {{max}} characters",
+      "preview": "Preview",
+      "previewReply": "Your reply text appears here.",
+      "save": "Save signature",
+      "saved": "Signature saved",
+      "empty": "Write a signature, or turn the switch off."
+    },
+    "verify": {
+      "title": "Verify your email",
+      "intro": "We send a 6-digit code to your email. A code works once and expires after 5 minutes.",
+      "email": "Email address",
+      "phone": "Mobile number",
+      "noEmail": "No email address saved.",
+      "noPhone": "No mobile number saved. Add one in Personal details.",
+      "nationalOnly": "SMS codes can only be sent to {{country}} mobile numbers.",
+      "verified": "Verified",
+      "notVerified": "Not verified",
+      "send": "Send code",
+      "resend": "Resend code",
+      "resendIn": "You can resend in {{seconds}}s",
+      "expiresIn": "The code expires in about {{minutes}} min.",
+      "sent": "Code sent to {{target}}.",
+      "codeLabel": "{{channel}} verification code",
+      "confirm": "Verify",
+      "done": "Verified.",
+      "loadFailed": "Could not load your verification status.",
+      "notDelivered": "Nothing was sent: {{channel}} sending is not set up on this server. In development the code is printed in the server terminal."
+    }
+  },
+  "weekdays": {
+    "0": "Sun",
+    "1": "Mon",
+    "2": "Tue",
+    "3": "Wed",
+    "4": "Thu",
+    "5": "Fri",
+    "6": "Sat"
+  },
+  "dashboard": {
+    "loadFailed": "Could not load your inbox",
+    "loadFailedHint": "Check that the server is running, then try again.",
+    "loading": "Loading your inbox…",
+    "welcome": "Welcome back, {{name}}",
+    "welcomeNoName": "Welcome back",
+    "subtitle": "Live view of your inbox. Numbers update as conversations come in.",
+    "openInbox": "Open inbox",
+    "tiles": {
+      "open": {
+        "label": "Open",
+        "detail": "Waiting on your team"
+      },
+      "unattended": {
+        "label": "Unattended",
+        "detail": "Customer spoke last"
+      },
+      "unassigned": {
+        "label": "Unassigned",
+        "detail": "Open, nobody owns it"
+      },
+      "pending": {
+        "label": "Pending",
+        "detail": "Waiting on the customer"
+      },
+      "created": {
+        "label": "New today",
+        "detail": "Conversations started today"
+      },
+      "resolved": {
+        "label": "Resolved today",
+        "detail": "{{total}} resolved in total"
+      }
+    },
+    "trend": {
+      "up": "+{{value}} vs yesterday",
+      "down": "−{{value}} vs yesterday",
+      "same": "Same as yesterday",
+      "hint": "Compared with yesterday up to this time of day"
+    },
+    "kpi": {
+      "new": "New conversations",
+      "newDetail": "{{count}} still open",
+      "replied": "{{count}} answered",
+      "resolved": "Resolved",
+      "resolvedDetail": "{{rate}}% of new conversations",
+      "ratings": "{{count}} ratings"
+    },
+    "channels": {
+      "title": "Channels",
+      "hint": "Where the last 7 days came from"
+    },
+    "detailedReport": "Detailed report",
+    "attentionCols": {
+      "customer": "Customer",
+      "channel": "Channel",
+      "waiting": "Waiting",
+      "message": "Last message",
+      "open": "Open"
+    },
+    "attentionOpenFor": "Open the conversation with {{name}}",
+    "last7": {
+      "title": "Last 7 days",
+      "hint": "New and resolved conversations per day",
+      "unavailable": "The chart could not be loaded. It will try again by itself."
+    },
+    "attention": "Needs attention",
+    "longestFirst": "Longest wait first",
+    "caughtUp": "All caught up. No customer is waiting for a reply.",
+    "workload": "Team workload",
+    "openConversations": "Open conversations",
+    "noTeammates": "No teammates yet. Add agents in Settings → Team.",
+    "teammate": "Teammate",
+    "youMark": "(you)",
+    "teamCards": {
+      "title": "Team availability",
+      "subtitle": "Live status, open chats and response times",
+      "active": "Active",
+      "closedToday": "Closed today",
+      "avgReply": "Avg reply",
+      "csat": "Csat",
+      "hint": "Avg reply and CSAT cover the last 7 days."
+    },
+    "team": {
+      "title": "Team",
+      "subtitle": "Live status, workload and results",
+      "status": "Status",
+      "search": "Search teammate",
+      "noMatch": "No teammate matches “{{search}}”"
+    }
+  },
+  "reports": {
+    "subtitle": "How quickly your team answers, how customers rate their chats and where conversations come from.",
+    "live": "Live",
+    "liveOn": "Numbers refresh by themselves",
+    "liveOff": "Automatic refresh is off",
+    "refreshFailed": "Could not refresh: showing older numbers",
+    "updated": "Updated {{time}}",
+    "refreshNow": "Refresh now",
+    "dateRange": "Date range",
+    "from": "From",
+    "to": "To",
+    "export": "Export CSV",
+    "loading": "Crunching the numbers…",
+    "emptyTitle": "No conversations in this range",
+    "emptyText": "Pick a longer range, or check back once customers start chatting.",
+    "comparedWith": "Compared with {{range}}",
+    "previous": "previous {{days}}",
+    "versus": "vs {{period}}",
+    "noEarlier": "No earlier data to compare",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "minAgo_one": "{{count}} min ago",
+    "minAgo_other": "{{count}} min ago",
+    "overHour": "over an hour ago",
+    "countOpen": "{{count}} open",
+    "countPending": "{{count}} pending",
+    "countSnoozed": "{{count}} snoozed",
+    "countUnassigned": "{{count}} unassigned",
+    "medianFirstReply": "Median first reply",
+    "averageReplied": "Average {{average}} · {{count}} replied",
+    "noReplies": "No replies yet",
+    "medianResolve": "Median time to resolve",
+    "resolvedDetail": "{{rate}} resolved · {{count}} closed in range",
+    "ratingsDetail": "{{count}} ratings · {{rate}} of resolved chats",
+    "noRatings": "No ratings yet",
+    "newVsResolved": "New vs resolved per day",
+    "newVsResolvedAria": "New and resolved conversations per day",
+    "firstReplyPerDay": "First reply time per day",
+    "firstReplyPerDayHint": "median, by the day the chat started",
+    "firstReplyAria": "Median first reply time per day, in minutes",
+    "minutesValue": "{{value}} min",
+    "ratings": "Customer ratings",
+    "total": "{{count}} total",
+    "stars_one": "{{count}} star",
+    "stars_other": "{{count}} stars",
+    "whenWrite": "When customers write",
+    "whenWriteHint": "new conversations by weekday and hour, in your time zone",
+    "whereFrom": "Where conversations come from",
+    "urgencyMix": "Urgency mix",
+    "byTeammate": "By teammate",
+    "byChannel": "By channel",
+    "byTag": "By tag",
+    "channel": "Channel",
+    "tag": "Tag",
+    "firstReply": "First reply",
+    "rating": "Rating",
+    "noAssigned": "No conversation in this range was assigned.",
+    "noChannels": "No channels yet.",
+    "noTags": "No tagged conversations in this range. Add tags from the inbox.",
+    "other": "Other",
+    "am": "{{hour}} AM",
+    "pm": "{{hour}} PM",
+    "byChannelAria": "Conversations by channel: {{list}}.",
+    "inRange_one": "{{total}} conversation in this range",
+    "inRange_other": "{{total}} conversations in this range",
+    "busiest": "Busiest:",
+    "newConversations_one": "{{count}} new conversation",
+    "newConversations_other": "{{count}} new conversations",
+    "newConversationsWord_one": "new conversation",
+    "newConversationsWord_other": "new conversations",
+    "newConversationsTitle": "New conversations",
+    "new": "New",
+    "noneStarted": "No conversations started in this range.",
+    "heatAria": "New conversations by weekday and hour. Busiest: {{day}} at {{hour}} with {{count}}.",
+    "heatAriaNone": "New conversations by weekday and hour: none.",
+    "fewer": "Fewer",
+    "more": "More",
+    "viewTable": "View as table",
+    "day": "Day",
+    "hour": "Hour",
+    "perDay": "Per day",
+    "trendAria": "{{label}}, {{days}} days. Use the left and right arrow keys to read each day.",
+    "hourTrendAria": "{{label}}, {{days}} hours. Use the left and right arrow keys to read each hour.",
+    "replyByHour": "First reply time by hour of the day",
+    "replyByHourHint": "median, by the hour the chat started, in your time zone",
+    "replyByHourAria": "Median first reply time by hour of the day, in minutes",
+    "busiestTag": "Busiest",
+    "periods": {
+      "night": "Night",
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening"
+    }
+  },
+  "demo": {
+    "subtitle": "{{new}} new · {{total}} total from the website Contact us form.",
+    "refresh": "Refresh",
+    "searchPlaceholder": "Search name, email, company or message",
+    "searchLabel": "Search demo requests",
+    "new": "New",
+    "contacted": "Contacted",
+    "loading": "Loading demo requests…",
+    "noMatch": "No requests match",
+    "empty": "No demo requests yet",
+    "emptyHint": "Submissions from the Contact us page appear here.",
+    "people": "{{size}} people",
+    "replyEmail": "Reply by email",
+    "markContacted": "Mark contacted",
+    "markNew": "Mark as new",
+    "deleted": "Demo request deleted.",
+    "loadMore": "Load more requests",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "expired": "Expired",
+    "revoked": "Revoked",
+    "approve": "Approve",
+    "approvedToast": "Approved. {{email}} was emailed a code to set a password.",
+    "reject": "Reject",
+    "rejectReason": "Reason (optional, kept for admins only)",
+    "rejectConfirm": "Confirm rejection",
+    "rejectCancel": "Cancel",
+    "rejectedToast": "Request rejected.",
+    "revoke": "Withdraw access",
+    "revokedToast": "Demo access withdrawn.",
+    "accountUntil": "Demo account active until {{date}}",
+    "accountEnded": "Demo access has ended ({{date}})",
+    "accountInactive": "Demo account is switched off",
+    "reviewNote": "Reason: {{note}}",
+    "history": "History",
+    "historyLoading": "Loading history…",
+    "historyEmpty": "Nothing recorded yet.",
+    "historyFailed": "Couldn’t load the history",
+    "audit": {
+      "created": "Request received",
+      "duplicateIgnored": "Repeat request ignored",
+      "statusChanged": "Status changed",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "revoked": "Access withdrawn",
+      "expired": "Expired without a decision",
+      "deleted": "Deleted",
+      "accountCreated": "Demo account created",
+      "login": "Demo account signed in",
+      "loginDenied": "Demo sign-in refused"
+    },
+    "recordType": "Demo request",
+    "approveTitle": "Approve this demo request?",
+    "approveMessage": "A demo account is created and a code to set a password is emailed to {{email}}.",
+    "revokeTitle": "Withdraw demo access?",
+    "revokeConsequence": "{{email}} is signed out at once and can no longer use the demo account.",
+    "deleteConsequence": "The request and its history are permanently removed.",
+    "deleteConfirm": "Delete request"
+  },
+  "team": {
+    "subtitle": "Add support agents, update their details and control who can sign in to the inbox.",
+    "add": "Add agent",
+    "total": "Total agents",
+    "active": "Active",
+    "inactive": "Inactive",
+    "neverSignedIn": "Never signed in",
+    "signedIn": "Signed in {{time}}",
+    "searchPlaceholder": "Search name, email or phone",
+    "searchLabel": "Search agents",
+    "loading": "Loading agents…",
+    "loadFailed": "Couldn’t load your agents",
+    "noMatch": "No agents match your filters",
+    "clearFilters": "Clear filters",
+    "empty": "No agents yet",
+    "emptyText": "Add your first agent so they can answer conversations in the inbox.",
+    "created": "Created",
+    "actions": "Actions",
+    "viewDetails": "View details",
+    "viewName": "View {{name}}",
+    "editName": "Edit {{name}}",
+    "deactivate": "Deactivate",
+    "deactivateName": "Deactivate {{name}}",
+    "alreadyInactive": "Already inactive",
+    "deletePermanently": "Delete permanently",
+    "deleteAgent": "Delete agent",
+    "deactivated": "{{name}} was deactivated and signed out.",
+    "reactivate": "Activate",
+    "reactivateName": "Activate {{name}}",
+    "phone": "Phone",
+    "invitation": "Invitation",
+    "lastLogin": "Last login",
+    "resendInvitation": "Resend invitation",
+    "resendInvitationName": "Resend invitation to {{name}}",
+    "invitationEnds": "The link works until {{time}}",
+    "invitationStatus": {
+      "accepted": "Accepted",
+      "pending": "Pending",
+      "expired": "Expired",
+      "cancelled": "Cancelled"
+    },
+    "sessions": {
+      "title": "Live sign-ins",
+      "loading": "Loading sign-ins…",
+      "loadFailed": "Could not load the sign-ins.",
+      "empty": "Not signed in anywhere right now.",
+      "unknownIp": "Unknown address",
+      "signedInAt": "signed in {{time}}",
+      "lastSeen": "last active {{time}}",
+      "signOutAll": "Sign out everywhere",
+      "confirm": "End all {{count}} sign-ins of {{name}}? They are signed out right away and can sign in again with their password.",
+      "confirmYes": "Yes, sign out",
+      "ended": "{{name}} was signed out everywhere ({{count}} sign-ins ended)."
+    },
+    "reactivated": "{{name}} was reactivated and can sign in again with their existing password.",
+    "reactivatedPending": "{{name}} was reactivated but never set a password. Send a new invitation from Edit.",
+    "deactivateTitle": "Deactivate agent?",
+    "deactivate1": "They are signed out right away and can no longer sign in.",
+    "deactivate2": "Their messages and conversation history stay in the inbox.",
+    "deactivate3": "Conversations assigned to them stay assigned — reassign them from the Inbox.",
+    "deleteTitle": "Delete agent?",
+    "delete1": "<b>This cannot be undone.</b> The account is removed and they are signed out right away.",
+    "delete2": "Their open conversations go back to the unassigned queue for other agents to pick up.",
+    "delete3": "Messages they sent stay in the inbox under their name.",
+    "delete4": "To keep the account but stop sign-in, use Deactivate instead.",
+    "form": {
+      "createInvite": "Create & Send Invitation",
+      "sending": "Sending invitation…",
+      "namePlaceholder": "e.g. Priya Sharma",
+      "updated": "{{name}}'s details were updated.",
+      "addedInvite": "Invitation sent to {{email}}. {{name}} is pending until they open the link, verify their email and mobile number and choose their own password.",
+      "maxActive": "Most open conversations",
+      "maxActivePlaceholder": "Workspace limit",
+      "maxActiveHint": "Leave empty to use the workspace limit from Settings → General.",
+      "maxActiveInvalid": "Enter a whole number from 1 to 100, or leave it empty.",
+      "hintInvite": "An invitation link is emailed to the agent. They verify their email and mobile number and choose their own password; the account becomes Active when they do. You cannot set an agent's password. If the email does not arrive, open this agent later and use Resend invitation.",
+      "hintResend": "This agent has not accepted the invitation yet. Send a new invitation link; the old link stops working.",
+      "hintReset": "You cannot set this agent's password. If they forgot it, email them a code so they can choose a new one.",
+      "sendCode": "Email a setup code now",
+      "codeSentTo": "A new setup code was emailed to {{email}}.",
+      "phoneRequired": "Enter the mobile number.",
+      "phoneIndiaOnly": "Only Indian mobile numbers (+91) are accepted for now.",
+      "resendInvite": "Resend invitation email",
+      "inviteResent": "A new invitation was emailed to {{email}}. The old link no longer works."
+    },
+    "details": {
+      "title": "Agent details",
+      "notAdded": "Not added",
+      "role": "Role",
+      "roleValue": "Agent · Inbox access only",
+      "lastSignIn": "Last sign-in",
+      "updated": "Last updated",
+      "loading": "Loading the latest details…",
+      "loadFailed": "Couldn’t load the latest details: {{error}}",
+      "deactivatedNote": "This agent is deactivated: they cannot sign in and do not appear in the inbox assign menu."
+    },
+    "pending": "Pending",
+    "recordType": "Agent"
+  },
+  "campaigns": {
+    "subtitle": "Group ad sets by goal. Each ad set emails its own audience, message and schedule.",
+    "new": "New campaign",
+    "loading": "Loading campaigns…",
+    "empty": "No campaigns yet",
+    "emptyText": "Create a campaign, then add ad sets to reach your contacts.",
+    "campaign": "Campaign",
+    "objective": "Objective",
+    "adSets": "Ad sets",
+    "sent": "Sent",
+    "failed": "Failed",
+    "deleted": "Campaign deleted.",
+    "objectives": {
+      "awareness": "Awareness",
+      "promotion": "Promotion",
+      "announcement": "Announcement",
+      "follow-up": "Follow-up"
+    },
+    "adSetStatus": {
+      "draft": "Draft",
+      "scheduled": "Scheduled",
+      "running": "Sending",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "failed": "Failed",
+      "withErrors": "Completed with errors"
+    },
+    "form": {
+      "editTitle": "Edit campaign",
+      "name": "Campaign name",
+      "namePlaceholder": "e.g. Spring sale",
+      "nameRequired": "Enter a campaign name.",
+      "description": "Description (optional)",
+      "descriptionPlaceholder": "What is this campaign for?",
+      "create": "Create campaign",
+      "created": "Campaign created.",
+      "updated": "Campaign updated."
+    },
+    "detail": {
+      "noAudience": "No contact with an email address has these tags (and company). Add tags to your contacts in Contacts, or change the audience of this ad set, then launch again.",
+      "at": "at {{time}}",
+      "now": "right now",
+      "wholeAudience": "the whole audience",
+      "contacts_one": "{{count}} contact",
+      "contacts_other": "{{count}} contacts",
+      "scheduled": "Ad set scheduled.",
+      "sending": "Ad set is sending.",
+      "cancelled": "Ad set cancelled.",
+      "adSetDeleted": "Ad set deleted.",
+      "notFound": "Campaign not found",
+      "back": "Back to campaigns",
+      "loading": "Loading campaign…",
+      "all": "All campaigns",
+      "noDescription": "No description.",
+      "emptyTitle": "No ad sets yet",
+      "emptyText": "An ad set picks an audience, writes the email and sets when it goes out.",
+      "delivery": "Delivery",
+      "everyone": "Everyone with an email",
+      "sentCount": "{{count}} sent",
+      "failedCount": "{{count}} failed",
+      "ofTotal": "of {{total}}",
+      "schedule": "Schedule",
+      "launch": "Launch",
+      "launchTitle": "Launch this ad set?",
+      "scheduleTitle": "Schedule this ad set?",
+      "launchMessage": "The email is sent {{when}}. This emails {{who}}.",
+      "deleteAdSetConsequence": "The ad set and its delivery report are permanently removed. Emails that were already sent are not recalled.",
+      "deleteAdSetConfirm": "Delete ad set"
+    },
+    "adSet": {
+      "title": "Ad set",
+      "new": "New ad set",
+      "editTitle": "Edit ad set",
+      "audience": "Audience",
+      "name": "Ad set name",
+      "namePlaceholder": "e.g. VIP customers",
+      "nameRequired": "Enter an ad set name.",
+      "tags": "Audience tags (any of)",
+      "tagsPlaceholder": "Leave empty for everyone, or add tags like vip",
+      "addTag": "Add audience tag",
+      "company": "Company (optional)",
+      "companyPlaceholder": "Only contacts from this company",
+      "counting": "Counting contacts…",
+      "reach_one": "Reaches {{count}} contact with an email address.",
+      "reach_other": "Reaches {{count}} contacts with an email address.",
+      "subject": "Email subject",
+      "subjectPlaceholder": "Hi {{first}}, our spring sale is on",
+      "subjectRequired": "Enter an email subject.",
+      "bodyPlaceholder": "Hi {{name}},\n\nWrite your message here.",
+      "bodyHint": "Use {{name}} or {{first}} to personalize.",
+      "bodyRequired": "Write the email message.",
+      "schedule": "Schedule (optional)",
+      "scheduleHint": "Leave empty to send as soon as you launch it.",
+      "futureTime": "Choose a time in the future.",
+      "save": "Save ad set",
+      "created": "Ad set created.",
+      "updated": "Ad set updated."
+    },
+    "reports": {
+      "title": "Campaign reports",
+      "subtitle": "How your campaigns performed: delivered, opened, clicked, unsubscribed and failed.",
+      "open": "Reports",
+      "view": "View report",
+      "loading": "Loading the report…",
+      "loadFailed": "Could not load the campaign report",
+      "allCampaigns": "All campaign reports",
+      "campaign": "Campaign",
+      "adSet": "Ad set",
+      "adSets": "Ad sets",
+      "noAdSets": "This campaign has no ad sets yet.",
+      "adSetCount_one": "{{count}} ad set",
+      "adSetCount_other": "{{count}} ad sets",
+      "export": "Export CSV",
+      "failureReasons": "Why emails failed",
+      "ofRecipients": "of {{count}} listed",
+      "failedCount": "{{count}} failed",
+      "peopleCount_one": "{{count}} person",
+      "peopleCount_other": "{{count}} people",
+      "note": "Opens are counted when a mail program loads the email’s images, so they can be higher or lower than the real number. Clicks are counted on links to web addresses in the message.",
+      "columns": {
+        "recipients": "Listed",
+        "sent": "Sent",
+        "failed": "Failed",
+        "deliveryRate": "Delivery rate",
+        "opened": "Opened (people)",
+        "openRate": "Open rate",
+        "clicked": "Clicked (people)",
+        "clickRate": "Click rate",
+        "unsubscribed": "Unsubscribed",
+        "unsubscribeRate": "Unsubscribe rate"
+      }
+    },
+    "record": "Campaign",
+    "adSetNoun_one": "ad set",
+    "adSetNoun_other": "ad sets",
+    "deliveryNoun_one": "delivery record",
+    "deliveryNoun_other": "delivery records",
+    "deleteConsequence": "The campaign, its ad sets and their delivery reports are permanently removed. Emails that were already sent are not recalled.",
+    "deleteConfirm": "Delete campaign"
+  },
+  "hcAdmin": {
+    "subtitle": "Write and publish articles your customers can find on the help center.",
+    "viewPortal": "View portal",
+    "categories": "Categories",
+    "newArticle": "New article",
+    "drafts": "Drafts",
+    "totalViews": "Total views",
+    "search": "Search articles",
+    "filterCategory": "Filter by category",
+    "allCategories": "All categories",
+    "loading": "Loading articles…",
+    "noArticles": "No articles found",
+    "title": "Title",
+    "views": "Views",
+    "updated": "Updated",
+    "toDraft": "Click to move back to draft",
+    "toPublish": "Click to publish",
+    "status": {
+      "draft": "Draft",
+      "published": "Published",
+      "archived": "Archived"
+    },
+    "cat": {
+      "nameShort": "Give the category a name of at least 2 letters.",
+      "added": "Category added",
+      "updated": "Category updated",
+      "deleted": "Category deleted",
+      "name": "Category name",
+      "description": "Category description",
+      "descriptionPlaceholder": "Short description (optional)",
+      "articles_one": "{{count}} article",
+      "articles_other": "{{count}} articles",
+      "rename": "Rename {{name}}",
+      "notEmpty": "Move or delete its articles first",
+      "empty": "No categories yet. Add the first one below.",
+      "newName": "New category name",
+      "newDescription": "New category description",
+      "add": "Add category",
+      "recordType": "Help category",
+      "deleteConsequence": "The category has no articles, so no article is deleted with it.",
+      "deleteConfirm": "Delete category"
+    },
+    "editor": {
+      "created": "Article created",
+      "updated": "Article updated",
+      "deleted": "Article deleted",
+      "editTitle": "Edit article",
+      "untitled": "Untitled article",
+      "nothingToPreview": "Nothing to preview yet. Write the content first.",
+      "content": "Content",
+      "contentPlaceholder": "Write the article. Leave a blank line between paragraphs.",
+      "create": "Create article",
+      "recordType": "Help article",
+      "deleteConsequence": "The article is removed from the help center, so visitors can no longer read it.",
+      "deleteConfirm": "Delete article"
+    }
+  },
+  "widget": {
+    "chatWithUs": "Chat with us",
+    "title": "Vartiq Support",
+    "online": "Online",
+    "reconnecting": "Reconnecting…",
+    "offline": "You are offline",
+    "hereToHelp": "We’re here to help",
+    "welcomeTitle": "Hi there, welcome to Vartiq",
+    "minimise": "Minimize chat",
+    "loading": "Loading your chat…",
+    "supportTeam": "Support team",
+    "greeting": "Hi {{name}}! Thanks for reaching out. Someone from our team will reply here shortly.",
+    "notSent": "Not sent. Please try again.",
+    "typing": "Support is typing",
+    "resolved": "This conversation was marked as resolved. Reply below to reopen it, or <start>start a new chat</start>.",
+    "typePlaceholder": "Type your message…",
+    "intro": "Tell us a little about yourself and what you need. A member of our team will reply right here in this chat.",
+    "namePlaceholder": "Your name",
+    "howHelp": "How can we help?",
+    "starting": "Starting conversation…",
+    "start": "Start conversation",
+    "newReplies_one": "{{count}} new reply",
+    "newReplies_other": "{{count}} new replies",
+    "enterMessage": "Please type your message.",
+    "rating": {
+      "thanks": "Thanks for your feedback — you rated this chat {{score}}/5. It helps us improve.",
+      "title": "How did we do?",
+      "label": "Rate this chat",
+      "score1": "Not helpful",
+      "score2": "Could be better",
+      "score3": "Okay",
+      "score4": "Helpful",
+      "score5": "Brilliant",
+      "tap": "Tap a star",
+      "commentPlaceholder": "Anything we could do better? (optional)",
+      "comment": "Comment",
+      "send": "Send rating"
+    }
+  },
+  "contact": {
+    "perks": {
+      "walkthrough": {
+        "title": "A 30-minute walkthrough",
+        "text": "Tailored to your channels and volume."
+      },
+      "expert": {
+        "title": "Talk to a support expert",
+        "text": "Not a script — someone who has run support teams."
+      },
+      "live": {
+        "title": "Go live the same week",
+        "text": "We help you migrate from your current tool."
+      }
+    },
+    "thanks": "Demo request submitted successfully! We'll be in touch soon.",
+    "title": "See Vartiq on your own conversations",
+    "lead": "Tell us a little about your team and we will set up a demo around the channels and questions you handle every day.",
+    "preferEmail": "Prefer email? Write to",
+    "received": "Request received",
+    "receivedText": "We will email you within one business day to pick a time.",
+    "another": "Send another request",
+    "workEmail": "Work email",
+    "teamSize": "Support team size",
+    "whatToSee": "What would you like to see?",
+    "messagePlaceholder": "We get ~2,000 chats a month and want one inbox for our whole team…",
+    "noSpam": "We reply within one business day. No spam, ever."
+  },
+  "hc": {
+    "results": "Results for “{{search}}”",
+    "popular": "Popular articles",
+    "title": "How can we help?",
+    "searchPlaceholder": "Search for articles, e.g. “reset my password”",
+    "showAll": "Show all",
+    "noArticlesText": "Try another search, or ask us in the chat.",
+    "stillNeed": "Still need help?",
+    "oneMessage": "Our team is one message away.",
+    "feedbackThanks": "Thanks for the feedback!",
+    "breadcrumb": "Breadcrumb",
+    "minRead_one": "{{count}} min read",
+    "minRead_other": "{{count}} min read",
+    "views_one": "{{value}} view",
+    "views_other": "{{value}} views",
+    "feedbackDone": "Thanks — your feedback helps us improve this article.",
+    "helpful": "Was this article helpful?",
+    "yes": "Yes",
+    "moreIn": "More in {{name}}",
+    "noOther": "No other articles yet."
+  },
+  "legal": {
+    "updated": "Last updated {{date}}",
+    "questions": "Questions? <link>Contact our team</link>.",
+    "privacy-policy": {
+      "title": "Privacy policy",
+      "sections": [
+        {
+          "heading": "About Vartiq",
+          "text": "Vartiq is a multichannel inbox that lets your team read messages from connected channels and manually send replies."
+        },
+        {
+          "heading": "Information we collect",
+          "text": "We collect the account details you provide and the conversation information needed to display messages and send your replies. Depending on the connected channel, this can include message content, sender details, timestamps and attachments."
+        },
+        {
+          "heading": "How we use information",
+          "text": "We use information to operate your account, display conversations and send the replies you submit through connected channels. We never sell personal data."
+        },
+        {
+          "heading": "Connected services",
+          "text": "When you connect a messaging service, Vartiq uses the permissions you authorize to provide inbox features. Messages and replies are also handled by the connected service under its own privacy policy. Supported channels are website live chat, Facebook Messenger, Instagram, WhatsApp and email."
+        },
+        {
+          "heading": "Storage and security",
+          "text": "Your information is stored in the database your workspace is connected to. Channel access tokens and mailbox passwords are encrypted before they are saved, and are never shown again after you save them."
+        },
+        {
+          "heading": "Data retention and deletion",
+          "text": "We keep your information while your workspace is active. To request access, correction or deletion, contact our team. When you disconnect a channel, Vartiq stops reading and sending messages through it and removes the saved access credentials; conversations already saved stay in your inbox until they are deleted."
+        },
+        {
+          "heading": "AI features",
+          "text": "Vartiq does not send your conversations to an AI service. Every reply is written and sent by a person on your team."
+        },
+        {
+          "heading": "Policy updates",
+          "text": "We may update this policy when our application or data practices change. The latest revision date appears at the top of this page."
+        }
+      ]
+    },
+    "terms-of-service": {
+      "title": "Terms of service",
+      "sections": [
+        {
+          "heading": "Using Vartiq",
+          "text": "You may use Vartiq to support your customers in line with these terms and applicable law."
+        },
+        {
+          "heading": "Your content",
+          "text": "You own the content you upload. You give us permission to process it only to provide the service."
+        },
+        {
+          "heading": "Billing",
+          "text": "Paid plans are billed in advance each month or year. You can cancel at any time and keep access until the end of the period."
+        },
+        {
+          "heading": "Changes",
+          "text": "We will tell you at least 30 days before any material change to these terms."
+        }
+      ]
+    }
+  },
+  "home": {
+    "industries": {
+      "title": "Built for the way your industry talks",
+      "lead": "Pick an industry and see a real conversation handled from start to finish."
+    },
+    "hero": {
+      "channels": {
+        "website": "Website chat",
+        "messenger": "Messenger"
+      },
+      "scripts": {
+        "website": [
+          "Hi! Where is my order #4821?",
+          "It left our warehouse this morning and arrives Thursday. Want the tracking link?",
+          "Yes please!"
+        ],
+        "messenger": [
+          "Do the linen shirts run small?",
+          "They fit true to size. Most customers take their usual size, and returns are free.",
+          "Great, ordering a medium."
+        ]
+      },
+      "typeReply": "Type a reply…",
+      "announce": "Auto-resolve for idle chats",
+      "title": "Turn every <em>chat</em> into a happy customer.",
+      "lead": "A shared inbox for website chat and Messenger, quick replies for your team and a help center in one live workspace. Set up in minutes.",
+      "startTrial": "Start free trial",
+      "bookDemo": "Book a demo",
+      "noCard": "No credit card required. Cancel anytime.",
+      "tour": "Product tour",
+      "tourTitle": "One workspace for every conversation",
+      "tourLead": "Switch between the inbox, insights, your contacts and your help center."
+    },
+    "data": {
+      "eyebrow": "Secure by design",
+      "title": "Your data stays in your database",
+      "lead": "Vartiq keeps your conversations, contacts and help center in a database you control, and protects what matters most.",
+      "points": [
+        "Your conversations live in your own MongoDB database",
+        "Messenger access tokens are encrypted before they are saved",
+        "Sign-in is an httpOnly cookie that page scripts cannot read",
+        "Admins and agents have separate permissions"
+      ],
+      "talk": "Talk to us about setup",
+      "pricing": "See pricing",
+      "db": "Your database",
+      "dbNote": "MongoDB you control",
+      "roles": "2 roles",
+      "rolesNote": "Admin and agent"
+    },
+    "inbox": {
+      "title": "Everything your team needs to answer faster",
+      "lead": "One inbox, the tools to reply quickly, and numbers that show how your team is doing.",
+      "steps": {
+        "inbox": {
+          "title": "One shared inbox",
+          "text": "Website chats and Messenger conversations arrive in the same list. Filter by status, tag or urgency, or search the text of any message."
+        },
+        "reply": {
+          "title": "Reply faster with quick replies",
+          "text": "Type / in the reply box to insert a saved answer. It fills in the customer’s name and yours for you."
+        },
+        "notes": {
+          "title": "Keep context with notes and tags",
+          "text": "Add private notes only your team sees, tag conversations and set how urgent they are. Past conversations of the same contact are one click away."
+        },
+        "resolve": {
+          "title": "Let idle chats close themselves",
+          "text": "Pick how long a conversation may sit unanswered. It is then resolved, with an optional message to the customer."
+        }
+      },
+      "cards": {
+        "presence": {
+          "tag": "Presence",
+          "title": "Never answer twice",
+          "text": "See which teammate is viewing a conversation or typing a reply, live."
+        },
+        "insights": {
+          "tag": "Insights",
+          "title": "See how your team is doing",
+          "text": "First-reply and resolution times, chat ratings and volume by teammate, channel and tag, with a CSV export."
+        },
+        "campaigns": {
+          "tag": "Campaigns",
+          "title": "Email the right customers",
+          "text": "Send an email to the contacts with a tag or from a company, schedule it, and see how many went out. Every email has an unsubscribe link."
+        }
+      },
+      "sample": {
+        "chats": [
+          "Where is my order #WH-8842?",
+          "Anything free on Saturday?",
+          "Thanks, that fixed it!"
+        ],
+        "replies": [
+          "Hi {{first}}, orders ship in 2 days and you get a tracking link by email.",
+          "Hi {{first}}, I have started your refund. It reaches you in 3–5 working days."
+        ],
+        "typeSlash": "Type / in the reply box",
+        "pickReply": "Pick a saved reply and send it.",
+        "earlier": "3 earlier conversations",
+        "notes": [
+          "Prefers email over phone calls",
+          "Refund approved by Sneha"
+        ],
+        "tagUrgency": "Tag and urgency",
+        "resolveTitle": "Resolve conversations nobody has written in for 3 days",
+        "resolveMessage": "Optional closing message: “Closing this chat. Reply any time to reopen it.”",
+        "resolveHint": "Leave the message empty and the customer gets nothing automatic."
+      }
+    },
+    "omni": {
+      "eyebrow": "Omnichannel",
+      "title": "Keep every conversation in one place",
+      "lead": "Website chat and Messenger today, in a single queue. More channels are on the way.",
+      "channels": {
+        "widget": {
+          "title": "A chat widget for your website",
+          "text": "Visitors tell you their name and email, start a chat and come back to it after a refresh. They can rate the chat once it is resolved."
+        },
+        "messenger": {
+          "title": "Facebook Messenger",
+          "text": "Connect your Facebook Page and its Messenger conversations arrive in the same inbox. New chats go to the teammate with the fewest open ones."
+        },
+        "social": {
+          "title": "WhatsApp and Instagram",
+          "text": "On the roadmap. They will arrive in the same queue as website chat and Messenger."
+        },
+        "email": {
+          "title": "Email",
+          "text": "On the roadmap. Replies will stay threaded with the rest of the customer’s history."
+        }
+      },
+      "cards": {
+        "quick": {
+          "tag": "Quick replies",
+          "title": "Answer common questions in one keystroke",
+          "text": "Save the replies you send again and again, then insert them from the reply box with a /."
+        },
+        "auto": {
+          "tag": "Auto-resolve",
+          "title": "Close what has gone quiet",
+          "text": "Set a time and idle conversations are resolved for you, optionally with a closing message."
+        },
+        "macros": {
+          "tag": "Macros and automations",
+          "title": "Run a playbook in one click",
+          "text": "Bundle a reply, a tag and a status change, and let rules run it on matching conversations."
+        }
+      },
+      "sample": {
+        "askAnything": "Ask us anything",
+        "widgetInput": "Your name and email, then your question",
+        "question": "Is this still available in blue, size M?",
+        "answer": "Yes — it ships in 2 days.",
+        "replied": "Replied by your team · Sent",
+        "roadmap": "This channel is on the roadmap. Website chat and Messenger work today."
+      }
+    },
+    "hc": {
+      "title": "The best conversation is the one nobody had to start",
+      "lead": "Help customers find answers on their own with a knowledge base that is always open.",
+      "visit": "Visit our help center",
+      "steps": {
+        "categories": {
+          "title": "Categories you control",
+          "text": "Add, rename and delete categories, and file every article under one so customers can browse."
+        },
+        "write": {
+          "title": "Draft, preview, publish",
+          "text": "Write an article, preview it the way customers will read it, then publish it. Archive it later without losing it."
+        },
+        "search": {
+          "title": "Search on the portal",
+          "text": "Customers search by title and summary, or open the most viewed articles."
+        },
+        "feedback": {
+          "title": "Know what helps",
+          "text": "Every published article counts its views and shows “Was this helpful?”, so you can see which ones work."
+        }
+      },
+      "sample": {
+        "query": "Can I change my delivery address?",
+        "searchPlaceholder": "Search articles…",
+        "results": [
+          "Changing your delivery address",
+          "Tracking an order"
+        ],
+        "helpful": "Was this helpful?",
+        "helpfulStats": "342 views · 41 found it helpful",
+        "categories": {
+          "getting-started": "Getting started",
+          "channels": "Channels",
+          "billing": "Billing & account"
+        },
+        "categoryText": {
+          "getting-started": "Set up your workspace and first inbox.",
+          "channels": "Connect your website chat and Messenger.",
+          "billing": "Plans, invoices and account security."
+        }
+      }
+    }
+  },
+  "industries": {
+    "explore": "Explore {{name}}",
+    "via": "via {{channel}}",
+    "resolved": "Resolved by your team in one conversation",
+    "ecommerce": {
+      "label": "E-commerce",
+      "title": "Turn “where is my order?” into repeat orders",
+      "text": "Answer order and sizing questions from one shared inbox, on your website and on Messenger.",
+      "points": [
+        "Reply to order questions with a saved quick reply",
+        "Tag returns and assign them to the right teammate",
+        "See the customer’s earlier conversations next to the chat"
+      ],
+      "chat": [
+        "Where is my order #WH-8842? It says shipped.",
+        "Hi Priya! #WH-8842 is out for delivery and should reach you by 5 PM today.",
+        "Perfect, thank you!"
+      ]
+    },
+    "local": {
+      "label": "Local businesses",
+      "title": "Answer customers without picking up the phone",
+      "text": "Handle booking, opening-hours and price questions from your website chat, even a few minutes after you open.",
+      "points": [
+        "Keep price and location answers as quick replies",
+        "Leave private notes about regulars",
+        "Email your regulars an offer with a campaign"
+      ],
+      "chat": [
+        "Do you have anything free for a haircut on Saturday?",
+        "Yes — we have 10:30 AM and 2:15 PM on Saturday with Pooja. Which one works for you?",
+        "2:15 please."
+      ]
+    },
+    "logistics": {
+      "label": "Logistics & delivery",
+      "title": "Keep merchants and customers in sync",
+      "text": "Resolve delivery issues in one shared queue, with the whole history of the customer in view.",
+      "points": [
+        "Mark urgent deliveries with a priority",
+        "Hand a conversation to the right teammate",
+        "Spot slow replies in your first-reply times"
+      ],
+      "chat": [
+        "I missed my delivery. Can it come tomorrow instead?",
+        "Of course. I have rescheduled parcel PV-2291 for tomorrow between 9 AM and 1 PM.",
+        "Great, thanks."
+      ]
+    },
+    "fintech": {
+      "label": "Fintech & insurance",
+      "title": "Answer money questions with the full picture",
+      "text": "Give specialists the whole conversation history, and keep sensitive notes private to your team.",
+      "points": [
+        "Assign a dispute to a specialist with its history",
+        "Keep private notes the customer never sees",
+        "Rate and review how quickly cases are resolved"
+      ],
+      "chat": [
+        "I was charged twice for September.",
+        "I can see two charges on 3 September. I have passed this to our billing team, who will refund the duplicate today.",
+        "Appreciate the quick reply."
+      ]
+    }
+  },
+  "features": {
+    "title": "Everything your support team needs, in one place",
+    "lead": "A shared inbox for website chat and Messenger, tools that help your team reply faster, and a help center customers actually use.",
+    "inboxTitle": "One queue your whole team can work from",
+    "inboxLead": "Every conversation, from website chat and Messenger, with the customer’s earlier conversations next to it, so your team always has the full picture.",
+    "inboxPoints": [
+      "New Messenger chats go to the teammate with the fewest open ones",
+      "Leave private notes, tags and an urgency on any conversation",
+      "Quick replies you insert with a /",
+      "See who is viewing or typing in a conversation"
+    ],
+    "more": "And much more",
+    "moreTitle": "Built for small support teams",
+    "grid": {
+      "inbox": {
+        "title": "Shared inbox",
+        "text": "Assign, tag and add private notes to every conversation."
+      },
+      "quickReplies": {
+        "title": "Quick replies",
+        "text": "Insert a saved answer with a /, filled in with the customer’s name."
+      },
+      "autoResolve": {
+        "title": "Auto-resolve",
+        "text": "Close conversations that have gone quiet, with an optional message."
+      },
+      "helpCenter": {
+        "title": "Help center",
+        "text": "A portal with categories, search, views and “Was this helpful?”."
+      },
+      "insights": {
+        "title": "Insights",
+        "text": "Track volume, reply times and chat ratings by teammate, channel and tag."
+      },
+      "contacts": {
+        "title": "Contacts",
+        "text": "A profile, tags, notes and conversation history for every customer."
+      },
+      "campaigns": {
+        "title": "Email campaigns",
+        "text": "Email contacts by tag or company, with an unsubscribe link in every message."
+      },
+      "roles": {
+        "title": "Team roles",
+        "text": "Admins manage everything; agents work in the inbox."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "text": "A desktop notification and an unread count in the tab title."
+      }
+    }
+  },
+  "solutions": {
+    "title": "Support that speaks your industry’s language",
+    "lead": "Whether you sell online, run a local shop or move parcels, Vartiq gives your team one place to answer customers.",
+    "stats": {
+      "channels": "channels today: website chat and Messenger",
+      "inbox": "shared inbox for your whole team",
+      "states": "conversation states: open, pending, resolved",
+      "export": "export of your support numbers"
+    },
+    "useCasesEyebrow": "Use cases",
+    "useCasesTitle": "One platform for every customer team",
+    "useCases": [
+      {
+        "title": "Customer support",
+        "text": "Resolve questions faster with a shared inbox, quick replies and private notes."
+      },
+      {
+        "title": "Sales",
+        "text": "Talk to leads who write in from your website and hand hot ones to the right teammate."
+      },
+      {
+        "title": "Customer success",
+        "text": "Keep the history of every customer in one place and email them with campaigns."
+      }
+    ],
+    "talkExpert": "Talk to an expert →",
+    "ctaTitle": "See Vartiq handle your real conversations"
+  },
+  "pricing": {
+    "included": "Included",
+    "notIncluded": "Not included",
+    "values": {
+      "unlimited": "Unlimited",
+      "basic": "Basic",
+      "full": "Full"
+    },
+    "title": "Simple pricing that grows with you",
+    "lead": "Start free. Upgrade when your team grows. Every paid plan includes a 14-day trial.",
+    "billingPeriod": "Billing period",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "save": "Save 20%",
+    "popular": "Most popular",
+    "forever": "forever",
+    "perAgent": "/ agent / month",
+    "custom": "Custom",
+    "plans": {
+      "starter": {
+        "name": "Starter",
+        "description": "For small teams getting started.",
+        "cta": "Start for free",
+        "features": [
+          "2 agents",
+          "Website live chat",
+          "Shared inbox",
+          "Basic help center"
+        ]
+      },
+      "growth": {
+        "name": "Growth",
+        "description": "For growing teams.",
+        "cta": "Start free trial",
+        "features": [
+          "Unlimited agents",
+          "Website chat and Messenger",
+          "Quick replies and auto-resolve",
+          "Insights and chat ratings",
+          "Email campaigns"
+        ]
+      },
+      "business": {
+        "name": "Business",
+        "description": "For teams that need more room.",
+        "cta": "Start free trial",
+        "features": [
+          "Everything in Growth",
+          "Priority support",
+          "Help center with categories and feedback"
+        ]
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "description": "For large teams with custom needs.",
+        "cta": "Talk to sales",
+        "features": [
+          "Everything in Business",
+          "Help with setup and migration",
+          "Dedicated contact"
+        ]
+      }
+    },
+    "compare": {
+      "title": "Compare plans",
+      "agents": "Agents",
+      "liveChat": "Website live chat",
+      "inbox": "Shared inbox, notes, tags and quick replies",
+      "messenger": "Messenger",
+      "autoResolve": "Auto-resolve",
+      "insights": "Insights and chat ratings",
+      "campaigns": "Email campaigns",
+      "helpCenter": "Help center"
+    },
+    "faqTitle": "Frequently asked questions",
+    "faqLead": "Can’t find what you need? <link>Talk to our team</link>.",
+    "faqs": [
+      {
+        "question": "How does the free trial work?",
+        "answer": "Every paid plan comes with a 14-day trial. No card is needed, and you can switch plans or cancel at any time."
+      },
+      {
+        "question": "Which channels can I connect?",
+        "answer": "Website live chat and Facebook Messenger today. WhatsApp, Instagram and email are on the roadmap."
+      },
+      {
+        "question": "Do you offer discounts for non-profits and startups?",
+        "answer": "Yes. Registered non-profits and early-stage startups get 50% off the Growth plan. Contact us to apply."
+      }
+    ]
+  },
+  "preview": {
+    "note": "<b>Private note</b> — only your team sees this. Reset the web sessions, then ask to sign in again.",
+    "sampleData": "Sample data for illustration",
+    "stats": {
+      "week": "Conversations this week",
+      "firstReply": "Median first reply",
+      "rating": "Chat rating"
+    },
+    "resolved_one": "{{count}} resolved",
+    "resolved_other": "{{count}} resolved",
+    "firstReply": "{{time}} first reply",
+    "lastSeen": "Last seen",
+    "messages": {
+      "cv1": {
+        "m1": "Hi, I changed my password yesterday and now I cannot sign in on the web. The mobile app still works.",
+        "m2": "Thanks Ananya. This usually happens when the browser keeps an old session. Could you sign out, clear the site data and try again?",
+        "m3": "Tried that, still stuck on the loading screen."
+      },
+      "cv2": {
+        "m1": "Where is my order #WH-8842? It says shipped.",
+        "m2": "I need it before Friday."
+      },
+      "cv3": {
+        "m1": "Hello, we were charged twice in September. Can you check?",
+        "m2": "Hi Rahul, I can see the duplicate charge. I have started the refund — it should land in 3–5 business days.",
+        "m3": "Thanks, that was quick."
+      },
+      "cv4": {
+        "m1": "Any plans for a dark mode in the dashboard?",
+        "m2": "It is on our roadmap for next quarter. I have added your vote!"
+      },
+      "cv5": {
+        "m1": "Do you integrate with Shopify?"
+      },
+      "cv6": {
+        "m1": "I missed my delivery. Can it come tomorrow?",
+        "m2": "Done — parcel PV-2291 is rescheduled for tomorrow between 9 AM and 1 PM."
+      },
+      "cv7": {
+        "m1": "Can we move our renewal to annual billing?",
+        "m2": "Yes — I have switched you to annual billing with the 20% discount applied."
+      }
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "bell": "Notifications",
+    "bellUnread": "Notifications, {{count}} unread",
+    "unread": "{{count}} unread",
+    "settings": "Notification settings",
+    "loading": "Loading notifications",
+    "loadFailed": "Couldn’t load notifications.",
+    "emptyTitle": "No notifications yet",
+    "emptyHint": "New customer messages, assignments and mentions appear here.",
+    "noUnread": "You’re all caught up. No unread notifications.",
+    "markRead": "Mark as read",
+    "markAll": "Mark all as read",
+    "viewAll": "View all notifications",
+    "showRecent": "Show recent only",
+    "loadMore": "Load older",
+    "more": "{{count}} new",
+    "unavailable": "You can no longer open that conversation."
+  },
+  "audit": {
+    "subtitle": "A record of important admin and security actions. It can be read here, never changed.",
+    "refresh": "Refresh",
+    "action": "Action",
+    "allActions": "All actions",
+    "actor": "Who did it",
+    "actorPlaceholder": "Search by email",
+    "target": "What it was done to",
+    "targetPlaceholder": "Search by email or name",
+    "from": "From",
+    "to": "To",
+    "reset": "Clear filters",
+    "loading": "Loading the activity log…",
+    "loadFailed": "Couldn’t load the activity log",
+    "empty": "No activity recorded yet",
+    "emptyHint": "Approvals, agent changes, reassignments and security events appear here.",
+    "noMatch": "Nothing matches these filters",
+    "noMatchHint": "Try another action or a wider range of days.",
+    "loadMore": "Load more entries",
+    "groups": "Show one group of activity",
+    "allGroups": "All",
+    "eventCount_one": "{{count}} event",
+    "eventCount_other": "{{count}} events",
+    "sameAccount": "Same account as above",
+    "noGroupHint": "Pick another group above, or load more entries.",
+    "columns": { "event": "Event", "who": "Who", "target": "Done to", "details": "Details", "ip": "Ip address", "time": "When" },
+    "stats": { "total": "Events loaded", "recent": "Last 24 hours", "security": "Sign-in and security", "demo": "Demo activity" },
+    "yes": "yes",
+    "no": "no",
+    "none": "none",
+    "categories": {
+      "agent": "Agents",
+      "auth": "Sign-in",
+      "channel": "Channels",
+      "conversation": "Conversations",
+      "demo_account": "Demo accounts",
+      "demo_request": "Demo requests",
+      "workspace": "Workspace",
+      "audit": "Audit log"
+    },
+    "targets": {
+      "user": "Account",
+      "conversation": "Conversation",
+      "workspace": "Workspace",
+      "channel": "Channel",
+      "demo_request": "Demo request",
+      "audit": "Audit log"
+    },
+    "actors": {
+      "system": "System",
+      "visitor": "Visitor"
+    },
+    "actions": {
+      "demo_request_created": "Demo request received",
+      "demo_request_duplicate_ignored": "Repeat demo request ignored",
+      "demo_request_status_changed": "Demo request status changed",
+      "demo_request_approved": "Demo request approved",
+      "demo_request_rejected": "Demo request rejected",
+      "demo_request_revoked": "Demo access withdrawn",
+      "demo_request_expired": "Demo request expired",
+      "demo_request_deleted": "Demo request deleted",
+      "demo_account_created": "Demo account created",
+      "demo_account_login": "Demo account signed in",
+      "demo_account_login_denied": "Demo sign-in refused",
+      "agent_invited": "Agent invited",
+      "agent_created": "Agent created",
+      "agent_updated": "Agent details changed",
+      "agent_password_changed": "Agent password changed by an admin",
+      "agent_deactivated": "Agent deactivated",
+      "agent_deleted": "Agent deleted",
+      "conversation_assigned": "Conversation assigned",
+      "conversation_reassigned": "Conversation reassigned",
+      "conversation_auto_reassigned": "Conversation reassigned automatically",
+      "auth_login_failed": "Sign-in failed (wrong password)",
+      "auth_login_denied": "Sign-in refused",
+      "auth_password_reset_requested": "Password reset code requested",
+      "auth_password_reset": "Password reset",
+      "auth_reset_code_locked": "Reset code locked (too many wrong tries)",
+      "auth_password_changed": "Password changed",
+      "auth_password_change_failed": "Password change failed",
+      "workspace_updated": "Workspace settings changed",
+      "workspace_deleted": "Workspace deleted",
+      "workspace_delete_refused": "Workspace deletion refused",
+      "channel_connected": "Channel connected",
+      "channel_disconnected": "Channel disconnected",
+      "audit_pruned": "Old activity entries deleted (retention)",
+      "auth_two_factor_setup_started": "Two-step sign-in setup started",
+      "auth_two_factor_enabled": "Two-step sign-in turned on",
+      "auth_two_factor_disabled": "Two-step sign-in turned off",
+      "auth_two_factor_failed": "Wrong two-step code",
+      "auth_two_factor_locked": "Two-step code locked (too many wrong tries)",
+      "auth_backup_code_used": "Backup code used to sign in",
+      "agent_code_sent": "Agent setup code emailed",
+      "agent_activated": "Agent accepted the invitation and activated the account",
+      "agent_activation_notice": "Activation confirmation sent to the agent",
+      "otp_sent": "Verification code sent",
+      "otp_verified": "Email or mobile number verified",
+      "otp_locked": "Verification code locked (too many wrong tries)"
+    },
+    "meta": {
+      "reason": "Reason",
+      "fields": "Changed",
+      "passwordSetByAdmin": "Password set by admin",
+      "conversationsReturnedToQueue": "Conversations returned to the queue",
+      "accountExpiresAt": "Access ends",
+      "from": "From",
+      "to": "To",
+      "channel": "Channel",
+      "status": "Status",
+      "accounts": "Accounts removed",
+      "conversations": "Conversations removed",
+      "contacts": "Contacts removed",
+      "role": "Role",
+      "deleted": "Deleted",
+      "olderThanDays": "Older than (days)",
+      "method": "Method",
+      "left": "Backup codes left"
+    },
+    "values": {
+      "wrong_password": "wrong password",
+      "inactive": "account inactive",
+      "role": "role cannot sign in",
+      "expired": "access ended",
+      "name_mismatch": "workspace name did not match",
+      "no_reply": "customer waited without a reply",
+      "open_request": "an open request already exists",
+      "account_exists": "an account already exists",
+      "rejected_recently": "rejected recently",
+      "wrong_current_password": "wrong current password",
+      "name": "name",
+      "email": "email code",
+      "phone": "phone",
+      "password": "password",
+      "messenger": "Messenger",
+      "instagram": "Instagram",
+      "whatsapp": "WhatsApp",
+      "new": "new",
+      "contacted": "contacted",
+      "agent": "agent",
+      "demo": "demo",
+      "totp": "authenticator app",
+      "wrong_code": "wrong code",
+      "disable": "while turning it off"
+    }
+  },
+  "phone": {
+    "country": "Country code",
+    "search": "Search country, code or dialing code",
+    "noMatch": "No country matches your search.",
+    "placeholder": "Phone number"
+  },
+  "customer": {
+    "role": "Demo customer",
+    "previewChip": "Demo preview · sample data",
+    "daysLeft_one": "{{count}} day left in your demo",
+    "daysLeft_other": "{{count}} days left in your demo",
+    "banner": "You are looking at sample data in a read-only preview. Nothing you see here is a real conversation, and nothing here changes a real workspace.",
+    "signOut": "Sign out",
+    "nav": {
+      "group": "Your demo",
+      "overview": "Overview",
+      "inbox": "Inbox",
+      "insights": "Insights",
+      "profile": "My account"
+    },
+    "welcome": "Welcome to {{workspace}}",
+    "subtitle": "This is how the dashboard looks with live conversations. The numbers below are samples.",
+    "seeInbox": "See the sample inbox",
+    "sampleTeam": "Sample teammates",
+    "status": {
+      "online": "Online",
+      "busy": "Busy",
+      "offline": "Offline"
+    },
+    "convStatus": {
+      "open": "Open",
+      "pending": "Pending",
+      "resolved": "Resolved"
+    },
+    "inboxIntro": "Sample conversations from different channels. Open one to see how a thread looks.",
+    "composerLocked": "Replies are turned off in the demo.",
+    "insightsIntro": "Sample numbers for the last 7 days.",
+    "insights": {
+      "firstReply": "First reply (average)",
+      "resolution": "Resolved",
+      "csat": "Customer rating",
+      "newVsResolved": "New and resolved conversations",
+      "legend": "Blue = new, green = resolved",
+      "channels": "Where conversations come from"
+    },
+    "profileIntro": "Your demo account.",
+    "account": "Account",
+    "accountIntro": "These details come from your demo approval.",
+    "loadFailed": "Could not load the demo data."
+  },
+  "confirmModal": {
+    "deleteTitle": "Delete this record?",
+    "alsoAffected": "Also affected",
+    "irreversible": "This action cannot be undone.",
+    "typeToConfirm": "Type {{name}} to confirm"
+  }
+}

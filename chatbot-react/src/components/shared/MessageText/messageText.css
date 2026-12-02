@@ -1,0 +1,51 @@
+/*
+ * messageText.css
+ * Imported by: components/shared/MessageText/MessageText.jsx
+ * Styles: paragraphs and bullet / numbered lists inside chat bubbles and FAQ answers
+ */
+
+/* .messageText – stacks paragraphs and lists with a small gap */
+.messageText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* .messageText ul / ol – restores list markers (the global reset in index.css removes them) */
+.messageText ul,
+.messageText ol {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* .messageText ul – round bullets */
+.messageText ul {
+  list-style: disc;
+}
+
+/* .messageText ol – 1. 2. 3. numbering */
+.messageText ol {
+  list-style: decimal;
+}
+
+/* .messageText li::marker – bullets / numbers in the brand colour */
+.messageText li::marker {
+  color: var(--brand);
+}
+
+/* .messageText a – links in a message: one readable brand colour, underlined, long URLs wrap inside the bubble */
+.messageText a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.messageText a:hover {
+  text-decoration-thickness: 2px;
+}

@@ -1,0 +1,412 @@
+/*
+ * settings.css – styles for the dashboard "Settings" screen (General / Inboxes / Team / Quick replies tabs).
+ * Imported by: pages/admin/settings/Settings.jsx (route urls.settings).
+ * Tabs, forms, badges and .featureCardIcon are shared classes from assets/css/style.css.
+ */
+
+/* .settingsTabs – the tab bar (General, Inboxes, Team, Quick replies) at the top of the settings card; adds side padding (Settings.jsx) */
+.settingsTabs {
+  padding: 0 12px;
+}
+
+/* .settingsBody – padded area under the tab bar that shows the active tab's content (Settings.jsx) */
+.settingsBody {
+  padding: 24px;
+}
+
+/* .settingsForm – a settings form; capped width so inputs don't stretch too wide (GeneralTab, TeamTab) */
+.settingsForm {
+  max-width: 640px;
+}
+
+/* .settingsRule – the auto-resolve box of the General tab: a bordered group of fields (GeneralTab.jsx) */
+.settingsRule {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.settingsRule legend {
+  padding: 0 6px;
+  font-weight: 700;
+}
+
+/* .settingsRulePeriod – the number and the unit select side by side (GeneralTab.jsx) */
+.settingsRulePeriod {
+  display: flex;
+  gap: 8px;
+  max-width: 280px;
+}
+
+.settingsRulePeriod .input {
+  width: 100px;
+}
+
+/* .settingsList – vertical list of rows used by the Inboxes and Team tabs (InboxesTab / TeamTab in Settings.jsx) */
+.settingsList {
+  display: flex;
+  flex-direction: column;
+}
+
+/* .settingsItem – one row: icon/avatar, name + details, then badge/button, with a divider line below (Settings.jsx) */
+.settingsItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line2);
+}
+
+/* Channel icon in an inbox row – removes the default margin of the shared .featureCardIcon */
+.settingsItem .featureCardIcon {
+  margin: 0;
+}
+
+/* Middle text block of a row (name + detail); grows to push badges/buttons to the right */
+.settingsItem > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Secondary detail line in a row (e.g. team member email) – small and muted */
+.settingsItem > div span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* .presence – small status dot at the end of a team member row; amber = away/offline (TeamTab in Settings.jsx) */
+.presence {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+/* .presence.isOnline – green dot when the team member is online */
+.presence.isOnline {
+  background: var(--green);
+}
+
+/* .settingsInviteForm – name, email, mobile and invite button above the team list (TeamTab in Settings.jsx) */
+.settingsInviteForm {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line2);
+}
+
+/* .settingsInvite – "Invite" button, kept at the left instead of stretching (TeamTab in Settings.jsx) */
+.settingsInvite {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+/* ===== Messenger setup dialog (MessengerSetupModal.jsx) ===== */
+
+/* .messengerConnected – connected Page summary with the Disconnect button */
+.messengerConnected {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* Page name + id, stacked; grows to push the button right */
+.messengerConnected div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Long names (e.g. an email address) are cut with "…" instead of running under the Disconnect button */
+.messengerConnected strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.messengerConnected .badge,
+.messengerConnected .btn {
+  flex-shrink: 0;
+}
+
+/* Page id / connected time line */
+.messengerConnected span:not(.badge) {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* .emailLayout – Email dialog: instructions on the left, form on the right so everything fits without scrolling;
+   stacks into one column on narrow screens */
+.emailLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.emailForm {
+  gap: 14px;
+}
+
+.emailLayout .messengerSteps {
+  margin-bottom: 0;
+}
+
+@media (min-width: 820px) {
+  .emailLayout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 28px;
+    align-items: start;
+  }
+}
+
+/* .messengerSteps – numbered setup instructions */
+.messengerSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 20px;
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink2);
+}
+
+/* Inline code (commands, env names) inside the steps */
+.messengerSteps code,
+.messengerCopy code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--line2);
+  font-size: 12.5px;
+  word-break: break-all;
+}
+
+/* Links to the Meta developer site */
+.messengerSteps a {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+/* .messengerWarning – amber note when PUBLIC_SERVER_URL is missing */
+.messengerWarning {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--amber);
+}
+
+/* .messengerCopy – label + value + copy button (webhook URL, verify token) */
+.messengerCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+/* Value row: code fills the width, copy button on the right */
+.messengerCopy div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.messengerCopy code {
+  flex: 1;
+  padding: 8px 10px;
+}
+
+/* Phones (≤640px): less padding around the tab content */
+@media (max-width: 640px) {
+  .settingsBody {
+    padding: 16px;
+  }
+}
+
+/* ===== Quick replies tab (QuickRepliesTab.jsx) ===== */
+
+/* .quickReplyIntro – one-line explanation above the form */
+.quickReplyIntro {
+  margin-bottom: 16px;
+}
+
+/* .quickReplyShortcut – "/" prefix glued to the shortcut input */
+.quickReplyShortcut {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.quickReplyShortcut span {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brandDark);
+}
+
+/* .quickReplyPlaceholders – clickable placeholder chips under the reply text */
+.quickReplyPlaceholders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.quickReplyPlaceholders .badge {
+  border: 0;
+  cursor: pointer;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.quickReplyPlaceholders .badge:hover {
+  background: var(--brandSoft);
+  color: var(--brandDark);
+}
+
+/* .quickReplyCode – the /shortcut at the start of a saved row */
+.quickReplyCode {
+  flex-shrink: 0;
+  min-width: 110px;
+  font-weight: 700;
+  color: var(--brandDark);
+}
+
+/* .quickReplyText – the saved text, at most two lines in the list */
+.settingsItem > div .quickReplyText {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--ink2);
+}
+
+@media (max-width: 640px) {
+  .quickReplyCode {
+    min-width: 0;
+  }
+}
+
+/* .settingsTeamLink – pointer from the Team tab to the full Team management page (TeamTab in Settings.jsx) */
+.settingsTeamLink {
+  margin-bottom: 16px;
+}
+
+/* WhatsApp templates dialog (WhatsappTemplatesModal.jsx) */
+
+/* .templateIntro / .templateHint / .templateNote – small muted explanations; .isError turns a note red */
+.templateIntro,
+.templateHint,
+.templateNote {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.templateIntro {
+  margin-bottom: 12px;
+}
+
+.templateHint {
+  margin-top: 4px;
+}
+
+.templateNote {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.templateNote.isError {
+  color: var(--red);
+}
+
+/* .templateToolbar – Sync / New template buttons above the list */
+.templateToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+/* .templateRow – one template: head line (name, status, language, delete), the message and notes */
+.templateRow {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line2);
+}
+
+.templateRowHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.templateRowHead strong {
+  overflow-wrap: anywhere;
+}
+
+.templateMeta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* .templateRowActions – delete button (or its question) pushed to the right end of the head line */
+.templateRowActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* .templateBody – the message, at most three lines in the list */
+.templateBody {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--ink2);
+  white-space: pre-wrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* .templatePair – language and category side by side */
+.templatePair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* .templatePreview – the message as the customer will see it, with the sample values filled in */
+.templatePreview {
+  padding: 10px 12px;
+  border: 1px solid var(--brandLine);
+  border-radius: 10px;
+  background: var(--brandSofter);
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
+.templatePreview small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .templatePair {
+    grid-template-columns: 1fr;
+  }
+}

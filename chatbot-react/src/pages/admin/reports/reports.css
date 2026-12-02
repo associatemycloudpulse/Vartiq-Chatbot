@@ -1,0 +1,927 @@
+/*
+ * reports.css – styles for the dashboard Insights screen (Reports.jsx) and its charts (TrendChart.jsx, HoursHeatmap.jsx,
+ * ChannelMix.jsx, Sparkline.jsx).
+ * Imported by: pages/admin/reports/Reports.jsx.
+ * KPI .statGrid / .statCard, .segmented, .card and .table are shared classes from assets/css/style.css and
+ * layouts/dashboardLayout.css.
+ */
+
+/* Chart colours: slots of the validated data-viz palette, stepped for each surface (the first five checked with the dataviz
+   validator against --white: #fbfbff light, #161c2e dark; in light mode slots 3-5 are below 3:1, so every chart that uses
+   them also prints its numbers and has a table view). A channel keeps its slot (1 Website, 2 Messenger, 3 WhatsApp,
+   4 Email, 5 Instagram); slot 7 is the first-reply line; --vizOther is the grey of "Other". --heat0..4 is one blue ramp. */
+.insights {
+  --viz1: #2a78d6;
+  --viz2: #eb6834;
+  --viz3: #1baf7a;
+  --viz4: #eda100;
+  --viz5: #e87ba4;
+  --viz7: #6250d6;
+  --vizOther: #898781;
+  --heat0: var(--line);
+  --heat1: #b7d3f6;
+  --heat2: #6da7ec;
+  --heat3: #2a78d6;
+  --heat4: #184f95;
+  --deltaGood: #006300;
+  --deltaBad: #d03b3b;
+}
+
+[data-theme='dark'] .insights {
+  --viz1: #3987e5;
+  --viz2: #d95926;
+  --viz3: #199e70;
+  --viz4: #c98500;
+  --viz5: #d55181;
+  --viz7: #9085e9;
+  --heat1: #184f95;
+  --heat2: #2a78d6;
+  --heat3: #5598e7;
+  --heat4: #9ec5f4;
+  --deltaGood: #0ca30c;
+  --deltaBad: #e66767;
+}
+
+/* .insightFilters – one row of range controls above everything they scope */
+.insightFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* .insightDate – "From" / "To" date inputs */
+.insightDate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.insightDate .input {
+  width: auto;
+  height: 36px;
+  font-size: 13px;
+}
+
+/* .insightExport – CSV button pushed to the end of the row */
+.insightExport {
+  margin-left: auto;
+}
+
+/* .insightBody.isRefreshing – keeps the previous numbers visible, dimmed, while the next range loads */
+.insightBody {
+  transition: opacity 0.2s;
+}
+
+.insightBody.isRefreshing {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* KPI tile secondary line */
+.insightStat small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* .insightCard – chart cards; .insightGrid – two cards side by side */
+.insightCard {
+  margin-bottom: 16px;
+}
+
+.insightGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.insightGrid > .card {
+  margin-bottom: 16px;
+}
+
+.insights .tableCard {
+  margin-bottom: 16px;
+}
+
+.insightEmpty {
+  padding: 16px 20px;
+}
+
+/* Header row of a report card: title left, note right */
+.reportCardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tableCard .reportCardHead {
+  margin: 0;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.reportCardHead h2 {
+  font-size: 16px;
+  font-weight: 700;
+  font-size: var(--fsCard);
+  font-weight: var(--fwSemi);
+}
+
+/* Numeric table columns: right aligned, aligned digits */
+.insights .table .isNumber {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Horizontal bars (rating distribution, urgency mix) ===== */
+
+.ratingBars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ratingBars li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.ratingBarsLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink2);
+}
+
+/* The bar (16px thick, 4px rounded data end, square at the baseline) with its value just past the tip */
+.ratingBarsTrack {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ratingBarsTrack i {
+  flex: 0 1 auto;
+  height: 16px;
+  min-width: 4px;
+  max-width: calc(100% - 40px);
+  border-radius: 0 4px 4px 0;
+  background: var(--viz1);
+}
+
+.ratingBarsTrack b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* ===== Trend chart (TrendChart.jsx) ===== */
+
+.trendLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--ink2);
+}
+
+.trendLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Line keys (legend + tooltip): a short stroke in the series colour */
+.trendLegend i,
+.trendTooltipRow i {
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+}
+
+.trendLegend i.isSeries1,
+.trendTooltipRow i.isSeries1 {
+  background: var(--viz1);
+}
+
+.trendLegend i.isSeries2,
+.trendTooltipRow i.isSeries2 {
+  background: var(--viz2);
+}
+
+.trendLegend i.isSeries7,
+.trendTooltipRow i.isSeries7 {
+  background: var(--viz7);
+}
+
+/* .trendPlot – focusable chart box; the tooltip is positioned inside it */
+.trendPlot {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radiusSm);
+}
+
+.trendPlot:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 4px;
+}
+
+.trendPlot svg {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.trendGrid {
+  stroke: var(--line);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.trendTick {
+  fill: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.trendCrosshair {
+  stroke: var(--lineStrong);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.trendLine {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.trendLine.isSeries1 {
+  stroke: var(--viz1);
+}
+
+.trendLine.isSeries2 {
+  stroke: var(--viz2);
+}
+
+.trendLine.isSeries7 {
+  stroke: var(--viz7);
+}
+
+/* .trendArea – soft fill under a single series, in the series colour at low opacity */
+.trendArea {
+  stroke: none;
+  opacity: 0.12;
+}
+
+.trendArea.isSeries7 {
+  fill: var(--viz7);
+}
+
+/* End / active dots: filled with the series colour, 2px ring in the card surface colour */
+.trendDot {
+  stroke: var(--white);
+  stroke-width: 2;
+}
+
+.trendDot.isSeries1 {
+  fill: var(--viz1);
+}
+
+.trendDot.isSeries2 {
+  fill: var(--viz2);
+}
+
+.trendDot.isSeries7 {
+  fill: var(--viz7);
+}
+
+/* Direct end labels use text colour, never the series colour */
+.trendEndLabel {
+  fill: var(--ink2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.trendHit {
+  fill: transparent;
+  cursor: crosshair;
+}
+
+/* .trendTooltip – value-first readout for the day under the crosshair */
+.trendTooltip {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 170px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radiusSm);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  font-size: 12px;
+  color: var(--muted);
+  pointer-events: none;
+  transform: translateX(12px);
+}
+
+.trendTooltip.isFlipped {
+  transform: translateX(calc(-100% - 12px));
+}
+
+.trendTooltipDay {
+  font-weight: 600;
+  color: var(--ink2);
+}
+
+.trendTooltipRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trendTooltipRow strong {
+  font-size: 13px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Table view under the chart */
+.trendTable {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.trendTable summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.trendTable .tableWrap {
+  max-height: 260px;
+  margin-top: 8px;
+  overflow-y: auto;
+}
+
+@media (max-width: 900px) {
+  .insightGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .insightExport {
+    margin-left: 0;
+  }
+
+  .ratingBars li {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+}
+
+/* ===== Live status (page header) ===== */
+
+/* .insightLive – the Live switch, how fresh the numbers are and the refresh button */
+.insightLive {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.insightLiveToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border: 1px solid var(--lineStrong);
+  border-radius: 999px;
+  background: var(--white);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink2);
+  cursor: pointer;
+}
+
+.insightLiveToggle:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.insightLiveToggle.isOn {
+  border-color: var(--deltaGood);
+  color: var(--ink);
+}
+
+/* The dot pulses while Live is on (and holds still for people who asked for less motion) */
+.insightLiveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vizOther);
+}
+
+.insightLiveToggle.isOn .insightLiveDot {
+  background: var(--deltaGood);
+  animation: insightPulse 2s ease-in-out infinite;
+}
+
+@keyframes insightPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--deltaGood) 25%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .insightLiveToggle.isOn .insightLiveDot {
+    animation: none;
+  }
+}
+
+.insightUpdated {
+  min-width: 120px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.insightUpdated.isFailed {
+  color: var(--deltaBad);
+}
+
+/* ===== KPI tiles: shape of the last days + change against the previous period ===== */
+
+.insightStatMain {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* .spark – tiny line in a tile; neutral ink, the tile's figure carries the value */
+.spark {
+  flex: none;
+  overflow: visible;
+}
+
+.sparkLine {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.sparkDot {
+  fill: var(--ink2);
+  stroke: var(--white);
+  stroke-width: 2;
+}
+
+/* .insightDelta – arrow + sign, then "vs previous 30 days"; tone is never the only cue (arrow and sign carry it) */
+.insightDelta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.insightDelta em {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.insightDelta.isGood {
+  color: var(--deltaGood);
+}
+
+.insightDelta.isBad {
+  color: var(--deltaBad);
+}
+
+.insightDelta.isNone {
+  font-weight: 400;
+}
+
+/* ===== When customers write (HoursHeatmap.jsx) ===== */
+
+.heatSummary {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--ink2);
+}
+
+.heatPlot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.heatRow {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.heatDay {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* 24 cells per row with a 2px gap between them; the 2px gap is the surface showing through (no borders) */
+.heatCells,
+.heatHours {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.heatCell {
+  display: block;
+  min-width: 0;
+  height: 22px;
+  border-radius: 3px;
+  background: var(--heat0);
+}
+
+.heatCell.isLevel1 {
+  background: var(--heat1);
+}
+
+.heatCell.isLevel2 {
+  background: var(--heat2);
+}
+
+.heatCell.isLevel3 {
+  background: var(--heat3);
+}
+
+.heatCell.isLevel4 {
+  background: var(--heat4);
+}
+
+.heatCells .heatCell:hover {
+  outline: 2px solid var(--ink2);
+  outline-offset: 0;
+}
+
+.heatAxis {
+  margin-top: 2px;
+}
+
+.heatHours span {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.heatTooltip {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radiusSm);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  font-size: 12px;
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 6px));
+}
+
+.heatTooltip span {
+  color: var(--muted);
+}
+
+/* .heatScale – Fewer … More, with the same five steps as the cells */
+.heatScale {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.heatScale .heatCell {
+  width: 16px;
+  height: 12px;
+}
+
+.heatScale span:first-child {
+  margin-right: 4px;
+}
+
+.heatScale span:last-child {
+  margin-left: 4px;
+}
+
+/* ===== Where conversations come from (ChannelMix.jsx) ===== */
+
+/* .mixDonut – a ring split into parts (stroke colours follow the same slots as the legend swatches) */
+.mixDonut {
+  position: relative;
+  width: 168px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.mixDonut svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: rotate(-90deg);
+}
+
+.mixSeg {
+  fill: none;
+  stroke: var(--vizOther);
+  stroke-width: 16;
+  transition: opacity 0.15s;
+}
+
+.mixSeg.isSlot1 { stroke: var(--viz1); }
+.mixSeg.isSlot2 { stroke: var(--viz2); }
+.mixSeg.isSlot3 { stroke: var(--viz3); }
+.mixSeg.isSlot4 { stroke: var(--viz4); }
+.mixSeg.isSlot5 { stroke: var(--viz5); }
+
+.mixSeg.isFaded,
+.mixLegend li.isFaded {
+  opacity: 0.35;
+}
+
+.mixDonutTotal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+}
+
+.mixDonutTotal strong {
+  font-size: 24px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.mixDonutTotal span {
+  max-width: 90px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.isSlot1 {
+  background: var(--viz1);
+}
+
+.isSlot2 {
+  background: var(--viz2);
+}
+
+.isSlot3 {
+  background: var(--viz3);
+}
+
+.isSlot4 {
+  background: var(--viz4);
+}
+
+.isSlot5 {
+  background: var(--viz5);
+}
+
+.isOther {
+  background: var(--vizOther);
+}
+
+/* .mixLegend – name, number and share of every part: the numbers are always readable, so colour is never the only cue */
+.mixLegend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.mixLegend li {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto 52px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  transition: opacity 0.15s;
+}
+
+.mixSwatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.mixName {
+  overflow: hidden;
+  color: var(--ink2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mixLegend strong {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.mixShare {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.mixTotal {
+  margin: 14px 0 0;
+}
+
+@media (max-width: 640px) {
+  .heatDay {
+    font-size: 10px;
+  }
+
+  .heatRow {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .heatCell {
+    height: 16px;
+  }
+
+  .insightUpdated {
+    min-width: 0;
+  }
+
+  /* Two KPI tiles per row are narrow: the line goes under the figure and "vs previous ..." takes its own line */
+  .insightStatMain {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .insightDelta {
+    flex-wrap: wrap;
+  }
+
+  .insightDelta em {
+    flex-basis: 100%;
+  }
+}
+
+/* ===== Grouped bars per day (VolumeBars.jsx) ===== */
+.vbarsPlot {
+  display: flex;
+  gap: 8px;
+  height: 240px;
+}
+
+.vbarsAxis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 22px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--muted);
+}
+
+.vbarsBody {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+  background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 25%) 0 0 / 100% calc(100% - 22px) no-repeat;
+}
+
+.vbarsCol {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.vbarsPair {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+}
+
+.vbar {
+  flex: 0 1 14px;
+  min-height: 0;
+  border-radius: 3px 3px 0 0;
+}
+
+.vbar.isSeries1 { background: var(--viz1); }
+.vbar.isSeries2 { background: var(--viz2); }
+
+.vbarsCol:hover .vbar {
+  filter: brightness(1.12);
+}
+
+.vbarsLabel {
+  height: 22px;
+  font-size: 11px;
+  line-height: 22px;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+/* ===== Parts of the day (PeriodCards.jsx) ===== */
+.periodCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.periodCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.periodCard.isBusiest {
+  border-color: var(--viz1);
+}
+
+.periodName {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.periodName small {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.periodShare {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.periodShare b {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--viz1);
+  background: color-mix(in srgb, var(--viz1) 14%, transparent);
+}

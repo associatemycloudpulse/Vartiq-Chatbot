@@ -1,0 +1,342 @@
+/*
+ * notificationBell.css
+ * Imported by: components/admin/NotificationBell.jsx
+ * Styles: the top-bar bell with its red unread badge, and the small pop-up under it (header, list of notifications, two small buttons).
+ * Colours come from the global design tokens, so it follows the light / dark theme and the chosen palette.
+ */
+
+.notify {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.notifyBell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--controlMd);
+  height: var(--controlMd);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.notifyBell:hover,
+.notifyBell[aria-expanded='true'] {
+  background: var(--surface2);
+  color: var(--text);
+}
+
+.notifyBell:focus-visible,
+.notifyMain:focus-visible,
+.notifyRead:focus-visible,
+.notifySettings:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* .notifyBadge – the red unread count on the bell ("99+" above 99) */
+.notifyBadge {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+  background: var(--red);
+  box-sizing: content-box;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  color: #fff;
+  transform: translate(25%, -15%);
+}
+
+/* .notifyPop – the small pop-up under the bell, never wider than the window */
+.notifyPop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  width: min(340px, calc(100vw - 24px));
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radiusLg);
+  background: var(--surface);
+  box-shadow: var(--shadowLg);
+  color: var(--text);
+  animation: popIn 0.15s var(--easeOut);
+}
+
+.notifyHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.notifyHead strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.notifyUnread {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accentSoft);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accentSoftInk);
+}
+
+.notifySettings {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  border-radius: var(--radiusSm);
+  color: var(--muted);
+}
+
+.notifySettings:hover {
+  background: var(--surface2);
+  color: var(--text);
+}
+
+/* .notifyBody – the list; the recent few show in full, "View all" lets it scroll */
+.notifyBody {
+  max-height: 340px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.notifyBody.isAll {
+  max-height: min(380px, 55vh);
+}
+
+.notifyList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notifyItem {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--line);
+}
+
+.notifyItem:last-child {
+  border-bottom: 0;
+}
+
+.notifyItem:hover {
+  background: var(--surface2);
+}
+
+/* an unread notification is tinted and has a dot */
+.notifyItem.isUnread {
+  background: var(--accentSoft);
+}
+
+.notifyItem.isUnread:hover {
+  background: var(--accentSoft);
+  filter: brightness(0.98);
+}
+
+.notifyMain {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 10px;
+  padding: 10px 6px 10px 14px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.notifyMain:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.notifyIcon {
+  display: grid;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--surface2);
+  color: var(--accent);
+}
+
+.notifyItem.isUnread .notifyIcon {
+  background: var(--surface);
+}
+
+.notifyText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.notifyText strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.notifyItem.isUnread .notifyText strong::after {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 1px;
+}
+
+.notifyMessage {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink2);
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.notifyMeta {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.notifyMeta em {
+  margin-left: 6px;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accentSoftInk);
+}
+
+/* .notifyRead – "mark as read" check on an unread notification */
+.notifyRead {
+  display: grid;
+  flex-shrink: 0;
+  align-self: center;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 8px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.notifyRead:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.notifyCaughtUp {
+  margin: 0;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface2);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* loading / error / empty */
+.notifyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 26px 18px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.notifyState strong {
+  color: var(--text);
+}
+
+.notifySkeletons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+}
+
+.notifySkeleton {
+  height: 52px;
+  border-radius: var(--radius);
+  background: var(--surface2);
+  animation: notifyPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes notifyPulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.notifyMore {
+  display: flex;
+  margin: 10px auto;
+}
+
+/* .notifyFoot – two small buttons side by side */
+.notifyFoot {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.notifyFoot .btn {
+  flex: 1;
+  min-height: 30px;
+  padding-inline: 10px;
+  font-size: 12.5px;
+}
+
+/* Phones: pinned under the top bar with an equal gap on both sides, so it can never run off the screen */
+@media (max-width: 640px) {
+  .notifyPop {
+    position: fixed;
+    top: calc(var(--topbarH) + 6px);
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notifyPop,
+  .notifySkeleton {
+    animation: none;
+  }
+}

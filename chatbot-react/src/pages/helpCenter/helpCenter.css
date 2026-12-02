@@ -1,0 +1,336 @@
+/*
+ * helpCenter.css – styles for the public Help Center.
+ * Imported by: pages/helpCenter/HelpCenter.jsx (route urls.helpCenter – search, categories, article list)
+ *          and pages/helpCenter/article/Article.jsx (route urls.helpCenter/:slug – single article page).
+ * The first part styles the Help Center home; the part after the "Article" comment styles the article page.
+ */
+
+/* ===== Help Center home (HelpCenter.jsx) ===== */
+
+/* .hcHero – dark gradient banner at the top with the "How can we help?" heading and search box (HelpCenter.jsx) */
+.hcHero {
+  position: relative;
+  padding: 72px 0 64px;
+  overflow: hidden;
+  background: var(--gradNight);
+  text-align: center;
+}
+
+/* Decorative grid-line pattern over the hero that fades out towards the bottom */
+.hcHero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gridLines);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+  mask-image: linear-gradient(to bottom, #000, transparent);
+}
+
+/* Hero content column (eyebrow, heading, search) – centered and kept above the ::before pattern */
+.hcHero .container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* "Help center" eyebrow pill – brand-green tinted, fully rounded version for the dark background (a white tint read as a grey button) */
+.hcHero .eyebrow {
+  padding: 6px 14px;
+  border-color: rgb(var(--brandRgb) / 0.45);
+  border-radius: 999px;
+  background: rgb(var(--brandRgb) / 0.16);
+  color: var(--onNight);
+}
+
+/* Book icon in the brand green, so the pill reads as a label and not as a control */
+.hcHero .eyebrow svg {
+  flex-shrink: 0;
+  color: var(--brandLight);
+}
+
+/* Hero heading in light text on the dark background */
+.hcHero .display1 {
+  color: var(--onNight);
+}
+
+/* .hcSearch – wrapper of the article search box in the hero (HelpCenter.jsx) */
+.hcSearch {
+  width: min(620px, 100%);
+  margin-top: 8px;
+}
+
+/* The search input itself – taller, borderless and with a big shadow */
+.hcSearch .input {
+  height: 54px;
+  border: 0;
+  border-radius: var(--radius);
+  font-size: 16px;
+  box-shadow: var(--shadowLg);
+}
+
+/* .hcCategories – 4-column grid of category filter cards (HelpCenter.jsx) */
+.hcCategories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+/* .hcCategory – one clickable category card (icon, name, description, article count) that filters the list (HelpCenter.jsx) */
+.hcCategory {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 22px;
+  text-align: left;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+/* Hover: category card lifts slightly and gets a shadow */
+.hcCategory:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+/* .isActive – the currently selected category gets a brand border and soft glow ring */
+.hcCategory.isActive {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgb(var(--brandRgb) / 0.12);
+}
+
+/* Category name */
+.hcCategory strong {
+  font-size: 17px;
+}
+
+/* Category description text (every span except the icon badge) */
+.hcCategory span:not(.featureCardIcon) {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* "N articles" count at the bottom of a category card, in brand color */
+.hcCategory em {
+  margin-top: 6px;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+/* .hcListHead – heading row above the article list, with the "Show all" button on the right (HelpCenter.jsx) */
+.hcListHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+/* .hcArticles – card that holds the article rows; clips row hover backgrounds to its rounded corners (HelpCenter.jsx) */
+.hcArticles {
+  overflow: hidden;
+}
+
+/* .hcArticleRow – one article link row: title + excerpt, view count, chevron (HelpCenter.jsx) */
+.hcArticleRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--line2);
+}
+
+/* No divider under the last article row */
+.hcArticleRow:last-child {
+  border-bottom: 0;
+}
+
+/* Hover: light brand tint on the article row */
+.hcArticleRow:hover {
+  background: var(--brandSofter);
+}
+
+/* Title + excerpt block of a row; takes the remaining width */
+.hcArticleRow div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* Muted article excerpt under the title */
+.hcArticleRow div span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Chevron arrow at the end of each row */
+.hcArticleRow > svg {
+  color: var(--muted2);
+}
+
+/* .hcArticleViews – eye icon + view count on each article row (HelpCenter.jsx) */
+.hcArticleViews {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* .hcContact – "Still need help?" card at the bottom with the "Chat with us" button (HelpCenter.jsx) */
+.hcContact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 48px;
+  padding: 28px 32px;
+  background: var(--brandSofter);
+  border-color: var(--brandLine);
+}
+
+/* Small gap between the "Still need help?" heading and its text */
+.hcContact p {
+  margin-top: 4px;
+}
+
+/* Article */
+/* ===== Single article page (article/Article.jsx) ===== */
+
+/* .articleLayout – two columns: article on the left, 280px "More in …" sidebar on the right (Article.jsx) */
+.articleLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 56px;
+  padding: 48px 0 80px;
+}
+
+/* .breadcrumbs – "Help center > Category" links above the article title (Article.jsx) */
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Hover: breadcrumb link turns brand color */
+.breadcrumbs a:hover {
+  color: var(--brand);
+}
+
+/* Article title inside .articleBody (Article.jsx) */
+.articleBody h1 {
+  margin-bottom: 12px;
+}
+
+/* .articleMeta – row of meta info (updated date, etc.) under the title, with a divider below (Article.jsx) */
+.articleMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* One meta item (icon + text) */
+.articleMeta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* .articleContent – the article paragraphs; large, easy-to-read text (Article.jsx) */
+.articleContent {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px 0;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--ink2);
+}
+
+/* .articleFeedback – "Was this article helpful?" card with Yes / No buttons (Article.jsx) */
+.articleFeedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px;
+}
+
+/* Question / thank-you text in the feedback card; pushes the buttons to the right */
+.articleFeedback p {
+  flex: 1;
+  font-weight: 600;
+}
+
+/* .articleAside – right sidebar listing related articles in the same category (Article.jsx) */
+.articleAside {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* "More in <category>" sidebar heading – small uppercase label */
+.articleAside h2 {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-size: var(--fsBody);
+  font-weight: var(--fwSemi);
+}
+
+/* Each related-article link, shown as a bordered box */
+.articleAside a {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Hover: related-article box gets a brand border and text */
+.articleAside a:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+/* Tablets (≤991px): categories go to 2 columns; article sidebar moves below the article */
+@media (max-width: 991px) {
+  .hcCategories {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .articleLayout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* Phones (≤640px): single-column categories, "Still need help?" card stacks, view counts are hidden */
+@media (max-width: 640px) {
+  .hcCategories {
+    grid-template-columns: 1fr;
+  }
+
+  .hcContact {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hcArticleViews {
+    display: none;
+  }
+}

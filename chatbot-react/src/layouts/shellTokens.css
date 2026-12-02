@@ -1,0 +1,33 @@
+/*
+ * shellTokens.css
+ * Imported by: layouts/AdminLayout.jsx
+ * Styles: the admin panel's base font and the admin-only token NAMES (--surface, --surface2, --text, --accent, --ok, --warn…).
+ * It no longer owns any colour: every value points at the global design tokens in assets/css/style.css, so the admin shell,
+ * the marketing site and the auth pages share one palette and both themes switch from one place (data-theme on <html>).
+ * Inside .adminPanel, --surface means "card / panel colour" and --surface2 means "secondary surface" – the meaning the admin
+ * stylesheets were written for. --bg, --line and --muted are inherited unchanged from the global tokens.
+ */
+
+.adminPanel {
+  /* Shell dimensions: sidebar column, its icon rail on tablets, top bar height, phone bottom tab bar height */
+  --sidebarW: 240px;
+  --sidebarRailW: 64px;
+  --topbarH: 56px;
+  --tabbarH: calc(57px + env(safe-area-inset-bottom, 0px));
+
+  --surface: var(--white);
+  --text: var(--ink);
+  --accent: var(--brand);
+  --accentInk: var(--onBrand);
+  --accentSoft: var(--brandSoft);
+  --accentSoftInk: var(--brandText);
+  --ok: var(--green);
+  --okSoft: var(--greenSoft);
+  --warn: var(--amber);
+  --warnSoft: var(--amberSoft);
+
+  font-family: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: var(--textBase);
+  line-height: 1.45;
+  color: var(--text);
+}

@@ -1,0 +1,38 @@
+/*
+ * legal.css – styles for the legal pages (Privacy Policy and Terms of Service).
+ * Imported by: pages/legal/Legal.jsx, which routes/index.jsx renders for
+ * urls.privacyPolicy (page="privacy-policy") and urls.termsOfService (page="terms-of-service").
+ */
+
+/* .legal – the narrow (max 760px) readable column holding eyebrow, title, date and body (Legal.jsx, on the .container) */
+.legal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 760px;
+}
+
+/* .legalBody – wrapper for all policy sections, separated from the title by a top border (Legal.jsx) */
+.legalBody {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin: 24px 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+/* Section headings inside the policy text */
+.legalBody h2 {
+  margin-bottom: 8px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+/* Paragraphs of policy text – larger line height for easier long-form reading */
+.legalBody p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink2);
+}
