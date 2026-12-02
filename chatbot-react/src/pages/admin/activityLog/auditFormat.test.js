@@ -1,6 +1,6 @@
 // Tests for pages/admin/activityLog/auditFormat.js. Run with `npm test`.
 import { describe, expect, test } from 'vitest'
-import { actionKey, categoryOf, metaParts, shortId } from './auditFormat'
+import { actionKey, categoryOf, groupByDay, metaParts, shortId } from './auditFormat'
 
 describe('actionKey and categoryOf', () => {
   test('turn an action name into its translation key and its group', () => {
@@ -35,5 +35,15 @@ describe('metaParts', () => {
     expect(metaParts(undefined)).toEqual([])
     expect(metaParts(null)).toEqual([])
     expect(metaParts({})).toEqual([])
+  })
+})
+
+describe('groupByDay', () => {
+  test('keeps the order and starts a new group when the calendar day changes', () => {
+    const at = (day, hour) => ({ id: `${day}-${hour}`, createdAt: new Date(2026, 2, day, hour, 0).toISOString() })
+    const groups = groupByDay([at(5, 20), at(5, 9), at(4, 23), at(2, 1)])
+    expect(groups.map((group) => group.day)).toEqual(['2026-03-05', '2026-03-04', '2026-03-02'])
+    expect(groups.map((group) => group.entries.length)).toEqual([2, 1, 1])
+    expect(groupByDay([])).toEqual([])
   })
 })

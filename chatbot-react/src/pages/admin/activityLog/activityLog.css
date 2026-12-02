@@ -1,67 +1,329 @@
-/* Styles for pages/admin/activityLog/ActivityLog.jsx. Cards, toolbar, badges and buttons come from assets/css/style.css. */
+/* Styles for pages/admin/activityLog/ActivityLog.jsx. Cards, badges and buttons come from assets/css/style.css.
+   Layout: filter bar, group chips, then the entries grouped by day as a timeline of rows (icon tile | what happened | time). */
 
-/* .auditToolbar – the filters: a labelled field each, wrapping onto more lines on narrow screens */
+/* .auditToolbar – the filters as a grid: one labelled field each; the two dates share one cell so they stay side by side */
 .auditToolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  align-items: end;
+  gap: 12px 14px;
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
 }
 
-/* .auditField – a small label above one filter */
 .auditField {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  min-width: 150px;
-  flex: 1 1 150px;
-  font-size: 0.8rem;
-  color: var(--muted, inherit);
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
 }
 
-/* .auditList – the stack of entries */
+.auditField .input {
+  width: 100%;
+  min-width: 0;
+}
+
+.auditDates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.auditDates .input {
+  padding-inline: 8px;
+  font-size: 13px;
+}
+
+/* wide enough for several columns: the two dates get two columns' worth of room so the dates are not cut */
+@media (min-width: 900px) {
+  .auditDates {
+    grid-column: span 2;
+  }
+}
+
+.auditReset {
+  justify-self: start;
+}
+
+/* .auditChips – one chip per group of activity (with how many loaded entries it has); scrolls sideways when there are many */
+.auditChips {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.auditChip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink2);
+  cursor: pointer;
+}
+
+.auditChip span {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--surface2);
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.auditChip:hover {
+  border-color: var(--brand);
+}
+
+.auditChip.isActive {
+  border-color: var(--brand);
+  background: var(--brandSoft);
+  color: var(--brandText);
+}
+
+.auditChip.isActive span {
+  background: var(--white);
+  color: var(--brandText);
+}
+
+/* .auditDay – one day of entries under its heading */
+.auditDayTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  padding: 14px 16px 8px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.auditDayTitle span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
 .auditList {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* .auditItem – one entry: what happened, who did it to what, and the extra facts */
+/* .auditItem – icon tile, the text block (title, who → what, facts) and the time; the time drops under the title on phones */
 .auditItem {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 16px;
-  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px 14px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
 }
 
-/* .auditMain – badge, action and time on one line; the time sits at the right */
-.auditMain {
+.auditItem:last-child {
+  border-bottom: 0;
+}
+
+.auditItem:hover {
+  background: var(--surface);
+}
+
+.auditIcon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--surface2);
+  color: var(--muted);
+}
+
+.auditIcon.toneAmber {
+  background: var(--amberSoft);
+  color: var(--amber);
+}
+
+.auditIcon.toneRed {
+  background: var(--redSoft);
+  color: var(--red);
+}
+
+.auditIcon.toneViolet {
+  background: var(--violetSoft);
+  color: var(--violet);
+}
+
+.auditIcon.toneBlue {
+  background: var(--brandSoft);
+  color: var(--brandText);
+}
+
+.auditIcon.toneGreen {
+  background: var(--greenSoft);
+  color: var(--green);
+}
+
+.auditBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.auditTitleRow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 4px 10px;
 }
 
-.auditTime {
-  margin-left: auto;
+.auditTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
 }
 
-/* .auditWho – actor and target; long labels wrap instead of widening the page */
+/* .auditWho – "actor → target type: target"; long emails wrap instead of widening the page */
 .auditWho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink2);
   overflow-wrap: anywhere;
 }
 
-/* .auditFacts – the extra facts and the IP address, one after another */
+.auditActor {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.auditArrow {
+  flex-shrink: 0;
+  color: var(--muted2);
+}
+
+.auditTarget {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.auditTargetType {
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--surface2);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* .auditFacts – the extra facts as small "name  value" pills, and the IP address */
 .auditFacts {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 14px;
+  gap: 6px;
+  margin: 0;
+}
+
+.auditFact {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: baseline;
+  gap: 6px;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  font-size: 12px;
   overflow-wrap: anywhere;
 }
 
-/* .auditLoadMore – "Load more" button under the last entry */
+.auditFact dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.auditFact dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.auditIp dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.auditTime {
+  padding-top: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+/* "Load more" button under the last entry */
 .auditLoadMore {
   display: flex;
-  margin: 14px auto;
+  margin: 16px auto;
+}
+
+/* Phones: smaller tile, the time moves up beside the title */
+@media (max-width: 640px) {
+  .auditToolbar,
+  .auditChips,
+  .auditDayTitle,
+  .auditItem {
+    padding-inline: 12px;
+  }
+
+  .auditItem {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 8px 10px;
+  }
+
+  .auditIcon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .auditItem {
+    position: relative;
+  }
+
+  .auditTime {
+    position: absolute;
+    top: 16px;
+    right: 12px;
+  }
+
+  .auditTitleRow {
+    padding-right: 64px;
+  }
 }

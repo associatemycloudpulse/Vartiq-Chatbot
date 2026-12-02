@@ -31,3 +31,20 @@ export const metaParts = (meta) =>
   Object.entries(meta ?? {})
     .filter(([, value]) => value !== undefined)
     .map(([key, value]) => ({ key, value: Array.isArray(value) ? value.map(shortId) : shortId(value) }))
+
+/**
+ * Entries (newest first) grouped by the calendar day they happened on, in the viewer's own time zone: [{ day: 'YYYY-MM-DD', entries }].
+ * The order is kept, so the newest day comes first. Used in: pages/admin/activityLog/ActivityLog.jsx (day headings).
+ */
+export const groupByDay = (entries) => {
+  const pad = (value) => String(value).padStart(2, '0')
+  const days = []
+  for (const entry of entries) {
+    const date = new Date(entry.createdAt)
+    const day = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+    const last = days.at(-1)
+    if (last?.day === day) last.entries.push(entry)
+    else days.push({ day, entries: [entry] })
+  }
+  return days
+}

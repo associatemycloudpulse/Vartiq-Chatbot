@@ -3,16 +3,16 @@
 // the next page. Styled by ./activityLog.css (+ shared table / toolbar styles).
 // Rendered at urls.activityLog ('/admin/activity-log') inside AdminLayout, behind AdminOnly (the API refuses other roles too).
 import { useCallback, useEffect, useState } from 'react'
-import { CircleAlert, ScrollText } from 'lucide-react'
+import { ArrowRight, CircleAlert, Globe, KeyRound, MessagesSquare, Plug, ScrollText, ShieldAlert, UserCheck, UserCog, UserRound, Presentation } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch } from 'react-redux'
 import Loader from 'components/shared/Loader/Loader'
 import { useLatestRequest } from 'helpers/asyncAction'
-import { formatDateTime } from 'helpers/formatTime'
+import { formatClock, formatDate, formatDateTime } from 'helpers/formatTime'
 import { isAbortError } from 'services/errorHandler'
 import { fetchAuditLog } from 'store/thunks/auditThunk'
 import { errorToast } from 'utils/toastMessage'
-import { actionKey, categoryOf, metaParts } from './auditFormat'
+import { actionKey, categoryOf, groupByDay, metaParts } from './auditFormat'
 import './activityLog.css'
 
 // Wait after the last change of a filter before asking the server. Used in: this file (filter effect).
@@ -32,6 +32,17 @@ const CATEGORY_BADGE = {
   conversation: 'badgeBlue',
   demo_request: 'badgeGreen',
   demo_account: 'badgeGreen',
+}
+
+// Icon and tint per group of actions: the tint picks the colour of the icon tile (see activityLog.css). Used in: this file (rows).
+const CATEGORY_LOOK = {
+  auth: { Icon: KeyRound, tone: 'toneAmber' },
+  workspace: { Icon: ShieldAlert, tone: 'toneRed' },
+  channel: { Icon: Plug, tone: 'toneViolet' },
+  agent: { Icon: UserCog, tone: 'toneBlue' },
+  conversation: { Icon: MessagesSquare, tone: 'toneBlue' },
+  demo_request: { Icon: Presentation, tone: 'toneGreen' },
+  demo_account: { Icon: UserCheck, tone: 'toneGreen' },
 }
 
 // Actors the server names itself (not an account): shown translated. Used in: this file (rows).
@@ -56,6 +67,8 @@ export default function ActivityLog() {
   // current one the list is loading, so no state is set from inside the effect.
   const [page, setPage] = useState(null)
   const [loadingMore, setLoadingMore] = useState(false)
+  // The group chip picked above the list ('' = all). It narrows the entries already loaded; the filters above ask the server.
+  const [category, setCategory] = useState('')
   // A newer filter, Refresh or Load more cancels the request still on its way, and leaving the page cancels the last one.
   const request = useLatestRequest()
 
@@ -134,6 +147,20 @@ export default function ActivityLog() {
   /** Text of a fact's name or value, translated when a translation exists and otherwise shown as it is. */
   const fact = (prefix, value) => (typeof value === 'string' ? t(`audit.${prefix}.${value}`, { defaultValue: value }) : value)
 
+  // How many loaded entries each group has, for the chips; the list below shows the picked group only.
+  const entries = page?.status === 'ready' ? page.entries : []
+  const counts = entries.reduce((total, entry) => ({ ...total, [categoryOf(entry.action)]: (total[categoryOf(entry.action)] ?? 0) + 1 }), {})
+  const shownEntries = category ? entries.filter((entry) => categoryOf(entry.action) === category) : entries
+  const days = groupByDay(shownEntries)
+
+  /** "Today", "Yesterday" or the date, for the heading of one day of entries. */
+  const dayTitle = (day) => {
+    const daysAgo = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(`${day}T00:00:00`)) / 86400000)
+    if (daysAgo <= 0) return t('thread.today')
+    if (daysAgo === 1) return t('thread.yesterday')
+    return formatDate(`${day}T00:00:00`)
+  }
+
   return (
     <div className="page">
       <div className="pageHeader">
@@ -144,7 +171,7 @@ export default function ActivityLog() {
       </div>
 
       <div className="card tableCard">
-        <div className="toolbar auditToolbar">
+        <div className="auditToolbar">
           <label className="auditField">
             <span>{t('audit.action')}</span>
             <select className="input" value={filters.action} onChange={update('action')}>
@@ -164,20 +191,41 @@ export default function ActivityLog() {
             <span>{t('audit.target')}</span>
             <input className="input" value={filters.target} onChange={update('target')} placeholder={t('audit.targetPlaceholder')} maxLength={100} />
           </label>
-          <label className="auditField">
-            <span>{t('audit.from')}</span>
-            <input className="input" type="date" value={filters.from} max={filters.to || undefined} onChange={update('from')} />
-          </label>
-          <label className="auditField">
-            <span>{t('audit.to')}</span>
-            <input className="input" type="date" value={filters.to} min={filters.from || undefined} onChange={update('to')} />
-          </label>
+          <div className="auditDates">
+            <label className="auditField">
+              <span>{t('audit.from')}</span>
+              <input className="input" type="date" value={filters.from} max={filters.to || undefined} onChange={update('from')} />
+            </label>
+            <label className="auditField">
+              <span>{t('audit.to')}</span>
+              <input className="input" type="date" value={filters.to} min={filters.from || undefined} onChange={update('to')} />
+            </label>
+          </div>
           {Object.values(filters).some(Boolean) && (
-            <button type="button" className="btn btnSm btnOutline" onClick={() => setFilters(NO_FILTERS)}>
+            <button type="button" className="btn btnSm btnOutline auditReset" onClick={() => setFilters(NO_FILTERS)}>
               {t('audit.reset')}
             </button>
           )}
         </div>
+
+        {entries.length > 0 && (
+          <div className="auditChips" role="group" aria-label={t('audit.groups')}>
+            <button type="button" className={category === '' ? 'auditChip isActive' : 'auditChip'} aria-pressed={category === ''} onClick={() => setCategory('')}>
+              {t('audit.allGroups')} <span>{entries.length}</span>
+            </button>
+            {Object.keys(counts).map((name) => (
+              <button
+                key={name}
+                type="button"
+                className={category === name ? 'auditChip isActive' : 'auditChip'}
+                aria-pressed={category === name}
+                onClick={() => setCategory(category === name ? '' : name)}
+              >
+                {t(`audit.categories.${name}`, { defaultValue: name })} <span>{counts[name]}</span>
+              </button>
+            ))}
+          </div>
+        )}
 
         {loading ? (
           <div className="lazyLoader">
@@ -199,50 +247,85 @@ export default function ActivityLog() {
             <span className="muted textSm">{filtered ? t('audit.noMatchHint') : t('audit.emptyHint')}</span>
           </div>
         ) : (
-          <ul className="auditList">
-            {page.entries.map((entry) => {
-              const category = categoryOf(entry.action)
-              const facts = metaParts(entry.meta)
-              return (
-                <li key={entry.id} className="auditItem">
-                  <div className="auditMain">
-                    <span className={`badge ${CATEGORY_BADGE[category] ?? ''}`}>{t(`audit.categories.${category}`, { defaultValue: category })}</span>
-                    <strong>{t(actionKey(entry.action), { defaultValue: entry.action })}</strong>
-                    <span className="muted textSm nowrap auditTime">{formatDateTime(entry.createdAt)}</span>
-                  </div>
-                  <div className="textSm auditWho">
-                    <span>
-                      {PSEUDO_ACTORS.includes(entry.actorLabel) ? t(`audit.actors.${entry.actorLabel}`) : entry.actorLabel || t('audit.actors.system')}
-                    </span>
-                    <span className="muted">
-                      {' → '}
-                      {t(`audit.targets.${entry.targetType}`, { defaultValue: entry.targetType })}
-                      {entry.targetLabel ? `: ${entry.targetLabel}` : ''}
-                    </span>
-                  </div>
-                  {(facts.length > 0 || entry.ip) && (
-                    <div className="auditFacts muted textSm">
-                      {facts.map(({ key: name, value }) => (
-                        <span key={name} className="auditFact">
-                          {t(`audit.meta.${name}`, { defaultValue: name })}:{' '}
-                          {Array.isArray(value)
-                            ? value.map((item) => fact('values', item)).join(', ')
-                            : typeof value === 'boolean'
-                              ? t(value ? 'audit.yes' : 'audit.no')
-                              : value === null
-                                ? t('audit.none')
-                                : DATE_FACTS.includes(name)
-                                  ? formatDateTime(Date.parse(value))
-                                  : fact('values', value)}
+          <div className="auditTimeline">
+            {days.map(({ day, entries: dayEntries }) => (
+              <section key={day} className="auditDay" aria-label={dayTitle(day)}>
+                <h2 className="auditDayTitle">
+                  {dayTitle(day)} <span>{t('audit.eventCount', { count: dayEntries.length })}</span>
+                </h2>
+                <ul className="auditList">
+                  {dayEntries.map((entry) => {
+                    const group = categoryOf(entry.action)
+                    const { Icon, tone } = CATEGORY_LOOK[group] ?? { Icon: ScrollText, tone: 'toneGray' }
+                    const facts = metaParts(entry.meta)
+                    const actor = PSEUDO_ACTORS.includes(entry.actorLabel) ? t(`audit.actors.${entry.actorLabel}`) : entry.actorLabel || t('audit.actors.system')
+                    return (
+                      <li key={entry.id} className="auditItem">
+                        <span className={`auditIcon ${tone}`} aria-hidden="true">
+                          <Icon size={18} />
                         </span>
-                      ))}
-                      {entry.ip && <span className="auditFact">IP: {entry.ip}</span>}
-                    </div>
-                  )}
-                </li>
-              )
-            })}
-          </ul>
+                        <div className="auditBody">
+                          <div className="auditTitleRow">
+                            <strong className="auditTitle">{t(actionKey(entry.action), { defaultValue: entry.action })}</strong>
+                            <span className={`badge ${CATEGORY_BADGE[group] ?? ''}`}>{t(`audit.categories.${group}`, { defaultValue: group })}</span>
+                          </div>
+                          <p className="auditWho">
+                            <span className="auditActor">
+                              <UserRound size={14} aria-hidden="true" />
+                              {actor}
+                            </span>
+                            <ArrowRight size={14} className="auditArrow" aria-hidden="true" />
+                            <span className="auditTarget">
+                              <span className="auditTargetType">{t(`audit.targets.${entry.targetType}`, { defaultValue: entry.targetType })}</span>
+                              {entry.targetLabel}
+                            </span>
+                          </p>
+                          {(facts.length > 0 || entry.ip) && (
+                            <dl className="auditFacts">
+                              {facts.map(({ key: name, value }) => (
+                                <div key={name} className="auditFact">
+                                  <dt>{t(`audit.meta.${name}`, { defaultValue: name })}</dt>
+                                  <dd>
+                                    {Array.isArray(value)
+                                      ? value.map((item) => fact('values', item)).join(', ')
+                                      : typeof value === 'boolean'
+                                        ? t(value ? 'audit.yes' : 'audit.no')
+                                        : value === null
+                                          ? t('audit.none')
+                                          : DATE_FACTS.includes(name)
+                                            ? formatDateTime(Date.parse(value))
+                                            : fact('values', value)}
+                                  </dd>
+                                </div>
+                              ))}
+                              {entry.ip && (
+                                <div className="auditFact auditIp">
+                                  <dt>
+                                    <Globe size={12} aria-hidden="true" /> IP
+                                  </dt>
+                                  <dd>{entry.ip}</dd>
+                                </div>
+                              )}
+                            </dl>
+                          )}
+                        </div>
+                        <time className="auditTime" dateTime={new Date(entry.createdAt).toISOString()} title={formatDateTime(entry.createdAt)}>
+                          {formatClock(entry.createdAt)}
+                        </time>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </section>
+            ))}
+            {shownEntries.length === 0 && (
+              <div className="emptyState">
+                <ScrollText />
+                <strong>{t('audit.noMatch')}</strong>
+                <span className="muted textSm">{t('audit.noGroupHint')}</span>
+              </div>
+            )}
+          </div>
         )}
         {!loading && page.status === 'ready' && page.nextCursor && (
           <button type="button" className="btn btnOutline btnSm auditLoadMore" disabled={loadingMore} onClick={loadMore}>
