@@ -107,13 +107,13 @@ export default function AgentFormModal({ agent, onClose, onSaved }) {
   return (
     <Modal title={editing ? t('team.editName', { name: agent.name }) : t('team.add')} onClose={saving ? () => {} : onClose}>
       <form className="form" onSubmit={onSubmit} noValidate>
-        <fieldset className="team-fieldset form" disabled={saving}>
+        <fieldset className="teamFieldset form" disabled={saving}>
           {/* Section: name + email */}
-          <div className="form-row">
-            <label className="form-field">
-              <span className="form-label">{t('common.fullName')}</span>
+          <div className="formRow">
+            <label className="formField">
+              <span className="formLabel">{t('common.fullName')}</span>
               <input
-                className={errors.name ? 'input has-error' : 'input'}
+                className={errors.name ? 'input hasError' : 'input'}
                 value={form.name}
                 onChange={update('name')}
                 placeholder={t('team.form.namePlaceholder')}
@@ -122,13 +122,13 @@ export default function AgentFormModal({ agent, onClose, onSaved }) {
                 aria-invalid={Boolean(errors.name)}
                 autoFocus
               />
-              {errors.name && <span className="field-error">{t(errors.name)}</span>}
+              {errors.name && <span className="fieldError">{t(errors.name)}</span>}
             </label>
-            <label className="form-field">
-              <span className="form-label">{t('common.email')}</span>
+            <label className="formField">
+              <span className="formLabel">{t('common.email')}</span>
               <input
                 type="email"
-                className={errors.email ? 'input has-error' : 'input'}
+                className={errors.email ? 'input hasError' : 'input'}
                 value={form.email}
                 onChange={update('email')}
                 placeholder="agent@company.com"
@@ -136,13 +136,13 @@ export default function AgentFormModal({ agent, onClose, onSaved }) {
                 autoComplete="off"
                 aria-invalid={Boolean(errors.email)}
               />
-              {errors.email && <span className="field-error">{t(errors.email)}</span>}
+              {errors.email && <span className="fieldError">{t(errors.email)}</span>}
             </label>
           </div>
 
           {/* Section: phone (country code + number) */}
-          <div className="form-field">
-            <label className="form-label" htmlFor="agent-phone">
+          <div className="formField">
+            <label className="formLabel" htmlFor="agent-phone">
               {t('contacts.phone')}{' '}
               <span className="muted">({t('common.optional')})</span>
             </label>
@@ -158,16 +158,16 @@ export default function AgentFormModal({ agent, onClose, onSaved }) {
                 setServerError('')
               }}
             />
-            {errors.phone && <span className="field-error">{t(errors.phone)}</span>}
+            {errors.phone && <span className="fieldError">{t(errors.phone)}</span>}
           </div>
 
           {/* Section: this agent's own limit of open conversations */}
-          <label className="form-field">
-            <span className="form-label">
+          <label className="formField">
+            <span className="formLabel">
               {t('team.form.maxActive')} <span className="muted">({t('common.optional')})</span>
             </span>
             <input
-              className={errors.maxActive ? 'input has-error' : 'input'}
+              className={errors.maxActive ? 'input hasError' : 'input'}
               inputMode="numeric"
               value={form.maxActive}
               onChange={update('maxActive')}
@@ -175,15 +175,15 @@ export default function AgentFormModal({ agent, onClose, onSaved }) {
               maxLength={3}
               aria-invalid={Boolean(errors.maxActive)}
             />
-            <span className="muted text-sm">{t('team.form.maxActiveHint')}</span>
-            {errors.maxActive && <span className="field-error">{t(errors.maxActive)}</span>}
+            <span className="muted textSm">{t('team.form.maxActiveHint')}</span>
+            {errors.maxActive && <span className="fieldError">{t(errors.maxActive)}</span>}
           </label>
 
           {/* Section: how the agent gets their password. No password field: the agent chooses it themselves. */}
-          <div className="form-field">
-            <span className="text-sm muted">{t(editing ? (pendingAgent ? 'team.form.hintResend' : 'team.form.hintReset') : 'team.form.hintInvite')}</span>
+          <div className="formField">
+            <span className="textSm muted">{t(editing ? (pendingAgent ? 'team.form.hintResend' : 'team.form.hintReset') : 'team.form.hintInvite')}</span>
             {editing && (
-              <button type="button" className="btn btn-outline btn-sm team-send-code" onClick={() => sendCode()} disabled={sendingCode}>
+              <button type="button" className="btn btnOutline btnSm teamSendCode" onClick={() => sendCode()} disabled={sendingCode}>
                 {sendingCode && <ButtonSpinner />}
                 <span>{t(pendingAgent ? 'team.form.resendInvite' : 'team.form.sendCode')}</span>
               </button>
@@ -192,16 +192,16 @@ export default function AgentFormModal({ agent, onClose, onSaved }) {
         </fieldset>
 
         {serverError && (
-          <p className="field-error team-form-error" role="alert">
+          <p className="fieldError teamFormError" role="alert">
             {t(serverError)}
           </p>
         )}
 
-        <div className="btn-row is-end">
-          <button type="button" className="btn btn-outline" onClick={onClose} disabled={saving}>
+        <div className="btnRow isEnd">
+          <button type="button" className="btn btnOutline" onClick={onClose} disabled={saving}>
             {t('common.cancel')}
           </button>
-          <button type="submit" className="btn btn-primary" disabled={saving}>
+          <button type="submit" className="btn btnPrimary" disabled={saving}>
             {saving && <ButtonSpinner />}
             <span>{editing ? t('common.saveChanges') : saving ? t('team.form.sending') : t('team.form.createInvite')}</span>
           </button>

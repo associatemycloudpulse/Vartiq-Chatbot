@@ -1,7 +1,7 @@
 // SidebarUser: the signed-in user's card at the bottom of the admin sidebar. It is a button that opens a small menu above it with
 // My profile, Password & security and Log out (these used to be in the top bar's profile menu, which now only has the Dark Mode
 // switch). Escape, a press outside or choosing a link closes it.
-// Styled by components/sidebar/appSidebar.css (.sidebar-profile, .sidebar-menu). Rendered by components/sidebar/AppSidebar.jsx.
+// Styled by components/sidebar/appSidebar.css (.sidebarProfile, .sidebarMenu). Rendered by components/sidebar/AppSidebar.jsx.
 import { useEffect, useRef, useState } from 'react'
 import { ChevronsUpDown, LogOut, ShieldCheck, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -32,7 +32,7 @@ export default function SidebarUser({ user, isAdmin }) {
     const onKey = (event) => {
       if (event.key !== 'Escape') return
       setOpen(false)
-      root.current?.querySelector('.app-sidebar-user')?.focus()
+      root.current?.querySelector('.appSidebarUser')?.focus()
     }
     document.addEventListener('pointerdown', onPress)
     document.addEventListener('keydown', onKey)
@@ -46,10 +46,10 @@ export default function SidebarUser({ user, isAdmin }) {
   const secondLine = user?.email ?? (isAdmin ? t('admin.nav.adminAccess') : t('admin.nav.agentAccess'))
 
   return (
-    <div className="sidebar-profile" ref={root}>
+    <div className="sidebarProfile" ref={root}>
       <button
         type="button"
-        className="app-sidebar-user is-button"
+        className="appSidebarUser isButton"
         aria-haspopup="true"
         aria-expanded={open}
         aria-label={name}
@@ -61,24 +61,24 @@ export default function SidebarUser({ user, isAdmin }) {
           <strong>{name}</strong>
           <span title={user?.email}>{secondLine}</span>
         </div>
-        <ChevronsUpDown size={16} aria-hidden="true" className="sidebar-profile-chevron" />
+        <ChevronsUpDown size={16} aria-hidden="true" className="sidebarProfileChevron" />
       </button>
 
       {open && (
-        <nav className="sidebar-menu" aria-label={t('admin.profileMenu.title')}>
-          <p className="sidebar-menu-head">
+        <nav className="sidebarMenu" aria-label={t('admin.profileMenu.title')}>
+          <p className="sidebarMenuHead">
             <strong>{name}</strong>
             <small>{secondLine}</small>
           </p>
-          <Link to={profilePath} className={onProfile ? 'sidebar-menu-item is-current' : 'sidebar-menu-item'} onClick={close}>
+          <Link to={profilePath} className={onProfile ? 'sidebarMenuItem isCurrent' : 'sidebarMenuItem'} onClick={close}>
             <UserRound size={18} aria-hidden="true" />
             {t('admin.nav.profile')}
           </Link>
-          <Link to={`${profilePath}?section=password`} className={onSecurity ? 'sidebar-menu-item is-current' : 'sidebar-menu-item'} onClick={close}>
+          <Link to={`${profilePath}?section=password`} className={onSecurity ? 'sidebarMenuItem isCurrent' : 'sidebarMenuItem'} onClick={close}>
             <ShieldCheck size={18} aria-hidden="true" />
             {t('admin.profileMenu.security')}
           </Link>
-          <Link to={urls.logout} className="sidebar-menu-item is-logout" onClick={close}>
+          <Link to={urls.logout} className="sidebarMenuItem isLogout" onClick={close}>
             <LogOut size={18} aria-hidden="true" />
             {t('admin.nav.logout')}
           </Link>

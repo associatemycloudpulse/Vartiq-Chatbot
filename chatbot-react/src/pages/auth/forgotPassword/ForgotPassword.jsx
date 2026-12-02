@@ -163,15 +163,15 @@ export default function ForgotPassword() {
   const stepIndex = STEPS.indexOf(step)
 
   return (
-    <div className="auth-card">
-      <Link to={signInUrl} className="btn btn-ghost btn-sm auth-back">
+    <div className="authCard">
+      <Link to={signInUrl} className="btn btnGhost btnSm authBack">
         <ArrowLeft size={16} /> {t('auth.reset.backToLogin')}
       </Link>
 
       {/* Section: 3-step progress bar */}
-      <ol className="auth-steps" aria-label={t('auth.reset.stepOf', { step: stepIndex + 1, total: STEPS.length })}>
+      <ol className="authSteps" aria-label={t('auth.reset.stepOf', { step: stepIndex + 1, total: STEPS.length })}>
         {STEPS.map((name, index) => (
-          <li key={name} className={index <= stepIndex ? 'is-done' : ''} />
+          <li key={name} className={index <= stepIndex ? 'isDone' : ''} />
         ))}
       </ol>
 
@@ -192,12 +192,12 @@ export default function ForgotPassword() {
       {/* Section: step 1 – email */}
       {step === 'email' && (
         <form className="form" onSubmit={submitEmail} noValidate>
-          <label className="form-field">
-            <span className="form-label">{t('common.email')}</span>
+          <label className="formField">
+            <span className="formLabel">{t('common.email')}</span>
             <input
               type="email"
               autoComplete="email"
-              className={errors.email ? 'input has-error' : 'input'}
+              className={errors.email ? 'input hasError' : 'input'}
               value={email}
               onChange={(event) => {
                 setEmail(event.target.value)
@@ -206,9 +206,9 @@ export default function ForgotPassword() {
               placeholder="example@gmail.com"
               autoFocus
             />
-            {errors.email && <span className="field-error">{t(errors.email)}</span>}
+            {errors.email && <span className="fieldError">{t(errors.email)}</span>}
           </label>
-          <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={loading}>
+          <button type="submit" className="btn btnPrimary btnLg btnBlock" disabled={loading}>
             {loading && <ButtonSpinner />}
             <span>{t('auth.reset.sendCode')}</span>
           </button>
@@ -218,21 +218,21 @@ export default function ForgotPassword() {
       {/* Section: step 2 – 6-digit code */}
       {step === 'code' && (
         <form className="form" onSubmit={submitCode} noValidate>
-          <div className="form-field">
-            <span className="form-label">{t('auth.reset.codeLabel')}</span>
+          <div className="formField">
+            <span className="formLabel">{t('auth.reset.codeLabel')}</span>
             <OtpInput value={code} onChange={handleCodeChange} hasError={Boolean(errors.code)} disabled={loading} autoFocus />
-            {errors.code && <span className="field-error">{t(errors.code)}</span>}
+            {errors.code && <span className="fieldError">{t(errors.code)}</span>}
           </div>
-          <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={loading}>
+          <button type="submit" className="btn btnPrimary btnLg btnBlock" disabled={loading}>
             {loading && <ButtonSpinner />}
             <span>{t('auth.reset.verifyCode')}</span>
           </button>
-          <div className="auth-note">
-            <button type="button" className="btn btn-ghost btn-sm" onClick={resendCode} disabled={loading || resendIn > 0}>
+          <div className="authNote">
+            <button type="button" className="btn btnGhost btnSm" onClick={resendCode} disabled={loading || resendIn > 0}>
               {resendIn > 0 ? t('auth.reset.resendIn', { time: formatCountdown(resendIn) }) : t('auth.reset.resend')}
             </button>
           </div>
-          <button type="button" className="btn btn-ghost btn-sm auth-change" onClick={changeEmail}>
+          <button type="button" className="btn btnGhost btnSm authChange" onClick={changeEmail}>
             {t('auth.reset.changeEmail')}
           </button>
         </form>
@@ -241,8 +241,8 @@ export default function ForgotPassword() {
       {/* Section: step 3 – new password */}
       {step === 'password' && (
         <form className="form" onSubmit={submitPassword} noValidate>
-          <label className="form-field">
-            <span className="form-label">{t('auth.reset.newPassword')}</span>
+          <label className="formField">
+            <span className="formLabel">{t('auth.reset.newPassword')}</span>
             <PasswordInput
               autoComplete="new-password"
               value={password}
@@ -254,10 +254,10 @@ export default function ForgotPassword() {
               placeholder={t('auth.reset.newPasswordPlaceholder')}
               autoFocus
             />
-            {errors.password && <span className="field-error">{t(errors.password)}</span>}
+            {errors.password && <span className="fieldError">{t(errors.password)}</span>}
           </label>
-          <label className="form-field">
-            <span className="form-label">{t('auth.reset.confirmPassword')}</span>
+          <label className="formField">
+            <span className="formLabel">{t('auth.reset.confirmPassword')}</span>
             <PasswordInput
               autoComplete="new-password"
               value={confirm}
@@ -268,9 +268,9 @@ export default function ForgotPassword() {
               }}
               placeholder={t('auth.reset.confirmPlaceholder')}
             />
-            {errors.confirm && <span className="field-error">{t(errors.confirm)}</span>}
+            {errors.confirm && <span className="fieldError">{t(errors.confirm)}</span>}
           </label>
-          <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={loading}>
+          <button type="submit" className="btn btnPrimary btnLg btnBlock" disabled={loading}>
             {loading && <ButtonSpinner />}
             <span>{t('auth.reset.savePassword')}</span>
           </button>

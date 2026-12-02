@@ -6,8 +6,8 @@
  *           "New / Edit article" dialog (pages/admin/helpCenterAdmin/ArticleEditor.jsx)
  */
 
-/* .modal-backdrop – full-screen dark overlay that centres the dialog; clicking it closes the modal (Modal.jsx) */
-.modal-backdrop {
+/* .modalBackdrop – full-screen dark overlay that centres the dialog; clicking it closes the modal (Modal.jsx) */
+.modalBackdrop {
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -31,8 +31,8 @@
   animation: pop-in 0.18s ease;
 }
 
-/* .modal-wide – roomier dialog; shrinks with the screen */
-.modal-wide {
+/* .modalWide – roomier dialog; shrinks with the screen */
+.modalWide {
   width: min(940px, 100%);
 }
 
@@ -41,8 +41,8 @@
   display: none;
 }
 
-/* .modal-header – title bar with the dialog title and the X close button (Modal.jsx) */
-.modal-header {
+/* .modalHeader – title bar with the dialog title and the X close button (Modal.jsx) */
+.modalHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -50,15 +50,15 @@
   border-bottom: 1px solid var(--line);
 }
 
-/* .modal-header h2 – the dialog title, e.g. "Add contact" */
-.modal-header h2 {
+/* .modalHeader h2 – the dialog title, e.g. "Add contact" */
+.modalHeader h2 {
   font-size: 17px;
   font-weight: 700;
   font-size: var(--fs-panel);
   font-weight: var(--fw-semi);
 }
 
-/* .modal-body – padded area holding the dialog's content (the form passed as children) (Modal.jsx) */
-.modal-body {
+/* .modalBody – padded area holding the dialog's content (the form passed as children) (Modal.jsx) */
+.modalBody {
   padding: 20px;
 }

@@ -10,8 +10,8 @@ import { formatDayKey } from 'helpers/formatTime'
 // New vs resolved, the default; `label` / `short` are translation keys (a series passed in may use plain text, which
 // t() returns unchanged). Colours come from --viz-N in reports.css (validated for light and dark surfaces).
 const DEFAULT_SERIES = [
-  { key: 'created', label: 'reports.newConversationsTitle', short: 'reports.new', className: 'is-series-1' },
-  { key: 'resolved', label: 'status.resolved', short: 'status.resolved', className: 'is-series-2' },
+  { key: 'created', label: 'reports.newConversationsTitle', short: 'reports.new', className: 'isSeries1' },
+  { key: 'resolved', label: 'status.resolved', short: 'status.resolved', className: 'isSeries2' },
 ]
 const HEIGHT = 240
 const MARGIN = { top: 28, right: 92, bottom: 28, left: 40 }
@@ -129,7 +129,7 @@ export default function TrendChart({ days, series: seriesIn = DEFAULT_SERIES, fo
     <div className="trend">
       {/* Legend: for two or more series (a single series is named by the card title); line keys mirror the marks */}
       {series.length > 1 && (
-        <div className="trend-legend">
+        <div className="trendLegend">
           {series.map((item) => (
             <span key={item.key}>
               <i className={item.className} aria-hidden="true" /> {item.label}
@@ -139,7 +139,7 @@ export default function TrendChart({ days, series: seriesIn = DEFAULT_SERIES, fo
       )}
 
       <div
-        className="trend-plot"
+        className="trendPlot"
         ref={wrapRef}
         tabIndex={0}
         role="img"
@@ -152,20 +152,20 @@ export default function TrendChart({ days, series: seriesIn = DEFAULT_SERIES, fo
           {/* Hairline grid + y ticks */}
           {ticks.map((tick) => (
             <g key={tick}>
-              <line className="trend-grid" x1={MARGIN.left} x2={MARGIN.left + plotWidth} y1={y(tick)} y2={y(tick)} />
-              <text className="trend-tick" x={MARGIN.left - 8} y={y(tick)} dy="0.32em" textAnchor="end">
+              <line className="trendGrid" x1={MARGIN.left} x2={MARGIN.left + plotWidth} y1={y(tick)} y2={y(tick)} />
+              <text className="trendTick" x={MARGIN.left - 8} y={y(tick)} dy="0.32em" textAnchor="end">
                 {tick}
               </text>
             </g>
           ))}
           {unit && (
-            <text className="trend-tick" x={MARGIN.left - 8} y={MARGIN.top - 16} textAnchor="end">
+            <text className="trendTick" x={MARGIN.left - 8} y={MARGIN.top - 16} textAnchor="end">
               {unit}
             </text>
           )}
           {/* X axis day labels */}
           {xTicks.map((index) => (
-            <text key={index} className="trend-tick" x={x(index)} y={HEIGHT - 8} textAnchor={index === 0 && days.length > 1 ? 'start' : index === last && days.length > 1 ? 'end' : 'middle'}>
+            <text key={index} className="trendTick" x={x(index)} y={HEIGHT - 8} textAnchor={index === 0 && days.length > 1 ? 'start' : index === last && days.length > 1 ? 'end' : 'middle'}>
               {labelOf(days[index])}
             </text>
           ))}
@@ -177,19 +177,19 @@ export default function TrendChart({ days, series: seriesIn = DEFAULT_SERIES, fo
               .map((run, index) => (
                 <polygon
                   key={index}
-                  className={`trend-area ${series[0].className}`}
+                  className={`trendArea ${series[0].className}`}
                   points={`${run[0][0]},${y(0)} ${run.map(([px, py]) => `${px},${py}`).join(' ')} ${run[run.length - 1][0]},${y(0)}`}
                 />
               ))}
           {/* Crosshair */}
-          {active != null && <line className="trend-crosshair" x1={x(active)} x2={x(active)} y1={MARGIN.top} y2={MARGIN.top + plotHeight} />}
+          {active != null && <line className="trendCrosshair" x1={x(active)} x2={x(active)} y1={MARGIN.top} y2={MARGIN.top + plotHeight} />}
           {/* Lines (a lone day with a value between gaps is drawn as a dot), then end dots and the active day's dots with a surface ring */}
           {series.map((item) =>
             runs(item.key).map((run, index) =>
               run.length > 1 ? (
-                <polyline key={`${item.key}-${index}`} className={`trend-line ${item.className}`} points={run.map(([px, py]) => `${px},${py}`).join(' ')} />
+                <polyline key={`${item.key}-${index}`} className={`trendLine ${item.className}`} points={run.map(([px, py]) => `${px},${py}`).join(' ')} />
               ) : (
-                <circle key={`${item.key}-${index}`} className={`trend-dot ${item.className}`} cx={run[0][0]} cy={run[0][1]} r={4} />
+                <circle key={`${item.key}-${index}`} className={`trendDot ${item.className}`} cx={run[0][0]} cy={run[0][1]} r={4} />
               ),
             ),
           )}
@@ -197,20 +197,20 @@ export default function TrendChart({ days, series: seriesIn = DEFAULT_SERIES, fo
             [last, active]
               .filter((index, position, list) => index != null && index >= 0 && list.indexOf(index) === position && days[index]?.[item.key] != null)
               .map((index) => (
-                <circle key={`${item.key}-dot-${index}`} className={`trend-dot ${item.className}`} cx={x(index)} cy={y(days[index][item.key])} r={4} />
+                <circle key={`${item.key}-dot-${index}`} className={`trendDot ${item.className}`} cx={x(index)} cy={y(days[index][item.key])} r={4} />
               )),
           )}
           {/* Direct end labels, only when they have room */}
           {showEndLabels &&
             series.map((item, index) => (
-              <text key={item.key} className="trend-end-label" x={x(last) + 10} y={endY[index]} dy="0.32em">
+              <text key={item.key} className="trendEndLabel" x={x(last) + 10} y={endY[index]} dy="0.32em">
                 {series.length > 1 ? `${item.short} ` : ''}
                 {format(endValues[index])}
               </text>
             ))}
           {/* Hit area for the crosshair (bigger than the lines) */}
           <rect
-            className="trend-hit"
+            className="trendHit"
             x={MARGIN.left - 12}
             y={MARGIN.top}
             width={plotWidth + 24}
@@ -221,10 +221,10 @@ export default function TrendChart({ days, series: seriesIn = DEFAULT_SERIES, fo
         </svg>
 
         {activeDay && (
-          <div className={flip ? 'trend-tooltip is-flipped' : 'trend-tooltip'} style={{ left: tooltipLeft, top: MARGIN.top }} aria-hidden="true">
-            <span className="trend-tooltip-day">{labelOf(activeDay)}</span>
+          <div className={flip ? 'trendTooltip isFlipped' : 'trendTooltip'} style={{ left: tooltipLeft, top: MARGIN.top }} aria-hidden="true">
+            <span className="trendTooltipDay">{labelOf(activeDay)}</span>
             {series.map((item) => (
-              <span key={item.key} className="trend-tooltip-row">
+              <span key={item.key} className="trendTooltipRow">
                 <i className={item.className} />
                 <strong>{shown(activeDay[item.key])}</strong> {item.label.toLocaleLowerCase()}
               </span>
@@ -234,15 +234,15 @@ export default function TrendChart({ days, series: seriesIn = DEFAULT_SERIES, fo
       </div>
 
       {/* Table view: every value without hovering */}
-      <details className="trend-table">
+      <details className="trendTable">
         <summary>{t('reports.viewTable')}</summary>
-        <div className="table-wrap">
+        <div className="tableWrap">
           <table className="table">
             <thead>
               <tr>
                 <th>{t('reports.day')}</th>
                 {series.map((item) => (
-                  <th key={item.key} className="is-number">
+                  <th key={item.key} className="isNumber">
                     {item.label}
                   </th>
                 ))}
@@ -253,7 +253,7 @@ export default function TrendChart({ days, series: seriesIn = DEFAULT_SERIES, fo
                 <tr key={day.date}>
                   <td>{labelOf(day)}</td>
                   {series.map((item) => (
-                    <td key={item.key} className="is-number">
+                    <td key={item.key} className="isNumber">
                       {shown(day[item.key])}
                     </td>
                   ))}

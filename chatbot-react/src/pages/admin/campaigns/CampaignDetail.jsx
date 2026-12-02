@@ -173,7 +173,7 @@ export default function CampaignDetail() {
   if (missing) {
     return (
       <div className="page">
-        <div className="card empty-state">
+        <div className="card emptyState">
           <strong>{t('campaigns.detail.notFound')}</strong>
           <Link to={urls.campaigns} className="link">
             {t('campaigns.detail.back')}
@@ -185,7 +185,7 @@ export default function CampaignDetail() {
 
   if (!data) {
     return (
-      <div className="lazy-loader">
+      <div className="lazyLoader">
         <Loader label={t('campaigns.detail.loading')} />
       </div>
     )
@@ -195,50 +195,50 @@ export default function CampaignDetail() {
 
   return (
     <div className="page">
-      <Link to={urls.campaigns} className="link campaign-back">
+      <Link to={urls.campaigns} className="link campaignBack">
         <ArrowLeft size={16} /> {t('campaigns.detail.all')}
       </Link>
 
-      <div className="page-header">
+      <div className="pageHeader">
         <div>
           <h1>{campaign.name}</h1>
           <p>
-            <span className="badge badge-blue">{objectiveLabel(campaign.objective)}</span>{' '}
+            <span className="badge badgeBlue">{objectiveLabel(campaign.objective)}</span>{' '}
             {campaign.description || t('campaigns.detail.noDescription')}
           </p>
         </div>
-        <div className="btn-row">
-          <button type="button" className="btn btn-outline" onClick={() => setEditingCampaign(true)}>
+        <div className="btnRow">
+          <button type="button" className="btn btnOutline" onClick={() => setEditingCampaign(true)}>
             <Pencil size={16} /> {t('common.edit')}
           </button>
-          <button type="button" className="btn btn-danger" onClick={onDeleteCampaign} disabled={sending}>
+          <button type="button" className="btn btnDanger" onClick={onDeleteCampaign} disabled={sending}>
             <Trash2 size={16} /> {t('common.delete')}
           </button>
-          <Link to={`${urls.campaignReports}?campaign=${id}`} className="btn btn-outline">
+          <Link to={`${urls.campaignReports}?campaign=${id}`} className="btn btnOutline">
             <ChartColumn size={16} aria-hidden="true" /> {t('campaigns.reports.view')}
           </Link>
-          <button type="button" className="btn btn-outline" onClick={() => setImporting(true)}>
+          <button type="button" className="btn btnOutline" onClick={() => setImporting(true)}>
             <Upload size={16} /> {t('contactImport.forCampaign')}
           </button>
-          <button type="button" className="btn btn-primary" onClick={() => setAdSetModal('new')}>
+          <button type="button" className="btn btnPrimary" onClick={() => setAdSetModal('new')}>
             <Plus size={16} /> {t('campaigns.adSet.new')}
           </button>
         </div>
       </div>
 
-      <div className="card table-card">
+      <div className="card tableCard">
         {adSets.length === 0 ? (
-          <div className="empty-state">
+          <div className="emptyState">
             <strong>{t('campaigns.detail.emptyTitle')}</strong>
-            <span className="muted text-sm">{t('campaigns.detail.emptyText')}</span>
+            <span className="muted textSm">{t('campaigns.detail.emptyText')}</span>
           </div>
         ) : (
-          <div className="table-wrap">
+          <div className="tableWrap">
             <table className="table">
               <thead>
                 <tr>
                   <th>{t('campaigns.adSet.title')}</th>
-                  <th className="hide-sm">{t('campaigns.adSet.audience')}</th>
+                  <th className="hideSm">{t('campaigns.adSet.audience')}</th>
                   <th>{t('contactPanel.status')}</th>
                   <th>{t('campaigns.detail.delivery')}</th>
                   <th aria-label={t('team.actions')} />
@@ -255,41 +255,41 @@ export default function CampaignDetail() {
                     <tr key={adSet.id}>
                       <td>
                         <strong>{adSet.name}</strong>
-                        <span className="muted text-sm campaign-subject">{adSet.subject}</span>
+                        <span className="muted textSm campaignSubject">{adSet.subject}</span>
                       </td>
-                      <td className="hide-sm">
-                        <div className="campaign-audience">
+                      <td className="hideSm">
+                        <div className="campaignAudience">
                           {adSet.audience.labels.map((label) => (
-                            <span key={label} className="badge badge-blue tag-dot">
+                            <span key={label} className="badge badgeBlue tagDot">
                               {label}
                             </span>
                           ))}
-                          {adSet.audience.company && <span className="badge badge-violet">{adSet.audience.company}</span>}
+                          {adSet.audience.company && <span className="badge badgeViolet">{adSet.audience.company}</span>}
                           {!adSet.audience.labels.length && !adSet.audience.company && (
-                            <span className="muted text-sm">{t('campaigns.detail.everyone')}</span>
+                            <span className="muted textSm">{t('campaigns.detail.everyone')}</span>
                           )}
                         </div>
                       </td>
                       <td>
                         <span className={`badge ${status.badge}`}>{status.label}</span>
                         {adSet.status === 'scheduled' && (
-                          <span className="muted text-sm campaign-subject">{formatDateTime(adSet.scheduledAt)}</span>
+                          <span className="muted textSm campaignSubject">{formatDateTime(adSet.scheduledAt)}</span>
                         )}
                       </td>
                       <td>
                         {adSet.status === 'draft' || adSet.status === 'scheduled' ? (
                           <span className="muted">—</span>
                         ) : (
-                          <div className="campaign-progress">
-                            <div className="campaign-progress-bar" aria-hidden="true">
-                              <span className="is-sent" style={{ width: `${sentPercent}%` }} />
-                              <span className="is-failed" style={{ width: `${failedPercent}%` }} />
+                          <div className="campaignProgress">
+                            <div className="campaignProgressBar" aria-hidden="true">
+                              <span className="isSent" style={{ width: `${sentPercent}%` }} />
+                              <span className="isFailed" style={{ width: `${failedPercent}%` }} />
                             </div>
-                            <span className="text-sm">
+                            <span className="textSm">
                               {t('campaigns.detail.sentCount', { count: sent })}
                               {failed > 0 && (
                                 <>
-                                  , <span className="campaign-failed">{t('campaigns.detail.failedCount', { count: failed })}</span>
+                                  , <span className="campaignFailed">{t('campaigns.detail.failedCount', { count: failed })}</span>
                                 </>
                               )}{' '}
                               {t('campaigns.detail.ofTotal', { total })}
@@ -298,13 +298,13 @@ export default function CampaignDetail() {
                         )}
                       </td>
                       <td>
-                        <div className="campaign-actions">
+                        <div className="campaignActions">
                           {adSet.status === 'draft' && (
                             <>
-                              <button type="button" className="btn btn-primary btn-sm" disabled={busy} onClick={() => onLaunch(adSet)}>
+                              <button type="button" className="btn btnPrimary btnSm" disabled={busy} onClick={() => onLaunch(adSet)}>
                                 <Rocket size={14} /> {adSet.scheduledAt ? t('campaigns.detail.schedule') : t('campaigns.detail.launch')}
                               </button>
-                              <button type="button" className="icon-btn" aria-label={t('team.editName', { name: adSet.name })} onClick={() => setAdSetModal(adSet)}>
+                              <button type="button" className="iconBtn" aria-label={t('team.editName', { name: adSet.name })} onClick={() => setAdSetModal(adSet)}>
                                 <Pencil size={16} />
                               </button>
                             </>
@@ -312,7 +312,7 @@ export default function CampaignDetail() {
                           {adSet.status === 'scheduled' && (
                             <button
                               type="button"
-                              className="btn btn-outline btn-sm"
+                              className="btn btnOutline btnSm"
                               disabled={busy}
                               onClick={() => runAction(adSet, cancelAdSet, t('campaigns.detail.cancelled'))}
                             >
@@ -321,7 +321,7 @@ export default function CampaignDetail() {
                           )}
                           <button
                             type="button"
-                            className="icon-btn"
+                            className="iconBtn"
                             aria-label={t('common.deleteName', { name: adSet.name })}
                             disabled={busy || adSet.status === 'running'}
                             onClick={() => onDeleteAdSet(adSet)}

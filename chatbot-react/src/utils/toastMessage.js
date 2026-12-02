@@ -9,7 +9,9 @@
 // Imported by: auth pages, contact page, help center article page, helpers/asyncAction.js and the dashboard pages.
 import { cssTransition, toast } from 'react-toastify'
 import i18n from 'locales/i18n'
-import { isAbortError } from 'services/errorHandler'
+import { isAbortError } from 'services/errorHandler'
+import { cap } from 'helpers/classNames'
+
 
 // Ids of the toasts on screen or waiting their turn (the container shows three at a time), so a repeat of one that is
 // still queued is not added again. Used in: this file (show, the onChange listener).
@@ -24,7 +26,7 @@ const DURATION = { success: 3000, info: 4000, warning: 5000, error: 6000 }
 
 // Slide in from the right and fade out; the keyframes are `toast-slide-in` / `toast-fade-out` in assets/css/style.css.
 // Used in: this file (toastContainerProps).
-const ToastTransition = cssTransition({ enter: 'toast-enter', exit: 'toast-exit', collapseDuration: 200 })
+const ToastTransition = cssTransition({ enter: 'toastEnter', exit: 'toastExit', collapseDuration: 200 })
 
 /**
  * Settings of the app's single ToastContainer: top-right corner (its offsets from the header and the screen edge are CSS variables
@@ -54,7 +56,7 @@ const text = (message) => (typeof message === 'string' ? i18n.t(message) : messa
 function show(type, message, { id } = {}) {
   const content = text(message)
   const toastId = id ?? `${type}:${content}`
-  const options = { type, className: `toast-${type}`, autoClose: DURATION[type] }
+  const options = { type, className: `toast${cap(type)}`, autoClose: DURATION[type] }
   if (toast.isActive(toastId)) toast.update(toastId, { render: content, ...options })
   else if (!pending.has(toastId)) {
     pending.add(toastId)

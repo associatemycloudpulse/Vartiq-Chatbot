@@ -1,5 +1,5 @@
 // PublicLayout: page shell for the marketing website – Header, current page, Footer and the floating ChatWidget.
-// No own CSS file (global styles in `assets/css/style.css` target `.site-main`). Rendered by `routes/index.jsx` (PUBLIC ROUTES).
+// No own CSS file (global styles in `assets/css/style.css` target `.siteMain`). Rendered by `routes/index.jsx` (PUBLIC ROUTES).
 import { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { Outlet, useLocation } from 'react-router-dom'
@@ -27,7 +27,7 @@ export default function PublicLayout() {
     <>
       <Header />
       {/* Section: main content – the active public page renders here */}
-      <main className="site-main">
+      <main className="siteMain">
         <Outlet />
       </main>
       <Footer />

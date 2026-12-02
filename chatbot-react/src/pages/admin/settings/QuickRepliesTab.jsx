@@ -1,5 +1,5 @@
 // Settings → Quick replies: admins create, edit and delete the saved answers agents insert with "/shortcut".
-// Styled by ./settings.css (.quick-reply-*) plus shared form / settings-item classes.
+// Styled by ./settings.css (.quickReply*) plus shared form / settingsItem classes.
 // Rendered by pages/admin/settings/Settings.jsx (Quick replies tab).
 import { useEffect, useState } from 'react'
 import { Pencil, Plus, Trash2, Zap } from 'lucide-react'
@@ -109,74 +109,74 @@ export default function QuickRepliesTab() {
     })
 
   return (
-    <div className="settings-list">
-      <p className="muted text-sm quick-reply-intro">
+    <div className="settingsList">
+      <p className="muted textSm quickReplyIntro">
         <Trans i18nKey="settings.quick.intro" components={{ code: <code /> }} />
       </p>
-      <form className="form settings-form" onSubmit={onSubmit} noValidate>
-        <label className="form-field">
-          <span className="form-label">{t('settings.quick.shortcut')}</span>
-          <div className="quick-reply-shortcut">
+      <form className="form settingsForm" onSubmit={onSubmit} noValidate>
+        <label className="formField">
+          <span className="formLabel">{t('settings.quick.shortcut')}</span>
+          <div className="quickReplyShortcut">
             <span aria-hidden="true">/</span>
             <input
-              className={errors.shortcut ? 'input has-error' : 'input'}
+              className={errors.shortcut ? 'input hasError' : 'input'}
               value={form.shortcut}
               onChange={update('shortcut')}
               placeholder="refund-policy"
               maxLength={30}
             />
           </div>
-          {errors.shortcut && <span className="field-error">{t(errors.shortcut)}</span>}
+          {errors.shortcut && <span className="fieldError">{t(errors.shortcut)}</span>}
         </label>
-        <label className="form-field">
-          <span className="form-label">{t('settings.quick.text')}</span>
+        <label className="formField">
+          <span className="formLabel">{t('settings.quick.text')}</span>
           <textarea
-            className={errors.text ? 'textarea has-error' : 'textarea'}
+            className={errors.text ? 'textarea hasError' : 'textarea'}
             rows={4}
             value={form.text}
             onChange={update('text')}
             maxLength={TEXT_MAX}
             placeholder={t('settings.quick.textPlaceholder', { name: '{{contact_first_name}}' })}
           />
-          {errors.text && <span className="field-error">{t(errors.text, { max: TEXT_MAX })}</span>}
+          {errors.text && <span className="fieldError">{t(errors.text, { max: TEXT_MAX })}</span>}
         </label>
-        <div className="quick-reply-placeholders">
+        <div className="quickReplyPlaceholders">
           {QUICK_REPLY_PLACEHOLDERS.map((placeholder) => (
             <button key={placeholder} type="button" className="badge" onClick={() => addPlaceholder(placeholder)}>
               + {placeholder}
             </button>
           ))}
         </div>
-        <div className="btn-row">
-          <button type="submit" className="btn btn-primary" disabled={saving}>
+        <div className="btnRow">
+          <button type="submit" className="btn btnPrimary" disabled={saving}>
             {saving ? <ButtonSpinner /> : form.id ? <Pencil size={16} /> : <Plus size={16} />}
             <span>{form.id ? t('common.saveChanges') : t('settings.quick.add')}</span>
           </button>
           {form.id && (
-            <button type="button" className="btn btn-ghost" onClick={() => setForm(EMPTY_FORM)}>
+            <button type="button" className="btn btnGhost" onClick={() => setForm(EMPTY_FORM)}>
               {t('common.cancel')}
             </button>
           )}
         </div>
       </form>
 
-      {replies === null && <p className="muted text-sm">{t('settings.quick.loading')}</p>}
+      {replies === null && <p className="muted textSm">{t('settings.quick.loading')}</p>}
       {replies?.length === 0 && (
-        <div className="empty-state">
+        <div className="emptyState">
           <Zap />
           <strong>{t('settings.quick.emptyTitle')}</strong>
-          <span className="text-sm">{t('settings.quick.emptyText')}</span>
+          <span className="textSm">{t('settings.quick.emptyText')}</span>
         </div>
       )}
       {replies?.map((reply) => (
-        <div className="settings-item" key={reply.id}>
-          <code className="quick-reply-code">/{reply.shortcut}</code>
+        <div className="settingsItem" key={reply.id}>
+          <code className="quickReplyCode">/{reply.shortcut}</code>
           <div>
-            <span className="quick-reply-text">{reply.text}</span>
+            <span className="quickReplyText">{reply.text}</span>
           </div>
           <button
             type="button"
-            className="icon-btn"
+            className="iconBtn"
             aria-label={t('settings.quick.edit', { shortcut: reply.shortcut })}
             onClick={() => {
               setForm({ id: reply.id, shortcut: reply.shortcut, text: reply.text })
@@ -188,7 +188,7 @@ export default function QuickRepliesTab() {
           </button>
           <button
             type="button"
-            className="icon-btn"
+            className="iconBtn"
             aria-label={t('settings.quick.delete', { shortcut: reply.shortcut })}
             onClick={() => onDelete(reply)}
           >

@@ -81,10 +81,10 @@ export default function AcceptInvitation() {
   if (!state) return <Loader label={t('common.loading')} />
   if (state === 'invalid') {
     return (
-      <div className="auth-card">
+      <div className="authCard">
         <h1>{t('auth.invitation.invalidTitle')}</h1>
         <p>{t('auth.invitation.invalidText')}</p>
-        <Link to={urls.staffLogin} className="btn btn-outline btn-block">
+        <Link to={urls.staffLogin} className="btn btnOutline btnBlock">
           {t('auth.invitation.toSignIn')}
         </Link>
       </div>
@@ -123,12 +123,12 @@ export default function AcceptInvitation() {
   }
 
   return (
-    <div className="auth-card auth-card-wide">
+    <div className="authCard authCardWide">
       <h1>{t('auth.invitation.title', { name: state.name.split(' ')[0] })}</h1>
       <p>{t('auth.invitation.subtitle')}</p>
 
       {/* Section: step 1 and 2 – the two verifications, independent of each other */}
-      <div className="verify-grid">
+      <div className="verifyGrid">
         {CHANNELS.map((channel) => (
           <ChannelCard
             key={`${channel.id}-${state.channels[channel.id].verified}`}
@@ -143,37 +143,37 @@ export default function AcceptInvitation() {
       </div>
 
       {/* Section: step 3 – the password, locked until both are verified */}
-      <form className="form invite-password" onSubmit={onSubmit} noValidate aria-disabled={!ready}>
+      <form className="form invitePassword" onSubmit={onSubmit} noValidate aria-disabled={!ready}>
         <h2>
           {!ready && <Lock size={16} aria-hidden="true" />} {t('auth.invitation.passwordTitle')}
         </h2>
-        {!ready && <p className="text-sm muted">{t('auth.invitation.locked')}</p>}
-        <fieldset className="invite-fieldset" disabled={!ready || saving}>
-          <label className="form-field">
-            <span className="form-label">{t('auth.reset.newPassword')}</span>
+        {!ready && <p className="textSm muted">{t('auth.invitation.locked')}</p>}
+        <fieldset className="inviteFieldset" disabled={!ready || saving}>
+          <label className="formField">
+            <span className="formLabel">{t('auth.reset.newPassword')}</span>
             <PasswordInput autoComplete="new-password" value={form.password} hasError={Boolean(errors.password)} onChange={update('password')} />
-            {errors.password && <span className="field-error">{t(errors.password)}</span>}
+            {errors.password && <span className="fieldError">{t(errors.password)}</span>}
           </label>
-          <label className="form-field">
-            <span className="form-label">{t('auth.reset.confirmPassword')}</span>
+          <label className="formField">
+            <span className="formLabel">{t('auth.reset.confirmPassword')}</span>
             <PasswordInput autoComplete="new-password" value={form.confirmPassword} hasError={Boolean(errors.confirmPassword) || mismatch} onChange={update('confirmPassword')} />
             {mismatch ? (
-              <span className="field-error" role="alert">
+              <span className="fieldError" role="alert">
                 {t(validationMessage.passwordMismatch)}
               </span>
             ) : confirmTyped ? (
-              <span className="field-ok">
+              <span className="fieldOk">
                 <Check size={14} aria-hidden="true" /> {t('profile.password.match')}
               </span>
             ) : (
-              errors.confirmPassword && <span className="field-error">{t(errors.confirmPassword)}</span>
+              errors.confirmPassword && <span className="fieldError">{t(errors.confirmPassword)}</span>
             )}
           </label>
-          <ul className="invite-rules">
+          <ul className="inviteRules">
             {RULES.map((rule) => {
               const ok = rule.test(form.password)
               return (
-                <li key={rule.id} className={ok ? 'is-ok' : ''}>
+                <li key={rule.id} className={ok ? 'isOk' : ''}>
                   {ok ? <Check size={14} aria-hidden="true" /> : <Circle size={14} aria-hidden="true" />}
                   {t(rule.label)}
                 </li>
@@ -181,11 +181,11 @@ export default function AcceptInvitation() {
             })}
           </ul>
           {serverError && (
-            <span className="field-error" role="alert">
+            <span className="fieldError" role="alert">
               {serverError}
             </span>
           )}
-          <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={!ready || saving}>
+          <button type="submit" className="btn btnPrimary btnLg btnBlock" disabled={!ready || saving}>
             {saving && <ButtonSpinner />}
             <span>{t('auth.invitation.save')}</span>
           </button>

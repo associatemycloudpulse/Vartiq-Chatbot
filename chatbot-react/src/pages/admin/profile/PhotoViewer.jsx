@@ -1,6 +1,6 @@
 // Full-screen view of the profile picture alone, at its own pixel size (never stretched, so it stays sharp). Closes with the X,
 // Escape or a click anywhere outside the picture.
-// Styled by ./profile.css and components/shared/Modal/modal.css (.modal-backdrop). Rendered by ./PersonalDetails.jsx.
+// Styled by ./profile.css and components/shared/Modal/modal.css (.modalBackdrop). Rendered by ./PersonalDetails.jsx.
 import { useEffect } from 'react'
 import { X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -23,11 +23,11 @@ export default function PhotoViewer({ src, alt, onClose }) {
   }, [onClose])
 
   return (
-    <div className="modal-backdrop photo-viewer" role="dialog" aria-modal="true" aria-label={alt} onMouseDown={onClose}>
-      <button type="button" className="photo-viewer-close" aria-label={t('common.close')} onClick={onClose}>
+    <div className="modalBackdrop photoViewer" role="dialog" aria-modal="true" aria-label={alt} onMouseDown={onClose}>
+      <button type="button" className="photoViewerClose" aria-label={t('common.close')} onClick={onClose}>
         <X size={22} />
       </button>
-      <img className="photo-viewer-image" src={src} alt={alt} onMouseDown={(event) => event.stopPropagation()} />
+      <img className="photoViewerImage" src={src} alt={alt} onMouseDown={(event) => event.stopPropagation()} />
     </div>
   )
 }

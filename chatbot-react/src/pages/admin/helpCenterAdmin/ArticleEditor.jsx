@@ -101,30 +101,30 @@ export default function ArticleEditor({ article, categories, onClose }) {
   return (
     <Modal title={isNew ? t('hcAdmin.newArticle') : t('hcAdmin.editor.editTitle')} onClose={onClose}>
       <div className="tabs" role="tablist">
-        <button type="button" role="tab" aria-selected={tab === 'edit'} className={tab === 'edit' ? 'is-active' : ''} onClick={() => setTab('edit')}>
+        <button type="button" role="tab" aria-selected={tab === 'edit'} className={tab === 'edit' ? 'isActive' : ''} onClick={() => setTab('edit')}>
           {t('common.edit')}
         </button>
-        <button type="button" role="tab" aria-selected={tab === 'preview'} className={tab === 'preview' ? 'is-active' : ''} onClick={() => setTab('preview')}>
+        <button type="button" role="tab" aria-selected={tab === 'preview'} className={tab === 'preview' ? 'isActive' : ''} onClick={() => setTab('preview')}>
           {t('common.preview')}
         </button>
       </div>
       {tab === 'preview' && (
-        <div className="hc-preview" aria-live="polite">
-          <h1 className="display-3">{form.title.trim() || t('hcAdmin.editor.untitled')}</h1>
+        <div className="hcPreview" aria-live="polite">
+          <h1 className="display3">{form.title.trim() || t('hcAdmin.editor.untitled')}</h1>
           {paragraphs.length === 0 ? <p className="muted">{t('hcAdmin.editor.nothingToPreview')}</p> : paragraphs.map((text, index) => <p key={index}>{text}</p>)}
         </div>
       )}
       <form className="form" onSubmit={onSubmit} noValidate hidden={tab === 'preview'}>
         {/* Section: title */}
-        <label className="form-field">
-          <span className="form-label">{t('hcAdmin.title')}</span>
-          <input className={errors.title ? 'input has-error' : 'input'} value={form.title} onChange={update('title')} autoFocus />
-          {errors.title && <span className="field-error">{t(errors.title)}</span>}
+        <label className="formField">
+          <span className="formLabel">{t('hcAdmin.title')}</span>
+          <input className={errors.title ? 'input hasError' : 'input'} value={form.title} onChange={update('title')} autoFocus />
+          {errors.title && <span className="fieldError">{t(errors.title)}</span>}
         </label>
         {/* Section: category + status selects */}
-        <div className="form-row">
-          <label className="form-field">
-            <span className="form-label">{t('templates.categoryLabel')}</span>
+        <div className="formRow">
+          <label className="formField">
+            <span className="formLabel">{t('templates.categoryLabel')}</span>
             <select className="select" value={categoryId} onChange={update('categoryId')}>
               {categories.map((category) => (
                 <option key={category.id} value={category.id}>
@@ -133,8 +133,8 @@ export default function ArticleEditor({ article, categories, onClose }) {
               ))}
             </select>
           </label>
-          <label className="form-field">
-            <span className="form-label">{t('contactPanel.status')}</span>
+          <label className="formField">
+            <span className="formLabel">{t('contactPanel.status')}</span>
             <select className="select" value={form.status} onChange={update('status')}>
               <option value="draft">{t('hcAdmin.status.draft')}</option>
               <option value="published">{t('hcAdmin.status.published')}</option>
@@ -143,28 +143,28 @@ export default function ArticleEditor({ article, categories, onClose }) {
           </label>
         </div>
         {/* Section: article content */}
-        <label className="form-field">
-          <span className="form-label">{t('hcAdmin.editor.content')}</span>
+        <label className="formField">
+          <span className="formLabel">{t('hcAdmin.editor.content')}</span>
           <textarea
-            className={errors.body ? 'textarea has-error' : 'textarea'}
+            className={errors.body ? 'textarea hasError' : 'textarea'}
             value={form.body}
             onChange={update('body')}
             rows={8}
             placeholder={t('hcAdmin.editor.contentPlaceholder')}
           />
-          {errors.body && <span className="field-error">{t(errors.body)}</span>}
+          {errors.body && <span className="fieldError">{t(errors.body)}</span>}
         </label>
         {/* Section: Cancel / submit buttons */}
-        <div className="btn-row is-end">
+        <div className="btnRow isEnd">
           {!isNew && (
-            <button type="button" className="btn btn-outline hc-delete" onClick={onDelete} disabled={saving}>
+            <button type="button" className="btn btnOutline hcDelete" onClick={onDelete} disabled={saving}>
               <span>{t('common.delete')}</span>
             </button>
           )}
-          <button type="button" className="btn btn-outline" onClick={onClose}>
+          <button type="button" className="btn btnOutline" onClick={onClose}>
             {t('common.cancel')}
           </button>
-          <button type="submit" className="btn btn-primary" disabled={saving}>
+          <button type="submit" className="btn btnPrimary" disabled={saving}>
             {saving && <ButtonSpinner />}
             <span>{isNew ? t('hcAdmin.editor.create') : t('common.saveChanges')}</span>
           </button>

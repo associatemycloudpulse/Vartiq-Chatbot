@@ -6,12 +6,12 @@ import i18n from 'locales/i18n'
 // Meta's review state -> the pill's colour class (shared .badge classes); the words are `templates.status.<state>` in
 // locales/en.json. Used in: this file (templateStatus).
 const STATUSES = {
-  APPROVED: 'badge badge-green tag-dot',
-  PENDING: 'badge badge-amber tag-dot',
-  IN_APPEAL: 'badge badge-amber tag-dot',
-  REJECTED: 'badge badge-red tag-dot',
-  PAUSED: 'badge badge-amber tag-dot',
-  DISABLED: 'badge badge-red tag-dot',
+  APPROVED: 'badge badgeGreen tagDot',
+  PENDING: 'badge badgeAmber tagDot',
+  IN_APPEAL: 'badge badgeAmber tagDot',
+  REJECTED: 'badge badgeRed tagDot',
+  PAUSED: 'badge badgeAmber tagDot',
+  DISABLED: 'badge badgeRed tagDot',
 }
 
 /**
@@ -21,7 +21,7 @@ const STATUSES = {
 export const templateStatus = (status) =>
   STATUSES[status]
     ? { label: i18n.t(`templates.status.${status}`), badge: STATUSES[status] }
-    : { label: status ? status.charAt(0) + status.slice(1).toLowerCase().replaceAll('_', ' ') : i18n.t('templates.status.unknown'), badge: 'badge tag-dot' }
+    : { label: status ? status.charAt(0) + status.slice(1).toLowerCase().replaceAll('_', ' ') : i18n.t('templates.status.unknown'), badge: 'badge tagDot' }
 
 /**
  * How many different {{n}} variables a message uses (a variable used twice counts once).

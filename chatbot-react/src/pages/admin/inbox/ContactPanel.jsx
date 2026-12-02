@@ -1,6 +1,6 @@
 // Right column of the inbox: one scrolling profile panel (banner card with the contact and call / WhatsApp / email buttons, then
 // conversation info, contact details, tags, private notes and previous threads). Docked on desktop, a drawer on smaller screens.
-// Styled by ./conversations.css (.inbox-contact, .inbox-contact-section, .tag-editor ...).
+// Styled by ./conversations.css (.inboxContact, .inboxContactSection, .tagEditor ...).
 // Rendered by pages/admin/inbox/Conversations.jsx when a conversation is open.
 import { useEffect, useState } from 'react'
 import { Building2, Mail, MapPin, MessageCircle, Phone, Star, X } from 'lucide-react'
@@ -18,7 +18,7 @@ import { setConversationLabels } from 'store/thunks/conversationThunk'
 import { warningToast } from 'utils/toastMessage'
 
 // Badge color class per conversation status. Used in: this file (Status badge).
-const STATUS_BADGE = { open: 'badge-blue', pending: 'badge-amber', resolved: 'badge-green' }
+const STATUS_BADGE = { open: 'badgeBlue', pending: 'badgeAmber', resolved: 'badgeGreen' }
 // Tag rules (must match backend constant.conversationTags and the tag pattern in helpers/validation.js).
 const MAX_TAGS = 10
 const TAG_PATTERN = /^[\p{L}\p{N} _-]{1,30}$/u
@@ -52,11 +52,11 @@ function TagEditor({ conversation }) {
 
   const listId = `tag-suggestions-${conversation.id}`
   return (
-    <div className="tag-editor">
-      <div className="inbox-item-labels">
-        {labels.length === 0 && <span className="text-sm muted">{t('tags.noneYet')}</span>}
+    <div className="tagEditor">
+      <div className="inboxItemLabels">
+        {labels.length === 0 && <span className="textSm muted">{t('tags.noneYet')}</span>}
         {labels.map((label) => (
-          <span key={label} className="badge badge-blue tag-chip">
+          <span key={label} className="badge badgeBlue tagChip">
             {label}
             <button type="button" aria-label={t('tags.remove', { tag: label })} disabled={saving} onClick={() => save(labels.filter((item) => item !== label))}>
               <X size={11} />
@@ -66,7 +66,7 @@ function TagEditor({ conversation }) {
       </div>
       {labels.length < MAX_TAGS && (
         <input
-          className="input tag-editor-input"
+          className="input tagEditorInput"
           value={value}
           list={listId}
           maxLength={30}
@@ -100,9 +100,9 @@ function TagEditor({ conversation }) {
 function Stars({ score }) {
   const { t } = useTranslation()
   return (
-    <span className="rating-stars" aria-label={t('rating.outOf5', { score })}>
+    <span className="ratingStars" aria-label={t('rating.outOf5', { score })}>
       {[1, 2, 3, 4, 5].map((value) => (
-        <Star key={value} size={13} className={value <= score ? 'is-on' : ''} />
+        <Star key={value} size={13} className={value <= score ? 'isOn' : ''} />
       ))}
     </span>
   )
@@ -158,31 +158,31 @@ export default function ContactPanel({ conversation, onClose = null }) {
   const place = [contact.city, contact.company].filter(Boolean).join(' · ')
 
   return (
-    <aside className="inbox-contact" aria-label={t('contactPanel.label')}>
+    <aside className="inboxContact" aria-label={t('contactPanel.label')}>
       {/* Section: profile card – banner, close button, avatar, name, place, channel and quick actions */}
-      <div className="inbox-contact-card">
-        <div className="inbox-contact-banner" aria-hidden="true" />
-        <div className="inbox-contact-bar">
+      <div className="inboxContactCard">
+        <div className="inboxContactBanner" aria-hidden="true" />
+        <div className="inboxContactBar">
           <h2>{t('contactPanel.label')}</h2>
           {onClose && (
-            <button type="button" className="icon-btn" aria-label={t('inbox.hideContact')} title={t('inbox.hideContact')} onClick={onClose}>
+            <button type="button" className="iconBtn" aria-label={t('inbox.hideContact')} title={t('inbox.hideContact')} onClick={onClose}>
               <X size={16} />
             </button>
           )}
         </div>
-        <div className="inbox-contact-profile">
+        <div className="inboxContactProfile">
           <Avatar name={contact.name} size="lg" />
           <strong>{contact.name}</strong>
           {place && (
-            <span className="inbox-contact-place">
+            <span className="inboxContactPlace">
               <MapPin size={13} /> {place}
             </span>
           )}
         </div>
         {actions.length > 0 && (
-          <div className="inbox-contact-actions">
+          <div className="inboxContactActions">
             {actions.map(({ id, Icon, label, href, external }) => (
-              <a key={id} className="inbox-contact-action" href={href} {...(external && { target: '_blank', rel: 'noopener noreferrer' })}>
+              <a key={id} className="inboxContactAction" href={href} {...(external && { target: '_blank', rel: 'noopener noreferrer' })}>
                 <Icon size={16} aria-hidden="true" />
                 <span>{label}</span>
               </a>
@@ -191,9 +191,9 @@ export default function ContactPanel({ conversation, onClose = null }) {
         )}
       </div>
 
-      <div className="inbox-contact-body">
+      <div className="inboxContactBody">
         {/* Section: conversation status, inbox, assignee, start time, rating */}
-        <div className="inbox-contact-section">
+        <div className="inboxContactSection">
           <h3>{t('contactPanel.conversation')}</h3>
           <dl>
             <dt>{t('contactPanel.status')}</dt>
@@ -219,14 +219,14 @@ export default function ContactPanel({ conversation, onClose = null }) {
               </>
             )}
           </dl>
-          {conversation.rating?.comment && <p className="text-sm rating-comment">“{conversation.rating.comment}”</p>}
+          {conversation.rating?.comment && <p className="textSm ratingComment">“{conversation.rating.comment}”</p>}
         </div>
 
         {/* Section: contact details */}
         {details.length > 0 && (
-          <div className="inbox-contact-section">
+          <div className="inboxContactSection">
             <h3>{t('contactPanel.tabContact')}</h3>
-            <ul className="inbox-contact-details">
+            <ul className="inboxContactDetails">
               {details.map(({ id, Icon, value }) => (
                 <li key={id}>
                   <Icon size={15} /> <span>{value}</span>
@@ -237,12 +237,12 @@ export default function ContactPanel({ conversation, onClose = null }) {
         )}
 
         {/* Section: contact tags (from the Contact record) */}
-        <div className="inbox-contact-section">
+        <div className="inboxContactSection">
           <h3>{t('tags.title')}</h3>
-          <div className="inbox-item-labels">
-            {contactTags.length === 0 && <span className="text-sm muted">{t('tags.none')}</span>}
+          <div className="inboxItemLabels">
+            {contactTags.length === 0 && <span className="textSm muted">{t('tags.none')}</span>}
             {contactTags.map((label) => (
-              <span key={label} className="badge badge-blue tag-dot">
+              <span key={label} className="badge badgeBlue tagDot">
                 {label}
               </span>
             ))}
@@ -250,26 +250,26 @@ export default function ContactPanel({ conversation, onClose = null }) {
         </div>
 
         {/* Section: editable conversation tags */}
-        <div className="inbox-contact-section">
+        <div className="inboxContactSection">
           <h3>{t('tags.conversationTags')}</h3>
           <TagEditor conversation={conversation} />
         </div>
 
         {/* Section: private notes stored on the contact */}
-        <div className="inbox-contact-section">
+        <div className="inboxContactSection">
           <h3>{t('contactPanel.notes')}</h3>
-          <p className="text-sm">{contact.notes?.trim() || t('contactPanel.noNotes')}</p>
+          <p className="textSm">{contact.notes?.trim() || t('contactPanel.noNotes')}</p>
         </div>
 
         {/* Section: previous conversations (first message of each). Admins only: agents cannot load the history. */}
         {canSeeHistory && (
-          <div className="inbox-contact-section">
+          <div className="inboxContactSection">
             <h3>{t('contactPanel.previous')}</h3>
             {history.length === 0 ? (
-              <span className="text-sm muted">{t('contactPanel.firstConversation')}</span>
+              <span className="textSm muted">{t('contactPanel.firstConversation')}</span>
             ) : (
               history.map((item) => (
-                <p key={item.id} className="text-sm">
+                <p key={item.id} className="textSm">
                   {item.firstText || item.preview}
                 </p>
               ))

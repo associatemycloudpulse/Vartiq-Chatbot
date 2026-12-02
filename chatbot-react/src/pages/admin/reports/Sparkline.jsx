@@ -16,8 +16,8 @@ export default function Sparkline({ values }) {
   const [lastX, lastY] = points.split(' ').at(-1).split(',')
   return (
     <svg className="spark" width={WIDTH} height={HEIGHT} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true">
-      <polyline className="spark-line" points={points} />
-      <circle className="spark-dot" cx={lastX} cy={lastY} r={3} />
+      <polyline className="sparkLine" points={points} />
+      <circle className="sparkDot" cx={lastX} cy={lastY} r={3} />
     </svg>
   )
 }

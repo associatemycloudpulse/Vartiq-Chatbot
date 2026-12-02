@@ -14,22 +14,22 @@ export default function CustomerProfile() {
   const user = useSelector((store) => store.auth.user)
 
   return (
-    <div className="page profile-page">
-      <div className="page-header">
+    <div className="page profilePage">
+      <div className="pageHeader">
         <div>
           <h1>{t('customer.nav.profile')}</h1>
           <p>{t('customer.profileIntro')}</p>
         </div>
       </div>
-      <div className="profile-panel-wrap">
-        <section className="profile-panel" aria-labelledby="customer-account-title">
-          <header className="profile-head">
+      <div className="profilePanelWrap">
+        <section className="profilePanel" aria-labelledby="customer-account-title">
+          <header className="profileHead">
             <div>
               <h2 id="customer-account-title">{t('customer.account')}</h2>
               <p>{t('customer.accountIntro')}</p>
             </div>
           </header>
-          <dl className="team-details-list">
+          <dl className="teamDetailsList">
             <div>
               <dt>{t('common.name')}</dt>
               <dd>{user?.name}</dd>

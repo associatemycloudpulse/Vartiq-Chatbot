@@ -5,6 +5,8 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { busiestSlots, heatLevel, hourLabel, weekRows } from './insightFormat'
+import { cap } from 'helpers/classNames'
+
 
 // Hour labels under the grid: every third hour. Used in: this file.
 const LABELED_HOURS = [0, 3, 6, 9, 12, 15, 18, 21]
@@ -35,7 +37,7 @@ export default function HoursHeatmap({ hours }) {
 
   return (
     <div className="heat">
-      <p className="heat-summary">
+      <p className="heatSummary">
         {top ? (
           <>
             {t('reports.busiest')}{' '}
@@ -50,7 +52,7 @@ export default function HoursHeatmap({ hours }) {
       </p>
 
       <div
-        className="heat-plot"
+        className="heatPlot"
         ref={wrapRef}
         role="img"
         aria-label={
@@ -61,22 +63,22 @@ export default function HoursHeatmap({ hours }) {
         onPointerLeave={() => setTip(null)}
       >
         {rows.map((row) => (
-          <div className="heat-row" key={row.day}>
-            <span className="heat-day">{row.label}</span>
-            <div className="heat-cells">
+          <div className="heatRow" key={row.day}>
+            <span className="heatDay">{row.label}</span>
+            <div className="heatCells">
               {row.counts.map((count, hour) => (
                 <span
                   key={hour}
-                  className={`heat-cell is-level-${heatLevel(count, max)}`}
+                  className={`heatCell isLevel${cap(heatLevel(count, max))}`}
                   onPointerEnter={(event) => showTip(event, row, hour, count)}
                 />
               ))}
             </div>
           </div>
         ))}
-        <div className="heat-row heat-axis" aria-hidden="true">
-          <span className="heat-day" />
-          <div className="heat-hours">
+        <div className="heatRow heatAxis" aria-hidden="true">
+          <span className="heatDay" />
+          <div className="heatHours">
             {LABELED_HOURS.map((hour) => (
               <span key={hour} style={{ gridColumn: `${hour + 1} / span 3` }}>
                 {hourLabel(hour)}
@@ -85,7 +87,7 @@ export default function HoursHeatmap({ hours }) {
           </div>
         </div>
         {tip && (
-          <div className="heat-tooltip" style={{ left: tip.left, top: tip.top }} aria-hidden="true">
+          <div className="heatTooltip" style={{ left: tip.left, top: tip.top }} aria-hidden="true">
             <strong>{tip.count}</strong> {t('reports.newConversationsWord', { count: tip.count })}
             <span>
               {tip.label} {hourLabel(tip.hour)}
@@ -95,23 +97,23 @@ export default function HoursHeatmap({ hours }) {
       </div>
 
       {/* Scale: the same five steps as the cells */}
-      <div className="heat-scale" aria-hidden="true">
+      <div className="heatScale" aria-hidden="true">
         <span>{t('reports.fewer')}</span>
         {[0, 1, 2, 3, 4].map((level) => (
-          <i key={level} className={`heat-cell is-level-${level}`} />
+          <i key={level} className={`heatCell isLevel${cap(level)}`} />
         ))}
         <span>{t('reports.more')}</span>
       </div>
 
-      <details className="trend-table">
+      <details className="trendTable">
         <summary>{t('reports.viewTable')}</summary>
-        <div className="table-wrap">
+        <div className="tableWrap">
           <table className="table">
             <thead>
               <tr>
                 <th>{t('reports.day')}</th>
                 <th>{t('reports.hour')}</th>
-                <th className="is-number">{t('reports.newConversationsTitle')}</th>
+                <th className="isNumber">{t('reports.newConversationsTitle')}</th>
               </tr>
             </thead>
             <tbody>
@@ -124,7 +126,7 @@ export default function HoursHeatmap({ hours }) {
                   <tr key={`${slot.day}-${slot.hour}`}>
                     <td>{slot.label}</td>
                     <td>{hourLabel(slot.hour)}</td>
-                    <td className="is-number">{slot.count}</td>
+                    <td className="isNumber">{slot.count}</td>
                   </tr>
                 ))
               )}

@@ -31,29 +31,29 @@ export default function Header() {
   }, [])
 
   return (
-    <header className={scrolled ? 'site-header is-scrolled' : 'site-header'}>
-      <div className="container site-header-inner">
+    <header className={scrolled ? 'siteHeader isScrolled' : 'siteHeader'}>
+      <div className="container siteHeaderInner">
         <Logo />
 
-        <nav className="site-nav" aria-label={t('nav.main')}>
+        <nav className="siteNav" aria-label={t('nav.main')}>
           {NAV_LINKS.map((link) => (
-            <NavLink key={link.to} to={link.to} className={({ isActive }) => (isActive ? 'is-active' : '')}>
+            <NavLink key={link.to} to={link.to} className={({ isActive }) => (isActive ? 'isActive' : '')}>
               {t(link.label)}
             </NavLink>
           ))}
         </nav>
 
-        <div className="site-header-actions">
-          <Link to={urls.customerLogin} className="btn btn-outline btn-pill header-demo">
+        <div className="siteHeaderActions">
+          <Link to={urls.customerLogin} className="btn btnOutline btnPill headerDemo">
             {t('nav.signIn')}
           </Link>
-          <Link to={urls.contactUs} className="btn btn-primary btn-pill header-demo">
+          <Link to={urls.contactUs} className="btn btnPrimary btnPill headerDemo">
             {t('nav.signUp')}
           </Link>
           <MoreMenu />
           <button
             type="button"
-            className="icon-btn header-menu-btn"
+            className="iconBtn headerMenuBtn"
             aria-label={mobileMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
             aria-expanded={mobileMenuOpen}
             onClick={() => dispatch(toggleMobileMenu())}
@@ -64,7 +64,7 @@ export default function Header() {
       </div>
 
       {mobileMenuOpen && (
-        <div className="mobile-menu">
+        <div className="mobileMenu">
           <nav className="container" aria-label={t('nav.mobile')}>
             {NAV_LINKS.map((link) => (
               <NavLink key={link.to} to={link.to}>

@@ -1,6 +1,6 @@
 // Agent details modal (View): profile, account status and activity for one human agent, with Edit / Deactivate.
 // Shows the table row at once and loads a fresh copy from the server (GET team/agents/:id) in the background.
-// Styled by ./team.css (.team-details*) inside components/shared/Modal/Modal.
+// Styled by ./team.css (.teamDetails*) inside components/shared/Modal/Modal.
 // Rendered by pages/admin/team/Team.jsx (row click or the row's View button).
 import { useEffect, useState } from 'react'
 import { CalendarDays, Clock, LogIn, Mail, Phone, Send, ShieldCheck } from 'lucide-react'
@@ -79,9 +79,9 @@ export default function AgentDetailsModal({ agent: initial, onClose, onLoaded, o
 
   return (
     <Modal title={t('team.details.title')} onClose={onClose}>
-      <div className="team-details">
+      <div className="teamDetails">
         {/* Section: avatar, name and status */}
-        <div className="team-details-head">
+        <div className="teamDetailsHead">
           <Avatar name={agent.name} size="lg" />
           <div>
             <h3>{agent.name}</h3>
@@ -91,21 +91,21 @@ export default function AgentDetailsModal({ agent: initial, onClose, onLoaded, o
 
         {/* Section: loading / error line for the fresh copy */}
         {state === 'loading' && (
-          <p className="team-details-sync text-sm muted" role="status">
+          <p className="teamDetailsSync textSm muted" role="status">
             <ButtonSpinner /> {t('team.details.loading')}
           </p>
         )}
         {state === 'failed' && (
-          <p className="team-details-sync" role="alert">
-            <span className="field-error">{t('team.details.loadFailed', { error: t(error) })}</span>
-            <button type="button" className="btn btn-ghost btn-sm" onClick={retry}>
+          <p className="teamDetailsSync" role="alert">
+            <span className="fieldError">{t('team.details.loadFailed', { error: t(error) })}</span>
+            <button type="button" className="btn btnGhost btnSm" onClick={retry}>
               {t('common.tryAgain')}
             </button>
           </p>
         )}
 
         {/* Section: contact details and account activity */}
-        <dl className="team-details-list">
+        <dl className="teamDetailsList">
           {details.map(({ icon: Icon, label, value }) => (
             <div key={label}>
               <dt>
@@ -117,26 +117,26 @@ export default function AgentDetailsModal({ agent: initial, onClose, onLoaded, o
         </dl>
 
         {!active && (
-          <p className="text-sm muted">{t('team.details.deactivatedNote')}</p>
+          <p className="textSm muted">{t('team.details.deactivatedNote')}</p>
         )}
 
         {/* Section: where the agent is signed in, and "sign out everywhere" (a pending agent has never signed in) */}
         {agent.status !== 'pending_verification' && <AgentSessions agentId={agent.id} name={agent.name} />}
 
-        <div className="btn-row is-end team-details-actions">
+        <div className="btnRow isEnd teamDetailsActions">
           {active ? (
-            <button type="button" className="btn btn-danger" onClick={() => onDeactivate(agent)}>
+            <button type="button" className="btn btnDanger" onClick={() => onDeactivate(agent)}>
               {t('team.deactivate')}
             </button>
           ) : (
-            <button type="button" className="btn btn-primary" onClick={() => onReactivate(agent)}>
+            <button type="button" className="btn btnPrimary" onClick={() => onReactivate(agent)}>
               {t('team.reactivate')}
             </button>
           )}
-          <button type="button" className="btn btn-outline" onClick={() => onEdit(agent)}>
+          <button type="button" className="btn btnOutline" onClick={() => onEdit(agent)}>
             {t('common.edit')}
           </button>
-          <button type="button" className="btn btn-primary" onClick={onClose}>
+          <button type="button" className="btn btnPrimary" onClick={onClose}>
             {t('common.close')}
           </button>
         </div>

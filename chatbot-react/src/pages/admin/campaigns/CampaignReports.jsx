@@ -86,14 +86,14 @@ export default function CampaignReports() {
     return (
       <div className="page">
         {error ? (
-          <div className="empty-state">
+          <div className="emptyState">
             <strong>{t('campaigns.reports.loadFailed')}</strong>
-            <button type="button" className="btn btn-primary" onClick={reload}>
+            <button type="button" className="btn btnPrimary" onClick={reload}>
               {t('common.tryAgain')}
             </button>
           </div>
         ) : (
-          <div className="lazy-loader">
+          <div className="lazyLoader">
             <Loader label={t('campaigns.reports.loading')} />
           </div>
         )}
@@ -113,48 +113,48 @@ export default function CampaignReports() {
   /** The metric cells of one table row (campaign or ad set). Used in: this file (both tables). */
   const metricCells = (row) => (
     <>
-      <td className="is-number">{row.sent}</td>
-      <td className="is-number">{rate(row.deliveryRate)}</td>
-      <td className="is-number">
+      <td className="isNumber">{row.sent}</td>
+      <td className="isNumber">{rate(row.deliveryRate)}</td>
+      <td className="isNumber">
         {rate(row.openRate)} <span className="muted">({row.opened})</span>
       </td>
-      <td className="is-number">
+      <td className="isNumber">
         {rate(row.clickRate)} <span className="muted">({row.clicked})</span>
       </td>
-      <td className="is-number">{row.unsubscribed}</td>
-      <td className={row.failed > 0 ? 'is-number is-warn' : 'is-number'}>{row.failed}</td>
+      <td className="isNumber">{row.unsubscribed}</td>
+      <td className={row.failed > 0 ? 'isNumber isWarn' : 'isNumber'}>{row.failed}</td>
     </>
   )
   const headCells = ['sent', 'deliveryRate', 'openRate', 'clickRate', 'unsubscribed', 'failed'].map((column) => (
-    <th key={column} scope="col" className="is-number">
+    <th key={column} scope="col" className="isNumber">
       {t(`campaigns.reports.columns.${column}`)}
     </th>
   ))
 
   return (
-    <div className="page report-page">
-      <Link to={shownDetail || campaignId ? urls.campaignReports : urls.campaigns} className="campaign-back">
+    <div className="page reportPage">
+      <Link to={shownDetail || campaignId ? urls.campaignReports : urls.campaigns} className="campaignBack">
         <ArrowLeft size={16} /> {shownDetail || campaignId ? t('campaigns.reports.allCampaigns') : t('campaigns.detail.all')}
       </Link>
 
-      <div className="page-header">
+      <div className="pageHeader">
         <div>
           <h1>{shownDetail ? shownDetail.campaign.name : t('campaigns.reports.title')}</h1>
           <p>
             {shownDetail ? (
-              <span className="badge badge-blue">{objectiveLabel(shownDetail.campaign.objective)}</span>
+              <span className="badge badgeBlue">{objectiveLabel(shownDetail.campaign.objective)}</span>
             ) : (
               t('campaigns.reports.subtitle')
             )}
           </p>
         </div>
-        <button type="button" className="btn btn-outline" onClick={onExport} disabled={campaignId ? !shownDetail : campaigns.length === 0}>
+        <button type="button" className="btn btnOutline" onClick={onExport} disabled={campaignId ? !shownDetail : campaigns.length === 0}>
           <Download size={16} aria-hidden="true" /> {t('campaigns.reports.export')}
         </button>
       </div>
 
       {/* Section: the numbers of the chosen campaign, else of all campaigns together */}
-      <div className="report-cards">
+      <div className="reportCards">
         {(shownDetail
           ? [
               { id: 'sent', value: shownDetail.totals.sent, hint: t('campaigns.reports.ofRecipients', { count: shownDetail.totals.recipients }) },
@@ -165,7 +165,7 @@ export default function CampaignReports() {
             ]
           : cards
         ).map((card) => (
-          <div key={card.id} className="report-card">
+          <div key={card.id} className="reportCard">
             <span>{t(`campaigns.reports.columns.${card.id}`)}</span>
             <strong>{card.value}</strong>
             <small>{card.hint}</small>
@@ -174,14 +174,14 @@ export default function CampaignReports() {
       </div>
 
       {/* Section: campaigns, or the chosen campaign's ad sets */}
-      <section className="report-box">
+      <section className="reportBox">
         {shownDetail ? (
           <>
-            <div className="report-box-head">
+            <div className="reportBoxHead">
               <h2>{t('campaigns.reports.adSets')}</h2>
             </div>
-            <div className="report-table-box">
-              <table className="report-table">
+            <div className="reportTableBox">
+              <table className="reportTable">
                 <thead>
                   <tr>
                     <th scope="col">{t('campaigns.reports.adSet')}</th>
@@ -201,7 +201,7 @@ export default function CampaignReports() {
                     return (
                       <tr key={row.id}>
                         <th scope="row">
-                          <span className="report-name">
+                          <span className="reportName">
                             {row.name}
                             <span className={`badge ${status.badge}`}>{status.label}</span>
                           </span>
@@ -216,13 +216,13 @@ export default function CampaignReports() {
             </div>
           </>
         ) : campaigns.length === 0 ? (
-          <div className="empty-state">
+          <div className="emptyState">
             <Megaphone />
             <strong>{t('campaigns.empty')}</strong>
           </div>
         ) : (
-          <div className="report-table-box">
-            <table className="report-table">
+          <div className="reportTableBox">
+            <table className="reportTable">
               <thead>
                 <tr>
                   <th scope="col">{t('campaigns.reports.campaign')}</th>
@@ -233,7 +233,7 @@ export default function CampaignReports() {
                 {campaigns.map((row) => (
                   <tr key={row.id}>
                     <th scope="row">
-                      <Link to={`${urls.campaignReports}?campaign=${row.id}`} className="report-link">
+                      <Link to={`${urls.campaignReports}?campaign=${row.id}`} className="reportLink">
                         {row.name}
                       </Link>
                       <small className="muted">
@@ -252,11 +252,11 @@ export default function CampaignReports() {
 
       {/* Section: why emails failed (a chosen campaign only) */}
       {shownDetail && shownDetail.failureReasons.length > 0 && (
-        <section className="report-box">
-          <div className="report-box-head">
+        <section className="reportBox">
+          <div className="reportBoxHead">
             <h2>{t('campaigns.reports.failureReasons')}</h2>
           </div>
-          <ul className="report-reasons">
+          <ul className="reportReasons">
             {shownDetail.failureReasons.map((item) => (
               <li key={item.reason}>
                 <span>{item.reason}</span>
@@ -267,7 +267,7 @@ export default function CampaignReports() {
         </section>
       )}
 
-      <p className="muted text-sm report-note">{t('campaigns.reports.note')}</p>
+      <p className="muted textSm reportNote">{t('campaigns.reports.note')}</p>
     </div>
   )
 }

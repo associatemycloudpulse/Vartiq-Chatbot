@@ -37,19 +37,19 @@ export default function VerificationSection() {
   }, [dispatch, attempt])
 
   return (
-    <section className="profile-panel" aria-labelledby="profile-verify-title">
+    <section className="profilePanel" aria-labelledby="profile-verify-title">
       <ProfileSectionHead id="profile-verify-title" icon={BadgeCheck} title={t('profile.verify.title')} intro={t('profile.verify.intro')} />
       {failed ? (
-        <div className="empty-state" role="alert">
+        <div className="emptyState" role="alert">
           <strong>{t('profile.verify.loadFailed')}</strong>
-          <button type="button" className="btn btn-outline btn-sm" onClick={() => setAttempt((count) => count + 1)}>
+          <button type="button" className="btn btnOutline btnSm" onClick={() => setAttempt((count) => count + 1)}>
             {t('common.tryAgain')}
           </button>
         </div>
       ) : !state ? (
         <Loader label={t('common.loading')} />
       ) : (
-        <div className="verify-grid">
+        <div className="verifyGrid">
           {CHANNELS.map((channel) => (
             // Keyed on the state, so a card starts again from the server's numbers after a verification refreshes them.
             <ChannelCard

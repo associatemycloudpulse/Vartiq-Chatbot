@@ -4,11 +4,11 @@
  * Styles: the admin panel's base font and the admin-only token NAMES (--surface, --surface2, --text, --accent, --ok, --warn…).
  * It no longer owns any colour: every value points at the global design tokens in assets/css/style.css, so the admin shell,
  * the marketing site and the auth pages share one palette and both themes switch from one place (data-theme on <html>).
- * Inside .admin-panel, --surface means "card / panel colour" and --surface2 means "secondary surface" – the meaning the admin
+ * Inside .adminPanel, --surface means "card / panel colour" and --surface2 means "secondary surface" – the meaning the admin
  * stylesheets were written for. --bg, --line and --muted are inherited unchanged from the global tokens.
  */
 
-.admin-panel {
+.adminPanel {
   /* Shell dimensions: sidebar column, its icon rail on tablets, top bar height, phone bottom tab bar height */
   --sidebar-w: 240px;
   --sidebar-rail-w: 64px;

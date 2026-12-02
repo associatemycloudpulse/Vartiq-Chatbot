@@ -37,8 +37,8 @@ export default function SignIn() {
 
   return (
     <div className="signin">
-      <div className="signin-card">
-        <div className="signin-head signin-head-center">
+      <div className="signinCard">
+        <div className="signinHead signinHeadCenter">
           <h1>{t(ROLE_COPY.staff.title)}</h1>
         </div>
         <LoginForm role="staff" onSignedIn={finish} />

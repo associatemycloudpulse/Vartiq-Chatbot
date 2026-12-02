@@ -1,6 +1,6 @@
 // Middle column of the inbox: conversation header (urgency / assign / resolve, SLA hint), live presence, message history and the
 // reply / private-note composer with "/" quick replies.
-// Styled by ./conversations.css (.inbox-thread, .message, .composer, .quick-picker ...).
+// Styled by ./conversations.css (.inboxThread, .message, .composer, .quickPicker ...).
 // Rendered by pages/admin/inbox/Conversations.jsx.
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { AlarmClock, ArrowLeft, Check, CheckCheck, CircleAlert, CircleCheck, Inbox, Lock, RefreshCw, RotateCcw, Send, X, Zap } from 'lucide-react'
@@ -36,7 +36,9 @@ import { deliveryState } from './deliveryState'
 import EmailBody from './EmailBody'
 import PresenceBar from './PresenceBar'
 import QuickReplyPicker from './QuickReplyPicker'
-import useFollowNewest from './useFollowNewest'
+import useFollowNewest from './useFollowNewest'
+import { cap } from 'helpers/classNames'
+
 
 // "/word" being typed at the end of the draft (at the start or after a space). Used in: this file (quick reply picker).
 const SLASH_QUERY = /(^|\s)\/([\w-]*)$/
@@ -91,14 +93,14 @@ function DeliveryStatus({ message, inbox, retrying, onRetry, canRetry }) {
   if (!META_INBOXES.includes(inbox) || message.sender !== 'agent' || message.isPrivate || !message.delivery) return null
   if (message.delivery === 'failed') {
     return (
-      <span className="message-delivery is-failed" role="alert">
+      <span className="messageDelivery isFailed" role="alert">
         <CircleAlert size={12} aria-hidden="true" />
         <span>
           {t('delivery.failed')}
           {message.deliveryError ? ` · ${message.deliveryError}` : ''}
         </span>
         {canRetry && (
-          <button type="button" className="message-retry" disabled={retrying} onClick={() => onRetry(message)}>
+          <button type="button" className="messageRetry" disabled={retrying} onClick={() => onRetry(message)}>
             <RotateCcw size={12} aria-hidden="true" /> {retrying ? t('delivery.retrying') : t('delivery.retry')}
           </button>
         )}
@@ -106,7 +108,7 @@ function DeliveryStatus({ message, inbox, retrying, onRetry, canRetry }) {
     )
   }
   const { label, ticks, seen } = deliveryState(message.delivery)
-  const classes = ['message-delivery', message.delivery === 'pending' && 'is-pending', seen && 'is-read'].filter(Boolean).join(' ')
+  const classes = ['messageDelivery', message.delivery === 'pending' && 'isPending', seen && 'isRead'].filter(Boolean).join(' ')
   return (
     <span className={classes} aria-live="polite">
       {ticks === 1 && <Check size={12} aria-hidden="true" />}
@@ -284,11 +286,11 @@ export default function ConversationThread({ conversation, onBack, layoutTools =
   // No conversation selected: show the empty state.
   if (!conversation) {
     return (
-      <section className="inbox-thread">
-        <div className="empty-state inbox-thread-empty">
+      <section className="inboxThread">
+        <div className="emptyState inboxThreadEmpty">
           <Inbox />
           <strong>{t('thread.emptyTitle')}</strong>
-          <span className="text-sm">{t('thread.emptyText')}</span>
+          <span className="textSm">{t('thread.emptyText')}</span>
         </div>
       </section>
     )
@@ -462,25 +464,25 @@ export default function ConversationThread({ conversation, onBack, layoutTools =
   const priority = conversation.priority ?? 'none'
 
   return (
-    <section className="inbox-thread" aria-label={t('thread.with', { name: contact.name })}>
+    <section className="inboxThread" aria-label={t('thread.with', { name: contact.name })}>
       {/* Section: header with back button, contact name and Urgency / Assign / Resolve actions */}
-      <header className="inbox-thread-head">
-        <button type="button" className="icon-btn inbox-back" aria-label={t('thread.backToList')} onClick={onBack}>
+      <header className="inboxThreadHead">
+        <button type="button" className="iconBtn inboxBack" aria-label={t('thread.backToList')} onClick={onBack}>
           <ArrowLeft size={18} />
         </button>
         <Avatar name={contact.name} />
-        <div className="inbox-thread-title">
+        <div className="inboxThreadTitle">
           <strong>{contact.name}</strong>
           <span>
             #{conversation.id.slice(-6).toUpperCase()} · <ChannelIcon inbox={conversation.inbox} withLabel />
             {conversation.subject && ` · ${conversation.subject}`}
             {snoozed && conversation.snoozedUntil && ` · ${t('status.snoozed')} ${snoozeLabel(conversation.snoozedUntil)}`}
-            {late && <span className={late.tone === 'breached' ? 'inbox-sla is-breached' : 'inbox-sla'}> · {late.label}</span>}
+            {late && <span className={late.tone === 'breached' ? 'inboxSla isBreached' : 'inboxSla'}> · {late.label}</span>}
           </span>
         </div>
-        <div className="inbox-thread-actions">
+        <div className="inboxThreadActions">
           <select
-            className={`select inbox-assign inbox-priority is-${priority}`}
+            className={`select inboxAssign inboxPriority is${cap(priority)}`}
             value={priority}
             aria-label={t('inbox.urgency')}
             disabled={Boolean(headerAction)}
@@ -493,7 +495,7 @@ export default function ConversationThread({ conversation, onBack, layoutTools =
             ))}
           </select>
           <select
-            className="select inbox-assign"
+            className="select inboxAssign"
             value=""
             aria-label={t('thread.assignLabel')}
             disabled={Boolean(headerAction)}
@@ -516,13 +518,13 @@ export default function ConversationThread({ conversation, onBack, layoutTools =
           </select>
           {/* No Snooze menu any more; a conversation that is already snoozed can still be brought back. */}
           {snoozed && (
-            <button type="button" className="btn btn-outline btn-sm" onClick={unsnooze} disabled={Boolean(headerAction)}>
+            <button type="button" className="btn btnOutline btnSm" onClick={unsnooze} disabled={Boolean(headerAction)}>
               <AlarmClock size={14} /> {t('thread.unsnooze')}
             </button>
           )}
           <button
             type="button"
-            className={resolved ? 'btn btn-outline btn-sm' : 'btn btn-primary btn-sm'}
+            className={resolved ? 'btn btnOutline btnSm' : 'btn btnPrimary btnSm'}
             onClick={toggleStatus}
             disabled={Boolean(headerAction)}
           >
@@ -530,38 +532,38 @@ export default function ConversationThread({ conversation, onBack, layoutTools =
             <span>{resolved ? t('thread.reopen') : t('thread.resolve')}</span>
           </button>
         </div>
-        {layoutTools && <div className="inbox-layout-tools">{layoutTools}</div>}
+        {layoutTools && <div className="inboxLayoutTools">{layoutTools}</div>}
       </header>
 
       {/* Section: teammates viewing / typing in this conversation right now */}
       <PresenceBar conversationId={conversation.id} />
 
       {/* Section: message bubbles (incoming on the left, outgoing/bot/notes on the right) */}
-      <div className="inbox-messages" ref={threadRef}>
+      <div className="inboxMessages" ref={threadRef}>
         {thread?.hasMore && (
-          <button type="button" className="btn btn-outline btn-sm inbox-earlier" disabled={thread.status === 'loadingMore'} onClick={loadEarlier}>
+          <button type="button" className="btn btnOutline btnSm inboxEarlier" disabled={thread.status === 'loadingMore'} onClick={loadEarlier}>
             {thread.status === 'loadingMore' ? t('common.loading') : t('thread.earlier')}
           </button>
         )}
-        {messages.length === 0 && thread?.status === 'loading' && <span className="muted text-sm inbox-earlier">{t('thread.loadingMessages')}</span>}
+        {messages.length === 0 && thread?.status === 'loading' && <span className="muted textSm inboxEarlier">{t('thread.loadingMessages')}</span>}
         {messages.map((message, index) => {
           const outgoing = message.sender !== 'contact'
           // A mail with its own layout (HTML, headers, attachments) uses the full width of the thread instead of a narrow bubble.
           const isMail = conversation.inbox === 'Email' && Boolean(message.html || message.mail || message.attachments?.length || message.quotedText)
-          const classes = ['message', outgoing ? 'is-out' : 'is-in', `is-${message.sender}`, message.isPrivate ? 'is-private' : '', isMail ? 'is-mail' : '']
+          const classes = ['message', outgoing ? 'isOut' : 'isIn', `is-${message.sender}`, message.isPrivate ? 'isPrivate' : '', isMail ? 'isMail' : '']
           // A divider ("Today", "Yesterday", a date) above the first message of each day.
           const newDay = index === 0 || !sameDay(messages[index - 1].createdAt, message.createdAt)
           return (
             <Fragment key={message.id}>
               {newDay && (
-                <div className="inbox-day" role="separator">
+                <div className="inboxDay" role="separator">
                   <span>{dayLabel(t, message.createdAt)}</span>
                 </div>
               )}
               <div className={classes.join(' ')}>
                 {!outgoing && <Avatar name={contact.name} size="sm" />}
-                <div className="message-bubble">
-                  <span className="message-author">
+                <div className="messageBubble">
+                  <span className="messageAuthor">
                     {message.isPrivate && <Lock size={11} />}
                     {authorFor(t, message, contact.name)}
                   </span>
@@ -570,8 +572,8 @@ export default function ConversationThread({ conversation, onBack, layoutTools =
                   ) : (
                     <MessageText text={message.text} />
                   )}
-                  <div className="message-meta">
-                    <span className="message-time">{formatClock(message.createdAt)}</span>
+                  <div className="messageMeta">
+                    <span className="messageTime">{formatClock(message.createdAt)}</span>
                     <DeliveryStatus message={message} inbox={conversation.inbox} retrying={retryingId === message.id} onRetry={retry} canRetry={canReply} />
                   </div>
                 </div>
@@ -581,9 +583,9 @@ export default function ConversationThread({ conversation, onBack, layoutTools =
           )
         })}
         {customerTyping && (
-          <div className="message is-in" aria-live="polite">
+          <div className="message isIn" aria-live="polite">
             <Avatar name={contact.name} size="sm" />
-            <div className="message-bubble typing-bubble" aria-label={t('thread.typing', { name: contact.name })}>
+            <div className="messageBubble typingBubble" aria-label={t('thread.typing', { name: contact.name })}>
               <i />
               <i />
               <i />
@@ -594,7 +596,7 @@ export default function ConversationThread({ conversation, onBack, layoutTools =
 
       {/* Composer: replies are written by the agent; typing dispatches the setDraft reducer. */}
       <form
-        className={mode === 'note' ? 'composer is-note' : 'composer'}
+        className={mode === 'note' ? 'composer isNote' : 'composer'}
         onSubmit={(event) => {
           event.preventDefault()
           send()
@@ -603,33 +605,33 @@ export default function ConversationThread({ conversation, onBack, layoutTools =
         {pickerOpen && (
           <QuickReplyPicker replies={matches} query={query} activeIndex={activeIndex} onPick={insertQuickReply} onHover={setPickerIndex} />
         )}
-        <div className="composer-tabs">
+        <div className="composerTabs">
           {canReply && (
-            <button type="button" className={mode === 'reply' ? 'is-active' : ''} onClick={() => switchMode('reply')}>
+            <button type="button" className={mode === 'reply' ? 'isActive' : ''} onClick={() => switchMode('reply')}>
               {t('thread.reply')}
             </button>
           )}
-          <button type="button" className={mode === 'note' ? 'is-active' : ''} onClick={() => switchMode('note')}>
+          <button type="button" className={mode === 'note' ? 'isActive' : ''} onClick={() => switchMode('note')}>
             <Lock size={12} /> {t('thread.privateNote')}
           </button>
           {mode === 'reply' && conversation.inbox !== 'Website' && (
-            <span className="composer-via">
+            <span className="composerVia">
               {t('thread.sendingVia')} <ChannelIcon inbox={conversation.inbox} withLabel />
             </span>
           )}
         </div>
         {conversation.inbox === 'Email' && mode === 'reply' && (
-          <div className="composer-recipients">
+          <div className="composerRecipients">
             {emailReply ? (
               <>
-                <div className="composer-recipients-title">
+                <div className="composerRecipientsTitle">
                   <strong>{t(`email.${emailReply.mode}`)}</strong>
-                  <button type="button" className="icon-btn" aria-label={t('email.cancel')} onClick={() => setEmailReply(null)}>
+                  <button type="button" className="iconBtn" aria-label={t('email.cancel')} onClick={() => setEmailReply(null)}>
                     <X size={14} />
                   </button>
                 </div>
                 {[['to', 'email.to'], ['cc', 'email.cc'], ['bcc', 'email.bcc']].map(([field, label]) => (
-                  <label key={field} className="composer-recipient">
+                  <label key={field} className="composerRecipient">
                     <span>{t(label)}</span>
                     <input
                       type="text"
@@ -642,7 +644,7 @@ export default function ConversationThread({ conversation, onBack, layoutTools =
                 ))}
               </>
             ) : (
-              <button type="button" className="email-link-btn" onClick={() => setEmailReply({ conversationId, mode: 'reply', to: contact.email ?? '', cc: '', bcc: '' })}>
+              <button type="button" className="emailLinkBtn" onClick={() => setEmailReply({ conversationId, mode: 'reply', to: contact.email ?? '', cc: '', bcc: '' })}>
                 {t('email.addCcBcc')}
               </button>
             )}
@@ -658,10 +660,10 @@ export default function ConversationThread({ conversation, onBack, layoutTools =
           aria-label={t('thread.message')}
           rows={3}
         />
-        <div className="composer-actions">
+        <div className="composerActions">
           <button
             type="button"
-            className="btn btn-ghost btn-sm"
+            className="btn btnGhost btnSm"
             title={t('thread.insertQuickReply')}
             onClick={() => {
               changeDraft(draft && !/\s$/.test(draft) ? `${draft} /` : `${draft}/`)
@@ -670,7 +672,7 @@ export default function ConversationThread({ conversation, onBack, layoutTools =
           >
             <Zap size={14} /> {t('thread.quickReply')}
           </button>
-          <button type="submit" className="btn btn-primary btn-sm" disabled={!draft.trim() || sending}>
+          <button type="submit" className="btn btnPrimary btnSm" disabled={!draft.trim() || sending}>
             {sending ? <ButtonSpinner /> : <Send size={14} />}
             <span>{mode === 'note' ? t('thread.addNote') : t('thread.send')}</span>
           </button>

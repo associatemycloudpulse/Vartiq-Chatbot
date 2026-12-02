@@ -1,8 +1,10 @@
 // PanelResizer: the thin vertical drag handle between two inbox panels. Drag it with the mouse, finger or pen (the pointer is
 // captured, so the drag keeps working outside the handle), use the arrow keys / Home / End when it has focus, or double-click
 // (Enter) to bring the panel back to its default width. It sits on the border line and takes no space of its own.
-// Styled by ./conversations.css (.inbox-resizer). Rendered by Conversations.jsx.
-import { useRef } from 'react'
+// Styled by ./conversations.css (.inboxResizer). Rendered by Conversations.jsx.
+import { useRef } from 'react'
+import { cap } from 'helpers/classNames'
+
 
 // Keyboard step in px (Shift = larger step). Used in: this file (onKeyDown).
 const STEP = 16
@@ -51,7 +53,7 @@ export default function PanelResizer({ side, label, value, limits, defaultValue,
 
   return (
     <div
-      className={`inbox-resizer is-${side}`}
+      className={`inboxResizer is${cap(side)}`}
       role="separator"
       aria-orientation="vertical"
       aria-label={label}

@@ -9,7 +9,9 @@ import { urls } from 'routes/url'
 import { fetchCustomerOverview } from 'store/thunks/customerThunk'
 import 'pages/admin/dashboard/dashboard.css'
 import CustomerState from './CustomerState'
-import useCustomerData from './useCustomerData'
+import useCustomerData from './useCustomerData'
+import { cap } from 'helpers/classNames'
+
 
 /**
  * "12 min" / "1 h 5 min" for a wait in minutes. Used in: this file (attention rows).
@@ -41,23 +43,23 @@ export default function CustomerDashboard() {
   ]
 
   return (
-    <div className="page dashboard-overview">
-      <div className="dash-head">
+    <div className="page dashboardOverview">
+      <div className="dashHead">
         <div>
           <h2>{t('customer.welcome', { workspace: data.workspace.name })}</h2>
           <p>{t('customer.subtitle')}</p>
         </div>
-        <Link to={urls.customerInbox} className="dash-primary">
+        <Link to={urls.customerInbox} className="dashPrimary">
           {t('customer.seeInbox')}
         </Link>
       </div>
 
       {/* Section: the cards (display only) */}
-      <div className="kpi-grid">
+      <div className="kpiGrid">
         {cards.map((card) => (
-          <div key={card.id} className={`kpi-card is-${card.tone}`}>
-            <span className="kpi-label">
-              <span className="kpi-dot" aria-hidden="true" /> {t(`dashboard.tiles.${card.id}.label`)}
+          <div key={card.id} className={`kpiCard is${cap(card.tone)}`}>
+            <span className="kpiLabel">
+              <span className="kpiDot" aria-hidden="true" /> {t(`dashboard.tiles.${card.id}.label`)}
             </span>
             <strong>{card.value}</strong>
             <small>{t(`dashboard.tiles.${card.id}.detail`, card.values)}</small>
@@ -65,30 +67,30 @@ export default function CustomerDashboard() {
         ))}
       </div>
 
-      <div className="dash-lower">
+      <div className="dashLower">
         {/* Section: who has waited longest */}
-        <section className="dash-card dash-attention">
-          <div className="dash-card-head">
+        <section className="dashCard dashAttention">
+          <div className="dashCardHead">
             <h2>{t('dashboard.attention')}</h2>
             <span>{t('dashboard.longestFirst')}</span>
           </div>
           {data.attention.length === 0 ? (
-            <div className="dash-empty">
+            <div className="dashEmpty">
               <CircleCheck size={28} aria-hidden="true" />
               <p>{t('dashboard.caughtUp')}</p>
             </div>
           ) : (
-            <ul className="attention-list">
+            <ul className="attentionList">
               {data.attention.map((conversation) => (
                 <li key={conversation.id}>
                   <button type="button" onClick={() => navigate(`${urls.customerInbox}?open=${conversation.id}`)}>
                     <Avatar name={conversation.name} size="sm" />
-                    <span className="attention-who">
+                    <span className="attentionWho">
                       <strong>{conversation.name}</strong>
                       <span>{conversation.company}</span>
                     </span>
-                    <span className="attention-channel">{conversation.inbox}</span>
-                    <span className="attention-wait">{waited(conversation.waitingMinutes)}</span>
+                    <span className="attentionChannel">{conversation.inbox}</span>
+                    <span className="attentionWait">{waited(conversation.waitingMinutes)}</span>
                   </button>
                 </li>
               ))}
@@ -97,37 +99,37 @@ export default function CustomerDashboard() {
         </section>
 
         {/* Section: a sample team */}
-        <section className="dash-card dash-team">
-          <div className="dash-card-head">
+        <section className="dashCard dashTeam">
+          <div className="dashCardHead">
             <h2>{t('dashboard.team.title')}</h2>
             <span>{t('customer.sampleTeam')}</span>
           </div>
-          <div className="dash-table-box">
-            <table className="dash-table">
+          <div className="dashTableBox">
+            <table className="dashTable">
               <thead>
                 <tr>
                   <th scope="col">{t('dashboard.teammate')}</th>
                   <th scope="col">{t('dashboard.team.status')}</th>
-                  <th scope="col" className="is-number">{t('dashboard.tiles.open.label')}</th>
-                  <th scope="col" className="is-number">{t('dashboard.teamCards.closedToday')}</th>
-                  <th scope="col" className="is-number">{t('dashboard.teamCards.avgReply')}</th>
-                  <th scope="col" className="is-number">{t('dashboard.teamCards.csat')}</th>
+                  <th scope="col" className="isNumber">{t('dashboard.tiles.open.label')}</th>
+                  <th scope="col" className="isNumber">{t('dashboard.teamCards.closedToday')}</th>
+                  <th scope="col" className="isNumber">{t('dashboard.teamCards.avgReply')}</th>
+                  <th scope="col" className="isNumber">{t('dashboard.teamCards.csat')}</th>
                 </tr>
               </thead>
               <tbody>
                 {data.team.map((member) => (
                   <tr key={member.name}>
                     <th scope="row">
-                      <span className="team-who">
+                      <span className="teamWho">
                         <Avatar name={member.name} size="sm" />
                         <span>{member.name}</span>
                       </span>
                     </th>
                     <td>{t(`customer.status.${member.status}`)}</td>
-                    <td className="is-number">{member.open}</td>
-                    <td className="is-number">{member.closedToday}</td>
-                    <td className="is-number">{duration(member.avgReplySeconds)}</td>
-                    <td className="is-number">{member.csat == null ? '—' : member.csat.toFixed(1)}</td>
+                    <td className="isNumber">{member.open}</td>
+                    <td className="isNumber">{member.closedToday}</td>
+                    <td className="isNumber">{duration(member.avgReplySeconds)}</td>
+                    <td className="isNumber">{member.csat == null ? '—' : member.csat.toFixed(1)}</td>
                   </tr>
                 ))}
               </tbody>

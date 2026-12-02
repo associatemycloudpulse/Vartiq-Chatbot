@@ -81,16 +81,16 @@ export default function NotificationSection() {
   }
 
   return (
-    <section className="profile-panel" aria-labelledby="profile-notify-title">
+    <section className="profilePanel" aria-labelledby="profile-notify-title">
       <ProfileSectionHead id="profile-notify-title" icon={BellRing} title={t('profile.notifications')} intro={t('profile.notificationsIntro')} />
-      <form className="form profile-form" onSubmit={onSubmit} noValidate>
+      <form className="form profileForm" onSubmit={onSubmit} noValidate>
         <label className="checkbox">
           <input type="checkbox" checked={form.enabled} onChange={update('enabled')} />
           <span>{t('profile.soundToggle')}</span>
         </label>
-        <div className="form-row">
-          <label className="form-field">
-            <span className="form-label">{t('profile.sound')}</span>
+        <div className="formRow">
+          <label className="formField">
+            <span className="formLabel">{t('profile.sound')}</span>
             <select className="select" value={form.tone} onChange={update('tone')} disabled={!form.enabled}>
               {TONES.map((tone) => (
                 <option key={tone} value={tone}>
@@ -99,8 +99,8 @@ export default function NotificationSection() {
               ))}
             </select>
           </label>
-          <label className="form-field">
-            <span className="form-label">{t('profile.playFor')}</span>
+          <label className="formField">
+            <span className="formLabel">{t('profile.playFor')}</span>
             <select className="select" value={form.when} onChange={update('when')}>
               {SCOPES.map((scope) => (
                 <option key={scope} value={scope}>
@@ -110,25 +110,25 @@ export default function NotificationSection() {
             </select>
           </label>
         </div>
-        <div className="profile-buttons">
-          <button type="button" className="btn btn-outline btn-sm" onClick={onSample} disabled={!form.enabled}>
+        <div className="profileButtons">
+          <button type="button" className="btn btnOutline btnSm" onClick={onSample} disabled={!form.enabled}>
             <Volume2 size={14} /> {t('profile.playSample')}
           </button>
           {permission === 'default' && (
-            <button type="button" className="btn btn-outline btn-sm" onClick={onEnableDesktop}>
+            <button type="button" className="btn btnOutline btnSm" onClick={onEnableDesktop}>
               <BellRing size={14} /> {t('profile.enableDesktop')}
             </button>
           )}
         </div>
-        {permission !== 'default' && <span className="muted text-sm">{t(`profile.permission.${permission}`)}</span>}
-        <span className="muted text-sm">{t('profile.backgroundOnly')}</span>
+        {permission !== 'default' && <span className="muted textSm">{t(`profile.permission.${permission}`)}</span>}
+        <span className="muted textSm">{t('profile.backgroundOnly')}</span>
         {serverError && (
-          <span className="field-error" role="alert">
+          <span className="fieldError" role="alert">
             {t(serverError)}
           </span>
         )}
         <div>
-          <button type="submit" className="btn btn-primary" disabled={saving}>
+          <button type="submit" className="btn btnPrimary" disabled={saving}>
             {saving && <ButtonSpinner />}
             <span>{t('profile.saveNotifications')}</span>
           </button>

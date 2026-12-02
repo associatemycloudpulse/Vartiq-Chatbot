@@ -19,17 +19,17 @@ export default function Accordion({ items, defaultOpen = 0 }) {
         // Whether this item is the expanded one.
         const open = index === openIndex
         return (
-          <div key={item.question} className={open ? 'accordion-item is-open' : 'accordion-item'}>
+          <div key={item.question} className={open ? 'accordionItem isOpen' : 'accordionItem'}>
             <button
               type="button"
-              className="accordion-trigger"
+              className="accordionTrigger"
               aria-expanded={open}
               onClick={() => setOpenIndex(open ? -1 : index)}
             >
               <span>{item.question}</span>
               <ChevronDown size={18} />
             </button>
-            {open && <p className="accordion-panel">{item.answer}</p>}
+            {open && <p className="accordionPanel">{item.answer}</p>}
           </div>
         )
       })}

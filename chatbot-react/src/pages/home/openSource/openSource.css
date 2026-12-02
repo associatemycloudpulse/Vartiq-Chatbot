@@ -7,32 +7,32 @@
  * The terminal uses fixed dark colours so it looks the same in light and dark theme.
  */
 
-/* .own-data – two-column layout: copy on the left, terminal mock-up on the right (OpenSource.jsx) */
-.own-data {
+/* .ownData – two-column layout: copy on the left, terminal mock-up on the right (OpenSource.jsx) */
+.ownData {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 56px;
   align-items: center;
 }
 
-/* .own-data-copy – left column stacking eyebrow, heading, lead, check-list and button row (OpenSource.jsx) */
-.own-data-copy {
+/* .ownDataCopy – left column stacking eyebrow, heading, lead, check-list and button row (OpenSource.jsx) */
+.ownDataCopy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 20px;
 }
 
-/* .own-data-terminal – dark rounded terminal window on the right (OpenSource.jsx) */
-.own-data-terminal {
+/* .ownDataTerminal – dark rounded terminal window on the right (OpenSource.jsx) */
+.ownDataTerminal {
   overflow: hidden;
   border-radius: var(--radius-lg);
   background: #0f172a;
   box-shadow: var(--shadow-lg);
 }
 
-/* .own-data-terminal-bar – terminal title bar holding the three window dots and the "deploy.sh" label (OpenSource.jsx) */
-.own-data-terminal-bar {
+/* .ownDataTerminalBar – terminal title bar holding the three window dots and the "deploy.sh" label (OpenSource.jsx) */
+.ownDataTerminalBar {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -41,7 +41,7 @@
 }
 
 /* The three grey "traffic light" window dots (<i /> elements) in the title bar */
-.own-data-terminal-bar i {
+.ownDataTerminalBar i {
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -49,14 +49,14 @@
 }
 
 /* "deploy.sh" file name label in the title bar */
-.own-data-terminal-bar span {
+.ownDataTerminalBar span {
   margin-left: 8px;
   font-size: 12px;
   color: #64748b;
 }
 
 /* <pre> block with the monospace docker compose output; scrolls sideways on narrow screens */
-.own-data-terminal pre {
+.ownDataTerminal pre {
   margin: 0;
   padding: 20px;
   overflow-x: auto;
@@ -66,30 +66,30 @@
   color: #e2e8f0;
 }
 
-/* Terminal text colours (OpenSource.jsx): .t-muted = the "$" prompt */
-.t-muted {
+/* Terminal text colours (OpenSource.jsx): .tMuted = the "$" prompt */
+.tMuted {
   color: #64748b;
 }
 
-/* .t-green – green "✔" ticks next to each started/healthy service */
-.t-green {
+/* .tGreen – green "✔" ticks next to each started/healthy service */
+.tGreen {
   color: #4ade80;
 }
 
-/* .t-blue – blue "→" arrow before the "Dashboard ready" line */
-.t-blue {
+/* .tBlue – blue "→" arrow before the "Dashboard ready" line */
+.tBlue {
   color: #60a5fa;
 }
 
-/* .own-data-stats – two-cell footer under the terminal ("3 regions" and "99.95% Uptime SLA") (OpenSource.jsx) */
-.own-data-stats {
+/* .ownDataStats – two-cell footer under the terminal ("3 regions" and "99.95% Uptime SLA") (OpenSource.jsx) */
+.ownDataStats {
   display: grid;
   grid-template-columns: 1fr 1fr;
   border-top: 1px solid #1e293b;
 }
 
 /* One stat cell: icon, big value and small label stacked */
-.own-data-stats div {
+.ownDataStats div {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -98,30 +98,30 @@
 }
 
 /* Divider line between the two stat cells */
-.own-data-stats div:first-child {
+.ownDataStats div:first-child {
   border-right: 1px solid #1e293b;
 }
 
 /* Server / ShieldCheck icons at the top of each stat cell */
-.own-data-stats svg {
+.ownDataStats svg {
   margin-bottom: 6px;
   color: #60a5fa;
 }
 
 /* Stat value ("3 regions", "99.95%") */
-.own-data-stats strong {
+.ownDataStats strong {
   font-size: 18px;
   color: var(--on-night);
 }
 
 /* Stat caption ("US, EU, India", "Uptime SLA") */
-.own-data-stats span {
+.ownDataStats span {
   font-size: 13px;
 }
 
 /* Tablet and below (≤991px): copy and terminal stack in one column */
 @media (max-width: 991px) {
-  .own-data {
+  .ownData {
     grid-template-columns: 1fr;
     gap: 40px;
   }

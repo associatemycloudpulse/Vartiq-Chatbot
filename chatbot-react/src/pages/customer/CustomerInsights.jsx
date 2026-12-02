@@ -1,6 +1,6 @@
 // Customer insights preview: sample numbers and bars for the last 7 days (new vs resolved, first reply, rating, channel mix),
 // read from /v1/customer/insights. Display only.
-// Styled by layouts/customerLayout.css (.customer-bars, .customer-share). Rendered by routes/index.jsx at urls.customerInsights.
+// Styled by layouts/customerLayout.css (.customerBars, .customerShare). Rendered by routes/index.jsx at urls.customerInsights.
 import { useTranslation } from 'react-i18next'
 import { fetchCustomerInsights } from 'store/thunks/customerThunk'
 import CustomerState from './CustomerState'
@@ -20,37 +20,37 @@ export default function CustomerInsights() {
 
   return (
     <div className="page">
-      <div className="page-header">
+      <div className="pageHeader">
         <div>
           <h1>{t('customer.nav.insights')}</h1>
           <p>{t('customer.insightsIntro')}</p>
         </div>
       </div>
 
-      <div className="stat-grid">
-        <div className="card stat-card">
+      <div className="statGrid">
+        <div className="card statCard">
           <span>{t('customer.insights.firstReply')}</span>
           <strong>{reply}</strong>
         </div>
-        <div className="card stat-card">
+        <div className="card statCard">
           <span>{t('customer.insights.resolution')}</span>
           <strong>{Math.round(data.resolutionRate * 100)}%</strong>
         </div>
-        <div className="card stat-card">
+        <div className="card statCard">
           <span>{t('customer.insights.csat')}</span>
           <strong>{data.csat.toFixed(1)} / 5</strong>
         </div>
       </div>
 
-      <section className="dash-card">
-        <div className="dash-card-head">
+      <section className="dashCard">
+        <div className="dashCardHead">
           <h2>{t('customer.insights.newVsResolved')}</h2>
           <span>{t('customer.insights.legend')}</span>
         </div>
-        <div className="customer-bars" role="img" aria-label={t('customer.insights.newVsResolved')}>
+        <div className="customerBars" role="img" aria-label={t('customer.insights.newVsResolved')}>
           {data.days.map((day) => (
-            <div key={day.label} className="customer-bar">
-              <div className="customer-bar-pair">
+            <div key={day.label} className="customerBar">
+              <div className="customerBarPair">
                 <span style={{ height: `${(day.created / tallest) * 100}%` }} title={`${day.created}`} />
                 <span style={{ height: `${(day.resolved / tallest) * 100}%` }} title={`${day.resolved}`} />
               </div>
@@ -60,15 +60,15 @@ export default function CustomerInsights() {
         </div>
       </section>
 
-      <section className="dash-card">
-        <div className="dash-card-head">
+      <section className="dashCard">
+        <div className="dashCardHead">
           <h2>{t('customer.insights.channels')}</h2>
         </div>
-        <div className="customer-share">
+        <div className="customerShare">
           {data.channels.map((channel) => (
-            <div key={channel.name} className="customer-share-row">
+            <div key={channel.name} className="customerShareRow">
               <span>{channel.name}</span>
-              <div className="customer-share-track">
+              <div className="customerShareTrack">
                 <span style={{ width: `${channel.share * 100}%` }} />
               </div>
               <strong>{Math.round(channel.share * 100)}%</strong>

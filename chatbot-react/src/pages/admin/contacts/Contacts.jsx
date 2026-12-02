@@ -23,7 +23,7 @@ import './contacts.css'
 const SEARCH_DELAY_MS = 250
 
 // Badge color class per conversation status. Used in: this file (history list).
-const STATUS_BADGE = { open: 'badge-blue', pending: 'badge-amber', resolved: 'badge-green' }
+const STATUS_BADGE = { open: 'badgeBlue', pending: 'badgeAmber', resolved: 'badgeGreen' }
 
 /**
  * Contacts page component: loads contacts, filters them by search, shows a drawer for the clicked row.
@@ -123,26 +123,26 @@ export default function Contacts() {
   return (
     <div className="page">
       {/* Section: page header with "Add contact" button */}
-      <div className="page-header">
+      <div className="pageHeader">
         <div>
           <h1>{t('admin.nav.contacts')}</h1>
           <p>{t('contacts.subtitle', { count: total })}</p>
         </div>
-        <div className="btn-row">
-          <button type="button" className="btn btn-outline" onClick={() => setImporting(true)}>
+        <div className="btnRow">
+          <button type="button" className="btn btnOutline" onClick={() => setImporting(true)}>
             <Upload size={16} /> {t('contactImport.button')}
           </button>
-          <button type="button" className="btn btn-primary" onClick={() => setEditing(null)}>
+          <button type="button" className="btn btnPrimary" onClick={() => setEditing(null)}>
             <Plus size={16} /> {t('contacts.add')}
           </button>
         </div>
       </div>
 
-      <div className={selected ? 'contacts-layout has-drawer' : 'contacts-layout'}>
+      <div className={selected ? 'contactsLayout hasDrawer' : 'contactsLayout'}>
         {/* Section: search toolbar + contacts table */}
-        <div className="card table-card">
+        <div className="card tableCard">
           <div className="toolbar">
-            <div className="input-icon">
+            <div className="inputIcon">
               <Search />
               <input
                 className="input"
@@ -155,23 +155,23 @@ export default function Contacts() {
           </div>
 
           {status === 'loading' ? (
-            <div className="lazy-loader">
+            <div className="lazyLoader">
               <Loader label={t('contacts.loading')} />
             </div>
           ) : contacts.length === 0 ? (
-            <div className="empty-state">
+            <div className="emptyState">
               <Users />
               <strong>{search.trim() ? t('contacts.noMatch', { search: search.trim() }) : t('contacts.empty')}</strong>
             </div>
           ) : (
-            <div className="table-wrap">
+            <div className="tableWrap">
               <table className="table">
                 <thead>
                   <tr>
                     <th>{t('common.name')}</th>
-                    <th className="hide-xs">{t('contacts.company')}</th>
-                    <th className="hide-sm">{t('contacts.phone')}</th>
-                    <th className="hide-sm">{t('contacts.location')}</th>
+                    <th className="hideXs">{t('contacts.company')}</th>
+                    <th className="hideSm">{t('contacts.phone')}</th>
+                    <th className="hideSm">{t('contacts.location')}</th>
                     <th>{t('contacts.lastActivity')}</th>
                   </tr>
                 </thead>
@@ -179,11 +179,11 @@ export default function Contacts() {
                   {contacts.map((contact) => (
                     <tr
                       key={contact.id}
-                      className={contact.id === selectedId ? 'is-clickable is-selected' : 'is-clickable'}
+                      className={contact.id === selectedId ? 'isClickable isSelected' : 'isClickable'}
                       onClick={() => setSelectedId(contact.id)}
                     >
                       <td>
-                        <div className="cell-user">
+                        <div className="cellUser">
                           <Avatar name={contact.name} size="sm" />
                           <div>
                             <strong>{contact.name}</strong>
@@ -192,16 +192,16 @@ export default function Contacts() {
                           </div>
                         </div>
                       </td>
-                      <td className="hide-xs">{contact.company || '—'}</td>
-                      <td className="hide-sm nowrap">{contact.phone || '—'}</td>
-                      <td className="hide-sm">{contact.city || '—'}</td>
+                      <td className="hideXs">{contact.company || '—'}</td>
+                      <td className="hideSm nowrap">{contact.phone || '—'}</td>
+                      <td className="hideSm">{contact.city || '—'}</td>
                       <td className="muted nowrap">{relativeTime(contact.lastActivity)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
               {hasMore && (
-                <button type="button" className="btn btn-outline btn-sm contacts-load-more" disabled={loadingMore} onClick={() => dispatch(fetchContacts({ append: true }))}>
+                <button type="button" className="btn btnOutline btnSm contactsLoadMore" disabled={loadingMore} onClick={() => dispatch(fetchContacts({ append: true }))}>
                   {loadingMore ? t('common.loading') : t('contacts.loadMore')}
                 </button>
               )}
@@ -211,15 +211,15 @@ export default function Contacts() {
 
         {/* Section: detail drawer — customer details, tags, private notes, conversation history */}
         {selected && (
-          <aside className="card contact-drawer">
-            <button type="button" className="icon-btn contact-drawer-close" aria-label={t('common.close')} onClick={closeDrawer}>
+          <aside className="card contactDrawer">
+            <button type="button" className="iconBtn contactDrawerClose" aria-label={t('common.close')} onClick={closeDrawer}>
               <X size={18} />
             </button>
             <Avatar name={selected.name} size="lg" />
             <h2>{selected.name}</h2>
-            <span className="muted text-sm">{selected.company || '—'}</span>
+            <span className="muted textSm">{selected.company || '—'}</span>
 
-            <ul className="contact-drawer-details">
+            <ul className="contactDrawerDetails">
               <li>
                 <Mail size={15} /> {contactHandle(selected)}
               </li>
@@ -240,58 +240,58 @@ export default function Contacts() {
               )}
             </ul>
 
-            <div className="contact-drawer-section">
+            <div className="contactDrawerSection">
               <h3>
                 <Tag size={14} /> {t('tags.title')}
               </h3>
-              <div className="contact-drawer-labels">
-                {(selected.labels ?? []).length === 0 && <span className="text-sm muted">{t('tags.none')}</span>}
+              <div className="contactDrawerLabels">
+                {(selected.labels ?? []).length === 0 && <span className="textSm muted">{t('tags.none')}</span>}
                 {(selected.labels ?? []).map((label) => (
-                  <span key={label} className="badge badge-blue tag-dot">
+                  <span key={label} className="badge badgeBlue tagDot">
                     {label}
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="contact-drawer-section">
+            <div className="contactDrawerSection">
               <h3>
                 <StickyNote size={14} /> {t('contactPanel.notes')}
               </h3>
-              <p className="contact-drawer-notes">{selected.notes?.trim() || t('contactPanel.noNotes')}</p>
+              <p className="contactDrawerNotes">{selected.notes?.trim() || t('contactPanel.noNotes')}</p>
             </div>
 
-            <div className="contact-drawer-section">
+            <div className="contactDrawerSection">
               <h3>
                 <MessageSquare size={14} /> {t('contacts.history')}
               </h3>
               {historyStatus === 'loading' ? (
-                <span className="text-sm muted">{t('common.loading')}</span>
+                <span className="textSm muted">{t('common.loading')}</span>
               ) : history.length === 0 ? (
-                <span className="text-sm muted">{t('contacts.noHistory')}</span>
+                <span className="textSm muted">{t('contacts.noHistory')}</span>
               ) : (
-                <ul className="contact-history-list">
+                <ul className="contactHistoryList">
                   {history.map((item) => (
                     <li key={item.id}>
-                      <div className="contact-history-meta">
-                        <span className={`badge ${STATUS_BADGE[item.status] ?? 'badge-blue'}`}>
+                      <div className="contactHistoryMeta">
+                        <span className={`badge ${STATUS_BADGE[item.status] ?? 'badgeBlue'}`}>
                           {t(`status.${item.status}`, { defaultValue: item.status })}
                         </span>
-                        <span className="muted text-sm">{t(`channels.${item.inbox?.toLowerCase()}`, { defaultValue: item.inbox })}</span>
-                        <span className="muted text-sm nowrap">{relativeTime(item.lastMessageAt)}</span>
+                        <span className="muted textSm">{t(`channels.${item.inbox?.toLowerCase()}`, { defaultValue: item.inbox })}</span>
+                        <span className="muted textSm nowrap">{relativeTime(item.lastMessageAt)}</span>
                       </div>
-                      <p className="contact-history-preview">{item.preview}</p>
+                      <p className="contactHistoryPreview">{item.preview}</p>
                     </li>
                   ))}
                 </ul>
               )}
             </div>
 
-            <div className="contact-drawer-actions">
-              <button type="button" className="btn btn-outline btn-sm" onClick={() => setEditing(selected)}>
+            <div className="contactDrawerActions">
+              <button type="button" className="btn btnOutline btnSm" onClick={() => setEditing(selected)}>
                 {t('common.edit')}
               </button>
-              <button type="button" className="btn btn-danger btn-sm" onClick={onDelete} disabled={deleting}>
+              <button type="button" className="btn btnDanger btnSm" onClick={onDelete} disabled={deleting}>
                 {t('common.delete')}
               </button>
             </div>

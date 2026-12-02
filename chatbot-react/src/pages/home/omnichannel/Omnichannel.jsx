@@ -16,13 +16,13 @@ function ChannelVisual({ channel }) {
   const { t } = useTranslation()
   if (channel === 'widget') {
     return (
-      <div className="channel-widget">
-        <div className="channel-widget-head">
+      <div className="channelWidget">
+        <div className="channelWidgetHead">
           <strong>{t('widget.title')}</strong>
           <span>{t('home.omni.sample.askAnything')}</span>
         </div>
-        <div className="channel-widget-body">
-          <div className="channel-widget-input">{t('home.omni.sample.widgetInput')}</div>
+        <div className="channelWidgetBody">
+          <div className="channelWidgetInput">{t('home.omni.sample.widgetInput')}</div>
         </div>
       </div>
     )
@@ -30,23 +30,23 @@ function ChannelVisual({ channel }) {
 
   if (channel === 'messenger') {
     return (
-      <div className="channel-stack">
-        <div className="channel-card">
-          <span className="badge badge-blue">Messenger</span>
+      <div className="channelStack">
+        <div className="channelCard">
+          <span className="badge badgeBlue">Messenger</span>
           <p>{t('home.omni.sample.question')}</p>
         </div>
-        <div className="channel-card is-reply">
+        <div className="channelCard isReply">
           <p>{t('home.omni.sample.answer')}</p>
-          <span className="text-xs muted">{t('home.omni.sample.replied')}</span>
+          <span className="textXs muted">{t('home.omni.sample.replied')}</span>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="channel-stack">
-      <div className="channel-card">
-        <span className="badge badge-amber">{t('common.comingSoon')}</span>
+    <div className="channelStack">
+      <div className="channelCard">
+        <span className="badge badgeAmber">{t('common.comingSoon')}</span>
         <p>{t('home.omni.sample.roadmap')}</p>
       </div>
     </div>
@@ -66,53 +66,53 @@ export default function Omnichannel() {
   const [active, setActive] = useState(CHANNELS[0].id)
 
   return (
-    <section className="section section-muted" id="omnichannel">
+    <section className="section sectionMuted" id="omnichannel">
       <div className="container">
         {/* Section: heading */}
-        <div className="section-heading">
+        <div className="sectionHeading">
           <span className="eyebrow">
             <MessagesSquare size={14} /> {t('home.omni.eyebrow')}
           </span>
-          <h2 className="display-2">{t('home.omni.title')}</h2>
+          <h2 className="display2">{t('home.omni.title')}</h2>
           <p className="lead">{t('home.omni.lead')}</p>
         </div>
 
         {/* Section: channel accordion on the left, preview on the right */}
         <div className="omni">
-          <div className="omni-list">
+          <div className="omniList">
             {CHANNELS.map((channel, index) => {
               const open = channel.id === active
               const Icon = ICONS[channel.id]
               return (
-                <div key={channel.id} className={open ? 'omni-item is-open' : 'omni-item'}>
+                <div key={channel.id} className={open ? 'omniItem isOpen' : 'omniItem'}>
                   <button
                     type="button"
                     aria-expanded={open}
                     onClick={() => setActive(open ? null : channel.id)}
                   >
-                    <span className="omni-num">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="omniNum">{String(index + 1).padStart(2, '0')}</span>
                     <Icon size={18} />
                     <strong>{t(`home.omni.channels.${channel.id}.title`)}</strong>
-                    {channel.soon && <span className="badge badge-amber">{t('common.comingSoon')}</span>}
-                    <ChevronDown size={18} className="omni-chevron" />
+                    {channel.soon && <span className="badge badgeAmber">{t('common.comingSoon')}</span>}
+                    <ChevronDown size={18} className="omniChevron" />
                   </button>
                   {open && <p>{t(`home.omni.channels.${channel.id}.text`)}</p>}
                 </div>
               )
             })}
           </div>
-          <div className="omni-visual">
+          <div className="omniVisual">
             {active ? <ChannelVisual key={active} channel={active} /> : null}
           </div>
         </div>
 
         {/* Section: workflow feature cards */}
-        <div className="feature-cards">
+        <div className="featureCards">
           {WORKFLOW_CARDS.map((card) => (
-            <article key={card.id} className="feature-card card">
-              <span className="feature-card-tag">
+            <article key={card.id} className="featureCard card">
+              <span className="featureCardTag">
                 {t(`home.omni.cards.${card.id}.tag`)}
-                {card.soon && <span className="badge badge-amber">{t('common.comingSoon')}</span>}
+                {card.soon && <span className="badge badgeAmber">{t('common.comingSoon')}</span>}
               </span>
               <h3>{t(`home.omni.cards.${card.id}.title`)}</h3>
               <p>{t(`home.omni.cards.${card.id}.text`)}</p>

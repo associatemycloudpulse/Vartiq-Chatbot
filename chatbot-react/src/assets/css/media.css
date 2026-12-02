@@ -12,13 +12,13 @@
     padding: 72px 0;
   }
 
-  /* .section-heading – smaller gap below centred section titles */
-  .section-heading {
+  /* .sectionHeading – smaller gap below centred section titles */
+  .sectionHeading {
     margin-bottom: 40px;
   }
 
-  /* .feature-cards – stack the 3-column card grid into one column (AgentSection, Omnichannel, Solutions) */
-  .feature-cards {
+  /* .featureCards – stack the 3-column card grid into one column (AgentSection, Omnichannel, Solutions) */
+  .featureCards {
     grid-template-columns: 1fr;
   }
 }
@@ -35,8 +35,8 @@
     padding: 56px 0;
   }
 
-  /* .section-tight – tighter padding for compact sections */
-  .section-tight {
+  /* .sectionTight – tighter padding for compact sections */
+  .sectionTight {
     padding: 44px 0;
   }
 
@@ -45,13 +45,13 @@
     font-size: 16px;
   }
 
-  /* .form-row – two-column form fields stack into one column */
-  .form-row {
+  /* .formRow – two-column form fields stack into one column */
+  .formRow {
     grid-template-columns: 1fr;
   }
 
-  /* .btn-lg – slightly shorter large buttons */
-  .btn-lg {
+  /* .btnLg – slightly shorter large buttons */
+  .btnLg {
     height: 48px;
     font-size: 15px;
   }

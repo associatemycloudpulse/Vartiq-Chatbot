@@ -16,8 +16,8 @@
   width: min(440px, 100%);
 }
 
-/* .signin-card – the white form card: 16px corners, soft shadow, 32px padding (SignIn.jsx) */
-.signin-card {
+/* .signinCard – the white form card: 16px corners, soft shadow, 32px padding (SignIn.jsx) */
+.signinCard {
   width: 100%;
   padding: 32px;
   border: 1px solid var(--line);
@@ -27,26 +27,26 @@
   animation: rise-in 0.6s var(--ease-out) both;
 }
 
-/* .signin-head – the heading block of the card (one block; the customer page uses the same markup) */
-.signin-head {
+/* .signinHead – the heading block of the card (one block; the customer page uses the same markup) */
+.signinHead {
   display: grid;
 }
 
-/* .signin-head-center – centres the heading on the staff sign-in card (SignIn.jsx) */
-.signin-head-center {
+/* .signinHeadCenter – centres the heading on the staff sign-in card (SignIn.jsx) */
+.signinHeadCenter {
   text-align: center;
 }
 
-.signin-head-role {
+.signinHeadRole {
   grid-area: 1 / 1;
 }
 
-.signin-head-role:not(.is-active) {
+.signinHeadRole:not(.isActive) {
   visibility: hidden;
 }
 
-/* .signin-card h1 – "Staff sign in" / "Customer sign in" */
-.signin-card h1 {
+/* .signinCard h1 – "Staff sign in" / "Customer sign in" */
+.signinCard h1 {
   margin-top: 24px;
   font-family: var(--font-display);
   font-size: 28px;
@@ -54,56 +54,56 @@
   letter-spacing: -0.03em;
 }
 
-/* .signin-sub – hint line under the heading (also on the code step) */
-.signin-sub {
+/* .signinSub – hint line under the heading (also on the code step) */
+.signinSub {
   margin: 8px 0 0;
   color: var(--ink-2);
 }
 
-.signin-card .form {
+.signinCard .form {
   margin-top: 24px;
 }
 
 /* ---------- Form pieces (LoginForm.jsx) ---------- */
 
 /* Fields in this card: purple border and a soft ring on focus */
-.signin-card .input:focus,
-.signin-card .otp-box:focus {
+.signinCard .input:focus,
+.signinCard .otpBox:focus {
   border-color: var(--role-purple);
   box-shadow: 0 0 0 3px var(--role-purple-ring);
 }
 
 /* Links in this card use the darker brand tint, which passes 4.5:1 on the card in both themes */
-.signin-card .link {
+.signinCard .link {
   color: var(--brand-dark);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
-.signin-card .field-error {
+.signinCard .fieldError {
   display: block;
   margin-top: 4px;
 }
 
-/* .signin-remember – "Remember me" row */
-.signin-remember {
+/* .signinRemember – "Remember me" row */
+.signinRemember {
   align-items: center;
   color: var(--ink-2);
   cursor: pointer;
 }
 
-.signin-remember input:focus-visible {
+.signinRemember input:focus-visible {
   outline: 3px solid var(--role-purple-ring);
   outline-offset: 2px;
 }
 
-/* .signin-live – always-present polite live region; takes no space until it holds a message */
-.signin-live:empty {
+/* .signinLive – always-present polite live region; takes no space until it holds a message */
+.signinLive:empty {
   display: none;
 }
 
-/* .signin-alert – form-level error (wrong email or password, locked, server problem) */
-.signin-alert {
+/* .signinAlert – form-level error (wrong email or password, locked, server problem) */
+.signinAlert {
   margin: 0;
   padding: 8px 16px;
   border: 1px solid var(--red);
@@ -113,29 +113,29 @@
   color: var(--red);
 }
 
-/* .signin-submit – the main button: flat purple so white text keeps 4.5:1 (the brand gradient does not) */
-.signin-submit {
+/* .signinSubmit – the main button: flat purple so white text keeps 4.5:1 (the brand gradient does not) */
+.signinSubmit {
   background: var(--role-purple);
   color: #fff;
   box-shadow: none;
 }
 
-.signin-submit:hover:not(:disabled) {
+.signinSubmit:hover:not(:disabled) {
   background: #5a37f0;
 }
 
-.signin-submit:focus-visible {
+.signinSubmit:focus-visible {
   outline: 3px solid var(--role-purple-ring);
   outline-offset: 2px;
 }
 
-.signin-submit:disabled {
+.signinSubmit:disabled {
   opacity: 0.75;
   cursor: not-allowed;
 }
 
-/* .signin-back – "Back" button on the code step */
-.signin-back {
+/* .signinBack – "Back" button on the code step */
+.signinBack {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -150,20 +150,20 @@
   cursor: pointer;
 }
 
-.signin-back:focus-visible {
+.signinBack:focus-visible {
   outline: 3px solid var(--role-purple-ring);
   outline-offset: 2px;
 }
 
 /* Phones: a bit less card padding so the fields keep their width */
 @media (max-width: 480px) {
-  .signin-card {
+  .signinCard {
     padding: 24px 16px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .signin-card {
+  .signinCard {
     animation: none;
   }
 }

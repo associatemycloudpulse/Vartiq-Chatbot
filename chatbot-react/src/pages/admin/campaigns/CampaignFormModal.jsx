@@ -64,21 +64,21 @@ export default function CampaignFormModal({ campaign, onSaved, onClose }) {
   return (
     <Modal title={editing ? t('campaigns.form.editTitle') : t('campaigns.new')} onClose={onClose}>
       <form className="form" onSubmit={onSubmit} noValidate>
-        <label className="form-field">
-          <span className="form-label">{t('campaigns.form.name')}</span>
+        <label className="formField">
+          <span className="formLabel">{t('campaigns.form.name')}</span>
           <input
-            className={nameError ? 'input has-error' : 'input'}
+            className={nameError ? 'input hasError' : 'input'}
             value={form.name}
             onChange={update('name')}
             placeholder={t('campaigns.form.namePlaceholder')}
             maxLength={120}
             autoFocus
           />
-          {nameError && <span className="field-error">{t(nameError)}</span>}
+          {nameError && <span className="fieldError">{t(nameError)}</span>}
         </label>
 
-        <label className="form-field">
-          <span className="form-label">{t('campaigns.objective')}</span>
+        <label className="formField">
+          <span className="formLabel">{t('campaigns.objective')}</span>
           <select className="input" value={form.objective} onChange={update('objective')}>
             {OBJECTIVES.map((value) => (
               <option key={value} value={value}>
@@ -88,10 +88,10 @@ export default function CampaignFormModal({ campaign, onSaved, onClose }) {
           </select>
         </label>
 
-        <label className="form-field">
-          <span className="form-label">{t('campaigns.form.description')}</span>
+        <label className="formField">
+          <span className="formLabel">{t('campaigns.form.description')}</span>
           <textarea
-            className="input campaign-textarea"
+            className="input campaignTextarea"
             value={form.description}
             onChange={update('description')}
             rows={3}
@@ -100,11 +100,11 @@ export default function CampaignFormModal({ campaign, onSaved, onClose }) {
           />
         </label>
 
-        <div className="btn-row is-end">
-          <button type="button" className="btn btn-outline" onClick={onClose}>
+        <div className="btnRow isEnd">
+          <button type="button" className="btn btnOutline" onClick={onClose}>
             {t('common.cancel')}
           </button>
-          <button type="submit" className="btn btn-primary" disabled={saving}>
+          <button type="submit" className="btn btnPrimary" disabled={saving}>
             {saving && <ButtonSpinner />}
             <span>{editing ? t('common.saveChanges') : t('campaigns.form.create')}</span>
           </button>

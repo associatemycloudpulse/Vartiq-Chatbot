@@ -39,15 +39,15 @@ export default function Profile() {
   const { Component } = current
 
   return (
-    <div className="page profile-page">
+    <div className="page profilePage">
       {/* Section: page header */}
-      <div className="page-header">
+      <div className="pageHeader">
         <div>
           <h1>{t('admin.nav.profile')}</h1>
           <p>{isAdmin ? t('profile.subtitleAdmin') : t('profile.subtitleAgent')}</p>
-          <p className="profile-role">
+          <p className="profileRole">
             <ShieldCheck size={15} aria-hidden="true" />
-            <span className={isAdmin ? 'profile-role-chip' : 'profile-role-chip is-ok'}>
+            <span className={isAdmin ? 'profileRoleChip' : 'profileRoleChip isOk'}>
               {isAdmin ? t('roles.admin') : t('roles.agent')}
             </span>
             {isAdmin ? t('admin.profileMenu.adminAccess') : t('admin.profileMenu.agentAccess')}
@@ -55,14 +55,14 @@ export default function Profile() {
         </div>
       </div>
 
-      <div className="profile-layout">
+      <div className="profileLayout">
         {/* Section: the menu (a column on wide screens, a scrolling row on phones) */}
-        <nav className="profile-menu-list" aria-label={t('profile.menu.label')}>
+        <nav className="profileMenuList" aria-label={t('profile.menu.label')}>
           {sections.map(({ id, icon: Icon, label }) => (
             <button
               key={id}
               type="button"
-              className={id === current.id ? 'is-active' : ''}
+              className={id === current.id ? 'isActive' : ''}
               aria-current={id === current.id ? 'page' : undefined}
               onClick={() => setParams({ section: id }, { replace: true })}
             >
@@ -73,7 +73,7 @@ export default function Profile() {
         </nav>
 
         {/* Section: the open section; keyed so switching starts it fresh */}
-        <div className="profile-panel-wrap">
+        <div className="profilePanelWrap">
           <Component key={current.id} />
         </div>
       </div>

@@ -103,11 +103,11 @@ export default function EmailSetupModal({ email, onClose, onChange }) {
 
   return (
     <Modal title={email.connected ? t('settings.email.inboxTitle') : t('settings.email.connectTitle')} onClose={onClose} wide>
-      <div className="email-layout">
-      <div className="email-info">
+      <div className="emailLayout">
+      <div className="emailInfo">
       {email.connected && (
-        <div className="messenger-connected">
-          <span className="badge badge-green tag-dot">{t('settings.connected')}</span>
+        <div className="messengerConnected">
+          <span className="badge badgeGreen tagDot">{t('settings.connected')}</span>
           <div>
             <strong>{email.address}</strong>
             <span>
@@ -115,19 +115,19 @@ export default function EmailSetupModal({ email, onClose, onChange }) {
               {email.connectedAt && ` · ${t('settings.connectedAgo', { time: relativeTime(email.connectedAt) })}`}
             </span>
           </div>
-          <button type="button" className="btn btn-danger btn-sm" onClick={disconnect} disabled={Boolean(busy)}>
+          <button type="button" className="btn btnDanger btnSm" onClick={disconnect} disabled={Boolean(busy)}>
             {busy === 'disconnect' && <ButtonSpinner />}
             <span>{t('settings.disconnect')}</span>
           </button>
         </div>
       )}
       {email.connected && email.lastError && (
-        <p className="messenger-warning">
+        <p className="messengerWarning">
           <TriangleAlert size={15} /> {email.lastError}
         </p>
       )}
 
-      <ol className="messenger-steps">
+      <ol className="messengerSteps">
         <li>
           <SetupStep i18nKey="settings.email.step1" />
         </li>
@@ -137,60 +137,60 @@ export default function EmailSetupModal({ email, onClose, onChange }) {
       </ol>
       </div>
 
-      <form className="form email-form" onSubmit={connect} noValidate>
-        <div className="form-row">
-          <label className="form-field">
-            <span className="form-label">{t('settings.email.address')}</span>
-            <input className={errors.address ? 'input has-error' : 'input'} type="email" name="address" autoComplete="off" value={form.address} onChange={update('address')} placeholder="support@yourcompany.com" aria-invalid={Boolean(errors.address)} />
-            {errors.address && <span className="field-error">{t(errors.address)}</span>}
+      <form className="form emailForm" onSubmit={connect} noValidate>
+        <div className="formRow">
+          <label className="formField">
+            <span className="formLabel">{t('settings.email.address')}</span>
+            <input className={errors.address ? 'input hasError' : 'input'} type="email" name="address" autoComplete="off" value={form.address} onChange={update('address')} placeholder="support@yourcompany.com" aria-invalid={Boolean(errors.address)} />
+            {errors.address && <span className="fieldError">{t(errors.address)}</span>}
           </label>
-          <label className="form-field">
-            <span className="form-label">{t('settings.email.login')}</span>
+          <label className="formField">
+            <span className="formLabel">{t('settings.email.login')}</span>
             <input className="input" name="user" autoComplete="off" value={form.user} onChange={update('user')} placeholder={t('settings.email.loginPlaceholder')} />
           </label>
         </div>
-        <label className="form-field">
-          <span className="form-label">{t('settings.email.password')}</span>
-          <input className={errors.password ? 'input has-error' : 'input'} type="password" name="password" autoComplete="new-password" value={form.password} onChange={update('password')} placeholder={email.connected ? t('settings.email.passwordAgain') : t('settings.email.appPassword')} aria-invalid={Boolean(errors.password)} />
-            {errors.password && <span className="field-error">{t(errors.password)}</span>}
+        <label className="formField">
+          <span className="formLabel">{t('settings.email.password')}</span>
+          <input className={errors.password ? 'input hasError' : 'input'} type="password" name="password" autoComplete="new-password" value={form.password} onChange={update('password')} placeholder={email.connected ? t('settings.email.passwordAgain') : t('settings.email.appPassword')} aria-invalid={Boolean(errors.password)} />
+            {errors.password && <span className="fieldError">{t(errors.password)}</span>}
         </label>
-        <div className="form-row">
-          <label className="form-field">
-            <span className="form-label">{t('settings.email.imapHost')}</span>
-            <input className={errors.imapHost ? 'input has-error' : 'input'} name="imapHost" value={form.imapHost} onChange={update('imapHost')} placeholder="imap.yourcompany.com" aria-invalid={Boolean(errors.imapHost)} />
-            {errors.imapHost && <span className="field-error">{t(errors.imapHost)}</span>}
+        <div className="formRow">
+          <label className="formField">
+            <span className="formLabel">{t('settings.email.imapHost')}</span>
+            <input className={errors.imapHost ? 'input hasError' : 'input'} name="imapHost" value={form.imapHost} onChange={update('imapHost')} placeholder="imap.yourcompany.com" aria-invalid={Boolean(errors.imapHost)} />
+            {errors.imapHost && <span className="fieldError">{t(errors.imapHost)}</span>}
           </label>
-          <label className="form-field">
-            <span className="form-label">{t('settings.email.imapPort')}</span>
-            <input className={errors.imapPort ? 'input has-error' : 'input'} name="imapPort" inputMode="numeric" value={form.imapPort} onChange={updatePort('imapPort', 'imapSecure')} aria-invalid={Boolean(errors.imapPort)} />
-            {errors.imapPort && <span className="field-error">{t(errors.imapPort)}</span>}
+          <label className="formField">
+            <span className="formLabel">{t('settings.email.imapPort')}</span>
+            <input className={errors.imapPort ? 'input hasError' : 'input'} name="imapPort" inputMode="numeric" value={form.imapPort} onChange={updatePort('imapPort', 'imapSecure')} aria-invalid={Boolean(errors.imapPort)} />
+            {errors.imapPort && <span className="fieldError">{t(errors.imapPort)}</span>}
           </label>
         </div>
         <label className="checkbox">
           <input type="checkbox" name="imapSecure" checked={form.imapSecure} onChange={(event) => setForm((current) => ({ ...current, imapSecure: event.target.checked }))} />
           {t('settings.email.imapSecure')}
         </label>
-        <div className="form-row">
-          <label className="form-field">
-            <span className="form-label">{t('settings.email.smtpHost')}</span>
-            <input className={errors.smtpHost ? 'input has-error' : 'input'} name="smtpHost" value={form.smtpHost} onChange={update('smtpHost')} placeholder="smtp.yourcompany.com" aria-invalid={Boolean(errors.smtpHost)} />
-            {errors.smtpHost && <span className="field-error">{t(errors.smtpHost)}</span>}
+        <div className="formRow">
+          <label className="formField">
+            <span className="formLabel">{t('settings.email.smtpHost')}</span>
+            <input className={errors.smtpHost ? 'input hasError' : 'input'} name="smtpHost" value={form.smtpHost} onChange={update('smtpHost')} placeholder="smtp.yourcompany.com" aria-invalid={Boolean(errors.smtpHost)} />
+            {errors.smtpHost && <span className="fieldError">{t(errors.smtpHost)}</span>}
           </label>
-          <label className="form-field">
-            <span className="form-label">{t('settings.email.smtpPort')}</span>
-            <input className={errors.smtpPort ? 'input has-error' : 'input'} name="smtpPort" inputMode="numeric" value={form.smtpPort} onChange={updatePort('smtpPort', 'smtpSecure')} aria-invalid={Boolean(errors.smtpPort)} />
-            {errors.smtpPort && <span className="field-error">{t(errors.smtpPort)}</span>}
+          <label className="formField">
+            <span className="formLabel">{t('settings.email.smtpPort')}</span>
+            <input className={errors.smtpPort ? 'input hasError' : 'input'} name="smtpPort" inputMode="numeric" value={form.smtpPort} onChange={updatePort('smtpPort', 'smtpSecure')} aria-invalid={Boolean(errors.smtpPort)} />
+            {errors.smtpPort && <span className="fieldError">{t(errors.smtpPort)}</span>}
           </label>
         </div>
         <label className="checkbox">
           <input type="checkbox" name="smtpSecure" checked={form.smtpSecure} onChange={(event) => setForm((current) => ({ ...current, smtpSecure: event.target.checked }))} />
           {t('settings.email.smtpSecure')}
         </label>
-        <div className="btn-row is-end">
-          <button type="button" className="btn btn-outline" onClick={onClose}>
+        <div className="btnRow isEnd">
+          <button type="button" className="btn btnOutline" onClick={onClose}>
             {t('common.cancel')}
           </button>
-          <button type="submit" className="btn btn-primary" disabled={Boolean(busy)}>
+          <button type="submit" className="btn btnPrimary" disabled={Boolean(busy)}>
             {busy === 'connect' && <ButtonSpinner />}
             <span>{email.connected ? t('settings.email.saveCheck') : t('settings.email.connectMailbox')}</span>
           </button>

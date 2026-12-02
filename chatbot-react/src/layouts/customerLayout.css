@@ -2,10 +2,10 @@
  * customerLayout.css
  * Imported by: layouts/CustomerLayout.jsx
  * Styles: the customer (approved demo) shell: top bar, the read-only note and the customer pages (inbox preview, insights bars).
- * Colours come from the admin shell tokens (layouts/shellTokens.css, scoped to .admin-panel).
+ * Colours come from the admin shell tokens (layouts/shellTokens.css, scoped to .adminPanel).
  */
 
-.customer-topbar {
+.customerTopbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -15,7 +15,7 @@
   background: var(--surface);
 }
 
-.customer-chip {
+.customerChip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -27,19 +27,19 @@
   color: var(--accent-soft-ink);
 }
 
-.customer-expiry {
+.customerExpiry {
   font-size: var(--fs-small);
   color: var(--muted);
 }
 
-.customer-topbar-actions {
+.customerTopbarActions {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-left: auto;
 }
 
-.customer-banner {
+.customerBanner {
   margin: 0;
   padding: 10px 24px;
   background: var(--warn-soft);
@@ -48,24 +48,24 @@
 }
 
 /* ---- inbox preview: list on the left, the open conversation on the right ---- */
-.customer-inbox {
+.customerInbox {
   display: grid;
   grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
   gap: 20px;
   align-items: start;
 }
 
-.customer-list {
+.customerList {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.customer-list li + li {
+.customerList li + li {
   border-top: 1px solid var(--line);
 }
 
-.customer-list button {
+.customerList button {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -78,16 +78,16 @@
   cursor: pointer;
 }
 
-.customer-list button:hover,
-.customer-list button.is-active {
+.customerList button:hover,
+.customerList button.isActive {
   background: var(--accent-soft);
 }
 
-.customer-list strong {
+.customerList strong {
   font-size: var(--fs-body);
 }
 
-.customer-list span {
+.customerList span {
   overflow: hidden;
   font-size: var(--fs-small);
   color: var(--muted);
@@ -95,27 +95,27 @@
   white-space: nowrap;
 }
 
-.customer-thread {
+.customerThread {
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding: 18px 20px;
 }
 
-.customer-msg {
+.customerMsg {
   max-width: 78%;
   padding: 10px 14px;
   border-radius: 14px;
   background: var(--surface2);
 }
 
-.customer-msg.is-agent {
+.customerMsg.isAgent {
   align-self: flex-end;
   background: var(--accent-soft);
   color: var(--accent-soft-ink);
 }
 
-.customer-composer {
+.customerComposer {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -127,7 +127,7 @@
 }
 
 /* ---- insights preview ---- */
-.customer-bars {
+.customerBars {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 12px;
@@ -136,7 +136,7 @@
   padding: 20px;
 }
 
-.customer-bar {
+.customerBar {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -145,7 +145,7 @@
   height: 100%;
 }
 
-.customer-bar-pair {
+.customerBarPair {
   display: flex;
   align-items: flex-end;
   gap: 4px;
@@ -153,29 +153,29 @@
   height: 100%;
 }
 
-.customer-bar-pair span {
+.customerBarPair span {
   flex: 1;
   min-height: 4px;
   border-radius: 6px 6px 0 0;
   background: var(--accent);
 }
 
-.customer-bar-pair span + span {
+.customerBarPair span + span {
   background: var(--ok);
 }
 
-.customer-bar small {
+.customerBar small {
   font-size: var(--fs-caption);
   color: var(--muted);
 }
 
-.customer-share {
+.customerShare {
   display: grid;
   gap: 10px;
   padding: 20px;
 }
 
-.customer-share-row {
+.customerShareRow {
   display: grid;
   grid-template-columns: 110px 1fr 44px;
   align-items: center;
@@ -183,13 +183,13 @@
   font-size: var(--fs-small);
 }
 
-.customer-share-track {
+.customerShareTrack {
   height: 8px;
   border-radius: 999px;
   background: var(--surface2);
 }
 
-.customer-share-track span {
+.customerShareTrack span {
   display: block;
   height: 100%;
   border-radius: 999px;
@@ -197,7 +197,7 @@
 }
 
 @media (max-width: 860px) {
-  .customer-inbox {
+  .customerInbox {
     grid-template-columns: minmax(0, 1fr);
   }
 }

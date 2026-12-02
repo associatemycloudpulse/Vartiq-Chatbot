@@ -39,29 +39,29 @@ export default function CustomerLayout() {
   const left = daysLeft(user?.demoExpiresAt)
 
   return (
-    <div className="dashboard admin-panel customer-shell">
-      <aside className="app-sidebar">
-        <Link to={urls.customerDashboard} className="app-sidebar-brand">
+    <div className="dashboard adminPanel customerShell">
+      <aside className="appSidebar">
+        <Link to={urls.customerDashboard} className="appSidebarBrand">
           <LogoMark size={32} />
           <div>
             <strong>Vartiq</strong>
             <span>{t('customer.role')}</span>
           </div>
         </Link>
-        <nav className="app-sidebar-nav" aria-label={t('customer.role')}>
-          <div className="app-sidebar-group">
-            <p className="app-sidebar-group-label">
+        <nav className="appSidebarNav" aria-label={t('customer.role')}>
+          <div className="appSidebarGroup">
+            <p className="appSidebarGroupLabel">
               <span>{t('customer.nav.group')}</span>
             </p>
             {NAV.map(({ to, label, icon: Icon }) => (
-              <NavLink key={to} to={to} title={t(label)} className={({ isActive }) => (isActive ? 'is-active' : '')}>
+              <NavLink key={to} to={to} title={t(label)} className={({ isActive }) => (isActive ? 'isActive' : '')}>
                 <Icon size={18} aria-hidden="true" />
-                <span className="app-sidebar-label">{t(label)}</span>
+                <span className="appSidebarLabel">{t(label)}</span>
               </NavLink>
             ))}
           </div>
         </nav>
-        <div className="app-sidebar-user">
+        <div className="appSidebarUser">
           <Avatar name={user?.name ?? t('common.you')} src={user?.avatar} size="sm" />
           <div>
             <strong>{user?.name}</strong>
@@ -70,23 +70,23 @@ export default function CustomerLayout() {
         </div>
       </aside>
 
-      <div className="dashboard-main">
-        <header className="customer-topbar">
-          <span className="customer-chip">
+      <div className="dashboardMain">
+        <header className="customerTopbar">
+          <span className="customerChip">
             <Eye size={14} aria-hidden="true" /> {t('customer.previewChip')}
           </span>
-          {left !== null && <span className="customer-expiry">{t('customer.daysLeft', { count: left })}</span>}
-          <div className="customer-topbar-actions">
+          {left !== null && <span className="customerExpiry">{t('customer.daysLeft', { count: left })}</span>}
+          <div className="customerTopbarActions">
             <ThemeToggle />
-            <Link to={urls.logout} className="btn btn-outline btn-sm">
+            <Link to={urls.logout} className="btn btnOutline btnSm">
               <LogOut size={15} aria-hidden="true" /> {t('customer.signOut')}
             </Link>
           </div>
         </header>
-        <p className="customer-banner" role="note">
+        <p className="customerBanner" role="note">
           {t('customer.banner')}
         </p>
-        <div className="admin-content">
+        <div className="adminContent">
           <Outlet />
         </div>
       </div>

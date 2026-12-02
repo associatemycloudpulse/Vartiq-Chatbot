@@ -3,13 +3,13 @@
 // The menu stays open after the switch is used; Escape or a press outside closes it.
 // Styled by components/admin/profileMenu.css. Rendered by components/admin/AdminHeader.jsx.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { ChevronDown, Moon } from 'lucide-react'
+import { ChevronDown, LogOut, Moon, ShieldCheck, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useSelector } from 'react-redux'
 import Avatar from 'components/shared/Avatar/Avatar'
 import { getTheme, setTheme, subscribeTheme } from 'helpers/theme'
 import { useViewRole } from 'helpers/viewAs'
-import { ADMIN_ROLE } from 'routes/url'
+import { ADMIN_ROLE, profileFor, urls } from 'routes/url'
 import './profileMenu.css'
 
 /**
@@ -34,7 +34,7 @@ export default function ProfileMenu() {
     const onKey = (event) => {
       if (event.key !== 'Escape') return
       setOpen(false)
-      root.current?.querySelector('.profile-trigger')?.focus()
+      root.current?.querySelector('.profileTrigger')?.focus()
     }
     document.addEventListener('pointerdown', onPress)
     document.addEventListener('keydown', onKey)
@@ -46,19 +46,19 @@ export default function ProfileMenu() {
 
   return (
     <div className="profile" ref={root}>
-      <button type="button" className="profile-trigger" aria-haspopup="true" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+      <button type="button" className="profileTrigger" aria-haspopup="true" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
         <Avatar name={user?.name ?? t('common.you')} src={user?.avatar} size="md" />
-        <span className="profile-trigger-text">
+        <span className="profileTriggerText">
           <strong>{user?.name ?? t('common.you')}</strong>
           <span>{role === ADMIN_ROLE ? t('roles.admin') : t('roles.agent')}</span>
         </span>
-        <ChevronDown size={18} aria-hidden="true" className={open ? 'profile-chevron is-open' : 'profile-chevron'} />
+        <ChevronDown size={18} aria-hidden="true" className={open ? 'profileChevron isOpen' : 'profileChevron'} />
       </button>
 
       {open && (
-        <ul className="profile-menu" aria-label={t('admin.profileMenu.title')}>
+        <ul className="profileMenu" aria-label={t('admin.profileMenu.title')}>
           <li>
-            <div className="profile-item">
+            <div className="profileItem">
               <Moon size={22} aria-hidden="true" />
               <span id="profile-dark-label">{t('admin.profileMenu.darkMode')}</span>
               <button
@@ -66,7 +66,7 @@ export default function ProfileMenu() {
                 role="switch"
                 aria-checked={dark}
                 aria-labelledby="profile-dark-label"
-                className={dark ? 'profile-switch is-on' : 'profile-switch'}
+                className={dark ? 'profileSwitch isOn' : 'profileSwitch'}
                 onClick={() => setTheme(dark ? 'light' : 'dark')}
               >
                 <span aria-hidden="true" />

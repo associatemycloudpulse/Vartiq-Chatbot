@@ -13,7 +13,7 @@ const dayLabel = (day) => i18n.t(`weekdays.${day}`)
 // Monday first, as a work week reads. Used in: this file (weekRows).
 const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0]
 
-// One fixed colour slot (is-slot-N in reports.css) per channel, so a channel keeps its colour whichever channels are shown;
+// One fixed colour slot (isSlotN in reports.css) per channel, so a channel keeps its colour whichever channels are shown;
 // a channel that is not listed folds into "Other". Used in: this file (channelParts).
 const CHANNEL_SLOTS = { Website: 1, Messenger: 2, WhatsApp: 3, Email: 4, Instagram: 5 }
 

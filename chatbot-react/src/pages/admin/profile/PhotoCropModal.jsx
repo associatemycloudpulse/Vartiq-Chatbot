@@ -36,9 +36,9 @@ export default function PhotoCropModal({ bitmap, onSave, onClose }) {
 
   return (
     <Modal title={t('profile.photo.cropTitle')} onClose={onClose}>
-      <div className="photo-crop">
+      <div className="photoCrop">
         <div
-          className="photo-crop-frame"
+          className="photoCropFrame"
           style={{ width: CROP_VIEW, height: CROP_VIEW }}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
@@ -46,11 +46,11 @@ export default function PhotoCropModal({ bitmap, onSave, onClose }) {
           onPointerCancel={onPointerUp}
         >
           <canvas ref={canvas} width={CROP_VIEW} height={CROP_VIEW} />
-          <span className="photo-crop-mask" />
+          <span className="photoCropMask" />
         </div>
-        <p className="muted text-sm">{t('profile.photo.cropHint')}</p>
-        <label className="photo-crop-zoom">
-          <span className="form-label">{t('profile.photo.zoom')}</span>
+        <p className="muted textSm">{t('profile.photo.cropHint')}</p>
+        <label className="photoCropZoom">
+          <span className="formLabel">{t('profile.photo.zoom')}</span>
           <input
             type="range"
             min="1"
@@ -60,14 +60,14 @@ export default function PhotoCropModal({ bitmap, onSave, onClose }) {
             onChange={(event) => setView((current) => clampView(bitmap, { ...current, zoom: Number(event.target.value) }))}
           />
         </label>
-        <div className="profile-buttons">
-          <button type="button" className="btn btn-primary" onClick={() => onSave(view)}>
+        <div className="profileButtons">
+          <button type="button" className="btn btnPrimary" onClick={() => onSave(view)}>
             {t('profile.photo.savePicture')}
           </button>
-          <button type="button" className="btn btn-ghost" onClick={() => setView({ zoom: 1, x: 0, y: 0 })}>
+          <button type="button" className="btn btnGhost" onClick={() => setView({ zoom: 1, x: 0, y: 0 })}>
             {t('profile.photo.reset')}
           </button>
-          <button type="button" className="btn btn-ghost" onClick={onClose}>
+          <button type="button" className="btn btnGhost" onClick={onClose}>
             {t('common.cancel')}
           </button>
         </div>

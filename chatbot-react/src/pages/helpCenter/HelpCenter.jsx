@@ -46,13 +46,13 @@ export default function HelpCenter() {
   return (
     <>
       {/* Section: hero with the article search input (updates setArticleSearch in HelpCenterSlice) */}
-      <section className="hc-hero">
+      <section className="hcHero">
         <div className="container">
           <span className="eyebrow">
             <BookOpen size={14} /> {t('nav.helpCenter')}
           </span>
-          <h1 className="display-1">{t('hc.title')}</h1>
-          <div className="hc-search input-icon">
+          <h1 className="display1">{t('hc.title')}</h1>
+          <div className="hcSearch inputIcon">
             <Search />
             <input
               className="input"
@@ -65,26 +65,26 @@ export default function HelpCenter() {
         </div>
       </section>
 
-      <section className="section-tight">
+      <section className="sectionTight">
         <div className="container">
           {/* Section: loader while fetching, otherwise category cards and the article list */}
           {status === 'loading' ? (
-            <div className="lazy-loader">
+            <div className="lazyLoader">
               <Loader label={t('hcAdmin.loading')} />
             </div>
           ) : status === 'failed' && categories.length === 0 ? (
-            <div className="empty-state card" role="alert">
+            <div className="emptyState card" role="alert">
               <CircleAlert />
               <strong>{t('errors.loadFailed')}</strong>
               <p>{t(error)}</p>
-              <button type="button" className="btn btn-outline btn-sm" onClick={() => dispatch(fetchArticles())}>
+              <button type="button" className="btn btnOutline btnSm" onClick={() => dispatch(fetchArticles())}>
                 {t('common.tryAgain')}
               </button>
             </div>
           ) : (
             <>
               {!search && (
-                <div className="hc-categories">
+                <div className="hcCategories">
                   {categories.map((item) => {
                     const Icon = CATEGORY_ICONS[item.id] ?? BookOpen
                     const count = published.filter((article) => article.categoryId === item.id).length
@@ -93,10 +93,10 @@ export default function HelpCenter() {
                       <button
                         key={item.id}
                         type="button"
-                        className={active ? 'hc-category card is-active' : 'hc-category card'}
+                        className={active ? 'hcCategory card isActive' : 'hcCategory card'}
                         onClick={() => setParams(active ? {} : { category: item.id })}
                       >
-                        <span className="feature-card-icon">
+                        <span className="featureCardIcon">
                           <Icon size={20} />
                         </span>
                         <strong>{item.name}</strong>
@@ -108,30 +108,30 @@ export default function HelpCenter() {
                 </div>
               )}
 
-              <div className="hc-list-head">
-                <h2 className="display-3">{listTitle}</h2>
+              <div className="hcListHead">
+                <h2 className="display3">{listTitle}</h2>
                 {category && !search && (
-                  <button type="button" className="btn btn-ghost btn-sm" onClick={() => setParams({})}>
+                  <button type="button" className="btn btnGhost btnSm" onClick={() => setParams({})}>
                     {t('hc.showAll')}
                   </button>
                 )}
               </div>
 
               {listed.length === 0 ? (
-                <div className="empty-state card">
+                <div className="emptyState card">
                   <Search />
                   <strong>{t('hcAdmin.noArticles')}</strong>
                   <p>{t('hc.noArticlesText')}</p>
                 </div>
               ) : (
-                <div className="hc-articles card">
+                <div className="hcArticles card">
                   {listed.map((article) => (
-                    <Link key={article.id} to={`${urls.helpCenter}/${article.slug}`} className="hc-article-row">
+                    <Link key={article.id} to={`${urls.helpCenter}/${article.slug}`} className="hcArticleRow">
                       <div>
                         <strong>{article.title}</strong>
                         <span>{article.excerpt}</span>
                       </div>
-                      <span className="hc-article-views">
+                      <span className="hcArticleViews">
                         <Eye size={14} /> {article.views.toLocaleString()}
                       </span>
                       <ChevronRight size={18} />
@@ -143,12 +143,12 @@ export default function HelpCenter() {
           )}
 
           {/* Section: "Still need help?" box; button opens the chat widget via toggleWidget (HomeSlice) if it is closed */}
-          <div className="hc-contact card">
+          <div className="hcContact card">
             <div>
-              <h3 className="display-3">{t('hc.stillNeed')}</h3>
+              <h3 className="display3">{t('hc.stillNeed')}</h3>
               <p className="muted">{t('hc.oneMessage')}</p>
             </div>
-            <button type="button" className="btn btn-primary" onClick={() => !widgetOpen && dispatch(toggleWidget())}>
+            <button type="button" className="btn btnPrimary" onClick={() => !widgetOpen && dispatch(toggleWidget())}>
               <MessagesSquare size={16} /> {t('widget.chatWithUs')}
             </button>
           </div>

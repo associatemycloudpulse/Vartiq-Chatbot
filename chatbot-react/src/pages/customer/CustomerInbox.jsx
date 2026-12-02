@@ -43,18 +43,18 @@ export default function CustomerInbox() {
 
   return (
     <div className="page">
-      <div className="page-header">
+      <div className="pageHeader">
         <div>
           <h1>{t('customer.nav.inbox')}</h1>
           <p>{t('customer.inboxIntro')}</p>
         </div>
       </div>
-      <div className="customer-inbox">
-        <section className="dash-card" aria-label={t('customer.nav.inbox')}>
-          <ul className="customer-list">
+      <div className="customerInbox">
+        <section className="dashCard" aria-label={t('customer.nav.inbox')}>
+          <ul className="customerList">
             {list.data.map((conversation) => (
               <li key={conversation.id}>
-                <button type="button" className={conversation.id === openId ? 'is-active' : ''} onClick={() => open(conversation.id)}>
+                <button type="button" className={conversation.id === openId ? 'isActive' : ''} onClick={() => open(conversation.id)}>
                   <strong>{conversation.name}</strong>
                   <span>{conversation.lastMessage}</span>
                   <span>
@@ -66,12 +66,12 @@ export default function CustomerInbox() {
           </ul>
         </section>
 
-        <section className="dash-card" aria-live="polite">
+        <section className="dashCard" aria-live="polite">
           {!thread.data || thread.data.id !== openId ? (
             <CustomerState error={thread.error} onRetry={thread.reload} />
           ) : (
             <>
-              <div className="dash-card-head">
+              <div className="dashCardHead">
                 <h2>
                   <Avatar name={thread.data.name} size="sm" /> {thread.data.name}
                 </h2>
@@ -79,15 +79,15 @@ export default function CustomerInbox() {
                   {thread.data.company} · {thread.data.inbox}
                 </span>
               </div>
-              <div className="customer-thread">
+              <div className="customerThread">
                 {thread.data.messages.map((message) => (
-                  <div key={message.id} className={`customer-msg${message.from === 'agent' ? ' is-agent' : ''}`}>
+                  <div key={message.id} className={`customerMsg${message.from === 'agent' ? ' isAgent' : ''}`}>
                     <p>{message.text}</p>
                     <small className="muted">{clock(message.at)}</small>
                   </div>
                 ))}
               </div>
-              <div className="customer-composer">
+              <div className="customerComposer">
                 <Lock size={15} aria-hidden="true" /> {t('customer.composerLocked')}
               </div>
             </>

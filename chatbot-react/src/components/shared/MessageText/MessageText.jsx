@@ -66,7 +66,7 @@ function toBlocks(text = '') {
  */
 export default function MessageText({ text }) {
   return (
-    <div className="message-text">
+    <div className="messageText">
       {toBlocks(text).map((block, index) => {
         if (block.type === 'p') return <p key={index}>{renderInline(block.text)}</p>
         const List = block.type

@@ -11,10 +11,10 @@ export default function CustomerState({ error, onRetry }) {
   const { t } = useTranslation()
   if (!error) return <Loader label={t('common.loading')} />
   return (
-    <div className="page empty-state" role="alert">
+    <div className="page emptyState" role="alert">
       <strong>{t('customer.loadFailed')}</strong>
-      <span className="text-sm">{error}</span>
-      <button type="button" className="btn btn-primary" onClick={onRetry}>
+      <span className="textSm">{error}</span>
+      <button type="button" className="btn btnPrimary" onClick={onRetry}>
         {t('common.tryAgain')}
       </button>
     </div>

@@ -1,32 +1,32 @@
 /* Styles for pages/admin/campaigns/* (Campaigns.jsx, CampaignDetail.jsx, AdSetFormModal.jsx, CampaignFormModal.jsx).
    Tables, badges, buttons and modals come from assets/css/style.css. */
 
-/* .campaign-name – campaign title link with an optional "Sending" badge, in the list */
-.campaign-name {
+/* .campaignName – campaign title link with an optional "Sending" badge, in the list */
+.campaignName {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.campaign-name a {
+.campaignName a {
   font-weight: 600;
   color: inherit;
 }
 
-.campaign-name a:hover {
+.campaignName a:hover {
   color: var(--brand);
 }
 
-/* .campaign-back – "All campaigns" link above the detail header */
-.campaign-back {
+/* .campaignBack – "All campaigns" link above the detail header */
+.campaignBack {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   margin-bottom: 12px;
 }
 
-/* .campaign-subject – grey second line under an ad set name or status */
-.campaign-subject {
+/* .campaignSubject – grey second line under an ad set name or status */
+.campaignSubject {
   display: block;
   max-width: 320px;
   overflow: hidden;
@@ -34,22 +34,22 @@
   white-space: nowrap;
 }
 
-/* .campaign-audience – tags and company of an ad set audience */
-.campaign-audience {
+/* .campaignAudience – tags and company of an ad set audience */
+.campaignAudience {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-/* .campaign-progress – delivery bar (sent in brand colour, failed in red) with a text line under it */
-.campaign-progress {
+/* .campaignProgress – delivery bar (sent in brand colour, failed in red) with a text line under it */
+.campaignProgress {
   display: flex;
   flex-direction: column;
   gap: 4px;
   min-width: 140px;
 }
 
-.campaign-progress-bar {
+.campaignProgressBar {
   display: flex;
   height: 6px;
   overflow: hidden;
@@ -57,49 +57,49 @@
   background: var(--brand-soft);
 }
 
-.campaign-progress-bar span {
+.campaignProgressBar span {
   display: block;
   height: 100%;
   transition: width 0.3s;
 }
 
-.campaign-progress-bar .is-sent {
+.campaignProgressBar .isSent {
   background: var(--brand);
 }
 
-.campaign-progress-bar .is-failed {
+.campaignProgressBar .isFailed {
   background: var(--red);
 }
 
-/* .campaign-failed – the "N failed" part of the delivery text */
-.campaign-failed {
+/* .campaignFailed – the "N failed" part of the delivery text */
+.campaignFailed {
   font-weight: 600;
   color: var(--red);
 }
 
-/* .campaign-actions – launch / edit / cancel / delete buttons of one ad set row */
-.campaign-actions {
+/* .campaignActions – launch / edit / cancel / delete buttons of one ad set row */
+.campaignActions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 6px;
 }
 
-/* .campaign-reach – "Reaches N contacts" hint under the audience fields */
-.campaign-reach {
+/* .campaignReach – "Reaches N contacts" hint under the audience fields */
+.campaignReach {
   margin: 0;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--brand-dark);
 }
 
-/* .adset-form – the New / Edit ad set dialog: tighter field spacing so it fits on screen without scrolling */
-.form.adset-form {
+/* .adsetForm – the New / Edit ad set dialog: tighter field spacing so it fits on screen without scrolling */
+.form.adsetForm {
   gap: 14px;
 }
 
-/* .campaign-textarea – message / description boxes */
-.campaign-textarea {
+/* .campaignTextarea – message / description boxes */
+.campaignTextarea {
   height: auto;
   min-height: 80px;
   padding: 10px 12px;
@@ -110,11 +110,11 @@
 
 /* @media (max-width: 640px) – phones: row buttons wrap instead of overflowing; long subjects get shorter */
 @media (max-width: 640px) {
-  .campaign-actions {
+  .campaignActions {
     flex-wrap: wrap;
   }
 
-  .campaign-subject {
+  .campaignSubject {
     max-width: 200px;
   }
 }

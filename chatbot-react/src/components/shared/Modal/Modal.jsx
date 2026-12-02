@@ -25,21 +25,21 @@ export default function Modal({ title, onClose, children, wide = false }) {
 
   // Clicking the backdrop closes the modal; clicks inside the box are stopped so they don't reach the backdrop.
   return (
-    <div className="modal-backdrop" onMouseDown={onClose}>
+    <div className="modalBackdrop" onMouseDown={onClose}>
       <div
-        className={wide ? 'modal modal-wide' : 'modal'}
+        className={wide ? 'modal modalWide' : 'modal'}
         role="dialog"
         aria-modal="true"
         aria-label={title}
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <div className="modal-header">
+        <div className="modalHeader">
           <h2>{title}</h2>
-          <button type="button" className="icon-btn" aria-label={t('common.close')} onClick={onClose}>
+          <button type="button" className="iconBtn" aria-label={t('common.close')} onClick={onClose}>
             <X size={18} />
           </button>
         </div>
-        <div className="modal-body">{children}</div>
+        <div className="modalBody">{children}</div>
       </div>
     </div>
   )

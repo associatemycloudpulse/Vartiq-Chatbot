@@ -1,6 +1,6 @@
 // Live presence strip under the thread header: which teammates have this conversation open right now and whether
 // they are typing a reply or a private note, so two people do not answer the same customer at once.
-// Styled by ./conversations.css (.inbox-presence). Rendered by pages/admin/inbox/ConversationThread.jsx.
+// Styled by ./conversations.css (.inboxPresence). Rendered by pages/admin/inbox/ConversationThread.jsx.
 import { Eye, PenLine } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useSelector } from 'react-redux'
@@ -37,8 +37,8 @@ export default function PresenceBar({ conversationId }) {
   const busy = replying.length > 0
 
   return (
-    <div className={busy ? 'inbox-presence is-busy' : 'inbox-presence'} role="status" aria-live="polite">
-      <span className="inbox-presence-avatars" aria-hidden="true">
+    <div className={busy ? 'inboxPresence isBusy' : 'inboxPresence'} role="status" aria-live="polite">
+      <span className="inboxPresenceAvatars" aria-hidden="true">
         {others.slice(0, 3).map((viewer) => (
           <Avatar key={viewer.id} name={viewer.name} size="sm" />
         ))}

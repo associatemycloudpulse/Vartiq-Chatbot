@@ -21,7 +21,9 @@ import TrendChart from './TrendChart'
 import VolumeBars from './VolumeBars'
 import { channelName, dayCount, deltaView, hourLabel, rangeLabel, toMinutes, updatedLabel } from './insightFormat'
 import useInsights, { presetRange } from './useInsights'
-import './reports.css'
+import './reports.css'
+import { cap } from 'helpers/classNames'
+
 
 // Date range presets (days, today included; the button reads dayCount(days)). Used in: this file (range picker).
 const PRESETS = [
@@ -32,7 +34,7 @@ const PRESETS = [
 
 // The first-reply chart: one series (label: translation key), violet slot of the palette (reports.css), values in minutes.
 // Used in: this file.
-const FIRST_REPLY_SERIES = [{ key: 'median', label: 'reports.medianFirstReply', short: '', className: 'is-series-7' }]
+const FIRST_REPLY_SERIES = [{ key: 'median', label: 'reports.medianFirstReply', short: '', className: 'isSeries7' }]
 
 // Up to this many days the daily volume is drawn as bars; a longer range would make them too thin, so it stays a line chart.
 // Used in: this file (daily volume card).
@@ -72,18 +74,18 @@ function StatTile({ label, value, detail, delta, versus, spark }) {
   const { t } = useTranslation()
   const Icon = delta ? DELTA_ICONS[delta.direction] : null
   return (
-    <div className="card stat-card insight-stat">
+    <div className="card statCard insightStat">
       <span>{label}</span>
-      <div className="insight-stat-main">
+      <div className="insightStatMain">
         <strong>{value}</strong>
         {spark && <Sparkline values={spark} />}
       </div>
       {delta ? (
-        <span className={`insight-delta is-${delta.tone}`}>
+        <span className={`insightDelta is${cap(delta.tone)}`}>
           <Icon size={13} aria-hidden="true" /> {delta.text} <em>{t('reports.versus', { period: versus })}</em>
         </span>
       ) : (
-        <span className="insight-delta is-none">{t('reports.noEarlier')}</span>
+        <span className="insightDelta isNone">{t('reports.noEarlier')}</span>
       )}
       {detail && <small>{detail}</small>}
     </div>
@@ -98,11 +100,11 @@ function StatTile({ label, value, detail, delta, versus, spark }) {
 function CountBars({ rows }) {
   const max = Math.max(1, ...rows.map((row) => row.count))
   return (
-    <ul className="rating-bars">
+    <ul className="ratingBars">
       {rows.map((row) => (
         <li key={row.key} title={row.title}>
-          <span className="rating-bars-label">{row.label}</span>
-          <span className="rating-bars-track">
+          <span className="ratingBarsLabel">{row.label}</span>
+          <span className="ratingBarsTrack">
             {row.count > 0 && <i style={{ width: `${(row.count / max) * 100}%` }} />}
             <b>{row.count}</b>
           </span>
@@ -119,32 +121,32 @@ function CountBars({ rows }) {
 function BreakdownTable({ title, rows, nameLabel, emptyText }) {
   const { t } = useTranslation()
   return (
-    <div className="card table-card">
-      <div className="report-card-head">
+    <div className="card tableCard">
+      <div className="reportCardHead">
         <h2>{title}</h2>
       </div>
       {rows.length === 0 ? (
-        <p className="muted text-sm insight-empty">{emptyText}</p>
+        <p className="muted textSm insightEmpty">{emptyText}</p>
       ) : (
-        <div className="table-wrap">
+        <div className="tableWrap">
           <table className="table">
             <thead>
               <tr>
                 <th>{nameLabel}</th>
-                <th className="is-number">{t('inbox.title')}</th>
-                <th className="is-number">{t('status.resolved')}</th>
-                <th className="is-number">{t('reports.firstReply')}</th>
-                <th className="is-number">{t('reports.rating')}</th>
+                <th className="isNumber">{t('inbox.title')}</th>
+                <th className="isNumber">{t('status.resolved')}</th>
+                <th className="isNumber">{t('reports.firstReply')}</th>
+                <th className="isNumber">{t('reports.rating')}</th>
               </tr>
             </thead>
             <tbody>
               {rows.map((row) => (
                 <tr key={row.key}>
                   <td>{row.label}</td>
-                  <td className="is-number">{row.conversations}</td>
-                  <td className="is-number">{row.resolved}</td>
-                  <td className="is-number">{formatDuration(row.firstReplyMedian)}</td>
-                  <td className="is-number">{row.ratingAverage == null ? '—' : `${row.ratingAverage} / 5`}</td>
+                  <td className="isNumber">{row.conversations}</td>
+                  <td className="isNumber">{row.resolved}</td>
+                  <td className="isNumber">{formatDuration(row.firstReplyMedian)}</td>
+                  <td className="isNumber">{row.ratingAverage == null ? '—' : `${row.ratingAverage} / 5`}</td>
                 </tr>
               ))}
             </tbody>
@@ -232,65 +234,65 @@ export default function Reports() {
 
   return (
     <div className="page insights">
-      <div className="page-header">
+      <div className="pageHeader">
         <div>
           <h1>{t('admin.nav.insights')}</h1>
           <p>{t('reports.subtitle')}</p>
         </div>
         {/* Live status: the numbers refresh by themselves; this shows how fresh they are */}
-        <div className="insight-live">
-          <span className="insight-live-toggle is-on" title={t('reports.liveOn')}>
-            <i className="insight-live-dot" aria-hidden="true" /> {t('reports.live')}
+        <div className="insightLive">
+          <span className="insightLiveToggle isOn" title={t('reports.liveOn')}>
+            <i className="insightLiveDot" aria-hidden="true" /> {t('reports.live')}
           </span>
-          <span className={failed ? 'insight-updated is-failed' : 'insight-updated'}>
+          <span className={failed ? 'insightUpdated isFailed' : 'insightUpdated'}>
             {failed ? t('reports.refreshFailed') : report ? t('reports.updated', { time: updatedLabel(updatedAt, now) }) : ''}
           </span>
         </div>
       </div>
 
       {/* Section: one row of range controls that scope everything below */}
-      <div className="insight-filters">
+      <div className="insightFilters">
         <div className="segmented" role="group" aria-label={t('reports.dateRange')}>
           {PRESETS.map((item) => (
-            <button key={item.id} type="button" className={preset === item.id ? 'is-active' : ''} aria-pressed={preset === item.id} onClick={() => choosePreset(item)}>
+            <button key={item.id} type="button" className={preset === item.id ? 'isActive' : ''} aria-pressed={preset === item.id} onClick={() => choosePreset(item)}>
               {dayCount(item.days)}
             </button>
           ))}
         </div>
-        <label className="insight-date">
+        <label className="insightDate">
           <span>{t('reports.from')}</span>
           <input type="date" className="input" value={range.from} max={range.to} onChange={changeCustom('from')} />
         </label>
-        <label className="insight-date">
+        <label className="insightDate">
           <span>{t('reports.to')}</span>
           <input type="date" className="input" value={range.to} min={range.from} max={localDayKey(0)} onChange={changeCustom('to')} />
         </label>
-        <button type="button" className="btn btn-outline btn-sm insight-export" onClick={exportCsv} disabled={exporting}>
+        <button type="button" className="btn btnOutline btnSm insightExport" onClick={exportCsv} disabled={exporting}>
           {exporting ? <ButtonSpinner /> : <Download size={14} />}
           <span>{t('reports.export')}</span>
         </button>
       </div>
 
       {!report && loading && (
-        <div className="lazy-loader">
+        <div className="lazyLoader">
           <Loader label={t('reports.loading')} />
         </div>
       )}
 
       {report && (
-        <div className={loading ? 'insight-body is-refreshing' : 'insight-body'} aria-busy={loading}>
+        <div className={loading ? 'insightBody isRefreshing' : 'insightBody'} aria-busy={loading}>
           {totals.conversations === 0 ? (
-            <div className="card card-pad">
-              <div className="empty-state">
+            <div className="card cardPad">
+              <div className="emptyState">
                 <ChartColumn size={28} />
                 <strong>{t('reports.emptyTitle')}</strong>
-                <span className="text-sm">{t('reports.emptyText')}</span>
+                <span className="textSm">{t('reports.emptyText')}</span>
               </div>
             </div>
           ) : (
             <>
               {/* Section: KPI row, each against the period just before (the tooltip names that period) */}
-              <div className="stat-grid" title={t('reports.comparedWith', { range: rangeLabel(previous) })}>
+              <div className="statGrid" title={t('reports.comparedWith', { range: rangeLabel(previous) })}>
                 <StatTile
                   label={t('inbox.title')}
                   value={totals.conversations.toLocaleString()}
@@ -340,8 +342,8 @@ export default function Reports() {
               </div>
 
               {/* Section: daily trend */}
-              <div className="card card-pad insight-card">
-                <div className="report-card-head">
+              <div className="card cardPad insightCard">
+                <div className="reportCardHead">
                   <h2>{t('reports.newVsResolved')}</h2>
                 </div>
                 {report.daily.length <= BAR_DAYS_MAX ? (
@@ -352,11 +354,11 @@ export default function Reports() {
               </div>
 
               {/* Section: first reply per day and per hour of the day */}
-              <div className="insight-grid">
-                <div className="card card-pad insight-card">
-                  <div className="report-card-head">
+              <div className="insightGrid">
+                <div className="card cardPad insightCard">
+                  <div className="reportCardHead">
                     <h2>{t('reports.firstReplyPerDay')}</h2>
-                    <span className="muted text-sm">{t('reports.firstReplyPerDayHint')}</span>
+                    <span className="muted textSm">{t('reports.firstReplyPerDayHint')}</span>
                   </div>
                   <TrendChart
                     days={firstReplyDays}
@@ -367,10 +369,10 @@ export default function Reports() {
                     ariaLabel={t('reports.firstReplyAria')}
                   />
                 </div>
-                <div className="card card-pad insight-card">
-                  <div className="report-card-head">
+                <div className="card cardPad insightCard">
+                  <div className="reportCardHead">
                     <h2>{t('reports.replyByHour')}</h2>
-                    <span className="muted text-sm">{t('reports.replyByHourHint')}</span>
+                    <span className="muted textSm">{t('reports.replyByHourHint')}</span>
                   </div>
                   <TrendChart
                     days={firstReplyHours}
@@ -386,26 +388,26 @@ export default function Reports() {
               </div>
 
               {/* Section: when customers write (parts of the day, then weekday x hour) */}
-              <div className="card card-pad insight-card">
-                <div className="report-card-head">
+              <div className="card cardPad insightCard">
+                <div className="reportCardHead">
                   <h2>{t('reports.whenWrite')}</h2>
-                  <span className="muted text-sm">{t('reports.whenWriteHint')}</span>
+                  <span className="muted textSm">{t('reports.whenWriteHint')}</span>
                 </div>
                 <PeriodCards hours={report.hours} />
                 <HoursHeatmap hours={report.hours} />
               </div>
 
               {/* Section: ratings + urgency mix */}
-              <div className="insight-grid">
-                <div className="card card-pad insight-card">
-                  <div className="report-card-head">
+              <div className="insightGrid">
+                <div className="card cardPad insightCard">
+                  <div className="reportCardHead">
                     <h2>{t('reports.ratings')}</h2>
-                    <span className="muted text-sm">{t('reports.total', { count: report.rating.count })}</span>
+                    <span className="muted textSm">{t('reports.total', { count: report.rating.count })}</span>
                   </div>
                   <CountBars rows={ratingRows} />
                 </div>
-                <div className="card card-pad insight-card">
-                  <div className="report-card-head">
+                <div className="card cardPad insightCard">
+                  <div className="reportCardHead">
                     <h2>{t('reports.urgencyMix')}</h2>
                   </div>
                   <CountBars rows={priorityRows} />
@@ -413,9 +415,9 @@ export default function Reports() {
               </div>
 
               {/* Section: channels (donut + table), teammates, tags */}
-              <div className="insight-grid">
-                <div className="card card-pad insight-card">
-                  <div className="report-card-head">
+              <div className="insightGrid">
+                <div className="card cardPad insightCard">
+                  <div className="reportCardHead">
                     <h2>{t('reports.whereFrom')}</h2>
                   </div>
                   <ChannelMix channels={report.channels} />

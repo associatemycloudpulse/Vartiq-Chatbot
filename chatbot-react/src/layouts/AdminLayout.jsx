@@ -226,11 +226,11 @@ export default function AdminLayout() {
   }, [isDemo, signedIn, activeId])
 
   return (
-    <div className="dashboard admin-panel">
+    <div className="dashboard adminPanel">
       <AppSidebar />
-      <div className="dashboard-main">
+      <div className="dashboardMain">
         <AdminHeader />
-        <div className="admin-content">
+        <div className="adminContent">
           <Outlet />
         </div>
       </div>

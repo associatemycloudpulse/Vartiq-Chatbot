@@ -1,5 +1,5 @@
 // ThemeToggle: icon button that cycles the site theme through Light, Dark and System (follows the operating system).
-// Styled by global `.theme-toggle` / `.icon-btn` classes in `assets/css/style.css` (no own CSS file).
+// Styled by global `.themeToggle` / `.iconBtn` classes in `assets/css/style.css` (no own CSS file).
 // Rendered by `components/header/Header.jsx`, `layouts/AuthLayout.jsx` and `components/sidebar/AppSidebar.jsx`.
 import { useSyncExternalStore } from 'react'
 import { Monitor, Moon, Sun } from 'lucide-react'
@@ -17,7 +17,7 @@ const PREFERENCES = {
  * Theme button showing the current preference; each click moves to the next one (light → dark → system).
  * Props: `className` – extra classes added to the button.
  * Used in: `components/header/Header.jsx`, `layouts/AuthLayout.jsx`,
- * `components/sidebar/AppSidebar.jsx` (className="app-sidebar-theme")
+ * `components/sidebar/AppSidebar.jsx` (className="appSidebarTheme")
  */
 export default function ThemeToggle({ className = '' }) {
   const { t } = useTranslation()
@@ -30,7 +30,7 @@ export default function ThemeToggle({ className = '' }) {
   return (
     <button
       type="button"
-      className={`icon-btn theme-toggle ${className}`.trim()}
+      className={`iconBtn themeToggle ${className}`.trim()}
       aria-label={t('theme.switch', { current: label, next: t(`theme.${next}`) })}
       title={label}
       onClick={() => setTheme(next)}

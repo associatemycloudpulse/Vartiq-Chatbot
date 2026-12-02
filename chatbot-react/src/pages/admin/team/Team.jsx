@@ -1,6 +1,6 @@
 // Team page (admin only): every human support agent in a searchable table with status filters, plus Create, View,
 // Edit, Deactivate and Delete. Agents are the inbox teammates (role "agent").
-// Styled by ./team.css (+ shared .page / .table / .toolbar / .stat-grid styles from dashboardLayout.css).
+// Styled by ./team.css (+ shared .page / .table / .toolbar / .statGrid styles from dashboardLayout.css).
 // Rendered by src/routes/index.jsx at urls.team ('/admin/team') inside AdminLayout, behind AdminOnly.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CircleAlert, Eye, Mail, Pencil, Search, Trash2, UserCheck, UserCog, UserPlus, UserX } from 'lucide-react'
@@ -242,13 +242,13 @@ export default function Team() {
   return (
     <div className="page">
       {/* Section: page header with Add agent */}
-      <div className="page-header">
+      <div className="pageHeader">
         <div>
           <h1>{t('admin.nav.team')}</h1>
           <p>{t('team.subtitle')}</p>
         </div>
-        <div className="page-header-actions">
-          <button type="button" className="btn btn-primary" onClick={() => setDialog({ type: 'create' })}>
+        <div className="pageHeaderActions">
+          <button type="button" className="btn btnPrimary" onClick={() => setDialog({ type: 'create' })}>
             <UserPlus size={16} /> {t('team.add')}
           </button>
         </div>
@@ -256,20 +256,20 @@ export default function Team() {
 
       {/* Section: summary cards */}
       {status === 'succeeded' && (
-        <div className="stat-grid">
-          <div className="card stat-card">
+        <div className="statGrid">
+          <div className="card statCard">
             <span>{t('team.total')}</span>
             <strong>{counts.all}</strong>
           </div>
-          <div className="card stat-card">
+          <div className="card statCard">
             <span>{t('team.active')}</span>
             <strong>{counts.active}</strong>
           </div>
-          <div className="card stat-card">
+          <div className="card statCard">
             <span>{t('team.inactive')}</span>
             <strong>{counts.inactive}</strong>
           </div>
-          <div className="card stat-card">
+          <div className="card statCard">
             <span>{t('team.neverSignedIn')}</span>
             <strong>{counts.neverSignedIn}</strong>
           </div>
@@ -277,9 +277,9 @@ export default function Team() {
       )}
 
       {/* Section: toolbar (search + status filter) and the agents table */}
-      <div className="card table-card">
+      <div className="card tableCard">
         <div className="toolbar">
-          <div className="input-icon">
+          <div className="inputIcon">
             <Search />
             <input
               className="input"
@@ -289,45 +289,45 @@ export default function Team() {
               aria-label={t('team.searchLabel')}
             />
           </div>
-          <div className="segmented team-filter" role="radiogroup" aria-label={t('inbox.filterStatus')}>
+          <div className="segmented teamFilter" role="radiogroup" aria-label={t('inbox.filterStatus')}>
             {STATUS_FILTERS.map((filter) => (
               <button
                 key={filter.id}
                 type="button"
                 role="radio"
                 aria-checked={statusFilter === filter.id}
-                className={statusFilter === filter.id ? 'is-active' : ''}
+                className={statusFilter === filter.id ? 'isActive' : ''}
                 onClick={() => setStatusFilter(filter.id)}
               >
                 {t(filter.label)}
-                {status === 'succeeded' && <span className="team-filter-count">{counts[filter.id]}</span>}
+                {status === 'succeeded' && <span className="teamFilterCount">{counts[filter.id]}</span>}
               </button>
             ))}
           </div>
         </div>
 
         {status === 'loading' ? (
-          <div className="lazy-loader">
+          <div className="lazyLoader">
             <Loader label={t('team.loading')} />
           </div>
         ) : status === 'failed' ? (
-          <div className="empty-state" role="alert">
+          <div className="emptyState" role="alert">
             <CircleAlert />
             <strong>{t('team.loadFailed')}</strong>
-            <span className="text-sm">{t(loadError)}</span>
-            <button type="button" className="btn btn-outline btn-sm" onClick={retry}>
+            <span className="textSm">{t(loadError)}</span>
+            <button type="button" className="btn btnOutline btnSm" onClick={retry}>
               {t('common.tryAgain')}
             </button>
           </div>
         ) : visible.length === 0 ? (
-          <div className="empty-state">
+          <div className="emptyState">
             <UserCog />
             {filtered ? (
               <>
                 <strong>{t('team.noMatch')}</strong>
                 <button
                   type="button"
-                  className="btn btn-outline btn-sm"
+                  className="btn btnOutline btnSm"
                   onClick={() => {
                     setSearch('')
                     setStatusFilter('all')
@@ -339,28 +339,28 @@ export default function Team() {
             ) : (
               <>
                 <strong>{t('team.empty')}</strong>
-                <span className="text-sm">{t('team.emptyText')}</span>
-                <button type="button" className="btn btn-primary btn-sm" onClick={() => setDialog({ type: 'create' })}>
+                <span className="textSm">{t('team.emptyText')}</span>
+                <button type="button" className="btn btnPrimary btnSm" onClick={() => setDialog({ type: 'create' })}>
                   <UserPlus size={14} /> {t('team.add')}
                 </button>
               </>
             )}
           </div>
         ) : (
-          <div className="table-wrap">
-            <table className="table team-table">
+          <div className="tableWrap">
+            <table className="table teamTable">
               <thead>
                 <tr>
                   <th>{t('roles.agent')}</th>
-                  <th className="hide-xs">{t('common.email')}</th>
-                  <th className="hide-sm">{t('team.phone')}</th>
+                  <th className="hideXs">{t('common.email')}</th>
+                  <th className="hideSm">{t('team.phone')}</th>
                   <th>{t('contactPanel.status')}</th>
-                  <th className="hide-sm">{t('team.invitation')}</th>
-                  <th className="hide-sm">{t('availability.column')}</th>
-                  <th className="hide-sm">{t('team.lastLogin')}</th>
-                  <th className="hide-sm">{t('team.created')}</th>
-                  <th className="team-actions-col">
-                    <span className="sr-only">{t('team.actions')}</span>
+                  <th className="hideSm">{t('team.invitation')}</th>
+                  <th className="hideSm">{t('availability.column')}</th>
+                  <th className="hideSm">{t('team.lastLogin')}</th>
+                  <th className="hideSm">{t('team.created')}</th>
+                  <th className="teamActionsCol">
+                    <span className="srOnly">{t('team.actions')}</span>
                   </th>
                 </tr>
               </thead>
@@ -369,53 +369,53 @@ export default function Team() {
                   // Only a deactivated agent is dimmed; a pending (invited) one can still be edited, sent a new code or deactivated.
                   const active = agent.status !== 'inactive'
                   return (
-                    <tr key={agent.id} className={active ? 'is-clickable' : 'is-clickable is-inactive'} onClick={() => setDialog({ type: 'view', agent })}>
+                    <tr key={agent.id} className={active ? 'isClickable' : 'isClickable isInactive'} onClick={() => setDialog({ type: 'view', agent })}>
                       <td>
-                        <div className="cell-user">
+                        <div className="cellUser">
                           <Avatar name={agent.name} size="sm" />
                           <div>
                             <strong>{agent.name}</strong>
                           </div>
                         </div>
                       </td>
-                      <td className="hide-xs team-email">{agent.email}</td>
-                      <td className="hide-sm nowrap">{agent.phone || <span className="muted">-</span>}</td>
+                      <td className="hideXs teamEmail">{agent.email}</td>
+                      <td className="hideSm nowrap">{agent.phone || <span className="muted">-</span>}</td>
                       <td>
                         <AgentStatusBadge status={agent.status} />
                       </td>
-                      <td className="hide-sm">
+                      <td className="hideSm">
                         <InvitationBadge invitation={agent.invitation} />
                       </td>
-                      <td className="hide-sm">
+                      <td className="hideSm">
                         <PresenceBadge agentId={agent.id} />
                       </td>
-                      <td className="hide-sm muted nowrap">{lastSignIn(agent.lastLoginAt)}</td>
-                      <td className="hide-sm muted nowrap">{formatDate(agent.createdAt)}</td>
-                      <td className="team-actions-col">
-                        <div className="team-actions">
-                          <button type="button" className="icon-btn" title={t('team.viewDetails')} aria-label={t('team.viewName', { name: agent.name })} onClick={rowAction('view', agent)}>
+                      <td className="hideSm muted nowrap">{lastSignIn(agent.lastLoginAt)}</td>
+                      <td className="hideSm muted nowrap">{formatDate(agent.createdAt)}</td>
+                      <td className="teamActionsCol">
+                        <div className="teamActions">
+                          <button type="button" className="iconBtn" title={t('team.viewDetails')} aria-label={t('team.viewName', { name: agent.name })} onClick={rowAction('view', agent)}>
                             <Eye size={16} />
                           </button>
-                          <button type="button" className="icon-btn" title={t('common.edit')} aria-label={t('team.editName', { name: agent.name })} onClick={rowAction('edit', agent)}>
+                          <button type="button" className="iconBtn" title={t('common.edit')} aria-label={t('team.editName', { name: agent.name })} onClick={rowAction('edit', agent)}>
                             <Pencil size={16} />
                           </button>
                           {agent.status === 'pending_verification' && (
-                            <button type="button" className="icon-btn" title={t('team.resendInvitation')} aria-label={t('team.resendInvitationName', { name: agent.name })} onClick={rowAction('resend', agent)}>
+                            <button type="button" className="iconBtn" title={t('team.resendInvitation')} aria-label={t('team.resendInvitationName', { name: agent.name })} onClick={rowAction('resend', agent)}>
                               <Mail size={16} />
                             </button>
                           )}
                           {active ? (
-                            <button type="button" className="icon-btn team-danger" title={t('team.deactivate')} aria-label={t('team.deactivateName', { name: agent.name })} onClick={rowAction('deactivate', agent)}>
+                            <button type="button" className="iconBtn teamDanger" title={t('team.deactivate')} aria-label={t('team.deactivateName', { name: agent.name })} onClick={rowAction('deactivate', agent)}>
                               <UserX size={16} />
                             </button>
                           ) : (
-                            <button type="button" className="icon-btn" title={t('team.reactivate')} aria-label={t('team.reactivateName', { name: agent.name })} onClick={rowAction('reactivate', agent)}>
+                            <button type="button" className="iconBtn" title={t('team.reactivate')} aria-label={t('team.reactivateName', { name: agent.name })} onClick={rowAction('reactivate', agent)}>
                               <UserCheck size={16} />
                             </button>
                           )}
                           <button
                             type="button"
-                            className="icon-btn team-danger"
+                            className="iconBtn teamDanger"
                             title={t('team.deletePermanently')}
                             aria-label={t('common.deleteName', { name: agent.name })}
                             onClick={rowAction('delete', agent)}

@@ -15,19 +15,19 @@ import './ctaBanner.css'
 export default function CtaBanner({ title, text }) {
   const { t } = useTranslation()
   return (
-    <section className="section-tight">
+    <section className="sectionTight">
       <div className="container">
-        <div className="cta-banner">
+        <div className="ctaBanner">
           <div>
-            <h2 className="display-2">{title ?? t('cta.title')}</h2>
+            <h2 className="display2">{title ?? t('cta.title')}</h2>
             <p>{text ?? t('cta.text')}</p>
           </div>
           {/* Section: action buttons */}
-          <div className="cta-banner-actions">
-            <Link to={urls.contactUs} className="btn btn-primary btn-lg">
+          <div className="ctaBannerActions">
+            <Link to={urls.contactUs} className="btn btnPrimary btnLg">
               {t('cta.startTrial')} <ArrowRight size={18} />
             </Link>
-            <Link to={urls.contactUs} className="btn btn-glass btn-lg">
+            <Link to={urls.contactUs} className="btn btnGlass btnLg">
               {t('nav.requestDemo')}
             </Link>
           </div>

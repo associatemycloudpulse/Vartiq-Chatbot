@@ -56,29 +56,29 @@ function TemplateRow({ template, busy, confirming, onAskDelete, onCancelDelete, 
   const { t } = useTranslation()
   const status = templateStatus(template.status)
   return (
-    <div className="template-row">
-      <div className="template-row-head">
+    <div className="templateRow">
+      <div className="templateRowHead">
         <strong>{template.name}</strong>
         <span className={status.badge}>{status.label}</span>
-        <span className="template-meta">
+        <span className="templateMeta">
           {template.language} · {template.category.toLowerCase()}
         </span>
-        <span className="template-row-actions">
+        <span className="templateRowActions">
           {confirming ? (
             <>
-              <span className="template-meta">{t('templates.confirmDelete')}</span>
-              <button type="button" className="btn btn-danger btn-sm" onClick={() => onDelete(template)} disabled={busy}>
+              <span className="templateMeta">{t('templates.confirmDelete')}</span>
+              <button type="button" className="btn btnDanger btnSm" onClick={() => onDelete(template)} disabled={busy}>
                 {busy && <ButtonSpinner />}
                 <span>{t('common.yesDelete')}</span>
               </button>
-              <button type="button" className="btn btn-outline btn-sm" onClick={onCancelDelete} disabled={busy}>
+              <button type="button" className="btn btnOutline btnSm" onClick={onCancelDelete} disabled={busy}>
                 {t('common.no')}
               </button>
             </>
           ) : (
             <button
               type="button"
-              className="icon-btn team-danger"
+              className="iconBtn teamDanger"
               title={t('templates.delete')}
               aria-label={t('common.deleteName', { name: template.name })}
               onClick={() => onAskDelete(template)}
@@ -88,14 +88,14 @@ function TemplateRow({ template, busy, confirming, onAskDelete, onCancelDelete, 
           )}
         </span>
       </div>
-      <p className="template-body">{template.body}</p>
-      {template.footer && <p className="template-note">{template.footer}</p>}
+      <p className="templateBody">{template.body}</p>
+      {template.footer && <p className="templateNote">{template.footer}</p>}
       {template.rejectionReason && (
-        <p className="template-note is-error">
+        <p className="templateNote isError">
           <CircleAlert size={13} /> {t('templates.rejected', { reason: template.rejectionReason.toLowerCase().replaceAll('_', ' ') })}
         </p>
       )}
-      {!template.supported && <p className="template-note">{t('templates.unsupported')}</p>}
+      {!template.supported && <p className="templateNote">{t('templates.unsupported')}</p>}
     </div>
   )
 }
@@ -138,8 +138,8 @@ function TemplateForm({ onSaved, onCancel }) {
 
   return (
     <form className="form" onSubmit={submit} noValidate>
-      <label className="form-field">
-        <span className="form-label">{t('templates.name')}</span>
+      <label className="formField">
+        <span className="formLabel">{t('templates.name')}</span>
         <input
           className="input"
           value={form.name}
@@ -148,11 +148,11 @@ function TemplateForm({ onSaved, onCancel }) {
           maxLength={100}
           autoComplete="off"
         />
-        <span className="template-hint">{t('templates.nameHint')}</span>
+        <span className="templateHint">{t('templates.nameHint')}</span>
       </label>
-      <div className="template-pair">
-        <label className="form-field">
-          <span className="form-label">{t('settings.general.language')}</span>
+      <div className="templatePair">
+        <label className="formField">
+          <span className="formLabel">{t('settings.general.language')}</span>
           <select className="select" value={form.language} onChange={(event) => set('language', event.target.value)}>
             {LANGUAGES.map((code) => (
               <option key={code} value={code}>
@@ -161,8 +161,8 @@ function TemplateForm({ onSaved, onCancel }) {
             ))}
           </select>
         </label>
-        <label className="form-field">
-          <span className="form-label">{t('templates.categoryLabel')}</span>
+        <label className="formField">
+          <span className="formLabel">{t('templates.categoryLabel')}</span>
           <select className="select" value={form.category} onChange={(event) => set('category', event.target.value)}>
             {CATEGORIES.map((value) => (
               <option key={value} value={value}>
@@ -172,8 +172,8 @@ function TemplateForm({ onSaved, onCancel }) {
           </select>
         </label>
       </div>
-      <label className="form-field">
-        <span className="form-label">{t('thread.message')}</span>
+      <label className="formField">
+        <span className="formLabel">{t('thread.message')}</span>
         <textarea
           className="textarea"
           rows={4}
@@ -182,13 +182,13 @@ function TemplateForm({ onSaved, onCancel }) {
           onChange={(event) => set('body', event.target.value)}
           placeholder={t('templates.bodyPlaceholder', VARIABLES)}
         />
-        <span className="template-hint">
+        <span className="templateHint">
           {t('templates.bodyHint', VARIABLES)} {form.body.length}/{BODY_MAX}
         </span>
       </label>
       {examples.map((example, index) => (
-        <label className="form-field" key={index}>
-          <span className="form-label">{t('templates.sampleFor', { variable: `{{${index + 1}}}` })}</span>
+        <label className="formField" key={index}>
+          <span className="formLabel">{t('templates.sampleFor', { variable: `{{${index + 1}}}` })}</span>
           <input
             className="input"
             value={example}
@@ -199,22 +199,22 @@ function TemplateForm({ onSaved, onCancel }) {
           />
         </label>
       ))}
-      {count > 0 && <span className="template-hint">{t('templates.samplesHint')}</span>}
-      <label className="form-field">
-        <span className="form-label">{t('templates.footer')}</span>
+      {count > 0 && <span className="templateHint">{t('templates.samplesHint')}</span>}
+      <label className="formField">
+        <span className="formLabel">{t('templates.footer')}</span>
         <input className="input" value={form.footer} onChange={(event) => set('footer', event.target.value)} maxLength={FOOTER_MAX} autoComplete="off" />
       </label>
       {form.body.trim() && (
-        <div className="template-preview" aria-label={t('common.preview')}>
+        <div className="templatePreview" aria-label={t('common.preview')}>
           {previewText(form.body, examples)}
           {form.footer.trim() && <small>{form.footer}</small>}
         </div>
       )}
-      <div className="btn-row is-end">
-        <button type="button" className="btn btn-outline" onClick={onCancel} disabled={busy}>
+      <div className="btnRow isEnd">
+        <button type="button" className="btn btnOutline" onClick={onCancel} disabled={busy}>
           {t('common.cancel')}
         </button>
-        <button type="submit" className="btn btn-primary" disabled={busy}>
+        <button type="submit" className="btn btnPrimary" disabled={busy}>
           {busy && <ButtonSpinner />}
           <span>{t('templates.submit')}</span>
         </button>
@@ -289,26 +289,26 @@ export default function WhatsappTemplatesModal({ onClose }) {
         <TemplateForm onSaved={saved} onCancel={() => setCreating(false)} />
       ) : (
         <>
-          <p className="template-intro">
+          <p className="templateIntro">
             {t('templates.intro')}
           </p>
-          <div className="template-toolbar">
-            <button type="button" className="btn btn-outline btn-sm" onClick={sync} disabled={syncing || templates === null}>
+          <div className="templateToolbar">
+            <button type="button" className="btn btnOutline btnSm" onClick={sync} disabled={syncing || templates === null}>
               {syncing ? <ButtonSpinner /> : <RefreshCw size={14} />}
               <span>{t('templates.sync')}</span>
             </button>
-            <button type="button" className="btn btn-primary btn-sm" onClick={() => setCreating(true)}>
+            <button type="button" className="btn btnPrimary btnSm" onClick={() => setCreating(true)}>
               <Plus size={14} /> {t('templates.new')}
             </button>
           </div>
           {loadError ? (
-            <p className="template-note is-error" role="alert">
+            <p className="templateNote isError" role="alert">
               <CircleAlert size={13} /> {t(loadError)}
             </p>
           ) : templates === null ? (
-            <p className="template-note">{t('common.loading')}</p>
+            <p className="templateNote">{t('common.loading')}</p>
           ) : templates.length === 0 ? (
-            <p className="template-note">{t('templates.empty')}</p>
+            <p className="templateNote">{t('templates.empty')}</p>
           ) : (
             templates.map((template) => (
               <TemplateRow

@@ -7,7 +7,8 @@ import { useTranslation } from 'react-i18next'
 import { ButtonSpinner } from 'components/shared/Loader/Loader'
 import { useAsyncAction } from 'helpers/asyncAction'
 import { successToast, warningToast } from 'utils/toastMessage'
-import './verification.css'
+import './verification.css'
+
 
 export const CODE_LENGTH = 6
 
@@ -68,9 +69,9 @@ export default function ChannelCard({ channel, info, smsCountry, onSend, onConfi
   const canSubmit = code.length === CODE_LENGTH && !confirming
 
   return (
-    <section className="verify-card" aria-labelledby={`verify-${channel.id}`}>
-      <div className="verify-card-head">
-        <span className="verify-card-icon" aria-hidden="true">
+    <section className="verifyCard" aria-labelledby={`verify-${channel.id}`}>
+      <div className="verifyCardHead">
+        <span className="verifyCardIcon" aria-hidden="true">
           <Icon size={18} />
         </span>
         <div>
@@ -78,19 +79,19 @@ export default function ChannelCard({ channel, info, smsCountry, onSend, onConfi
           <p>{info.target || t(channel.unavailable)}</p>
         </div>
         {info.verified ? (
-          <span className="badge badge-green verify-state">
+          <span className="badge badgeGreen verifyState">
             <BadgeCheck size={14} aria-hidden="true" /> {t('profile.verify.verified')}
           </span>
         ) : (
-          <span className="badge verify-state">{t('profile.verify.notVerified')}</span>
+          <span className="badge verifyState">{t('profile.verify.notVerified')}</span>
         )}
       </div>
 
-      {!info.verified && !info.available && info.target && <p className="verify-note">{t('profile.verify.nationalOnly', { country: smsCountry })}</p>}
+      {!info.verified && !info.available && info.target && <p className="verifyNote">{t('profile.verify.nationalOnly', { country: smsCountry })}</p>}
 
       {!info.verified && info.available && (
         <form
-          className="verify-form"
+          className="verifyForm"
           onSubmit={(event) => {
             event.preventDefault()
             if (canSubmit) confirm()
@@ -98,7 +99,7 @@ export default function ChannelCard({ channel, info, smsCountry, onSend, onConfi
           noValidate
         >
           {waiting && (
-            <div className="verify-code">
+            <div className="verifyCode">
               <input
                 className="input"
                 inputMode="numeric"
@@ -114,24 +115,24 @@ export default function ChannelCard({ channel, info, smsCountry, onSend, onConfi
                   setError('')
                 }}
               />
-              <button type="submit" className="btn btn-primary" disabled={!canSubmit}>
+              <button type="submit" className="btn btnPrimary" disabled={!canSubmit}>
                 {confirming && <ButtonSpinner />}
                 <span>{t('profile.verify.confirm')}</span>
               </button>
             </div>
           )}
           {error && (
-            <span className="field-error" role="alert">
+            <span className="fieldError" role="alert">
               {t(error)}
             </span>
           )}
-          <div className="verify-actions">
-            <button type="button" className="btn btn-outline btn-sm" disabled={sending || resend > 0} onClick={() => send()}>
+          <div className="verifyActions">
+            <button type="button" className="btn btnOutline btnSm" disabled={sending || resend > 0} onClick={() => send()}>
               {sending && <ButtonSpinner />}
               <span>{waiting ? t('profile.verify.resend') : t('profile.verify.send')}</span>
             </button>
-            {resend > 0 && <span className="text-sm muted">{t('profile.verify.resendIn', { seconds: resend })}</span>}
-            {waiting && resend <= 0 && <span className="text-sm muted">{t('profile.verify.expiresIn', { minutes: Math.max(1, Math.ceil(expires / 60)) })}</span>}
+            {resend > 0 && <span className="textSm muted">{t('profile.verify.resendIn', { seconds: resend })}</span>}
+            {waiting && resend <= 0 && <span className="textSm muted">{t('profile.verify.expiresIn', { minutes: Math.max(1, Math.ceil(expires / 60)) })}</span>}
           </div>
         </form>
       )}

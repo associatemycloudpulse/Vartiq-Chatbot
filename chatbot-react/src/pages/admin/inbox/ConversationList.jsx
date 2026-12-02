@@ -1,7 +1,7 @@
 // Left column of the inbox: status filter, search box, tag / urgency / ad filters and sort, Mine/Unassigned/All tabs
 // and the list of conversations (with an urgency badge on urgent ones, an "Ad: <title>" badge on ones from a Meta ad, a
 // "Snoozed until ..." badge and an SLA badge when a reply or resolution is due soon or overdue).
-// Styled by ./conversations.css (.inbox-list, .inbox-item, .inbox-tabs, .inbox-filters ...).
+// Styled by ./conversations.css (.inboxList, .inboxItem, .inboxTabs, .inboxFilters ...).
 // Rendered by pages/admin/inbox/Conversations.jsx.
 import { useEffect, useState } from 'react'
 import { AlarmClock, Flag, Inbox, Megaphone, Search, SlidersHorizontal, Timer, UserRound } from 'lucide-react'
@@ -114,32 +114,32 @@ export default function ConversationList({ activeId, onSelect }) {
   }, [reload, filterKey, listKey, status])
 
   return (
-    <section className="inbox-list" aria-label={t('inbox.listLabel')}>
+    <section className="inboxList" aria-label={t('inbox.listLabel')}>
       {/* Section: title with the live note, and the filter / refresh buttons */}
-      <div className="inbox-list-head">
-        <div className="inbox-list-title">
+      <div className="inboxListHead">
+        <div className="inboxListTitle">
           <h1>{t('inbox.title')}</h1>
-          <span className="inbox-live">
+          <span className="inboxLive">
             <i aria-hidden="true" /> {t('inbox.live')}
           </span>
         </div>
-        <div className="inbox-list-tools">
+        <div className="inboxListTools">
           <button
             type="button"
-            className={filtersOpen ? 'icon-btn inbox-tool is-open' : 'icon-btn inbox-tool'}
+            className={filtersOpen ? 'iconBtn inboxTool isOpen' : 'iconBtn inboxTool'}
             title={t('inbox.filters')}
             aria-label={t('inbox.filters')}
             aria-expanded={filtersOpen}
             onClick={() => setFiltersOpen((open) => !open)}
           >
             <SlidersHorizontal size={16} />
-            {filtersChanged && <i className="inbox-tool-dot" aria-hidden="true" />}
+            {filtersChanged && <i className="inboxToolDot" aria-hidden="true" />}
           </button>
         </div>
       </div>
 
       {/* Section: search box (setConversationSearch reducer) */}
-      <div className="inbox-search input-icon">
+      <div className="inboxSearch inputIcon">
         <Search />
         <input
           className="input"
@@ -152,9 +152,9 @@ export default function ConversationList({ activeId, onSelect }) {
 
       {/* Section: status, tag and urgency filters, sort order and ad filter (opened by the filter button) */}
       {filtersOpen && (
-      <div className="inbox-filters">
+      <div className="inboxFilters">
         <select
-          className="select inbox-filter-status"
+          className="select inboxFilterStatus"
           value={statusFilter}
           onChange={(event) => dispatch(setStatusFilter(event.target.value))}
           aria-label={t('inbox.filterStatus')}
@@ -192,7 +192,7 @@ export default function ConversationList({ activeId, onSelect }) {
         </select>
         {(knownAds.length > 0 || adFilter) && (
           <select
-            className="select inbox-filter-ad"
+            className="select inboxFilterAd"
             value={adFilter}
             onChange={(event) => dispatch(setAdFilter(event.target.value))}
             aria-label={t('inbox.filterAd')}
@@ -212,28 +212,28 @@ export default function ConversationList({ activeId, onSelect }) {
       )}
 
       {/* Section: Mine / Unassigned / All tabs (setAssigneeTab reducer) */}
-      <div className="tabs inbox-tabs" role="tablist">
+      <div className="tabs inboxTabs" role="tablist">
         {TABS.map((tab) => (
           <button
             key={tab}
             type="button"
             role="tab"
             aria-selected={assigneeTab === tab}
-            className={assigneeTab === tab ? 'is-active' : ''}
+            className={assigneeTab === tab ? 'isActive' : ''}
             onClick={() => dispatch(setAssigneeTab(tab))}
           >
-            {t(`inbox.tabs.${tab}`)} <span className="inbox-tab-count">{counts[tab]}</span>
+            {t(`inbox.tabs.${tab}`)} <span className="inboxTabCount">{counts[tab]}</span>
           </button>
         ))}
       </div>
 
       {/* Section: conversation items (click calls onSelect -> Conversations.jsx openConversation) */}
-      <div className="inbox-items">
+      <div className="inboxItems">
         {conversations.length === 0 ? (
-          <div className="empty-state">
+          <div className="emptyState">
             <Inbox />
             <strong>{t('inbox.emptyTitle')}</strong>
-            <span className="text-sm">{t('inbox.emptyText')}</span>
+            <span className="textSm">{t('inbox.emptyText')}</span>
           </div>
         ) : (
           conversations.map((conversation) => {
@@ -245,61 +245,61 @@ export default function ConversationList({ activeId, onSelect }) {
               <button
                 key={conversation.id}
                 type="button"
-                className={conversation.id === activeId ? 'inbox-item is-active' : 'inbox-item'}
+                className={conversation.id === activeId ? 'inboxItem isActive' : 'inboxItem'}
                 onClick={() => onSelect(conversation)}
               >
                 {/* The channel (WhatsApp, Email ...) is a small badge on the avatar; its name is the badge's label. */}
-                <span className="inbox-item-avatar">
+                <span className="inboxItemAvatar">
                   <Avatar name={conversation.contact.name} />
-                  <span className="inbox-item-channel">
+                  <span className="inboxItemChannel">
                     <ChannelIcon inbox={conversation.inbox} size={10} />
                   </span>
                 </span>
-                <div className="inbox-item-body">
-                  <div className="inbox-item-top">
+                <div className="inboxItemBody">
+                  <div className="inboxItemTop">
                     <strong>
                       {conversation.contact.name}
                       {priority && priority.id !== 'none' && (
-                        <span className={`badge ${priority.badge} inbox-item-priority`}>
+                        <span className={`badge ${priority.badge} inboxItemPriority`}>
                           <Flag size={10} /> {t(priority.label)}
                         </span>
                       )}
                     </strong>
-                    <span className="inbox-item-time">{timeAgo(last?.createdAt ?? conversation.lastMessageAt)}</span>
+                    <span className="inboxItemTime">{timeAgo(last?.createdAt ?? conversation.lastMessageAt)}</span>
                   </div>
-                  <div className="inbox-item-line">
+                  <div className="inboxItemLine">
                     <p>
                       {last && previewPrefix(t, last)}
                       {last?.text}
                     </p>
-                    {conversation.unread > 0 && <span className="inbox-unread">{conversation.unread}</span>}
+                    {conversation.unread > 0 && <span className="inboxUnread">{conversation.unread}</span>}
                   </div>
                   {(snoozed || late) && (
-                    <div className="inbox-item-flags">
+                    <div className="inboxItemFlags">
                       {snoozed && (
-                        <span className="badge inbox-item-flag">
+                        <span className="badge inboxItemFlag">
                           <AlarmClock size={10} /> {t('status.snoozed')} {conversation.snoozedUntil ? snoozeLabel(conversation.snoozedUntil) : ''}
                         </span>
                       )}
                       {late && (
-                        <span className={late.tone === 'breached' ? 'badge badge-red inbox-item-flag' : 'badge badge-amber inbox-item-flag'}>
+                        <span className={late.tone === 'breached' ? 'badge badgeRed inboxItemFlag' : 'badge badgeAmber inboxItemFlag'}>
                           <Timer size={10} /> {late.label}
                         </span>
                       )}
                     </div>
                   )}
                   {conversation.adReferral?.adId && (
-                    <span className="badge badge-violet inbox-item-ad" title={t('inbox.ad', { name: adName(conversation.adReferral) })}>
+                    <span className="badge badgeViolet inboxItemAd" title={t('inbox.ad', { name: adName(conversation.adReferral) })}>
                       <Megaphone size={10} /> {t('inbox.ad', { name: adName(conversation.adReferral) })}
                     </span>
                   )}
-                  <div className="inbox-item-labels">
-                    <span className={conversation.assignee ? 'badge inbox-item-assignee' : 'badge badge-amber inbox-item-assignee'}>
+                  <div className="inboxItemLabels">
+                    <span className={conversation.assignee ? 'badge inboxItemAssignee' : 'badge badgeAmber inboxItemAssignee'}>
                       <UserRound size={10} />{' '}
                       {conversation.assignee === 'me' ? t('common.you') : (conversation.assignee ?? t('inbox.tabs.unassigned'))}
                     </span>
                     {conversation.labels.map((label) => (
-                      <span key={label} className="badge tag-dot">
+                      <span key={label} className="badge tagDot">
                         #{label}
                       </span>
                     ))}
@@ -312,7 +312,7 @@ export default function ConversationList({ activeId, onSelect }) {
         {hasMore && (
           <button
             type="button"
-            className="btn btn-outline btn-sm inbox-load-more"
+            className="btn btnOutline btnSm inboxLoadMore"
             disabled={loadingMore}
             onClick={() => dispatch(fetchConversations({ append: true }))}
           >

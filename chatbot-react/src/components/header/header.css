@@ -5,8 +5,8 @@
  * Shown on: every public page, rendered at the top by layouts/PublicLayout.jsx
  */
 
-/* .site-header – sticky translucent bar with blurred background at the top of the page (Header.jsx) */
-.site-header {
+/* .siteHeader – sticky translucent bar with blurred background at the top of the page (Header.jsx) */
+.siteHeader {
   position: sticky;
   top: 0;
   z-index: 50;
@@ -20,33 +20,33 @@
     background 0.3s;
 }
 
-/* .site-header.is-scrolled – added by Header.jsx once the page is scrolled > 8px: shows border + shadow */
-.site-header.is-scrolled {
+/* .siteHeader.isScrolled – added by Header.jsx once the page is scrolled > 8px: shows border + shadow */
+.siteHeader.isScrolled {
   border-bottom-color: var(--line);
   box-shadow: 0 8px 30px rgb(0 0 0 / 0.06);
 }
 
-[data-theme='dark'] .site-header.is-scrolled {
+[data-theme='dark'] .siteHeader.isScrolled {
   box-shadow: 0 10px 36px rgb(0 0 0 / 0.45);
 }
 
-/* .site-header-inner – the container row holding logo, nav and action buttons (Header.jsx) */
-.site-header-inner {
+/* .siteHeaderInner – the container row holding logo, nav and action buttons (Header.jsx) */
+.siteHeaderInner {
   display: flex;
   align-items: center;
   gap: 32px;
   height: 70px;
 }
 
-/* .site-nav – desktop main navigation (links from NAV_LINKS) (Header.jsx) */
-.site-nav {
+/* .siteNav – desktop main navigation (links from NAV_LINKS) (Header.jsx) */
+.siteNav {
   display: flex;
   gap: 4px;
   margin-right: auto;
 }
 
-/* .site-nav a – each desktop nav link (NavLink) */
-.site-nav a {
+/* .siteNav a – each desktop nav link (NavLink) */
+.siteNav a {
   position: relative;
   padding: 8px 12px;
   border-radius: 999px;
@@ -62,24 +62,24 @@
     transform 0.25s var(--ease-out);
 }
 
-.site-nav a:nth-child(2) {
+.siteNav a:nth-child(2) {
   animation-delay: 0.06s;
 }
 
-.site-nav a:nth-child(3) {
+.siteNav a:nth-child(3) {
   animation-delay: 0.12s;
 }
 
-.site-nav a:nth-child(4) {
+.siteNav a:nth-child(4) {
   animation-delay: 0.18s;
 }
 
-.site-nav a:nth-child(5) {
+.siteNav a:nth-child(5) {
   animation-delay: 0.24s;
 }
 
-/* .site-nav a::after – gradient underline under a nav link, hidden (scaled to 0) by default */
-.site-nav a::after {
+/* .siteNav a::after – gradient underline under a nav link, hidden (scaled to 0) by default */
+.siteNav a::after {
   content: '';
   position: absolute;
   inset: auto 14px 3px;
@@ -91,34 +91,34 @@
   transition: transform 0.35s var(--ease-out);
 }
 
-/* .site-nav a:hover – mouse over a nav link: darker text */
-.site-nav a:hover {
+/* .siteNav a:hover – mouse over a nav link: darker text */
+.siteNav a:hover {
   background: rgb(var(--brand-rgb) / 0.07);
   color: var(--ink);
   transform: translateY(-1px);
 }
 
-/* .site-nav a:hover::after / .is-active::after – underline grows in on hover and stays on the current page's link */
-.site-nav a:hover::after,
-.site-nav a.is-active::after {
+/* .siteNav a:hover::after / .isActive::after – underline grows in on hover and stays on the current page's link */
+.siteNav a:hover::after,
+.siteNav a.isActive::after {
   transform: scaleX(1);
 }
 
-/* .site-nav a.is-active – nav link for the current page (class set by NavLink in Header.jsx) */
-.site-nav a.is-active {
+/* .siteNav a.isActive – nav link for the current page (class set by NavLink in Header.jsx) */
+.siteNav a.isActive {
   color: var(--brand);
   font-weight: 700;
 }
 
-/* .site-header-actions – right-side group: theme toggle, Sign in, Request a demo, Get started, menu button (Header.jsx) */
-.site-header-actions {
+/* .siteHeaderActions – right-side group: theme toggle, Sign in, Request a demo, Get started, menu button (Header.jsx) */
+.siteHeaderActions {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-/* .header-demo – "Request a demo": semibold text, lifts and glows softly on hover (Header.jsx) */
-.site-header-actions .header-demo {
+/* .headerDemo – "Request a demo": semibold text, lifts and glows softly on hover (Header.jsx) */
+.siteHeaderActions .headerDemo {
   font-weight: 700;
   transition:
     transform 0.25s var(--ease-out),
@@ -126,14 +126,14 @@
     border-color 0.2s;
 }
 
-.site-header-actions .header-demo:hover {
+.siteHeaderActions .headerDemo:hover {
   border-color: var(--brand);
   box-shadow: 0 6px 18px rgb(var(--brand-rgb) / 0.22);
   transform: translateY(-2px);
 }
 
 /* The header slides down once when the page loads; nav links drop in after it. */
-.site-header {
+.siteHeader {
   animation: header-slide 0.5s var(--ease-out) both;
 }
 
@@ -152,40 +152,40 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-header,
-  .site-nav a {
+  .siteHeader,
+  .siteNav a {
     animation: none;
   }
 
-  .site-nav a:hover,
-  .site-header-actions .header-demo:hover {
+  .siteNav a:hover,
+  .siteHeaderActions .headerDemo:hover {
     transform: none;
   }
 }
 
-/* .header-menu-btn – hamburger / close button that toggles the mobile menu; hidden on desktop (Header.jsx) */
-.header-menu-btn {
+/* .headerMenuBtn – hamburger / close button that toggles the mobile menu; hidden on desktop (Header.jsx) */
+.headerMenuBtn {
   display: none;
   color: var(--ink);
 }
 
-/* .mobile-menu – dropdown panel under the header with nav links, shown when the hamburger is open (Header.jsx) */
-.mobile-menu {
+/* .mobileMenu – dropdown panel under the header with nav links, shown when the hamburger is open (Header.jsx) */
+.mobileMenu {
   border-top: 1px solid var(--line-2);
   background: var(--bg);
   box-shadow: var(--shadow);
   animation: pop-in 0.2s var(--ease-out);
 }
 
-/* .mobile-menu nav – vertical stack of mobile links */
-.mobile-menu nav {
+/* .mobileMenu nav – vertical stack of mobile links */
+.mobileMenu nav {
   display: flex;
   flex-direction: column;
   padding: 12px 0 20px;
 }
 
-/* .mobile-menu a – each large tappable mobile menu link with a divider line */
-.mobile-menu a {
+/* .mobileMenu a – each large tappable mobile menu link with a divider line */
+.mobileMenu a {
   padding: 12px 0;
   border-bottom: 1px solid var(--line-2);
   font-size: 17px;
@@ -195,26 +195,26 @@
     padding 0.25s var(--ease-out);
 }
 
-/* .mobile-menu a:hover / a.active – hovered link or current page (NavLink's default "active" class): brand colour and slight indent */
-.mobile-menu a:hover,
-.mobile-menu a.active {
+/* .mobileMenu a:hover / a.active – hovered link or current page (NavLink's default "active" class): brand colour and slight indent */
+.mobileMenu a:hover,
+.mobileMenu a.active {
   padding-left: 6px;
   color: var(--brand);
 }
 
-/* .more-menu – wrapper that anchors the three-dot drop-down under its button (MoreMenu.jsx) */
-.more-menu {
+/* .moreMenu – wrapper that anchors the three-dot drop-down under its button (MoreMenu.jsx) */
+.moreMenu {
   position: relative;
   flex-shrink: 0;
 }
 
-/* .more-menu-btn – the round three-dot button */
-.more-menu-btn {
+/* .moreMenuBtn – the round three-dot button */
+.moreMenuBtn {
   color: var(--ink);
 }
 
-/* .more-menu-panel – the drop-down card, right-aligned under the button, never wider than the screen */
-.more-menu-panel {
+/* .moreMenuPanel – the drop-down card, right-aligned under the button, never wider than the screen */
+.moreMenuPanel {
   position: absolute;
   top: calc(100% + 10px);
   right: 0;
@@ -232,8 +232,8 @@
   animation: pop-in 0.18s var(--ease-out);
 }
 
-/* .more-menu-row – a label on the left with its control on the right */
-.more-menu-row {
+/* .moreMenuRow – a label on the left with its control on the right */
+.moreMenuRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -241,14 +241,14 @@
   padding: 6px 8px;
 }
 
-.more-menu-label {
+.moreMenuLabel {
   font-size: 14px;
   font-weight: 600;
   color: var(--ink);
 }
 
-/* .more-menu-themes – Light / Dark / System buttons side by side */
-.more-menu-themes {
+/* .moreMenuThemes – Light / Dark / System buttons side by side */
+.moreMenuThemes {
   display: flex;
   gap: 4px;
   padding: 3px;
@@ -256,7 +256,7 @@
   border-radius: 999px;
 }
 
-.more-menu-theme {
+.moreMenuTheme {
   display: grid;
   place-items: center;
   width: 30px;
@@ -268,17 +268,17 @@
   cursor: pointer;
 }
 
-.more-menu-theme:hover {
+.moreMenuTheme:hover {
   color: var(--ink);
 }
 
-.more-menu-theme.is-active {
+.moreMenuTheme.isActive {
   background: var(--brand);
   color: var(--on-brand);
 }
 
-/* .more-menu-link – the Help center row */
-.more-menu-link {
+/* .moreMenuLink – the Help center row */
+.moreMenuLink {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -290,51 +290,51 @@
   color: var(--ink);
 }
 
-.more-menu-link:hover {
+.moreMenuLink:hover {
   color: var(--brand);
 }
 
 /* @media (max-width: 1100px) – small laptops: tighter spacing so all nav links still fit */
 @media (max-width: 1100px) {
-  /* .site-header-inner – smaller gap between logo, nav and actions */
-  .site-header-inner {
+  /* .siteHeaderInner – smaller gap between logo, nav and actions */
+  .siteHeaderInner {
     gap: 20px;
   }
 
-  /* .site-nav a – less horizontal padding on nav links */
-  .site-nav a {
+  /* .siteNav a – less horizontal padding on nav links */
+  .siteNav a {
     padding: 8px 9px;
   }
 }
 
 /* @media (max-width: 991px) – tablets: hide desktop nav and "Request a demo", show the hamburger menu button */
 @media (max-width: 991px) {
-  /* .site-nav / .header-demo – hide desktop links and the "Request a demo" button (scoped to the actions group so the
+  /* .siteNav / .headerDemo – hide desktop links and the "Request a demo" button (scoped to the actions group so the
      global .btn display rule, which can load after this file, does not win) */
-  .site-nav,
-  .site-header-actions .header-demo {
+  .siteNav,
+  .siteHeaderActions .headerDemo {
     display: none;
   }
 
-  /* .site-header-inner – push logo and actions to opposite ends */
-  .site-header-inner {
+  /* .siteHeaderInner – push logo and actions to opposite ends */
+  .siteHeaderInner {
     justify-content: space-between;
   }
 
-  /* .header-menu-btn – show the hamburger button */
-  .header-menu-btn {
+  /* .headerMenuBtn – show the hamburger button */
+  .headerMenuBtn {
     display: inline-grid;
   }
 }
 
 /* @media (max-width: 520px) – phones: shorter header and "Sign in" moves into the mobile menu */
 @media (max-width: 520px) {
-  /* .more-menu-panel – on phones the card spans the screen width under the bar instead of hanging off the button */
-  .more-menu {
+  /* .moreMenuPanel – on phones the card spans the screen width under the bar instead of hanging off the button */
+  .moreMenu {
     position: static;
   }
 
-  .more-menu-panel {
+  .moreMenuPanel {
     top: 62px;
     right: 12px;
     left: 12px;
@@ -342,13 +342,13 @@
     max-width: none;
   }
 
-  /* .site-header-inner – shorter bar height */
-  .site-header-inner {
+  /* .siteHeaderInner – shorter bar height */
+  .siteHeaderInner {
     height: 62px;
   }
 
-  /* .site-header-actions – tighter spacing between buttons */
-  .site-header-actions {
+  /* .siteHeaderActions – tighter spacing between buttons */
+  .siteHeaderActions {
     gap: 6px;
   }
 }

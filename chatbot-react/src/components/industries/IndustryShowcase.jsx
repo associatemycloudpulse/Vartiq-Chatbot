@@ -25,14 +25,14 @@ export default function IndustryShowcase({ activeId, onChange }) {
   return (
     <div className="industry">
       {/* Section: industry tabs (click calls `onChange`) */}
-      <div className="industry-tabs" role="tablist">
+      <div className="industryTabs" role="tablist">
         {INDUSTRIES.map((item, index) => (
           <button
             key={item.id}
             type="button"
             role="tab"
             aria-selected={item.id === industry.id}
-            className={item.id === industry.id ? 'is-active' : ''}
+            className={item.id === industry.id ? 'isActive' : ''}
             onClick={() => onChange(item.id)}
           >
             <span>{String(index + 1).padStart(2, '0')}</span>
@@ -41,49 +41,49 @@ export default function IndustryShowcase({ activeId, onChange }) {
         ))}
       </div>
 
-      <div className="industry-body card">
+      <div className="industryBody card">
         {/* Section: industry description, bullet points and action links */}
-        <div className="industry-copy">
-          <span className="text-sm muted">
+        <div className="industryCopy">
+          <span className="textSm muted">
             {String(INDUSTRIES.indexOf(industry) + 1).padStart(2, '0')} / {copy.label}
           </span>
-          <h3 className="display-3">{copy.title}</h3>
+          <h3 className="display3">{copy.title}</h3>
           <p className="muted">{copy.text}</p>
-          <ul className="check-list">
+          <ul className="checkList">
             {copy.points.map((point) => (
               <li key={point}>
                 <Check /> {point}
               </li>
             ))}
           </ul>
-          <div className="industry-actions">
-            <Link to={urls.contactUs} className="btn btn-primary">
+          <div className="industryActions">
+            <Link to={urls.contactUs} className="btn btnPrimary">
               {t('home.hero.bookDemo')}
             </Link>
-            <Link to={`${urls.solutions}?industry=${industry.id}`} className="btn btn-ghost">
+            <Link to={`${urls.solutions}?industry=${industry.id}`} className="btn btnGhost">
               {t('industries.explore', { name: copy.label.toLocaleLowerCase() })} <ArrowRight size={16} />
             </Link>
           </div>
         </div>
 
         {/* Section: sample chat between a customer and the support team */}
-        <div className="industry-chat">
-          <div className="industry-chat-head">
+        <div className="industryChat">
+          <div className="industryChatHead">
             <Avatar name={contactName} size="sm" />
             <div>
               <strong>{contactName}</strong>
               <span>{t('industries.via', { channel: t(`channels.${industry.channel}`) })}</span>
             </div>
           </div>
-          <div className="industry-chat-thread" key={industry.id}>
+          <div className="industryChatThread" key={industry.id}>
             {industry.chat.map((from, index) => (
-              <div key={index} className={from === 'agent' ? 'industry-msg is-bot' : 'industry-msg'}>
-                {from === 'agent' && <span className="industry-msg-author">{t('widget.supportTeam')}</span>}
+              <div key={index} className={from === 'agent' ? 'industryMsg isBot' : 'industryMsg'}>
+                {from === 'agent' && <span className="industryMsgAuthor">{t('widget.supportTeam')}</span>}
                 {copy.chat[index]}
               </div>
             ))}
           </div>
-          <div className="industry-chat-status">
+          <div className="industryChatStatus">
             <CircleCheck size={16} /> {t('industries.resolved')}
           </div>
         </div>

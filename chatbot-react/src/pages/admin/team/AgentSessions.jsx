@@ -59,21 +59,21 @@ export default function AgentSessions({ agentId, name }) {
   const list = Array.isArray(sessions) ? sessions : []
 
   return (
-    <section className="team-sessions" aria-labelledby="team-sessions-title">
+    <section className="teamSessions" aria-labelledby="team-sessions-title">
       <h4 id="team-sessions-title">
         <MonitorSmartphone size={15} /> {t('team.sessions.title')}
         {Array.isArray(sessions) && <span className="muted"> ({list.length})</span>}
       </h4>
 
       {sessions === null && (
-        <p className="text-sm muted" role="status">
+        <p className="textSm muted" role="status">
           <ButtonSpinner /> {t('team.sessions.loading')}
         </p>
       )}
       {sessions === 'failed' && (
-        <p className="text-sm" role="alert">
-          <span className="field-error">{t('team.sessions.loadFailed')}</span>{' '}
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => {
+        <p className="textSm" role="alert">
+          <span className="fieldError">{t('team.sessions.loadFailed')}</span>{' '}
+          <button type="button" className="btn btnGhost btnSm" onClick={() => {
               setSessions(null)
               load()
             }}>
@@ -81,14 +81,14 @@ export default function AgentSessions({ agentId, name }) {
           </button>
         </p>
       )}
-      {Array.isArray(sessions) && list.length === 0 && <p className="text-sm muted">{t('team.sessions.empty')}</p>}
+      {Array.isArray(sessions) && list.length === 0 && <p className="textSm muted">{t('team.sessions.empty')}</p>}
 
       {list.length > 0 && (
-        <ul className="team-session-list">
+        <ul className="teamSessionList">
           {list.map((session) => (
             <li key={session.id}>
               <strong>{deviceLabel(session.userAgent)}</strong>
-              <span className="muted text-sm">
+              <span className="muted textSm">
                 {session.ip || t('team.sessions.unknownIp')} · {t('team.sessions.signedInAt', { time: formatDateTime(new Date(session.createdAt).getTime()) })} · {t('team.sessions.lastSeen', { time: relativeTime(new Date(session.lastSeenAt).getTime()) })}
               </span>
             </li>
@@ -98,16 +98,16 @@ export default function AgentSessions({ agentId, name }) {
 
       {list.length > 0 &&
         (step === 'idle' ? (
-          <button type="button" className="btn btn-outline btn-sm" onClick={() => setStep('confirm')}>
+          <button type="button" className="btn btnOutline btnSm" onClick={() => setStep('confirm')}>
             {t('team.sessions.signOutAll')}
           </button>
         ) : (
-          <div className="team-session-confirm" role="alertdialog" aria-label={t('team.sessions.signOutAll')}>
-            <span className="text-sm">{t('team.sessions.confirm', { count: list.length, name })}</span>
-            <button type="button" className="btn btn-danger btn-sm" onClick={signOutEverywhere} disabled={step === 'working'}>
+          <div className="teamSessionConfirm" role="alertdialog" aria-label={t('team.sessions.signOutAll')}>
+            <span className="textSm">{t('team.sessions.confirm', { count: list.length, name })}</span>
+            <button type="button" className="btn btnDanger btnSm" onClick={signOutEverywhere} disabled={step === 'working'}>
               {step === 'working' ? <ButtonSpinner /> : t('team.sessions.confirmYes')}
             </button>
-            <button type="button" className="btn btn-ghost btn-sm" onClick={() => setStep('idle')} disabled={step === 'working'}>
+            <button type="button" className="btn btnGhost btnSm" onClick={() => setStep('idle')} disabled={step === 'working'}>
               {t('common.cancel')}
             </button>
           </div>

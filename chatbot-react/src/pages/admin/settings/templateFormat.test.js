@@ -4,13 +4,13 @@ import { previewText, templateName, templateStatus, variableCount } from './temp
 
 describe('templateStatus', () => {
   test('gives each review state its words and colour', () => {
-    expect(templateStatus('APPROVED')).toEqual({ label: 'Approved', badge: 'badge badge-green tag-dot' })
+    expect(templateStatus('APPROVED')).toEqual({ label: 'Approved', badge: 'badge badgeGreen tagDot' })
     expect(templateStatus('PENDING').label).toBe('Waiting for Meta')
-    expect(templateStatus('REJECTED').badge).toContain('badge-red')
+    expect(templateStatus('REJECTED').badge).toContain('badgeRed')
   })
 
   test('shows an unknown state readably in grey instead of hiding it', () => {
-    expect(templateStatus('PENDING_DELETION')).toEqual({ label: 'Pending deletion', badge: 'badge tag-dot' })
+    expect(templateStatus('PENDING_DELETION')).toEqual({ label: 'Pending deletion', badge: 'badge tagDot' })
     expect(templateStatus(undefined).label).toBe('Unknown')
   })
 })

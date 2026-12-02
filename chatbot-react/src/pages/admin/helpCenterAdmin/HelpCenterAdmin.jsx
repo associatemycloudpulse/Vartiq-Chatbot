@@ -70,48 +70,48 @@ export default function HelpCenterAdmin() {
   return (
     <div className="page">
       {/* Section: header with "View portal" link (public help center) and "New article" button */}
-      <div className="page-header">
+      <div className="pageHeader">
         <div>
           <h1>{t('admin.nav.helpCenter')}</h1>
           <p>{t('hcAdmin.subtitle')}</p>
         </div>
-        <div className="page-header-actions">
-          <Link to={urls.helpCenter} target="_blank" className="btn btn-outline">
+        <div className="pageHeaderActions">
+          <Link to={urls.helpCenter} target="_blank" className="btn btnOutline">
             <ExternalLink size={16} /> {t('hcAdmin.viewPortal')}
           </Link>
-          <button type="button" className="btn btn-outline" onClick={() => setManagingCategories(true)}>
+          <button type="button" className="btn btnOutline" onClick={() => setManagingCategories(true)}>
             <FolderCog size={16} /> {t('hcAdmin.categories')}
           </button>
-          <button type="button" className="btn btn-primary" onClick={() => setEditing({})}>
+          <button type="button" className="btn btnPrimary" onClick={() => setEditing({})}>
             <Plus size={16} /> {t('hcAdmin.newArticle')}
           </button>
         </div>
       </div>
 
       {/* Section: stat cards */}
-      <div className="stat-grid hc-admin-stats">
-        <div className="card stat-card">
+      <div className="statGrid hcAdminStats">
+        <div className="card statCard">
           <span>{t('hcAdmin.status.published')}</span>
           <strong>{published}</strong>
         </div>
-        <div className="card stat-card">
+        <div className="card statCard">
           <span>{t('hcAdmin.drafts')}</span>
           <strong>{drafts}</strong>
         </div>
-        <div className="card stat-card">
+        <div className="card statCard">
           <span>{t('hcAdmin.categories')}</span>
           <strong>{categories.length}</strong>
         </div>
-        <div className="card stat-card">
+        <div className="card statCard">
           <span>{t('hcAdmin.totalViews')}</span>
           <strong>{totalViews.toLocaleString()}</strong>
         </div>
       </div>
 
       {/* Section: search (setArticleSearch reducer, shared with public pages/helpCenter/HelpCenter.jsx) + category filter + article table */}
-      <div className="card table-card">
+      <div className="card tableCard">
         <div className="toolbar">
-          <div className="input-icon">
+          <div className="inputIcon">
             <Search />
             <input
               className="input"
@@ -137,39 +137,39 @@ export default function HelpCenterAdmin() {
         </div>
 
         {status === 'loading' ? (
-          <div className="lazy-loader">
+          <div className="lazyLoader">
             <Loader label={t('hcAdmin.loading')} />
           </div>
         ) : status === 'failed' && allArticles.length === 0 ? (
-          <div className="empty-state" role="alert">
+          <div className="emptyState" role="alert">
             <CircleAlert />
             <strong>{t('errors.loadFailed')}</strong>
-            <span className="text-sm">{t(error)}</span>
-            <button type="button" className="btn btn-outline btn-sm" onClick={() => dispatch(fetchArticles())}>
+            <span className="textSm">{t(error)}</span>
+            <button type="button" className="btn btnOutline btnSm" onClick={() => dispatch(fetchArticles())}>
               {t('common.tryAgain')}
             </button>
           </div>
         ) : articles.length === 0 ? (
-          <div className="empty-state">
+          <div className="emptyState">
             <BookOpen />
             <strong>{t('hcAdmin.noArticles')}</strong>
           </div>
         ) : (
-          <div className="table-wrap">
+          <div className="tableWrap">
             <table className="table">
               <thead>
                 <tr>
                   <th>{t('hcAdmin.title')}</th>
                   <th>{t('templates.categoryLabel')}</th>
                   <th>{t('contactPanel.status')}</th>
-                  <th className="hide-sm">{t('hcAdmin.views')}</th>
-                  <th className="hide-sm">{t('hcAdmin.updated')}</th>
+                  <th className="hideSm">{t('hcAdmin.views')}</th>
+                  <th className="hideSm">{t('hcAdmin.updated')}</th>
                 </tr>
               </thead>
               <tbody>
                 {articles.map((article) => (
-                  <tr key={article.id} className="is-clickable" onClick={() => setEditing(article)}>
-                    <td className="hc-admin-title">
+                  <tr key={article.id} className="isClickable" onClick={() => setEditing(article)}>
+                    <td className="hcAdminTitle">
                       <strong>{article.title}</strong>
                       <span>{article.excerpt}</span>
                     </td>
@@ -177,7 +177,7 @@ export default function HelpCenterAdmin() {
                     <td>
                       <button
                         type="button"
-                        className={article.status === 'published' ? 'badge badge-green status-toggle' : 'badge status-toggle'}
+                        className={article.status === 'published' ? 'badge badgeGreen statusToggle' : 'badge statusToggle'}
                         title={article.status === 'published' ? t('hcAdmin.toDraft') : t('hcAdmin.toPublish')}
                         onClick={(event) => {
                           event.stopPropagation()
@@ -187,13 +187,13 @@ export default function HelpCenterAdmin() {
                         {t(`hcAdmin.status.${article.status}`, { defaultValue: article.status })}
                       </button>
                     </td>
-                    <td className="hide-sm">
+                    <td className="hideSm">
                       {article.views.toLocaleString()}
                       {article.helpful + article.notHelpful > 0 && (
-                        <span className="muted text-sm hc-admin-votes"> · {article.helpful} 👍 {article.notHelpful} 👎</span>
+                        <span className="muted textSm hcAdminVotes"> · {article.helpful} 👍 {article.notHelpful} 👎</span>
                       )}
                     </td>
-                    <td className="hide-sm muted nowrap">{relativeTime(article.updatedAt)}</td>
+                    <td className="hideSm muted nowrap">{relativeTime(article.updatedAt)}</td>
                   </tr>
                 ))}
               </tbody>

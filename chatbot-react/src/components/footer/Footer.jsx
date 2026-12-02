@@ -16,17 +16,17 @@ const YEAR = new Date().getFullYear()
 export default function Footer() {
   const { t } = useTranslation()
   return (
-    <footer className="site-footer">
+    <footer className="siteFooter">
       <div className="container">
         {/* Section: brand column + link columns */}
-        <div className="footer-top">
-          <div className="footer-brand">
+        <div className="footerTop">
+          <div className="footerBrand">
             <Logo />
             <p>{t('footer.blurb')}</p>
           </div>
 
           {FOOTER_LINKS.map((group) => (
-            <div key={group.title} className="footer-col">
+            <div key={group.title} className="footerCol">
               <h3>{t(group.title)}</h3>
               <ul>
                 {group.links.map((link) => (
@@ -40,7 +40,7 @@ export default function Footer() {
         </div>
 
         {/* Section: copyright and legal links */}
-        <div className="footer-bottom">
+        <div className="footerBottom">
           <p>{t('footer.copyright', { year: YEAR })}</p>
           <div>
             <Link to="/privacy-policy">{t('footer.privacy')}</Link>

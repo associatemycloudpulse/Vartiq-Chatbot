@@ -33,7 +33,7 @@ export const frameCsp = (showRemote) => `default-src 'none'; style-src 'unsafe-i
 
 // The frame's base styles. Rules marked !important are the ones a mail may not change: the page scrolls sideways only, takes
 // its height from its content (EmailBody sizes the frame to it), and pictures stay inside the mail and under the height cap.
-// Everything else is a default the mail's own styles override. `.is-legacy` marks a mail saved before the sender's layout was
+// Everything else is a default the mail's own styles override. `.isLegacy` marks a mail saved before the sender's layout was
 // kept (no htmlVersion): it gets the fallbacks it was shown with before.
 // Used in: this file (mailFrameDocument).
 const FRAME_CSS = `
@@ -45,22 +45,22 @@ body {
 }
 #${MAIL_ROOT_ID} { display: flow-root; }
 img { max-width: 100% !important; max-height: ${MAX_IMAGE_HEIGHT}px !important; object-fit: contain; }
-img.can-open { cursor: zoom-in; }
-img.is-blocked {
+img.canOpen { cursor: zoom-in; }
+img.isBlocked {
   display: inline-block; min-width: 48px; min-height: 24px; height: auto !important; overflow: hidden; vertical-align: middle;
   border: 1px dashed #d9dce6; border-radius: 6px; background: #f3f4f8; color: #5b6070; font-size: 11px; line-height: 1.3;
 }
-img.is-failed { opacity: 0.7; }
-img.is-waiting { cursor: pointer; }
+img.isFailed { opacity: 0.7; }
+img.isWaiting { cursor: pointer; }
 table { max-width: 100%; }
 pre { max-width: 100%; overflow-x: auto; white-space: pre-wrap; }
 a { color: #1d4ed8; }
 blockquote { margin: 6px 0; padding-left: 10px; border-left: 3px solid #d9dce6; color: #5b6070; }
 .gmail_signature, .moz-signature { margin-top: 10px; padding-top: 8px; border-top: 1px solid #d9dce6; font-size: 12px; color: #5b6070; }
-.is-legacy p { margin: 0; }
-.is-legacy table { border-collapse: collapse; }
-.is-legacy img { vertical-align: middle; }
-.is-legacy img:not([width]):not([height]):not([style*='width']) { max-width: min(100%, 240px) !important; }
+.isLegacy p { margin: 0; }
+.isLegacy table { border-collapse: collapse; }
+.isLegacy img { vertical-align: middle; }
+.isLegacy img:not([width]):not([height]):not([style*='width']) { max-width: min(100%, 240px) !important; }
 `
 
 /**
@@ -72,7 +72,7 @@ blockquote { margin: 6px 0; padding-left: 10px; border-left: 3px solid #d9dce6; 
 export const mailFrameDocument = (cleanHtml, { showRemote = false, legacy = false } = {}) =>
   `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${frameCsp(showRemote)}">` +
   `<meta name="color-scheme" content="light"><base target="_blank"><style>${FRAME_CSS}</style></head>` +
-  `<body><div id="${MAIL_ROOT_ID}"${legacy ? ' class="is-legacy"' : ''} data-remote="${showRemote ? '1' : '0'}">${cleanHtml ?? ''}</div></body></html>`
+  `<body><div id="${MAIL_ROOT_ID}"${legacy ? ' class="isLegacy"' : ''} data-remote="${showRemote ? '1' : '0'}">${cleanHtml ?? ''}</div></body></html>`
 
 /**
  * The height (px) to give the frame: the page's content plus the sideways scrollbar when a wide mail has one, never over

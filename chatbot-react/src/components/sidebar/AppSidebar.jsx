@@ -63,8 +63,8 @@ export default function AppSidebar() {
   const roleLabel = isAdmin ? t('roles.admin') : t('roles.agent')
 
   return (
-    <aside className="app-sidebar">
-      <Link to={homePath} className="app-sidebar-brand" title={isAdmin ? t('admin.nav.goDashboard') : t('admin.nav.goInbox')}>
+    <aside className="appSidebar">
+      <Link to={homePath} className="appSidebarBrand" title={isAdmin ? t('admin.nav.goDashboard') : t('admin.nav.goInbox')}>
         <LogoMark size={28} />
         <div>
           <strong>{user?.workspace ?? 'Vartiq'}</strong>
@@ -72,19 +72,19 @@ export default function AppSidebar() {
         </div>
       </Link>
 
-      <nav className="app-sidebar-nav" aria-label={roleLabel}>
+      <nav className="appSidebarNav" aria-label={roleLabel}>
         {groups.map((group) => (
-          <div key={group.id} className="app-sidebar-group">
-            <p className="app-sidebar-group-label">
+          <div key={group.id} className="appSidebarGroup">
+            <p className="appSidebarGroupLabel">
               <span>{t(`admin.nav.groups.${group.id}`)}</span>
-              {group.adminChip && <span className="app-sidebar-chip">{t('roles.admin')}</span>}
+              {group.adminChip && <span className="appSidebarChip">{t('roles.admin')}</span>}
             </p>
             {group.items.map(({ to, label, icon: Icon, count }) => (
-              <NavLink key={to} to={to} end={to === urls.dashboard} title={label} className={({ isActive }) => (isActive ? 'is-active' : '')}>
+              <NavLink key={to} to={to} end={to === urls.dashboard} title={label} className={({ isActive }) => (isActive ? 'isActive' : '')}>
                 <Icon size={18} aria-hidden="true" />
-                <span className="app-sidebar-label">{label}</span>
+                <span className="appSidebarLabel">{label}</span>
                 {count > 0 && (
-                  <span className="app-sidebar-count" aria-label={t('admin.nav.unattendedCount', { count })}>
+                  <span className="appSidebarCount" aria-label={t('admin.nav.unattendedCount', { count })}>
                     {count}
                   </span>
                 )}

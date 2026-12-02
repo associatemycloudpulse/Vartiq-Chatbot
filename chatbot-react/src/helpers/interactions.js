@@ -2,14 +2,14 @@
 // Imported by: main.jsx (calls initInteractions once at startup).
 
 // CSS selector of elements that get the click ripple. Used in: this file (handleRipple).
-const RIPPLE_TARGETS = '.btn, .icon-btn'
+const RIPPLE_TARGETS = '.btn, .iconBtn'
 // CSS selector of marketing-page elements that fade in when scrolled into view. Used in: this file (setupReveal scan).
 const REVEAL_TARGETS = [
-  '.site-main .section-heading',
-  '.site-main .feature-card',
-  '.site-main .split > *',
-  '.site-main .card',
-  '.site-main [data-reveal]',
+  '.siteMain .sectionHeading',
+  '.siteMain .featureCard',
+  '.siteMain .split > *',
+  '.siteMain .card',
+  '.siteMain [data-reveal]',
 ].join(',')
 
 /**
@@ -19,7 +19,7 @@ const REVEAL_TARGETS = [
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
- * On pointer down over a button, stores the click position in CSS vars (--rx/--ry) and restarts the "is-rippling" animation.
+ * On pointer down over a button, stores the click position in CSS vars (--rx/--ry) and restarts the "isRippling" animation.
  * Used in: this file (document 'pointerdown' listener added in initInteractions).
  */
 function handleRipple(event) {
@@ -28,22 +28,22 @@ function handleRipple(event) {
   const rect = target.getBoundingClientRect()
   target.style.setProperty('--rx', `${event.clientX - rect.left}px`)
   target.style.setProperty('--ry', `${event.clientY - rect.top}px`)
-  target.classList.remove('is-rippling')
+  target.classList.remove('isRippling')
   // Force a reflow so the animation restarts on rapid clicks.
   void target.offsetWidth
-  target.classList.add('is-rippling')
+  target.classList.add('isRippling')
 }
 
 /**
- * Removes the "is-rippling" class when the ripple CSS animation ends.
+ * Removes the "isRippling" class when the ripple CSS animation ends.
  * Used in: this file (document 'animationend' listener added in initInteractions).
  */
 function handleRippleEnd(event) {
-  if (event.animationName === 'ripple') event.target.classList.remove('is-rippling')
+  if (event.animationName === 'ripple') event.target.classList.remove('isRippling')
 }
 
 /**
- * Adds the "reveal" class to REVEAL_TARGETS and an IntersectionObserver that adds "is-visible" when they scroll into view.
+ * Adds the "reveal" class to REVEAL_TARGETS and an IntersectionObserver that adds "isVisible" when they scroll into view.
  * A MutationObserver rescans #root so elements on newly rendered pages are picked up too.
  * Used in: this file (initInteractions).
  */
@@ -55,7 +55,7 @@ function setupReveal() {
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return
-        entry.target.classList.add('is-visible')
+        entry.target.classList.add('isVisible')
         observer.unobserve(entry.target)
       })
     },

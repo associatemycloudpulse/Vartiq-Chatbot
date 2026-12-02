@@ -5,38 +5,38 @@
  * Shown on: every public page, rendered at the bottom by layouts/PublicLayout.jsx
  */
 
-/* .site-footer – outer <footer> with top border and light surface background (Footer.jsx) */
-.site-footer {
+/* .siteFooter – outer <footer> with top border and light surface background (Footer.jsx) */
+.siteFooter {
   padding: 72px 0 32px;
   border-top: 1px solid var(--line-2);
   background: var(--surface);
 }
 
-/* .footer-top – grid: wide brand column + 3 link columns (Footer.jsx) */
-.footer-top {
+/* .footerTop – grid: wide brand column + 3 link columns (Footer.jsx) */
+.footerTop {
   display: grid;
   grid-template-columns: 1.6fr repeat(3, 1fr);
   gap: 40px;
 }
 
-/* .footer-brand – left column with the logo, tagline and system status pill (Footer.jsx) */
-.footer-brand {
+/* .footerBrand – left column with the logo, tagline and system status pill (Footer.jsx) */
+.footerBrand {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
 }
 
-/* .footer-brand p – the "AI-powered customer support platform…" tagline */
-.footer-brand p {
+/* .footerBrand p – the "AI-powered customer support platform…" tagline */
+.footerBrand p {
   max-width: 300px;
   font-size: 14px;
   line-height: 1.6;
   color: var(--muted);
 }
 
-/* .footer-col h3 – heading of each link column (from FOOTER_LINKS in Constants) (Footer.jsx) */
-.footer-col h3 {
+/* .footerCol h3 – heading of each link column (from FOOTER_LINKS in Constants) (Footer.jsx) */
+.footerCol h3 {
   margin-bottom: 14px;
   font-size: 14px;
   font-weight: 700;
@@ -45,26 +45,26 @@
   font-weight: var(--fw-semi);
 }
 
-/* .footer-col ul – vertical list of links in a column */
-.footer-col ul {
+/* .footerCol ul – vertical list of links in a column */
+.footerCol ul {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-/* .footer-col a – individual footer link */
-.footer-col a {
+/* .footerCol a – individual footer link */
+.footerCol a {
   font-size: 14px;
   color: var(--muted);
 }
 
-/* .footer-col a:hover – mouse over a footer link: turns brand colour */
-.footer-col a:hover {
+/* .footerCol a:hover – mouse over a footer link: turns brand colour */
+.footerCol a:hover {
   color: var(--brand);
 }
 
-/* .footer-bottom – bottom bar with copyright text and Privacy/Terms/Help links (Footer.jsx) */
-.footer-bottom {
+/* .footerBottom – bottom bar with copyright text and Privacy/Terms/Help links (Footer.jsx) */
+.footerBottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -76,34 +76,34 @@
   color: var(--muted);
 }
 
-/* .footer-bottom div – the Privacy / Terms / Help link group */
-.footer-bottom div {
+/* .footerBottom div – the Privacy / Terms / Help link group */
+.footerBottom div {
   display: flex;
   gap: 20px;
 }
 
-/* .footer-bottom a:hover – mouse over a bottom-bar link: darkens to main text colour */
-.footer-bottom a:hover {
+/* .footerBottom a:hover – mouse over a bottom-bar link: darkens to main text colour */
+.footerBottom a:hover {
   color: var(--ink);
 }
 
 /* @media (max-width: 991px) – tablets: link columns go 2 per row, brand block spans the full width */
 @media (max-width: 991px) {
-  /* .footer-top – 2-column grid */
-  .footer-top {
+  /* .footerTop – 2-column grid */
+  .footerTop {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* .footer-brand – spans both columns on its own row */
-  .footer-brand {
+  /* .footerBrand – spans both columns on its own row */
+  .footerBrand {
     grid-column: 1 / -1;
   }
 }
 
 /* @media (max-width: 520px) – phones: copyright and links stack vertically */
 @media (max-width: 520px) {
-  /* .footer-bottom – column layout, left aligned */
-  .footer-bottom {
+  /* .footerBottom – column layout, left aligned */
+  .footerBottom {
     flex-direction: column;
     align-items: flex-start;
   }

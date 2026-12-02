@@ -32,9 +32,9 @@ export default function Home() {
       {/* Section: "Solutions" industry picker with a sample conversation */}
       <section className="section">
         <div className="container">
-          <div className="section-heading">
+          <div className="sectionHeading">
             <span className="eyebrow">{t('nav.solutions')}</span>
-            <h2 className="display-2">{t('home.industries.title')}</h2>
+            <h2 className="display2">{t('home.industries.title')}</h2>
             <p className="lead">{t('home.industries.lead')}</p>
           </div>
           <IndustryShowcase activeId={industry} onChange={setIndustry} />

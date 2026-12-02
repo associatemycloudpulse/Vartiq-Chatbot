@@ -10,7 +10,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import 'locales/i18n'
 
-globalThis.IS_REACT_ACT_ENVIRONMENT = true
+globalThis.ISREACTACTENVIRONMENT = true
 // jsdom has no ResizeObserver; the chart only needs one that exists (it falls back to its own default width).
 globalThis.ResizeObserver = class {
   observe() {}
@@ -104,8 +104,8 @@ const mount = async ({ overview, status = 'succeeded' }) => {
 }
 
 const text = () => container.textContent
-const names = () => [...container.querySelectorAll('.dash-team .dash-table tbody th .team-who > span:nth-child(2)')].map((node) => node.textContent.replace('(you)', '').trim())
-const header = (label) => [...container.querySelectorAll('.th-sort')].find((button) => button.textContent.trim() === label)
+const names = () => [...container.querySelectorAll('.dashTeam .dashTable tbody th .teamWho > span:nth-child(2)')].map((node) => node.textContent.replace('(you)', '').trim())
+const header = (label) => [...container.querySelectorAll('.thSort')].find((button) => button.textContent.trim() === label)
 const click = (element) => act(async () => element.click())
 const type = (input, value) =>
   act(async () => {
@@ -130,44 +130,44 @@ describe('while the first numbers load', () => {
     await mount({ overview: null, status: 'loading' })
     const status = container.querySelector('[role="status"][aria-busy="true"]')
     expect(status).not.toBeNull()
-    expect(container.querySelectorAll('.kpi-card.is-skeleton')).toHaveLength(6)
-    expect(container.querySelectorAll('button.kpi-card')).toHaveLength(0)
+    expect(container.querySelectorAll('.kpiCard.isSkeleton')).toHaveLength(6)
+    expect(container.querySelectorAll('button.kpiCard')).toHaveLength(0)
     expect(text()).not.toContain('Welcome back')
   })
 
   test('a failed first load still offers "Try again" instead of placeholders for ever', async () => {
     await mount({ overview: null, status: 'failed' })
     expect(text()).toContain('Could not load your inbox')
-    expect(container.querySelector('.kpi-card.is-skeleton')).toBeNull()
+    expect(container.querySelector('.kpiCard.isSkeleton')).toBeNull()
   })
 })
 
 describe('the cards', () => {
   test('six cards; new today and resolved today say how they compare with yesterday', async () => {
     await mount({ overview: overviewOf() })
-    expect(container.querySelectorAll('button.kpi-card')).toHaveLength(6)
-    const trends = [...container.querySelectorAll('.kpi-trend')]
+    expect(container.querySelectorAll('button.kpiCard')).toHaveLength(6)
+    const trends = [...container.querySelectorAll('.kpiTrend')]
     expect(trends).toHaveLength(2)
     expect(trends[0].textContent).toContain('+3 vs yesterday')
-    expect(trends[0].className).toContain('is-neutral')
+    expect(trends[0].className).toContain('isNeutral')
     expect(trends[0].title).toContain('(+50%)')
     expect(trends[1].textContent).toContain('−2 vs yesterday')
-    expect(trends[1].className).toContain('is-bad')
+    expect(trends[1].className).toContain('isBad')
     expect(trends[1].title).toContain('(-40%)')
   })
 
   test('fewer resolved is amber, more is green, equal is a quiet "same"', async () => {
     await mount({ overview: overviewOf({ trend: { created: { today: 4, yesterday: 4 }, resolved: { today: 7, yesterday: 2 } } }) })
-    const [created, resolved] = [...container.querySelectorAll('.kpi-trend')]
+    const [created, resolved] = [...container.querySelectorAll('.kpiTrend')]
     expect(created.textContent).toContain('Same as yesterday')
-    expect(resolved.className).toContain('is-good')
+    expect(resolved.className).toContain('isGood')
     expect(resolved.textContent).toContain('+5')
   })
 
   test('a server that sends no trend (older version) shows no trend lines and does not crash', async () => {
     await mount({ overview: overviewOf({ trend: undefined }) })
-    expect(container.querySelectorAll('.kpi-trend')).toHaveLength(0)
-    expect(container.querySelectorAll('button.kpi-card')).toHaveLength(6)
+    expect(container.querySelectorAll('.kpiTrend')).toHaveLength(0)
+    expect(container.querySelectorAll('button.kpiCard')).toHaveLength(6)
     expect(text()).toContain('New today')
   })
 })
@@ -175,13 +175,13 @@ describe('the cards', () => {
 describe('the Insights cards', () => {
   test('four cards of the last 7 days, each against the 7 days before', async () => {
     await mount({ overview: overviewOf() })
-    const cards = [...container.querySelectorAll('.dash-insights .dash-kpi')]
+    const cards = [...container.querySelectorAll('.dashInsights .dashKpi')]
     expect(cards).toHaveLength(4)
     expect(cards[0].textContent).toContain('120')
     expect(cards[0].textContent).toContain('+20%')
     expect(cards[0].textContent).toContain('14 still open')
     expect(cards[1].textContent).toContain('4m')
-    expect(cards[1].querySelector('.dash-delta').className).toContain('is-good')
+    expect(cards[1].querySelector('.dashDelta').className).toContain('isGood')
     expect(cards[2].textContent).toContain('88')
     expect(cards[2].textContent).toContain('75% of new conversations')
     expect(cards[3].textContent).toContain('4.6 / 5')
@@ -191,13 +191,13 @@ describe('the Insights cards', () => {
   test('a card with nothing earlier to compare with says so instead of showing a made-up change', async () => {
     insights.current = { report: reportOf({ previous: { from: 'a', to: 'b', conversations: 0, resolvedInRange: 0, firstReplyMedian: null, ratingAverage: null } }), loading: false, failed: false }
     await mount({ overview: overviewOf() })
-    expect(container.querySelectorAll('.dash-delta.is-none')).toHaveLength(4)
+    expect(container.querySelectorAll('.dashDelta.isNone')).toHaveLength(4)
   })
 
   test('without a rating the card shows a dash and a calm note', async () => {
     insights.current = { report: reportOf({ rating: { average: null, count: 0 } }), loading: false, failed: false }
     await mount({ overview: overviewOf() })
-    const card = container.querySelectorAll('.dash-insights .dash-kpi')[3]
+    const card = container.querySelectorAll('.dashInsights .dashKpi')[3]
     expect(card.textContent).toContain('—')
     expect(card.textContent).toContain('No ratings yet')
   })
@@ -205,58 +205,58 @@ describe('the Insights cards', () => {
   test('while Insights loads there are four placeholders, and if it cannot load the row is simply not there', async () => {
     insights.current = { report: null, loading: true, failed: false }
     await mount({ overview: overviewOf() })
-    expect(container.querySelector('.dash-insights')).toBeNull()
+    expect(container.querySelector('.dashInsights')).toBeNull()
     await act(async () => root.unmount())
     root = createRoot(container)
     insights.current = { report: null, loading: false, failed: false }
     await mount({ overview: overviewOf() })
-    expect(container.querySelector('.dash-insights')).toBeNull()
-    expect(container.querySelectorAll('button.kpi-card')).toHaveLength(6)
+    expect(container.querySelector('.dashInsights')).toBeNull()
+    expect(container.querySelectorAll('button.kpiCard')).toHaveLength(6)
   })
 })
 
 describe('the channels card', () => {
   test('one row per channel with its share and count, biggest first', async () => {
     await mount({ overview: overviewOf() })
-    const rows = [...container.querySelectorAll('.share-list li')]
-    expect(rows.map((row) => row.querySelector('.share-name').textContent)).toEqual(['WhatsApp', 'Website', 'Email'])
+    const rows = [...container.querySelectorAll('.shareList li')]
+    expect(rows.map((row) => row.querySelector('.shareName').textContent)).toEqual(['WhatsApp', 'Website', 'Email'])
     expect(rows[0].textContent).toContain('50%')
     expect(rows[0].textContent).toContain('(60)')
-    expect(rows[0].querySelector('.share-fill').style.width).toBe('50%')
+    expect(rows[0].querySelector('.shareFill').style.width).toBe('50%')
   })
 
   test('says so when no conversation came in', async () => {
     insights.current = { report: reportOf({ channels: [] }), loading: false, failed: false }
     await mount({ overview: overviewOf() })
-    expect(container.querySelector('.share-list')).toBeNull()
+    expect(container.querySelector('.shareList')).toBeNull()
     expect(text()).toContain('No channels yet.')
   })
 
   test('Export CSV asks for the last 7 days once per click, and Detailed report goes to Insights', async () => {
     await mount({ overview: overviewOf() })
-    const button = [...container.querySelectorAll('.dash-ghost')].find((node) => node.textContent.includes('Export CSV'))
+    const button = [...container.querySelectorAll('.dashGhost')].find((node) => node.textContent.includes('Export CSV'))
     await click(button)
     expect(exportCalls).toEqual([{ from: '2026-03-01', to: '2026-03-07' }])
-    expect(container.querySelector('a.dash-solid').getAttribute('href')).toBe('/dashboard/admin/reports')
+    expect(container.querySelector('a.dashSolid').getAttribute('href')).toBe('/dashboard/admin/reports')
   })
 })
 
 describe('the waiting customers table', () => {
   test('one row per customer with channel, how long, the last words and an Open button', async () => {
     await mount({ overview: overviewOf() })
-    const rows = [...container.querySelectorAll('.attention-table tbody tr')]
+    const rows = [...container.querySelectorAll('.attentionTable tbody tr')]
     expect(rows).toHaveLength(2)
     expect(rows[0].textContent).toContain('Stitch')
     expect(rows[0].textContent).toContain('Google Labs')
     expect(rows[0].textContent).toContain('Email')
     expect(rows[0].textContent).toContain('Got a product in market?')
-    expect(rows[0].querySelector('.attention-open').getAttribute('aria-label')).toBe('Open the conversation with Stitch')
+    expect(rows[0].querySelector('.attentionOpen').getAttribute('aria-label')).toBe('Open the conversation with Stitch')
     expect(rows[1].textContent).not.toContain('undefined')
   })
 
   test('with nobody waiting it says all caught up instead of an empty table', async () => {
     await mount({ overview: overviewOf({ attention: [] }) })
-    expect(container.querySelector('.attention-table')).toBeNull()
+    expect(container.querySelector('.attentionTable')).toBeNull()
     expect(text()).toContain('All caught up')
   })
 })
@@ -264,19 +264,19 @@ describe('the waiting customers table', () => {
 describe('the 7-day chart', () => {
   test('draws the chart when the numbers are there', async () => {
     await mount({ overview: overviewOf() })
-    expect(container.querySelector('.dash-chart .trend')).not.toBeNull()
+    expect(container.querySelector('.dashChart .trend')).not.toBeNull()
     expect(text()).toContain('Last 7 days')
   })
 
   test('a placeholder while it loads, and a calm note (not an empty hole) when it could not load', async () => {
     insights.current = { report: null, loading: true, failed: false }
     await mount({ overview: overviewOf() })
-    expect(container.querySelector('.dash-chart .skel-chart')).not.toBeNull()
+    expect(container.querySelector('.dashChart .skelChart')).not.toBeNull()
     await act(async () => root.unmount())
     root = createRoot(container)
     insights.current = { report: null, loading: false, failed: false }
     await mount({ overview: overviewOf() })
-    expect(container.querySelector('.dash-chart .trend')).toBeNull()
+    expect(container.querySelector('.dashChart .trend')).toBeNull()
     expect(text()).toContain('The chart could not be loaded')
   })
 })
@@ -285,7 +285,7 @@ describe('the Team table', () => {
   test('lists the teammates in the server order, with the unassigned row last', async () => {
     await mount({ overview: overviewOf() })
     expect(names()).toEqual(['Zoya Khan', 'amit Rao', 'Meera Das'])
-    expect(container.querySelector('.dash-team .dash-table tbody tr:last-child th').textContent).toBe('Unassigned')
+    expect(container.querySelector('.dashTeam .dashTable tbody tr:last-child th').textContent).toBe('Unassigned')
   })
 
   test('a number column sorts biggest first, then smallest first, then back to the server order', async () => {
@@ -311,21 +311,21 @@ describe('the Team table', () => {
 
   test('the search narrows the list by name, hides the unassigned row, and says so when nobody matches', async () => {
     await mount({ overview: overviewOf() })
-    const input = container.querySelector('.dash-search input')
+    const input = container.querySelector('.dashSearch input')
     await type(input, 'MEE')
     expect(names()).toEqual(['Meera Das'])
-    expect(container.querySelector('.dash-team .dash-table tbody').textContent).not.toContain('Unassigned')
+    expect(container.querySelector('.dashTeam .dashTable tbody').textContent).not.toContain('Unassigned')
     await type(input, 'zzz')
     expect(names()).toEqual([])
     expect(text()).toContain('No teammate matches “zzz”')
     await type(input, '')
     expect(names()).toHaveLength(3)
-    expect(container.querySelector('.dash-team .dash-table tbody tr:last-child th').textContent).toBe('Unassigned')
+    expect(container.querySelector('.dashTeam .dashTable tbody tr:last-child th').textContent).toBe('Unassigned')
   })
 
   test('the search and the sort work together', async () => {
     await mount({ overview: overviewOf() })
-    await type(container.querySelector('.dash-search input'), 'a')
+    await type(container.querySelector('.dashSearch input'), 'a')
     await click(header('Open'))
     expect(names()).toEqual(['amit Rao', 'Meera Das', 'Zoya Khan'])
   })

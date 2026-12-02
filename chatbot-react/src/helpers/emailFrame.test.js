@@ -42,8 +42,8 @@ describe('mailFrameDocument', () => {
   })
 
   test('a mail saved before layouts were kept is marked, a newer one is not, and no mail is still a page', () => {
-    expect(mailFrameDocument('<p>x</p>', { legacy: true })).toContain(`<div id="${MAIL_ROOT_ID}" class="is-legacy" data-remote="0">`)
-    expect(mailFrameDocument('<p>x</p>')).not.toContain('class="is-legacy"')
+    expect(mailFrameDocument('<p>x</p>', { legacy: true })).toContain(`<div id="${MAIL_ROOT_ID}" class="isLegacy" data-remote="0">`)
+    expect(mailFrameDocument('<p>x</p>')).not.toContain('class="isLegacy"')
     expect(mailFrameDocument(undefined)).toContain(`<div id="${MAIL_ROOT_ID}" data-remote="0"></div>`)
   })
 })

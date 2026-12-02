@@ -28,7 +28,9 @@ import { errorToast } from 'utils/toastMessage'
 import { AttentionTable, ChannelShare, InsightKpi } from './DashboardWidgets'
 import { filterRows, nextSort, sortRows, trendOf } from './dashboardTable'
 import 'pages/admin/reports/reports.css'
-import './dashboard.css'
+import './dashboard.css'
+import { cap } from 'helpers/classNames'
+
 
 // Icon of each KPI card, by tile id. Used in: this file (KPI cards).
 const TILE_ICONS = { open: MessagesSquare, unattended: BellRing, unassigned: UserX, pending: Hourglass, created: MessageSquarePlus, resolved: CircleCheck }
@@ -40,61 +42,61 @@ const TILE_ICONS = { open: MessagesSquare, unattended: BellRing, unassigned: Use
  */
 function DashboardSkeleton({ label }) {
   return (
-    <div className="page dashboard-overview" role="status" aria-busy="true" aria-label={label}>
-      <div className="dash-head">
-        <div className="skel-stack">
-          <span className="skel skel-text is-short" />
-          <span className="skel skel-title" />
-          <span className="skel skel-text" />
+    <div className="page dashboardOverview" role="status" aria-busy="true" aria-label={label}>
+      <div className="dashHead">
+        <div className="skelStack">
+          <span className="skel skelText isShort" />
+          <span className="skel skelTitle" />
+          <span className="skel skelText" />
         </div>
-        <span className="skel skel-button" />
+        <span className="skel skelButton" />
       </div>
-      <div className="kpi-grid">
+      <div className="kpiGrid">
         {Array.from({ length: 6 }, (_, index) => (
-          <div key={index} className="kpi-card is-skeleton">
-            <span className="skel skel-text is-short" />
-            <span className="skel skel-number" />
-            <span className="skel skel-text" />
+          <div key={index} className="kpiCard isSkeleton">
+            <span className="skel skelText isShort" />
+            <span className="skel skelNumber" />
+            <span className="skel skelText" />
           </div>
         ))}
       </div>
-      <div className="dash-insights">
+      <div className="dashInsights">
         {Array.from({ length: 4 }, (_, index) => (
-          <div key={index} className="dash-kpi">
-            <span className="skel skel-text is-short" />
-            <span className="skel skel-number" />
-            <span className="skel skel-text" />
+          <div key={index} className="dashKpi">
+            <span className="skel skelText isShort" />
+            <span className="skel skelNumber" />
+            <span className="skel skelText" />
           </div>
         ))}
       </div>
-      <div className="dash-card dash-chart">
-        <div className="dash-card-head">
-          <span className="skel skel-text is-short" />
+      <div className="dashCard dashChart">
+        <div className="dashCardHead">
+          <span className="skel skelText isShort" />
         </div>
-        <div className="dash-chart-body">
-          <span className="skel skel-chart" />
+        <div className="dashChartBody">
+          <span className="skel skelChart" />
         </div>
       </div>
-      <div className="dash-lower">
-        <div className="dash-card">
-          <div className="dash-card-head">
-            <span className="skel skel-text is-short" />
+      <div className="dashLower">
+        <div className="dashCard">
+          <div className="dashCardHead">
+            <span className="skel skelText isShort" />
           </div>
           {Array.from({ length: 4 }, (_, index) => (
-            <div key={index} className="skel-row">
-              <span className="skel skel-avatar" />
-              <span className="skel skel-text" />
+            <div key={index} className="skelRow">
+              <span className="skel skelAvatar" />
+              <span className="skel skelText" />
             </div>
           ))}
         </div>
-        <div className="dash-card">
-          <div className="dash-card-head">
-            <span className="skel skel-text is-short" />
+        <div className="dashCard">
+          <div className="dashCardHead">
+            <span className="skel skelText isShort" />
           </div>
           {Array.from({ length: 4 }, (_, index) => (
-            <div key={index} className="skel-row">
-              <span className="skel skel-avatar" />
-              <span className="skel skel-text" />
+            <div key={index} className="skelRow">
+              <span className="skel skelAvatar" />
+              <span className="skel skelText" />
             </div>
           ))}
         </div>
@@ -112,11 +114,11 @@ function DashboardSkeleton({ label }) {
 function TrendLine({ trend, goodWhenUp }) {
   const { t } = useTranslation()
   const Arrow = trend.direction === 'up' ? ArrowUp : trend.direction === 'down' ? ArrowDown : Minus
-  const tone = !goodWhenUp || trend.direction === 'flat' ? 'is-neutral' : trend.direction === 'up' ? 'is-good' : 'is-bad'
+  const tone = !goodWhenUp || trend.direction === 'flat' ? 'isNeutral' : trend.direction === 'up' ? 'isGood' : 'isBad'
   const text = trend.direction === 'flat' ? t('dashboard.trend.same') : t(`dashboard.trend.${trend.direction}`, { value: Math.abs(trend.delta) })
   const percent = trend.percent == null ? '' : ` (${trend.percent > 0 ? '+' : ''}${trend.percent}%)`
   return (
-    <span className={`kpi-trend ${tone}`} title={`${t('dashboard.trend.hint')}${percent}`}>
+    <span className={`kpiTrend ${tone}`} title={`${t('dashboard.trend.hint')}${percent}`}>
       <Arrow size={13} aria-hidden="true" /> {text}
     </span>
   )
@@ -217,12 +219,12 @@ export default function Dashboard() {
   // The overview arrives from the server a moment after the page opens (layouts/AdminLayout.jsx); the cards below read it.
   if (!overview && loadStatus === 'failed') {
     return (
-      <div className="page empty-state">
+      <div className="page emptyState">
         <strong>{t('dashboard.loadFailed')}</strong>
-        <span className="text-sm">{t('dashboard.loadFailedHint')}</span>
+        <span className="textSm">{t('dashboard.loadFailedHint')}</span>
         <button
           type="button"
-          className="btn btn-primary"
+          className="btn btnPrimary"
           onClick={() => {
             dispatch(fetchConversations())
             dispatch(fetchOverview())
@@ -265,8 +267,8 @@ export default function Dashboard() {
     const active = sort?.key === key
     const Arrow = !active ? ArrowUpDown : sort.dir === 'asc' ? ChevronUp : ChevronDown
     return (
-      <th scope="col" className={isNumber ? 'is-number' : undefined} aria-sort={!active ? 'none' : sort.dir === 'asc' ? 'ascending' : 'descending'}>
-        <button type="button" className={active ? 'th-sort is-active' : 'th-sort'} onClick={() => setSort(nextSort(sort, key))}>
+      <th scope="col" className={isNumber ? 'isNumber' : undefined} aria-sort={!active ? 'none' : sort.dir === 'asc' ? 'ascending' : 'descending'}>
+        <button type="button" className={active ? 'thSort isActive' : 'thSort'} onClick={() => setSort(nextSort(sort, key))}>
           {label}
           <Arrow size={12} aria-hidden="true" />
         </button>
@@ -275,32 +277,32 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="page dashboard-overview">
-      <div className="dash-head">
+    <div className="page dashboardOverview">
+      <div className="dashHead">
         <div>
-          <span className="dash-date">
+          <span className="dashDate">
             {today}
-            <span className="dash-live">
+            <span className="dashLive">
               <i aria-hidden="true" /> {t('reports.live')}
             </span>
           </span>
           <h2>{firstName ? t('dashboard.welcome', { name: firstName }) : t('dashboard.welcomeNoName')}</h2>
           <p>{t('dashboard.subtitle')}</p>
         </div>
-        <button type="button" className="dash-primary" onClick={() => openInbox()}>
+        <button type="button" className="dashPrimary" onClick={() => openInbox()}>
           <Inbox size={16} aria-hidden="true" /> {t('dashboard.openInbox')}
         </button>
       </div>
 
       {/* Section: live KPI cards; each opens the inbox with the matching filter */}
-      <div className="kpi-grid">
+      <div className="kpiGrid">
         {tiles.map((tile) => {
           const Icon = TILE_ICONS[tile.id]
           return (
-            <button key={tile.id} type="button" className={`kpi-card is-${tile.tone}`} onClick={() => openInbox(tile.target)}>
-              <span className="kpi-top">
-                <span className="kpi-label">{t(`dashboard.tiles.${tile.id}.label`)}</span>
-                <span className="kpi-icon" aria-hidden="true">
+            <button key={tile.id} type="button" className={`kpiCard is${cap(tile.tone)}`} onClick={() => openInbox(tile.target)}>
+              <span className="kpiTop">
+                <span className="kpiLabel">{t(`dashboard.tiles.${tile.id}.label`)}</span>
+                <span className="kpiIcon" aria-hidden="true">
                   <Icon size={18} />
                 </span>
               </span>
@@ -314,7 +316,7 @@ export default function Dashboard() {
 
       {/* Section: new vs resolved per day for the last 7 days (the Insights numbers) */}
       {report && (
-        <div className="dash-insights" title={t('reports.comparedWith', { range: `${previous.from} – ${previous.to}` })}>
+        <div className="dashInsights" title={t('reports.comparedWith', { range: `${previous.from} – ${previous.to}` })}>
           <InsightKpi
             label={t('dashboard.kpi.new')}
             value={report.totals.conversations.toLocaleString()}
@@ -346,51 +348,51 @@ export default function Dashboard() {
       )}
 
       {/* Section: new vs resolved per day, and where the conversations came from (the Insights numbers of the last 7 days) */}
-      <div className="dash-split">
-        <section className="dash-card dash-chart">
-          <div className="dash-card-head">
+      <div className="dashSplit">
+        <section className="dashCard dashChart">
+          <div className="dashCardHead">
             <h2>{t('dashboard.last7.title')}</h2>
             <span>{t('dashboard.last7.hint')}</span>
           </div>
-          <div className="insights dash-chart-body">
+          <div className="insights dashChartBody">
             {report ? (
               <TrendChart days={report.daily} ariaLabel={t('reports.newVsResolvedAria')} />
             ) : insights.loading ? (
-              <span className="skel skel-chart" role="status" aria-label={t('common.loading')} />
+              <span className="skel skelChart" role="status" aria-label={t('common.loading')} />
             ) : (
-              <p className="dash-note">{t('dashboard.last7.unavailable')}</p>
+              <p className="dashNote">{t('dashboard.last7.unavailable')}</p>
             )}
           </div>
         </section>
 
-        <section className="dash-card dash-channels">
-          <div className="dash-card-head">
+        <section className="dashCard dashChannels">
+          <div className="dashCardHead">
             <h2>{t('dashboard.channels.title')}</h2>
             <span>{t('dashboard.channels.hint')}</span>
           </div>
-          <div className="insights dash-channels-body">
-            {report ? <ChannelShare channels={report.channels} /> : insights.loading ? <span className="skel skel-chart" role="status" aria-label={t('common.loading')} /> : <p className="dash-note">{t('dashboard.last7.unavailable')}</p>}
+          <div className="insights dashChannelsBody">
+            {report ? <ChannelShare channels={report.channels} /> : insights.loading ? <span className="skel skelChart" role="status" aria-label={t('common.loading')} /> : <p className="dashNote">{t('dashboard.last7.unavailable')}</p>}
           </div>
-          <div className="dash-card-foot">
-            <button type="button" className="dash-ghost" onClick={exportCsv} disabled={exporting}>
+          <div className="dashCardFoot">
+            <button type="button" className="dashGhost" onClick={exportCsv} disabled={exporting}>
               <Download size={14} aria-hidden="true" /> {t('reports.export')}
             </button>
-            <Link to={urls.reports} className="dash-solid">
+            <Link to={urls.reports} className="dashSolid">
               {t('dashboard.detailedReport')}
             </Link>
           </div>
         </section>
       </div>
 
-      <div className="dash-lower is-stacked">
+      <div className="dashLower isStacked">
         {/* Section: open conversations whose customer has waited longest for a reply */}
-        <section className="dash-card dash-attention">
-          <div className="dash-card-head">
+        <section className="dashCard dashAttention">
+          <div className="dashCardHead">
             <h2>{t('dashboard.attention')}</h2>
             <span>{t('dashboard.longestFirst')}</span>
           </div>
           {overview.attention.length === 0 ? (
-            <div className="dash-empty">
+            <div className="dashEmpty">
               <CircleCheck size={28} aria-hidden="true" />
               <p>{t('dashboard.caughtUp')}</p>
             </div>
@@ -400,27 +402,27 @@ export default function Dashboard() {
         </section>
 
         {/* Section: one Team table: availability, workload and results per teammate */}
-        <section className="dash-card dash-team">
-          <div className="dash-card-head">
+        <section className="dashCard dashTeam">
+          <div className="dashCardHead">
             <h2>{t('dashboard.team.title')}</h2>
             <span title={t('dashboard.teamCards.hint')}>{t('dashboard.team.subtitle')}</span>
             {rows.length > 1 && (
-              <label className="dash-search">
+              <label className="dashSearch">
                 <Search size={14} aria-hidden="true" />
                 <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t('dashboard.team.search')} aria-label={t('dashboard.team.search')} maxLength={80} />
               </label>
             )}
           </div>
           {rows.length === 0 ? (
-            <p className="dash-note">{t('dashboard.noTeammates')}</p>
+            <p className="dashNote">{t('dashboard.noTeammates')}</p>
           ) : (
-            <div className="dash-table-box">
-              <table className="dash-table">
+            <div className="dashTableBox">
+              <table className="dashTable">
                 <thead>
                   <tr>
                     {sortHead('name', t('dashboard.teammate'))}
                     <th scope="col">{t('dashboard.team.status')}</th>
-                    <th scope="col" className="is-number">{t('dashboard.teamCards.active')}</th>
+                    <th scope="col" className="isNumber">{t('dashboard.teamCards.active')}</th>
                     {sortHead('open', t('dashboard.tiles.open.label'), true)}
                     {sortHead('unattended', t('dashboard.tiles.unattended.label'), true)}
                     {sortHead('closedToday', t('dashboard.teamCards.closedToday'), true)}
@@ -434,13 +436,13 @@ export default function Dashboard() {
                     return (
                       <tr key={member.id}>
                         <th scope="row">
-                          <span className="team-who">
+                          <span className="teamWho">
                             <Avatar name={member.name} size="sm" />
                             <span>
                               {member.name}
                               {member.id === user?.id && <span className="muted"> {t('dashboard.youMark')}</span>}
                             </span>
-                            <span className={member.role === 'admin' ? 'role-chip' : 'role-chip is-ok'}>
+                            <span className={member.role === 'admin' ? 'roleChip' : 'roleChip isOk'}>
                               {t(`roles.${member.role}`, { defaultValue: member.role })}
                             </span>
                           </span>
@@ -448,18 +450,18 @@ export default function Dashboard() {
                         <td>
                           <PresenceBadge agentId={member.id} />
                         </td>
-                        <td className="is-number">{member.role === 'agent' ? `${member.open}${limit != null ? ` / ${limit}` : ''}` : '—'}</td>
-                        <td className="is-number">{member.open}</td>
-                        <td className={member.unattended > 0 ? 'is-number is-warn' : 'is-number'}>{member.unattended}</td>
-                        <td className="is-number">{member.closedToday ?? '—'}</td>
-                        <td className="is-number">{formatDuration(member.avgReplySeconds)}</td>
-                        <td className="is-number">{member.csat == null ? '—' : member.csat.toFixed(2)}</td>
+                        <td className="isNumber">{member.role === 'agent' ? `${member.open}${limit != null ? ` / ${limit}` : ''}` : '—'}</td>
+                        <td className="isNumber">{member.open}</td>
+                        <td className={member.unattended > 0 ? 'isNumber isWarn' : 'isNumber'}>{member.unattended}</td>
+                        <td className="isNumber">{member.closedToday ?? '—'}</td>
+                        <td className="isNumber">{formatDuration(member.avgReplySeconds)}</td>
+                        <td className="isNumber">{member.csat == null ? '—' : member.csat.toFixed(2)}</td>
                       </tr>
                     )
                   })}
                   {visibleRows.length === 0 && (
                     <tr>
-                      <td colSpan={8} className="dash-note">
+                      <td colSpan={8} className="dashNote">
                         {t('dashboard.team.noMatch', { search: query.trim() })}
                       </td>
                     </tr>
@@ -468,12 +470,12 @@ export default function Dashboard() {
                   <tr>
                     <th scope="row" className="muted">{t('inbox.tabs.unassigned')}</th>
                     <td />
-                    <td className="is-number">—</td>
-                    <td className="is-number">{overview.unassigned}</td>
-                    <td className={overview.unassignedUnattended > 0 ? 'is-number is-warn' : 'is-number'}>{overview.unassignedUnattended}</td>
-                    <td className="is-number">—</td>
-                    <td className="is-number">—</td>
-                    <td className="is-number">—</td>
+                    <td className="isNumber">—</td>
+                    <td className="isNumber">{overview.unassigned}</td>
+                    <td className={overview.unassignedUnattended > 0 ? 'isNumber isWarn' : 'isNumber'}>{overview.unassignedUnattended}</td>
+                    <td className="isNumber">—</td>
+                    <td className="isNumber">—</td>
+                    <td className="isNumber">—</td>
                   </tr>
                   )}
                 </tbody>

@@ -202,21 +202,21 @@
   padding: 96px 0;
 }
 
-/* .section-tight – shorter section padding; used in Hero, CtaBanner, Features, HelpCenter, Pricing, Solutions */
-.section-tight {
+/* .sectionTight – shorter section padding; used in Hero, CtaBanner, Features, HelpCenter, Pricing, Solutions */
+.sectionTight {
   padding: 64px 0;
 }
 
-/* .section-muted – tinted background band with top/bottom borders; used in Features, Omnichannel, Pricing and Solutions */
-.section-muted {
+/* .sectionMuted – tinted background band with top/bottom borders; used in Features, Omnichannel, Pricing and Solutions */
+.sectionMuted {
   background: var(--surface);
   border-block: 1px solid var(--line-2);
 }
 
 /* ===== Section headings and typography ===== */
 
-/* .section-heading – centred column holding eyebrow + title + lead above a section; used across the marketing pages */
-.section-heading {
+/* .sectionHeading – centred column holding eyebrow + title + lead above a section; used across the marketing pages */
+.sectionHeading {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -226,8 +226,8 @@
   text-align: center;
 }
 
-/* .section-heading.is-left – left-aligned variant; used in HelpCenterSection and Pricing */
-.section-heading.is-left {
+/* .sectionHeading.isLeft – left-aligned variant; used in HelpCenterSection and Pricing */
+.sectionHeading.isLeft {
   align-items: flex-start;
   margin-inline: 0;
   text-align: left;
@@ -247,39 +247,39 @@
   font-weight: 600;
 }
 
-/* .text-gradient – fills text with the brand gradient; used in Hero.jsx headline */
-.text-gradient {
+/* .textGradient – fills text with the brand gradient; used in Hero.jsx headline */
+.textGradient {
   background: var(--grad-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* .display-1/2/3 – shared heading font, weight and colour for the display sizes below */
-.display-1,
-.display-2,
-.display-3 {
+/* .display1/2/3 – shared heading font, weight and colour for the display sizes below */
+.display1,
+.display2,
+.display3 {
   font-family: var(--font-display);
   font-weight: 700;
   color: var(--ink);
 }
 
-/* .display-1 – largest page title (fluid size); used in ContactUs, Features, HelpCenter, NotFoundRoute, Pricing, Solutions */
-.display-1 {
+/* .display1 – largest page title (fluid size); used in ContactUs, Features, HelpCenter, NotFoundRoute, Pricing, Solutions */
+.display1 {
   font-size: clamp(40px, 5.6vw, 64px);
   line-height: 1.04;
   letter-spacing: -0.045em;
 }
 
-/* .display-2 – section title (fluid size); used across the marketing pages and CtaBanner */
-.display-2 {
+/* .display2 – section title (fluid size); used across the marketing pages and CtaBanner */
+.display2 {
   font-size: clamp(30px, 3.6vw, 44px);
   line-height: 1.1;
   letter-spacing: -0.035em;
 }
 
-/* .display-3 – small display heading; used in AgentSection, ContactUs, HelpCenter, IndustryShowcase */
-.display-3 {
+/* .display3 – small display heading; used in AgentSection, ContactUs, HelpCenter, IndustryShowcase */
+.display3 {
   font-size: 22px;
   line-height: 1.25;
   letter-spacing: -0.02em;
@@ -297,13 +297,13 @@
   color: var(--muted);
 }
 
-/* .text-sm – 14px text utility; used across the app */
-.text-sm {
+/* .textSm – 14px text utility; used across the app */
+.textSm {
   font-size: 14px;
 }
 
-/* .text-xs – 12px text utility; used in ContactUs, Omnichannel */
-.text-xs {
+/* .textXs – 12px text utility; used in ContactUs, Omnichannel */
+.textXs {
   font-size: 12px;
 }
 
@@ -340,9 +340,9 @@
   filter: brightness(0.95);
 }
 
-/* Keyboard focus ring for .btn and .icon-btn (accessibility) */
+/* Keyboard focus ring for .btn and .iconBtn (accessibility) */
 .btn:focus-visible,
-.icon-btn:focus-visible {
+.iconBtn:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
@@ -360,12 +360,12 @@
   height: var(--icon-sm);
 }
 
-/* ===== Ripple: click ripple on .btn and .icon-btn, driven by helpers/interactions.js ===== */
+/* ===== Ripple: click ripple on .btn and .iconBtn, driven by helpers/interactions.js ===== */
 
 /* Click ripple (position set by helpers/interactions.js) */
 /* Hidden ripple circle; --rx/--ry are the click coordinates set on pointerdown by interactions.js */
 .btn::before,
-.icon-btn::before {
+.iconBtn::before {
   content: '';
   position: absolute;
   top: var(--ry, 50%);
@@ -381,12 +381,12 @@
   transform: scale(0);
 }
 
-/* .is-rippling – added by interactions.js on click (removed on animationend); plays the ripple */
-.is-rippling::before {
+/* .isRippling – added by interactions.js on click (removed on animationend); plays the ripple */
+.isRippling::before {
   animation: ripple 0.55s var(--ease-out);
 }
 
-/* @keyframes ripple – circle grows and fades out; used by .is-rippling::before (interactions.js listens for its end) */
+/* @keyframes ripple – circle grows and fades out; used by .isRippling::before (interactions.js listens for its end) */
 @keyframes ripple {
   from {
     opacity: 0.22;
@@ -400,115 +400,115 @@
 
 /* ===== Button variants: sizes, colours and layout helpers ===== */
 
-/* .btn-lg – large button (48px); used in Hero, CtaBanner, Features, ContactUs, NotFoundRoute, the sign-in form, ForgotPassword */
-.btn-lg {
+/* .btnLg – large button (48px); used in Hero, CtaBanner, Features, ContactUs, NotFoundRoute, the sign-in form, ForgotPassword */
+.btnLg {
   height: var(--control-lg);
   padding: 0 22px;
   border-radius: var(--radius);
   font-size: 15px;
 }
 
-/* .btn-sm – small button (32px); used in AgentSection, Omnichannel, HelpCenter, Article, Settings, ConversationThread, ForgotPassword */
-.btn-sm {
+/* .btnSm – small button (32px); used in AgentSection, Omnichannel, HelpCenter, Article, Settings, ConversationThread, ForgotPassword */
+.btnSm {
   height: var(--control-sm);
   padding: 0 12px;
   border-radius: var(--radius-sm);
   font-size: 13px;
 }
 
-/* .btn-block – full-width button; used in ContactUs, Pricing, the sign-in form, ForgotPassword */
-.btn-block {
+/* .btnBlock – full-width button; used in ContactUs, Pricing, the sign-in form, ForgotPassword */
+.btnBlock {
   width: 100%;
 }
 
-/* .btn-pill – fully rounded button; used in Header.jsx */
-.btn-pill {
+/* .btnPill – fully rounded button; used in Header.jsx */
+.btnPill {
   border-radius: var(--radius);
 }
 
-/* .btn-primary – main call-to-action, solid brand fill (no gradient, no shadow); used across the app */
-.btn-primary {
+/* .btnPrimary – main call-to-action, solid brand fill (no gradient, no shadow); used across the app */
+.btnPrimary {
   background: var(--brand-strong);
   color: var(--on-brand);
 }
 
-/* .btn-primary hover – slightly deeper fill */
-.btn-primary:hover:not(:disabled) {
+/* .btnPrimary hover – slightly deeper fill */
+.btnPrimary:hover:not(:disabled) {
   filter: brightness(0.92);
 }
 
-/* .btn-outline – bordered secondary button on card colour; used across the app */
-.btn-outline {
+/* .btnOutline – bordered secondary button on card colour; used across the app */
+.btnOutline {
   border-color: var(--line);
   background: var(--white);
   color: var(--ink);
 }
 
-/* .btn-outline hover – secondary surface and a stronger border */
-.btn-outline:hover:not(:disabled) {
+/* .btnOutline hover – secondary surface and a stronger border */
+.btnOutline:hover:not(:disabled) {
   border-color: var(--line-strong);
   background: var(--surface-2);
 }
 
 /* Translucent button for dark/gradient backgrounds */
-/* .btn-glass – outlined button for the dark night panels (no blur any more); used in Hero.jsx and CtaBanner.jsx */
-.btn-glass {
+/* .btnGlass – outlined button for the dark night panels (no blur any more); used in Hero.jsx and CtaBanner.jsx */
+.btnGlass {
   border-color: rgb(255 255 255 / 0.2);
   background: transparent;
   color: var(--on-night);
 }
 
-/* .btn-glass hover – slightly brighter glass */
-.btn-glass:hover:not(:disabled) {
+/* .btnGlass hover – slightly brighter glass */
+.btnGlass:hover:not(:disabled) {
   border-color: rgb(255 255 255 / 0.28);
   background: rgb(255 255 255 / 0.1);
 }
 
-/* .btn-ghost – borderless transparent button; used in Header, HelpCenter, IndustryShowcase, ConversationThread, ForgotPassword */
-.btn-ghost {
+/* .btnGhost – borderless transparent button; used in Header, HelpCenter, IndustryShowcase, ConversationThread, ForgotPassword */
+.btnGhost {
   background: transparent;
   color: var(--ink-2);
 }
 
-/* .btn-ghost hover – light grey background */
-.btn-ghost:hover:not(:disabled) {
+/* .btnGhost hover – light grey background */
+.btnGhost:hover:not(:disabled) {
   background: var(--surface-2);
   color: var(--ink);
 }
 
-/* .btn-danger – red outline button for destructive actions */
-.btn-danger {
+/* .btnDanger – red outline button for destructive actions */
+.btnDanger {
   border-color: var(--red-line);
   background: var(--white);
   color: var(--red);
 }
 
-/* .btn-danger hover – soft red background */
-.btn-danger:hover:not(:disabled) {
+/* .btnDanger hover – soft red background */
+.btnDanger:hover:not(:disabled) {
   background: var(--red-soft);
 }
 
-/* .btn-row – wrapping row of buttons with a gap; used in Hero, AgentSection, OpenSource, Features, NotFoundRoute, ContactFormModal, ArticleEditor */
-.btn-row {
+/* .btnRow – wrapping row of buttons with a gap; used in Hero, AgentSection, OpenSource, Features, NotFoundRoute, ContactFormModal, ArticleEditor */
+.btnRow {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
 
-/* .btn-row.is-center – centred button row; used in Features and NotFoundRoute */
-.btn-row.is-center {
+/* .btnRow.isCenter – centred button row; used in Features and NotFoundRoute */
+.btnRow.isCenter {
   justify-content: center;
 }
 
-/* .btn-row.is-end – right-aligned button row (form footers); used in ContactFormModal and ArticleEditor */
-.btn-row.is-end {
+/* .btnRow.isEnd – right-aligned button row (form footers); used in ContactFormModal and ArticleEditor */
+.btnRow.isEnd {
   justify-content: flex-end;
 }
 
 /* ===== Icon buttons: square icon-only buttons ===== */
 
-/* .icon-btn – 34px icon-only button; used in Header, AppSidebar, ChatWidget, Modal, PasswordInput, ThemeToggle, Contacts, ConversationThread */
-.icon-btn {
+/* .iconBtn – 34px icon-only button; used in Header, AppSidebar, ChatWidget, Modal, PasswordInput, ThemeToggle, Contacts, ConversationThread */
+.iconBtn {
   position: relative;
   isolation: isolate;
   display: inline-grid;
@@ -527,22 +527,22 @@
     color 0.15s;
 }
 
-/* .icon-btn icons – one consistent size */
-.icon-btn > svg {
+/* .iconBtn icons – one consistent size */
+.iconBtn > svg {
   width: var(--icon-md);
   height: var(--icon-md);
 }
 
-/* .icon-btn hover – secondary surface and darker icon */
-.icon-btn:hover {
+/* .iconBtn hover – secondary surface and darker icon */
+.iconBtn:hover {
   background: var(--surface-2);
   color: var(--ink);
 }
 
 /* ===== Theme toggle: light/dark mode switch button ===== */
 
-/* .theme-toggle – round bordered icon button; used in ThemeToggle.jsx (calls helpers/theme.js) */
-.theme-toggle {
+/* .themeToggle – round bordered icon button; used in ThemeToggle.jsx (calls helpers/theme.js) */
+.themeToggle {
   width: var(--control-md);
   height: var(--control-md);
   border-color: var(--line);
@@ -551,11 +551,11 @@
 }
 
 /* Sun/moon icon inside the toggle – spins in whenever it re-renders after a theme change */
-.theme-toggle svg {
+.themeToggle svg {
   animation: spin-in 0.45s var(--ease-out);
 }
 
-/* @keyframes spin-in – rotate + scale in from hidden; used by .theme-toggle svg */
+/* @keyframes spin-in – rotate + scale in from hidden; used by .themeToggle svg */
 @keyframes spin-in {
   from {
     opacity: 0;
@@ -586,22 +586,22 @@
   gap: 18px;
 }
 
-/* .form-row – two fields side by side (stacks on mobile via media.css); used in ContactUs, Settings, ContactFormModal, ArticleEditor */
-.form-row {
+/* .formRow – two fields side by side (stacks on mobile via media.css); used in ContactUs, Settings, ContactFormModal, ArticleEditor */
+.formRow {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
 }
 
-/* .form-field – label + control + error stacked; used in the auth pages, ContactUs, Settings, ContactFormModal, ArticleEditor */
-.form-field {
+/* .formField – label + control + error stacked; used in the auth pages, ContactUs, Settings, ContactFormModal, ArticleEditor */
+.formField {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-/* .form-label – field label text; used in the auth pages, ContactUs, Settings, ContactFormModal, ArticleEditor */
-.form-label {
+/* .formLabel – field label text; used in the auth pages, ContactUs, Settings, ContactFormModal, ArticleEditor */
+.formLabel {
   font-size: 14px;
   font-weight: 600;
   color: var(--ink-2);
@@ -639,8 +639,8 @@
   gap: 10px;
 }
 
-/* .otp-box – one digit box: large centred number, brand ring on focus, lifts slightly when filled */
-.otp-box {
+/* .otpBox – one digit box: large centred number, brand ring on focus, lifts slightly when filled */
+.otpBox {
   width: 100%;
   height: 54px;
   border: 1px solid var(--line);
@@ -659,25 +659,25 @@
     transform 0.15s var(--ease-out);
 }
 
-.otp-box:focus {
+.otpBox:focus {
   border-color: var(--brand);
   box-shadow: var(--focus-ring);
 }
 
-.otp-box.is-filled {
+.otpBox.isFilled {
   border-color: var(--line-strong);
 }
 
-.otp-box:disabled {
+.otpBox:disabled {
   opacity: 0.6;
 }
 
 /* Wrong or expired code: red boxes with a short shake */
-.otp.has-error .otp-box {
+.otp.hasError .otpBox {
   border-color: var(--red);
 }
 
-.otp.has-error {
+.otp.hasError {
   animation: otp-shake 0.35s ease-in-out;
 }
 
@@ -700,7 +700,7 @@
     gap: 6px;
   }
 
-  .otp-box {
+  .otpBox {
     height: 46px;
     font-size: 19px;
   }
@@ -720,37 +720,37 @@
   box-shadow: var(--focus-ring);
 }
 
-/* .has-error – red border on invalid fields (form validation); used in the auth pages, ContactUs, Settings, ContactFormModal, ArticleEditor, PasswordInput */
-.input.has-error,
-.textarea.has-error,
-.select.has-error {
+/* .hasError – red border on invalid fields (form validation); used in the auth pages, ContactUs, Settings, ContactFormModal, ArticleEditor, PasswordInput */
+.input.hasError,
+.textarea.hasError,
+.select.hasError {
   border-color: var(--red);
 }
 
-/* .input-group – wrapper for an input with a button inside it; used in PasswordInput.jsx (show/hide password) */
-.input-group {
+/* .inputGroup – wrapper for an input with a button inside it; used in PasswordInput.jsx (show/hide password) */
+.inputGroup {
   position: relative;
 }
 
 /* Room on the right of the input for the inner button */
-.input-group .input {
+.inputGroup .input {
   padding-right: 42px;
 }
 
 /* Icon button placed inside the right edge of the input */
-.input-group .icon-btn {
+.inputGroup .iconBtn {
   position: absolute;
   top: 4px;
   right: 4px;
 }
 
-/* .input-icon – wrapper for an input with a leading icon (search boxes); used in Contacts, ConversationList, HelpCenter, HelpCenterAdmin */
-.input-icon {
+/* .inputIcon – wrapper for an input with a leading icon (search boxes); used in Contacts, ConversationList, HelpCenter, HelpCenterAdmin */
+.inputIcon {
   position: relative;
 }
 
 /* Leading icon positioned inside the left edge of the input */
-.input-icon > svg {
+.inputIcon > svg {
   position: absolute;
   top: 50%;
   left: 12px;
@@ -762,12 +762,12 @@
 }
 
 /* Extra left padding so text doesn't overlap the icon */
-.input-icon .input {
+.inputIcon .input {
   padding-left: 36px;
 }
 
-/* .phone-input – country-code button + number field in one bordered box, with the searchable country list under it (PhoneInput.jsx) */
-.phone-input {
+/* .phoneInput – country-code button + number field in one bordered box, with the searchable country list under it (PhoneInput.jsx) */
+.phoneInput {
   position: relative;
   display: flex;
   align-items: stretch;
@@ -776,15 +776,15 @@
   background: var(--white);
 }
 
-.phone-input:focus-within {
+.phoneInput:focus-within {
   border-color: var(--brand);
 }
 
-.phone-input.has-error {
+.phoneInput.hasError {
   border-color: var(--red);
 }
 
-.phone-input-country {
+.phoneInputCountry {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -798,7 +798,7 @@
   cursor: pointer;
 }
 
-.phone-input-number {
+.phoneInputNumber {
   flex: 1;
   min-width: 0;
   padding: 10px 12px;
@@ -809,7 +809,7 @@
   font: inherit;
 }
 
-.phone-input-panel {
+.phoneInputPanel {
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
@@ -822,7 +822,7 @@
   box-shadow: var(--shadow);
 }
 
-.phone-input-panel ul {
+.phoneInputPanel ul {
   max-height: 240px;
   margin: 8px 0 0;
   padding: 0;
@@ -830,7 +830,7 @@
   list-style: none;
 }
 
-.phone-input-option {
+.phoneInputOption {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -846,12 +846,12 @@
   cursor: pointer;
 }
 
-.phone-input-option:hover,
-.phone-input-option.is-active {
+.phoneInputOption:hover,
+.phoneInputOption.isActive {
   background: var(--surface-2);
 }
 
-.phone-input-name {
+.phoneInputName {
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -859,12 +859,12 @@
   white-space: nowrap;
 }
 
-.phone-input-empty {
+.phoneInputEmpty {
   padding: 10px;
 }
 
-/* .field-error – red validation message under a field; used in the auth pages, ContactUs, Settings, ContactFormModal, ArticleEditor */
-.field-error {
+/* .fieldError – red validation message under a field; used in the auth pages, ContactUs, Settings, ContactFormModal, ArticleEditor */
+.fieldError {
   font-size: 13px;
   color: var(--red);
 }
@@ -897,13 +897,13 @@
   transition: border-color 0.15s;
 }
 
-/* Card hover – a stronger border only (public pages: .site-main is the <main> in PublicLayout.jsx); no glow, no lift */
-.site-main .card:hover {
+/* Card hover – a stronger border only (public pages: .siteMain is the <main> in PublicLayout.jsx); no glow, no lift */
+.siteMain .card:hover {
   border-color: var(--line-strong);
 }
 
-/* .card-pad – standard 24px card padding; used in Reports.jsx */
-.card-pad {
+/* .cardPad – standard 24px card padding; used in Reports.jsx */
+.cardPad {
   padding: 24px;
 }
 
@@ -924,38 +924,38 @@
   white-space: nowrap;
 }
 
-/* .badge-blue – brand-tinted badge; used in Contacts, ContactPanel, HelpCenterSection, ProductPreview */
-.badge-blue {
+/* .badgeBlue – brand-tinted badge; used in Contacts, ContactPanel, HelpCenterSection, ProductPreview */
+.badgeBlue {
   background: var(--brand-soft);
   color: var(--brand-text);
 }
 
-/* .badge-green – success badge (e.g. active/published); used in AgentSection, HelpCenterAdmin, Omnichannel, Pricing, ProductPreview, Settings */
-.badge-green {
+/* .badgeGreen – success badge (e.g. active/published); used in AgentSection, HelpCenterAdmin, Omnichannel, Pricing, ProductPreview, Settings */
+.badgeGreen {
   background: var(--green-soft);
   color: var(--green);
 }
 
-/* .badge-amber – warning/pending badge; used in AgentSection, Omnichannel, ProductPreview */
-.badge-amber {
+/* .badgeAmber – warning/pending badge; used in AgentSection, Omnichannel, ProductPreview */
+.badgeAmber {
   background: var(--amber-soft);
   color: var(--amber);
 }
 
-/* .badge-red – error badge; used by the Cancelled and Failed ad-set statuses (pages/admin/campaigns/campaignFormat.js) */
-.badge-red {
+/* .badgeRed – error badge; used by the Cancelled and Failed ad-set statuses (pages/admin/campaigns/campaignFormat.js) */
+.badgeRed {
   background: var(--red-soft);
   color: var(--red);
 }
 
-/* .badge-violet – violet badge; used in AgentSection and Omnichannel */
-.badge-violet {
+/* .badgeViolet – violet badge; used in AgentSection and Omnichannel */
+.badgeViolet {
   background: var(--violet-soft);
   color: var(--violet);
 }
 
-/* .tag-dot – adds a small coloured dot before badge text; used in Contacts, ContactPanel, ConversationList, Settings */
-.tag-dot::before {
+/* .tagDot – adds a small coloured dot before badge text; used in Contacts, ContactPanel, ConversationList, Settings */
+.tagDot::before {
   content: '';
   width: 6px;
   height: 6px;
@@ -995,8 +995,8 @@
   color: var(--ink);
 }
 
-/* .is-active option – selected chip on the card colour with a border (class set from component state) */
-.segmented button.is-active {
+/* .isActive option – selected chip on the card colour with a border (class set from component state) */
+.segmented button.isActive {
   background: var(--white);
   color: var(--ink);
   box-shadow: 0 0 0 1px var(--line);
@@ -1032,13 +1032,13 @@
   color: var(--ink);
 }
 
-/* .is-active tab – brand-coloured text (class set from component state) */
-.tabs button.is-active {
+/* .isActive tab – brand-coloured text (class set from component state) */
+.tabs button.isActive {
   color: var(--brand-text);
 }
 
 /* Active tab underline – solid brand bar */
-.tabs button.is-active::after {
+.tabs button.isActive::after {
   content: '';
   position: absolute;
   inset: auto 8px 0;
@@ -1047,7 +1047,7 @@
   background: var(--brand);
 }
 
-/* @keyframes grow-x – scales a bar in horizontally; used by .tabs button.is-active::after */
+/* @keyframes grow-x – scales a bar in horizontally; used by .tabs button.isActive::after */
 @keyframes grow-x {
   from {
     transform: scaleX(0);
@@ -1056,24 +1056,24 @@
 
 /* ===== Feature cards: icon + title + text cards on marketing pages ===== */
 
-/* .feature-cards – 3-column grid of feature cards (1 column under 991px via media.css); used in AgentSection, Omnichannel, Solutions */
-.feature-cards {
+/* .featureCards – 3-column grid of feature cards (1 column under 991px via media.css); used in AgentSection, Omnichannel, Solutions */
+.featureCards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   margin-top: 16px;
 }
 
-/* .feature-card – padded column card; used in AgentSection, Features, Omnichannel, Solutions */
-.feature-card {
+/* .featureCard – padded column card; used in AgentSection, Features, Omnichannel, Solutions */
+.featureCard {
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding: 24px;
 }
 
-/* .feature-card-tag – small uppercase brand label at the top of a card; used in AgentSection and Omnichannel */
-.feature-card-tag {
+/* .featureCardTag – small uppercase brand label at the top of a card; used in AgentSection and Omnichannel */
+.featureCardTag {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -1084,8 +1084,8 @@
   color: var(--brand);
 }
 
-/* .feature-card-icon – 40px tinted square holding an icon; used in Features, Solutions, HelpCenter, Settings */
-.feature-card-icon {
+/* .featureCardIcon – 40px tinted square holding an icon; used in Features, Solutions, HelpCenter, Settings */
+.featureCardIcon {
   display: grid;
   place-items: center;
   width: 40px;
@@ -1097,14 +1097,14 @@
 }
 
 /* Feature card title */
-.feature-card h3 {
+.featureCard h3 {
   font-family: var(--font-display);
   font-size: 19px;
   letter-spacing: -0.02em;
 }
 
 /* Feature card description text */
-.feature-card p {
+.featureCard p {
   color: var(--muted);
   line-height: 1.55;
 }
@@ -1124,15 +1124,15 @@
   color: var(--on-brand);
 }
 
-/* .avatar-sm – 28px avatar; Avatar.jsx size="sm" (AppSidebar, Reports, Contacts, IndustryShowcase…) */
-.avatar-sm {
+/* .avatarSm – 28px avatar; Avatar.jsx size="sm" (AppSidebar, Reports, Contacts, IndustryShowcase…) */
+.avatarSm {
   width: 28px;
   height: 28px;
   font-size: 11px;
 }
 
-/* .avatar-img – the profile picture inside an avatar, cropped to fill the circle (Avatar.jsx with a src) */
-.avatar-img {
+/* .avatarImg – the profile picture inside an avatar, cropped to fill the circle (Avatar.jsx with a src) */
+.avatarImg {
   display: block;
   width: 100%;
   height: 100%;
@@ -1140,8 +1140,8 @@
   object-fit: cover;
 }
 
-/* .avatar-lg – 56px avatar; Avatar.jsx size="lg" (Settings, Contacts, ContactPanel) */
-.avatar-lg {
+/* .avatarLg – 56px avatar; Avatar.jsx size="lg" (Settings, Contacts, ContactPanel) */
+.avatarLg {
   width: 56px;
   height: 56px;
   font-size: 18px;
@@ -1149,8 +1149,8 @@
 
 /* ===== Empty state: placeholder shown when a list has no items ===== */
 
-/* .empty-state – centred icon + message; used in Contacts, ConversationList, ConversationThread, HelpCenter, HelpCenterAdmin */
-.empty-state {
+/* .emptyState – centred icon + message; used in Contacts, ConversationList, ConversationThread, HelpCenter, HelpCenterAdmin */
+.emptyState {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1161,7 +1161,7 @@
 }
 
 /* Large muted icon in the empty state */
-.empty-state > svg {
+.emptyState > svg {
   width: 36px;
   height: 36px;
   color: var(--muted-2);
@@ -1169,15 +1169,15 @@
 
 /* ===== Check list: bullet list with check icons ===== */
 
-/* .check-list – vertical list of ticked items; used in Features, Pricing, OpenSource, IndustryShowcase */
-.check-list {
+/* .checkList – vertical list of ticked items; used in Features, Pricing, OpenSource, IndustryShowcase */
+.checkList {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
 /* Each list row: icon + text */
-.check-list li {
+.checkList li {
   display: flex;
   align-items: flex-start;
   gap: 10px;
@@ -1185,7 +1185,7 @@
 }
 
 /* Brand-coloured check icon */
-.check-list svg {
+.checkList svg {
   flex-shrink: 0;
   width: 18px;
   height: 18px;
@@ -1195,8 +1195,8 @@
 
 /* ===== Utilities ===== */
 
-/* .sr-only – visually hidden but readable by screen readers (accessibility utility; not currently used in any .jsx) */
-.sr-only {
+/* .srOnly – visually hidden but readable by screen readers (accessibility utility; not currently used in any .jsx) */
+.srOnly {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -1210,14 +1210,14 @@
 /* ---------- Page hero (inner marketing pages) ---------- */
 /* ===== Page hero and split layouts: top banner and two-column text/visual rows ===== */
 
-/* .page-hero – centred top banner of inner pages; used in Features, Pricing, Solutions */
-.page-hero {
+/* .pageHero – centred top banner of inner pages; used in Features, Pricing, Solutions */
+.pageHero {
   padding: 80px 0 56px;
   text-align: center;
 }
 
 /* Hero content column (eyebrow, title, lead, buttons) */
-.page-hero .container {
+.pageHero .container {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1225,7 +1225,7 @@
 }
 
 /* Keeps the hero intro paragraph to a readable width */
-.page-hero .lead {
+.pageHero .lead {
   max-width: 680px;
 }
 
@@ -1242,13 +1242,13 @@
   margin-top: 96px;
 }
 
-/* .split.is-reverse – swaps column order so the visual comes first (not currently used in any .jsx) */
-.split.is-reverse > :first-child {
+/* .split.isReverse – swaps column order so the visual comes first (not currently used in any .jsx) */
+.split.isReverse > :first-child {
   order: 2;
 }
 
-/* .split-copy – text column of a split row; used in Features.jsx */
-.split-copy {
+/* .splitCopy – text column of a split row; used in Features.jsx */
+.splitCopy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1264,7 +1264,7 @@
   }
 
   /* Reset the reversed order when stacked */
-  .split.is-reverse > :first-child {
+  .split.isReverse > :first-child {
     order: 0;
   }
 
@@ -1277,14 +1277,14 @@
 /* ---------- Pixel grid backdrop (hero) ---------- */
 /* ===== Pixel grid backdrop: faint brand grid + glow behind page heroes ===== */
 
-/* .pixel-bg – positioning context for the backdrop; used in Features, Pricing, Solutions, ContactUs, NotFoundRoute */
-.pixel-bg {
+/* .pixelBg – positioning context for the backdrop; used in Features, Pricing, Solutions, ContactUs, NotFoundRoute */
+.pixelBg {
   position: relative;
   isolation: isolate;
 }
 
 /* The backdrop itself – brand glow + 48px grid lines, faded out towards the bottom with a mask */
-.pixel-bg::before {
+.pixelBg::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -1314,7 +1314,7 @@
   }
 }
 
-/* @keyframes rise-in – fade + 24px slide up; used by .reveal.is-visible below and in hero.css, authLayout.css */
+/* @keyframes rise-in – fade + 24px slide up; used by .reveal.isVisible below and in hero.css, authLayout.css */
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -1330,25 +1330,25 @@
 }
 
 /* ---------- Scroll reveal (helpers/interactions.js) ---------- */
-/* ===== Scroll reveal: interactions.js adds .reveal to public-page headings/cards/split rows, then .is-visible when scrolled into view ===== */
+/* ===== Scroll reveal: interactions.js adds .reveal to public-page headings/cards/split rows, then .isVisible when scrolled into view ===== */
 
 /* Hidden until the element enters the viewport */
-.reveal:not(.is-visible) {
+.reveal:not(.isVisible) {
   opacity: 0;
 }
 
 /* In view – plays the rise-in animation */
-.reveal.is-visible {
+.reveal.isVisible {
   animation: rise-in 0.7s var(--ease-out) both;
 }
 
 /* Staggered delay for the 2nd item of every group of three (grid rows) */
-.reveal.is-visible:nth-child(3n + 2) {
+.reveal.isVisible:nth-child(3n + 2) {
   animation-delay: 0.08s;
 }
 
 /* Staggered delay for the 3rd item of every group of three */
-.reveal.is-visible:nth-child(3n) {
+.reveal.isVisible:nth-child(3n) {
   animation-delay: 0.16s;
 }
 
@@ -1471,11 +1471,11 @@
 /* Toasts slide in from the right while fading in, and fade out when they close (transition in utils/toastMessage.js); they lift a
    little under the pointer, and a bar in the kind's colour shrinks to show how long is left. The icon pops in after the toast
    arrives. */
-.Toastify__toast.toast-enter {
+.Toastify__toast.toastEnter {
   animation: toast-slide-in 0.32s var(--ease-out) both;
 }
 
-.Toastify__toast.toast-exit {
+.Toastify__toast.toastExit {
   animation: toast-fade-out 0.22s ease-in both;
 }
 
@@ -1530,8 +1530,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .Toastify__toast.toast-enter,
-  .Toastify__toast.toast-exit {
+  .Toastify__toast.toastEnter,
+  .Toastify__toast.toastExit {
     animation-duration: 0.01ms;
   }
 
@@ -1551,19 +1551,19 @@
 }
 
 /* Sticky header – slightly more opaque so content doesn’t show through */
-[data-theme='dark'] .site-header {
+[data-theme='dark'] .siteHeader {
   background: rgb(var(--bg-rgb) / 0.88);
 }
 
 /* Cards and tables – clear edge against the page background */
 [data-theme='dark'] .card,
-[data-theme='dark'] .table-card,
-[data-theme='dark'] .auth-card {
+[data-theme='dark'] .tableCard,
+[data-theme='dark'] .authCard {
   border-color: var(--line);
   box-shadow: var(--shadow-sm);
 }
 
-[data-theme='dark'] .site-main .card:hover {
+[data-theme='dark'] .siteMain .card:hover {
   border-color: var(--brand-line);
   box-shadow: 0 14px 40px rgb(var(--brand-rgb) / 0.16);
 }
@@ -1572,7 +1572,7 @@
 [data-theme='dark'] .input,
 [data-theme='dark'] .select,
 [data-theme='dark'] .textarea,
-[data-theme='dark'] .otp-box {
+[data-theme='dark'] .otpBox {
   background: var(--bg);
   border-color: var(--line);
 }
@@ -1580,22 +1580,22 @@
 [data-theme='dark'] .input:focus,
 [data-theme='dark'] .select:focus,
 [data-theme='dark'] .textarea:focus,
-[data-theme='dark'] .otp-box:focus {
+[data-theme='dark'] .otpBox:focus {
   box-shadow: 0 0 0 3px rgb(var(--brand-rgb) / 0.22);
 }
 
 /* Outline / ghost buttons – readable borders on dark surfaces */
-[data-theme='dark'] .btn-outline {
+[data-theme='dark'] .btnOutline {
   border-color: var(--line-strong);
   background: var(--white);
 }
 
-[data-theme='dark'] .btn-ghost:hover:not(:disabled) {
+[data-theme='dark'] .btnGhost:hover:not(:disabled) {
   background: var(--line-2);
 }
 
 /* Brand chips – lighter violet text on translucent brand fills */
-[data-theme='dark'] .badge-blue,
+[data-theme='dark'] .badgeBlue,
 [data-theme='dark'] .eyebrow {
   color: var(--brand-light);
 }

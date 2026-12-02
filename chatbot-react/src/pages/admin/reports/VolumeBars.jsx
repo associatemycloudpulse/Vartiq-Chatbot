@@ -19,53 +19,53 @@ export default function VolumeBars({ days, ariaLabel }) {
 
   return (
     <div className="vbars">
-      <div className="trend-legend">
+      <div className="trendLegend">
         <span>
-          <i className="is-series-1" aria-hidden="true" /> {t('reports.newConversationsTitle')}
+          <i className="isSeries1" aria-hidden="true" /> {t('reports.newConversationsTitle')}
         </span>
         <span>
-          <i className="is-series-2" aria-hidden="true" /> {t('status.resolved')}
+          <i className="isSeries2" aria-hidden="true" /> {t('status.resolved')}
         </span>
       </div>
-      <div className="vbars-plot" role="img" aria-label={t('reports.trendAria', { label: ariaLabel, days: days.length })}>
-        <div className="vbars-axis" aria-hidden="true">
+      <div className="vbarsPlot" role="img" aria-label={t('reports.trendAria', { label: ariaLabel, days: days.length })}>
+        <div className="vbarsAxis" aria-hidden="true">
           {[...ticks].reverse().map((tick) => (
             <span key={tick}>{tick}</span>
           ))}
         </div>
-        <div className="vbars-body">
+        <div className="vbarsBody">
           {days.map((day, index) => (
             <div
               key={day.date}
-              className="vbars-col"
+              className="vbarsCol"
               title={`${formatDayKey(day.date)}: ${t('reports.newConversations', { count: day.created })} · ${day.resolved} ${t('status.resolved').toLocaleLowerCase()}`}
             >
-              <div className="vbars-pair">
-                <i className="vbar is-series-1" style={{ height: `${(day.created / max) * 100}%` }} />
-                <i className="vbar is-series-2" style={{ height: `${(day.resolved / max) * 100}%` }} />
+              <div className="vbarsPair">
+                <i className="vbar isSeries1" style={{ height: `${(day.created / max) * 100}%` }} />
+                <i className="vbar isSeries2" style={{ height: `${(day.resolved / max) * 100}%` }} />
               </div>
-              <span className="vbars-label">{index % every === 0 ? formatDayKey(day.date) : ''}</span>
+              <span className="vbarsLabel">{index % every === 0 ? formatDayKey(day.date) : ''}</span>
             </div>
           ))}
         </div>
       </div>
-      <details className="trend-table">
+      <details className="trendTable">
         <summary>{t('reports.viewTable')}</summary>
-        <div className="table-wrap">
+        <div className="tableWrap">
           <table className="table">
             <thead>
               <tr>
                 <th>{t('reports.day')}</th>
-                <th className="is-number">{t('reports.newConversationsTitle')}</th>
-                <th className="is-number">{t('status.resolved')}</th>
+                <th className="isNumber">{t('reports.newConversationsTitle')}</th>
+                <th className="isNumber">{t('status.resolved')}</th>
               </tr>
             </thead>
             <tbody>
               {days.map((day) => (
                 <tr key={day.date}>
                   <td>{formatDayKey(day.date)}</td>
-                  <td className="is-number">{day.created}</td>
-                  <td className="is-number">{day.resolved}</td>
+                  <td className="isNumber">{day.created}</td>
+                  <td className="isNumber">{day.resolved}</td>
                 </tr>
               ))}
             </tbody>

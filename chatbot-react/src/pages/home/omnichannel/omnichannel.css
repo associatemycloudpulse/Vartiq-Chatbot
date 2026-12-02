@@ -4,7 +4,7 @@
  * Styles the "Omnichannel / Keep every conversation in one place" section of the home page
  * (id="omnichannel", rendered by Home.jsx after AgentSection and before HelpCenterSection).
  * Left column = accordion of channels (social, email, widget, api), right column = a visual for the
- * open channel (ChannelVisual in Omnichannel.jsx). The feature cards below use global .feature-card styles.
+ * open channel (ChannelVisual in Omnichannel.jsx). The feature cards below use global .featureCard styles.
  */
 
 /* .omni – two-column layout: channel accordion on the left, channel preview on the right (Omnichannel.jsx) */
@@ -15,28 +15,28 @@
   align-items: stretch;
 }
 
-/* .omni-list – vertical stack of accordion items (Omnichannel.jsx) */
-.omni-list {
+/* .omniList – vertical stack of accordion items (Omnichannel.jsx) */
+.omniList {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-/* .omni-item – one accordion card for a channel (Omnichannel.jsx) */
-.omni-item {
+/* .omniItem – one accordion card for a channel (Omnichannel.jsx) */
+.omniItem {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--white);
   transition: box-shadow 0.15s;
 }
 
-/* Open accordion item (.is-open from React state) gets a shadow to lift it */
-.omni-item.is-open {
+/* Open accordion item (.isOpen from React state) gets a shadow to lift it */
+.omniItem.isOpen {
   box-shadow: var(--shadow);
 }
 
 /* Full-width header <button> of each accordion item: number, icon, title, chevron */
-.omni-item button {
+.omniItem button {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -48,44 +48,44 @@
 }
 
 /* Channel icon (MessagesSquare / Mail / MessageCircle / Code) in brand colour – excludes the chevron */
-.omni-item button > svg:not(.omni-chevron) {
+.omniItem button > svg:not(.omniChevron) {
   color: var(--brand);
 }
 
 /* Channel title; flex: 1 pushes the chevron to the far right */
-.omni-item strong {
+.omniItem strong {
   flex: 1;
   font-size: 17px;
 }
 
-/* .omni-num – "01", "02"… number at the start of each accordion header (Omnichannel.jsx) */
-.omni-num {
+/* .omniNum – "01", "02"… number at the start of each accordion header (Omnichannel.jsx) */
+.omniNum {
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 700;
   color: var(--muted-2);
 }
 
-/* .omni-chevron – ChevronDown icon at the right of each header; animates its rotation (Omnichannel.jsx) */
-.omni-chevron {
+/* .omniChevron – ChevronDown icon at the right of each header; animates its rotation (Omnichannel.jsx) */
+.omniChevron {
   color: var(--muted);
   transition: transform 0.2s;
 }
 
 /* Open item: chevron flips to point up */
-.omni-item.is-open .omni-chevron {
+.omniItem.isOpen .omniChevron {
   transform: rotate(180deg);
 }
 
 /* Channel description shown only in the open item; left padding lines it up under the title */
-.omni-item p {
+.omniItem p {
   padding: 0 20px 20px 76px;
   line-height: 1.6;
   color: var(--muted);
 }
 
-/* .omni-visual – right-hand panel that centres the preview for the open channel (Omnichannel.jsx) */
-.omni-visual {
+/* .omniVisual – right-hand panel that centres the preview for the open channel (Omnichannel.jsx) */
+.omniVisual {
   display: grid;
   place-items: center;
   min-height: 380px;
@@ -98,22 +98,22 @@
 }
 
 /* The current ChannelVisual: capped width, pops in (global pop-in keyframes) every time the channel changes */
-.omni-visual > * {
+.omniVisual > * {
   width: min(420px, 100%);
   animation: pop-in 0.2s ease;
 }
 
 /* ===== "social" channel visual: stack of WhatsApp / Instagram message cards ===== */
 
-/* .channel-stack – vertical stack of message cards (Omnichannel.jsx, social channel) */
-.channel-stack {
+/* .channelStack – vertical stack of message cards (Omnichannel.jsx, social channel) */
+.channelStack {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-/* .channel-card – one social message bubble/card with badge + text (Omnichannel.jsx) */
-.channel-card {
+/* .channelCard – one social message bubble/card with badge + text (Omnichannel.jsx) */
+.channelCard {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -125,13 +125,13 @@
   box-shadow: var(--shadow-sm);
 }
 
-/* .is-promo – WhatsApp marketing template card, tinted green */
-.channel-card.is-promo {
+/* .isPromo – WhatsApp marketing template card, tinted green */
+.channelCard.isPromo {
   background: var(--green-soft);
 }
 
-/* .is-reply – business reply card, right-aligned with brand background (like an outgoing chat bubble) */
-.channel-card.is-reply {
+/* .isReply – business reply card, right-aligned with brand background (like an outgoing chat bubble) */
+.channelCard.isReply {
   align-self: flex-end;
   border-color: transparent;
   background: var(--brand);
@@ -139,7 +139,7 @@
 }
 
 /* "Replying as Acme Store" caption inside the reply card – lighter white so it reads on brand colour */
-.channel-card.is-reply .muted {
+.channelCard.isReply .muted {
   color: rgba(255, 255, 255, 0.75);
 }
 
@@ -147,15 +147,15 @@
 
 /* ===== "widget" channel visual: website chat widget mock-up ===== */
 
-/* .channel-widget – rounded widget window with shadow (Omnichannel.jsx, widget channel) */
-.channel-widget {
+/* .channelWidget – rounded widget window with shadow (Omnichannel.jsx, widget channel) */
+.channelWidget {
   overflow: hidden;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
 }
 
-/* .channel-widget-head – brand-gradient header with "How can we help?" and reply-time note */
-.channel-widget-head {
+/* .channelWidgetHead – brand-gradient header with "How can we help?" and reply-time note */
+.channelWidgetHead {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -165,18 +165,18 @@
 }
 
 /* Widget header title */
-.channel-widget-head strong {
+.channelWidgetHead strong {
   font-size: 20px;
 }
 
 /* "We usually reply in a few minutes" subtitle */
-.channel-widget-head span {
+.channelWidgetHead span {
   font-size: 13px;
   opacity: 0.85;
 }
 
-/* .channel-widget-body – widget body; negative top margin overlaps the cards onto the gradient header */
-.channel-widget-body {
+/* .channelWidgetBody – widget body; negative top margin overlaps the cards onto the gradient header */
+.channelWidgetBody {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -185,7 +185,7 @@
 }
 
 /* Shared white box style for the fake input and the help-article list inside the widget */
-.channel-widget-input {
+.channelWidgetInput {
   padding: 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -193,8 +193,8 @@
   font-size: 14px;
 }
 
-/* .channel-widget-input – placeholder-style "What can we help you with?" box */
-.channel-widget-input {
+/* .channelWidgetInput – placeholder-style "What can we help you with?" box */
+.channelWidgetInput {
   color: var(--muted-2);
 }
 
@@ -207,12 +207,12 @@
     grid-template-columns: 1fr;
   }
 
-  .omni-visual {
+  .omniVisual {
     min-height: 0;
     padding: 20px;
   }
 
-  .omni-item p {
+  .omniItem p {
     padding-left: 20px;
   }
 }

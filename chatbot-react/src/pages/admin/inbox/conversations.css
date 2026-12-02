@@ -5,7 +5,7 @@
  *   ConversationList.jsx (left: filters, tabs, conversation rows),
  *   ConversationThread.jsx (middle: header, messages, reply composer),
  *   ContactPanel.jsx (right: contact details).
- * Shared classes (.tabs, .input, .select, .badge, .btn, .empty-state) come from assets/css/style.css.
+ * Shared classes (.tabs, .input, .select, .badge, .btn, .emptyState) come from assets/css/style.css.
  */
 
 /* .inbox – full-height layout: list | handle | thread | handle | contact panel (Conversations.jsx). The list and contact widths
@@ -22,20 +22,20 @@
 }
 
 /* Contact panel collapsed, or no conversation open: its column closes and the thread takes the space */
-.inbox.is-contact-hidden {
+.inbox.isContactHidden {
   grid-template-columns: var(--inbox-list-w, 360px) 0 minmax(0, 1fr) 0 0;
 }
 
 /* While a handle is dragged: follow the pointer without easing, keep the resize cursor everywhere and select no text */
-.inbox.is-resizing {
+.inbox.isResizing {
   cursor: col-resize;
   transition: none;
   user-select: none;
 }
 
-/* .inbox-resizer – drag handle on the border between two panels: 0 wide, with a wider invisible hit area and a thin line that
+/* .inboxResizer – drag handle on the border between two panels: 0 wide, with a wider invisible hit area and a thin line that
    shows on hover, keyboard focus and while dragging (PanelResizer.jsx) */
-.inbox-resizer {
+.inboxResizer {
   position: relative;
   z-index: 6;
   width: 0;
@@ -44,13 +44,13 @@
   outline: none;
 }
 
-.inbox-resizer::before {
+.inboxResizer::before {
   content: '';
   position: absolute;
   inset: 0 -5px;
 }
 
-.inbox-resizer::after {
+.inboxResizer::after {
   content: '';
   position: absolute;
   top: 0;
@@ -61,14 +61,14 @@
   transition: background 0.15s;
 }
 
-.inbox-resizer:hover::after,
-.inbox-resizer:focus-visible::after,
-.inbox.is-resizing .inbox-resizer:focus::after {
+.inboxResizer:hover::after,
+.inboxResizer:focus-visible::after,
+.inbox.isResizing .inboxResizer:focus::after {
   background: rgb(var(--brand-rgb) / 0.55);
 }
 
 /* Header buttons that collapse the contact panel and reset the layout (ConversationThread.jsx, layoutTools) */
-.inbox-layout-tools {
+.inboxLayoutTools {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -77,8 +77,8 @@
 /* List */
 /* ===== Conversation list – left column (ConversationList.jsx) ===== */
 
-/* .inbox-list – the left column; flex column so only the rows area scrolls (ConversationList.jsx) */
-.inbox-list {
+/* .inboxList – the left column; flex column so only the rows area scrolls (ConversationList.jsx) */
+.inboxList {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -86,8 +86,8 @@
   border-right: 1px solid var(--line);
 }
 
-/* .inbox-list-head – top row: title with the "Live conversations" note, and the filter / refresh buttons (ConversationList.jsx) */
-.inbox-list-head {
+/* .inboxListHead – top row: title with the "Live conversations" note, and the filter / refresh buttons (ConversationList.jsx) */
+.inboxListHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -96,7 +96,7 @@
 }
 
 /* "Inbox" title */
-.inbox-list-head h1 {
+.inboxListHead h1 {
   font-family: var(--font-display);
   font-size: 20px;
   letter-spacing: -0.02em;
@@ -104,8 +104,8 @@
   font-weight: var(--fw-semi);
 }
 
-/* .inbox-list-title – title and the live note side by side */
-.inbox-list-title {
+/* .inboxListTitle – title and the live note side by side */
+.inboxListTitle {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
@@ -113,8 +113,8 @@
   min-width: 0;
 }
 
-/* .inbox-live – small "● Live conversations" note: a green dot and muted text */
-.inbox-live {
+/* .inboxLive – small "● Live conversations" note: a green dot and muted text */
+.inboxLive {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -122,35 +122,35 @@
   color: var(--muted);
 }
 
-.inbox-live i {
+.inboxLive i {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: #22c55e;
 }
 
-/* .inbox-list-tools – round filter and refresh buttons */
-.inbox-list-tools {
+/* .inboxListTools – round filter and refresh buttons */
+.inboxListTools {
   display: flex;
   flex-shrink: 0;
   gap: 8px;
 }
 
-.inbox-tool {
+.inboxTool {
   position: relative;
   border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--white);
 }
 
-.inbox-tool.is-open,
-.inbox-tool:hover:not(:disabled) {
+.inboxTool.isOpen,
+.inboxTool:hover:not(:disabled) {
   border-color: var(--brand);
   color: var(--brand);
 }
 
 /* Dot on the filter button while a filter is narrowing the list */
-.inbox-tool-dot {
+.inboxToolDot {
   position: absolute;
   top: 3px;
   right: 3px;
@@ -161,19 +161,19 @@
   box-shadow: 0 0 0 2px var(--white);
 }
 
-/* .inbox-search – search box wrapper under the title (ConversationList.jsx) */
-.inbox-search {
+/* .inboxSearch – search box wrapper under the title (ConversationList.jsx) */
+.inboxSearch {
   padding: 0 16px 12px;
 }
 
 /* Search icon – shifted to line up inside the padded input */
-.inbox-search > svg {
+.inboxSearch > svg {
   left: 28px;
   margin-top: -4px;
 }
 
 /* The search input – a rounded, softly filled field */
-.inbox-search .input {
+.inboxSearch .input {
   height: 40px;
   border-color: transparent;
   border-radius: 999px;
@@ -182,19 +182,19 @@
   text-overflow: ellipsis;
 }
 
-.inbox-search .input:focus {
+.inboxSearch .input:focus {
   border-color: var(--brand);
   background: var(--white);
 }
 
-/* .inbox-tabs – Mine / Unassigned / All as round pills; the open one is filled with the brand colour (ConversationList.jsx) */
-.tabs.inbox-tabs {
+/* .inboxTabs – Mine / Unassigned / All as round pills; the open one is filled with the brand colour (ConversationList.jsx) */
+.tabs.inboxTabs {
   gap: 4px;
   padding: 0 12px 12px;
   border-bottom: 0;
 }
 
-.tabs.inbox-tabs button {
+.tabs.inboxTabs button {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
@@ -206,22 +206,22 @@
   font-size: 13px;
 }
 
-.tabs.inbox-tabs button:hover {
+.tabs.inboxTabs button:hover {
   background: var(--line-2);
 }
 
-.tabs.inbox-tabs button.is-active {
+.tabs.inboxTabs button.isActive {
   background: var(--brand);
   color: var(--on-brand);
 }
 
 /* The pill itself shows which tab is open, so the underline is not needed */
-.tabs.inbox-tabs button.is-active::after {
+.tabs.inboxTabs button.isActive::after {
   display: none;
 }
 
-/* .inbox-tab-count – small pill with the number of conversations next to each tab label (ConversationList.jsx) */
-.inbox-tab-count {
+/* .inboxTabCount – small pill with the number of conversations next to each tab label (ConversationList.jsx) */
+.inboxTabCount {
   margin-left: 0;
   padding: 1px 6px;
   border-radius: 999px;
@@ -230,31 +230,31 @@
 }
 
 /* Count pill on the open tab: translucent white on the brand fill */
-.inbox-tabs .is-active .inbox-tab-count {
+.inboxTabs .isActive .inboxTabCount {
   background: rgb(255 255 255 / 0.24);
   color: inherit;
 }
 
-/* .inbox-items – scrollable area holding the conversation rows (ConversationList.jsx) */
-.inbox-items {
+/* .inboxItems – scrollable area holding the conversation rows (ConversationList.jsx) */
+.inboxItems {
   flex: 1;
   overflow-y: auto;
 }
 
-/* .inbox-load-more – "Load more conversations" button under the last row (ConversationList.jsx) */
-.inbox-load-more {
+/* .inboxLoadMore – "Load more conversations" button under the last row (ConversationList.jsx) */
+.inboxLoadMore {
   display: flex;
   margin: 12px auto;
 }
 
-/* .inbox-earlier – "Earlier messages" button above the oldest loaded message (ConversationThread.jsx) */
-.inbox-earlier {
+/* .inboxEarlier – "Earlier messages" button above the oldest loaded message (ConversationThread.jsx) */
+.inboxEarlier {
   align-self: center;
   flex-shrink: 0;
 }
 
-/* .inbox-item – one conversation row button: avatar with channel badge, name and time, preview and unread count (ConversationList.jsx) */
-.inbox-item {
+/* .inboxItem – one conversation row button: avatar with channel badge, name and time, preview and unread count (ConversationList.jsx) */
+.inboxItem {
   display: flex;
   gap: 12px;
   width: 100%;
@@ -265,14 +265,14 @@
   text-align: left;
 }
 
-/* .inbox-item-avatar – the avatar with the channel badge on its bottom-right corner */
-.inbox-item-avatar {
+/* .inboxItemAvatar – the avatar with the channel badge on its bottom-right corner */
+.inboxItemAvatar {
   position: relative;
   flex-shrink: 0;
   align-self: flex-start;
 }
 
-.inbox-item-channel {
+.inboxItemChannel {
   position: absolute;
   right: -4px;
   bottom: -4px;
@@ -284,24 +284,24 @@
 }
 
 /* Hover: light grey row background */
-.inbox-item:hover {
+.inboxItem:hover {
   background: var(--surface);
 }
 
-/* .is-active – the open conversation: brand tint plus a 3px brand bar on the left edge */
-.inbox-item.is-active {
+/* .isActive – the open conversation: brand tint plus a 3px brand bar on the left edge */
+.inboxItem.isActive {
   background: var(--brand-softer);
   box-shadow: inset 3px 0 0 var(--brand);
 }
 
-/* .inbox-item-body – middle text part of a row; min-width: 0 lets the preview text truncate (ConversationList.jsx) */
-.inbox-item-body {
+/* .inboxItemBody – middle text part of a row; min-width: 0 lets the preview text truncate (ConversationList.jsx) */
+.inboxItemBody {
   flex: 1;
   min-width: 0;
 }
 
-/* .inbox-item-top – top line: contact name on the left, time ago on the right (ConversationList.jsx) */
-.inbox-item-top {
+/* .inboxItemTop – top line: contact name on the left, time ago on the right (ConversationList.jsx) */
+.inboxItemTop {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -311,12 +311,12 @@
 }
 
 /* Contact name in the row (cut with "…" when long) */
-.inbox-item-body strong {
+.inboxItemBody strong {
   display: block;
   font-size: 14px;
 }
 
-.inbox-item-top strong {
+.inboxItemTop strong {
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -325,25 +325,25 @@
   white-space: nowrap;
 }
 
-.inbox-item-time {
+.inboxItemTime {
   flex-shrink: 0;
 }
 
-/* .inbox-item-line – preview text on the left, unread count on the right */
-.inbox-item-line {
+/* .inboxItemLine – preview text on the left, unread count on the right */
+.inboxItemLine {
   display: flex;
   align-items: center;
   gap: 8px;
   margin-top: 2px;
 }
 
-.inbox-item-line p {
+.inboxItemLine p {
   flex: 1;
   min-width: 0;
 }
 
 /* Last message preview – one line, cut off with "…" */
-.inbox-item-body p {
+.inboxItemBody p {
   overflow: hidden;
   font-size: 13px;
   color: var(--muted);
@@ -351,16 +351,16 @@
   white-space: nowrap;
 }
 
-/* .inbox-item-labels – wrapping row of label badges (ConversationList.jsx rows and ContactPanel.jsx "Labels") */
-.inbox-item-labels {
+/* .inboxItemLabels – wrapping row of label badges (ConversationList.jsx rows and ContactPanel.jsx "Labels") */
+.inboxItemLabels {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
   margin-top: 6px;
 }
 
-/* .inbox-unread – round brand badge with the unread message count at the end of a row's preview line (ConversationList.jsx) */
-.inbox-unread {
+/* .inboxUnread – round brand badge with the unread message count at the end of a row's preview line (ConversationList.jsx) */
+.inboxUnread {
   flex-shrink: 0;
   display: grid;
   place-items: center;
@@ -377,8 +377,8 @@
 /* Thread */
 /* ===== Message thread – middle column (ConversationThread.jsx) ===== */
 
-/* .inbox-thread – the middle column: header, scrollable messages and composer stacked vertically (ConversationThread.jsx) */
-.inbox-thread {
+/* .inboxThread – the middle column: header, scrollable messages and composer stacked vertically (ConversationThread.jsx) */
+.inboxThread {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -387,13 +387,13 @@
   background: var(--surface);
 }
 
-/* .inbox-thread-empty – "Pick a conversation" empty state, centered in the column (ConversationThread.jsx) */
-.inbox-thread-empty {
+/* .inboxThreadEmpty – "Pick a conversation" empty state, centered in the column (ConversationThread.jsx) */
+.inboxThreadEmpty {
   margin: auto;
 }
 
-/* .inbox-thread-head – white header bar: back button, avatar, contact name, action buttons (ConversationThread.jsx) */
-.inbox-thread-head {
+/* .inboxThreadHead – white header bar: back button, avatar, contact name, action buttons (ConversationThread.jsx) */
+.inboxThreadHead {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -407,44 +407,44 @@
 /* Narrow thread (the panels were dragged wide): the Urgency / Assign / Resolve controls drop to their own full-width row under
    the name, instead of squeezing the name or running past the edge */
 @container (max-width: 640px) {
-  .inbox-thread-actions {
+  .inboxThreadActions {
     order: 3;
     flex: 1 1 100%;
     flex-wrap: nowrap;
     margin-left: 0;
   }
 
-  .inbox-thread-actions .inbox-assign {
+  .inboxThreadActions .inboxAssign {
     flex: 1 1 0;
     max-width: none;
   }
 
-  .inbox-thread-actions .btn {
+  .inboxThreadActions .btn {
     flex: none;
   }
 }
 
-/* .inbox-back – "Back to list" arrow button; hidden on desktop, shown on mobile (see @media 760px) (ConversationThread.jsx) */
-.inbox-back {
+/* .inboxBack – "Back to list" arrow button; hidden on desktop, shown on mobile (see @media 760px) (ConversationThread.jsx) */
+.inboxBack {
   display: none;
 }
 
-/* .inbox-thread-title – contact name with "#ID · inbox" line under it; fills the space between avatar and actions (ConversationThread.jsx) */
-.inbox-thread-title {
+/* .inboxThreadTitle – contact name with "#ID · inbox" line under it; fills the space between avatar and actions (ConversationThread.jsx) */
+.inboxThreadTitle {
   display: flex;
   flex: 1 1 100px;
   flex-direction: column;
   min-width: 0;
 }
 
-.inbox-thread-title strong {
+.inboxThreadTitle strong {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 /* The small "#ID · inbox" line */
-.inbox-thread-title span {
+.inboxThreadTitle span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -452,8 +452,8 @@
   color: var(--muted);
 }
 
-/* .inbox-thread-actions – assign menu and "Resolve"/"Reopen" buttons (ConversationThread.jsx) */
-.inbox-thread-actions {
+/* .inboxThreadActions – assign menu and "Resolve"/"Reopen" buttons (ConversationThread.jsx) */
+.inboxThreadActions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -463,8 +463,8 @@
   min-width: 0;
 }
 
-/* .inbox-assign – compact teammate / urgency picker as a soft pill; the shared .select is full width (ConversationThread.jsx) */
-.inbox-assign {
+/* .inboxAssign – compact teammate / urgency picker as a soft pill; the shared .select is full width (ConversationThread.jsx) */
+.inboxAssign {
   width: auto;
   min-width: 0;
   max-width: 180px;
@@ -478,18 +478,18 @@
   font-weight: 500;
 }
 
-.inbox-assign:hover:not(:disabled) {
+.inboxAssign:hover:not(:disabled) {
   border-color: var(--line-strong);
 }
 
 /* The header's Resolve / Reopen buttons match the pills */
-.inbox-thread-actions .btn {
+.inboxThreadActions .btn {
   height: 36px;
   border-radius: var(--radius);
 }
 
-/* .inbox-messages – scrollable list of message bubbles (ConversationThread.jsx) */
-.inbox-messages {
+/* .inboxMessages – scrollable list of message bubbles (ConversationThread.jsx) */
+.inboxMessages {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -509,13 +509,13 @@
   max-width: 76%;
 }
 
-/* .is-out – messages sent by the team or the bot are pushed to the right */
-.message.is-out {
+/* .isOut – messages sent by the team or the bot are pushed to the right */
+.message.isOut {
   align-self: flex-end;
 }
 
-/* .message-bubble – the rounded bubble holding author, text and time (ConversationThread.jsx) */
-.message-bubble {
+/* .messageBubble – the rounded bubble holding author, text and time (ConversationThread.jsx) */
+.messageBubble {
   padding: 10px 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -527,30 +527,30 @@
 }
 
 /* Wide content inside a bubble (images, tables, code) fits the bubble instead of widening it */
-.message-bubble img,
-.message-bubble video {
+.messageBubble img,
+.messageBubble video {
   max-width: 100%;
   height: auto;
 }
 
-.message-bubble table {
+.messageBubble table {
   display: block;
   max-width: 100%;
   overflow-x: auto;
 }
 
-.message-bubble pre {
+.messageBubble pre {
   max-width: 100%;
   white-space: pre-wrap;
 }
 
-/* .inbox-day – centred "Today" / "Yesterday" / date pill above the first message of each day (ConversationThread.jsx) */
-.inbox-day {
+/* .inboxDay – centred "Today" / "Yesterday" / date pill above the first message of each day (ConversationThread.jsx) */
+.inboxDay {
   align-self: center;
   margin: 6px 0 2px;
 }
 
-.inbox-day span {
+.inboxDay span {
   display: inline-block;
   padding: 4px 14px;
   border: 1px solid var(--line);
@@ -561,55 +561,55 @@
   color: var(--muted);
 }
 
-/* .is-in – customer message: white bubble with a squared bottom-left corner */
-.message.is-in .message-bubble {
+/* .isIn – customer message: white bubble with a squared bottom-left corner */
+.message.isIn .messageBubble {
   border-bottom-left-radius: 4px;
 }
 
-/* .is-out – team reply: brand-tinted bubble with a squared bottom-right corner */
-.message.is-out .message-bubble {
+/* .isOut – team reply: brand-tinted bubble with a squared bottom-right corner */
+.message.isOut .messageBubble {
   border-color: var(--brand-line);
   border-bottom-right-radius: 4px;
   background: var(--brand-soft);
 }
 
 /* A teammate's public reply: solid brand bubble with white text, time and ticks (bot and private-note bubbles keep their own tints) */
-.message.is-agent:not(.is-private) .message-bubble {
+.message.isAgent:not(.isPrivate) .messageBubble {
   border-color: transparent;
   background: var(--brand-strong);
   color: var(--on-brand);
 }
 
-.message.is-agent:not(.is-private) .message-author,
-.message.is-agent:not(.is-private) .message-time,
-.message.is-agent:not(.is-private) .message-delivery {
+.message.isAgent:not(.isPrivate) .messageAuthor,
+.message.isAgent:not(.isPrivate) .messageTime,
+.message.isAgent:not(.isPrivate) .messageDelivery {
   color: var(--on-brand);
   color: color-mix(in srgb, var(--on-brand) 80%, transparent);
 }
 
-.message.is-agent:not(.is-private) .message-delivery.is-read,
-.message.is-agent:not(.is-private) .message-delivery.is-failed {
+.message.isAgent:not(.isPrivate) .messageDelivery.isRead,
+.message.isAgent:not(.isPrivate) .messageDelivery.isFailed {
   color: var(--on-brand);
 }
 
-.message.is-agent:not(.is-private) .message-text li::marker {
+.message.isAgent:not(.isPrivate) .messageText li::marker {
   color: currentColor;
 }
 
-/* .is-bot – automatic message such as the auto-resolve closing text (class built from message.sender === 'bot'): violet bubble */
-.message.is-bot .message-bubble {
+/* .isBot – automatic message such as the auto-resolve closing text (class built from message.sender === 'bot'): violet bubble */
+.message.isBot .messageBubble {
   border-color: var(--violet-line);
   background: var(--violet-soft);
 }
 
-/* .is-private – private internal note only the team can see: amber bubble */
-.message.is-private .message-bubble {
+/* .isPrivate – private internal note only the team can see: amber bubble */
+.message.isPrivate .messageBubble {
   border-color: var(--amber-line);
   background: var(--amber-soft);
 }
 
-/* .message-author – small author name (with a lock icon for private notes) at the top of the bubble (ConversationThread.jsx) */
-.message-author {
+/* .messageAuthor – small author name (with a lock icon for private notes) at the top of the bubble (ConversationThread.jsx) */
+.messageAuthor {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -620,7 +620,7 @@
 }
 
 /* Message text – keeps the line breaks the sender typed */
-.message-bubble p {
+.messageBubble p {
   margin: 2px 0;
   font-size: 14px;
   line-height: 1.55;
@@ -628,8 +628,8 @@
   overflow-wrap: anywhere;
 }
 
-/* .message-meta – bottom row of a bubble: clock time and, for a team reply, the delivery ticks, at the right (ConversationThread.jsx) */
-.message-meta {
+/* .messageMeta – bottom row of a bubble: clock time and, for a team reply, the delivery ticks, at the right (ConversationThread.jsx) */
+.messageMeta {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -638,15 +638,15 @@
   margin-top: 2px;
 }
 
-/* .message-time – small clock time at the bottom of the bubble (ConversationThread.jsx) */
-.message-time {
+/* .messageTime – small clock time at the bottom of the bubble (ConversationThread.jsx) */
+.messageTime {
   font-size: 11px;
   color: var(--muted-2);
 }
 
-/* .message-delivery – "Sending…" / "Sent" / "Delivered" / "Read" line with ticks under an agent's reply; .is-read colours the ticks
-   once the customer read it; .is-failed shows the reason and the Retry button (ConversationThread.jsx) */
-.message-delivery {
+/* .messageDelivery – "Sending…" / "Sent" / "Delivered" / "Read" line with ticks under an agent's reply; .isRead colours the ticks
+   once the customer read it; .isFailed shows the reason and the Retry button (ConversationThread.jsx) */
+.messageDelivery {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
@@ -655,20 +655,20 @@
   color: var(--muted-2);
 }
 
-.message-delivery.is-read {
+.messageDelivery.isRead {
   color: var(--brand);
 }
 
-.message-delivery.is-pending {
+.messageDelivery.isPending {
   font-style: italic;
 }
 
-.message-delivery.is-failed {
+.messageDelivery.isFailed {
   color: var(--red);
 }
 
-/* .message-retry – small "Retry" button inside a failed delivery line (ConversationThread.jsx) */
-.message-retry {
+/* .messageRetry – small "Retry" button inside a failed delivery line (ConversationThread.jsx) */
+.messageRetry {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -681,7 +681,7 @@
   color: var(--red);
 }
 
-.message-retry:disabled {
+.messageRetry:disabled {
   opacity: 0.6;
   cursor: default;
 }
@@ -703,20 +703,20 @@
   box-shadow: 0 0 0 3px rgb(var(--brand-rgb) / 0.12);
 }
 
-/* .is-note – "Private note" mode: composer turns light amber */
-.composer.is-note {
+/* .isNote – "Private note" mode: composer turns light amber */
+.composer.isNote {
   border-color: var(--amber-line);
   background: var(--amber-softer);
 }
 
 /* Focus ring in "Private note" mode is amber instead of brand */
-.composer.is-note:focus-within {
+.composer.isNote:focus-within {
   border-color: var(--amber);
   box-shadow: 0 0 0 3px rgb(251 191 36 / 0.2);
 }
 
-/* .composer-tabs – "Reply" / "Private note" switch at the top of the composer (ConversationThread.jsx) */
-.composer-tabs {
+/* .composerTabs – "Reply" / "Private note" switch at the top of the composer (ConversationThread.jsx) */
+.composerTabs {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
@@ -724,7 +724,7 @@
 }
 
 /* Each composer tab button – plain muted text by default */
-.composer-tabs button {
+.composerTabs button {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -737,8 +737,8 @@
   color: var(--muted);
 }
 
-/* .composer-via – "Sending via <channel>" hint at the right end of the composer tabs (ConversationThread.jsx) */
-.composer-via {
+/* .composerVia – "Sending via <channel>" hint at the right end of the composer tabs (ConversationThread.jsx) */
+.composerVia {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -749,7 +749,7 @@
 }
 
 /* Selected composer tab – grey pill with dark text */
-.composer-tabs button.is-active {
+.composerTabs button.isActive {
   background: var(--line-2);
   color: var(--ink);
 }
@@ -767,22 +767,22 @@
   resize: none;
 }
 
-/* .composer-actions – bottom row: "Send"/"Add note" on the right, as a round-cornered button (ConversationThread.jsx) */
-.composer-actions {
+/* .composerActions – bottom row: "Send"/"Add note" on the right, as a round-cornered button (ConversationThread.jsx) */
+.composerActions {
   display: flex;
   justify-content: flex-end;
   padding: 0 10px 10px;
 }
 
-.composer-actions .btn {
+.composerActions .btn {
   border-radius: 999px;
 }
 
 /* Contact panel */
 /* ===== Contact panel – right column (ContactPanel.jsx) ===== */
 
-/* .inbox-contact – the right <aside> with the contact's details; scrolls on its own (ContactPanel.jsx) */
-.inbox-contact {
+/* .inboxContact – the right <aside> with the contact's details; scrolls on its own (ContactPanel.jsx) */
+.inboxContact {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -795,26 +795,26 @@
 }
 
 /* Collapsed (the column is 0 wide): out of sight and out of the tab order, but still mounted so its tab and data stay */
-.inbox.is-contact-hidden .inbox-contact {
+.inbox.isContactHidden .inboxContact {
   visibility: hidden;
   padding: 0;
   border: 0;
 }
 
-/* .inbox-contact-card – profile card: dark-green banner, title bar with close button, centred avatar / name / place (ContactPanel.jsx) */
-.inbox-contact-card {
+/* .inboxContactCard – profile card: dark-green banner, title bar with close button, centred avatar / name / place (ContactPanel.jsx) */
+.inboxContactCard {
   position: relative;
   flex-shrink: 0;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--line);
 }
 
-.inbox-contact-banner {
+.inboxContactBanner {
   height: 84px;
   background: linear-gradient(135deg, #0f172a 0%, #14532d 55%, var(--brand) 100%);
 }
 
-.inbox-contact-bar {
+.inboxContactBar {
   position: absolute;
   inset: 0 0 auto;
   display: flex;
@@ -824,13 +824,13 @@
   color: #fff;
 }
 
-.inbox-contact-bar h2 {
+.inboxContactBar h2 {
   color: #fff;
   font-size: var(--fs-small);
   font-weight: var(--fw-semi);
 }
 
-.inbox-contact-bar .icon-btn {
+.inboxContactBar .iconBtn {
   width: 30px;
   height: 30px;
   box-shadow: none;
@@ -838,7 +838,7 @@
   color: #fff;
 }
 
-.inbox-contact-profile {
+.inboxContactProfile {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -849,17 +849,17 @@
   text-align: center;
 }
 
-.inbox-contact-profile .avatar {
+.inboxContactProfile .avatar {
   border: 3px solid var(--white);
 }
 
-.inbox-contact-profile strong {
+.inboxContactProfile strong {
   max-width: 100%;
   font-size: var(--fs-panel);
   overflow-wrap: anywhere;
 }
 
-.inbox-contact-place {
+.inboxContactPlace {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -867,23 +867,23 @@
   color: var(--muted);
 }
 
-/* .inbox-contact-body – everything under the card; the whole panel scrolls as one */
-.inbox-contact-body {
+/* .inboxContactBody – everything under the card; the whole panel scrolls as one */
+.inboxContactBody {
   display: flex;
   flex-direction: column;
   gap: 22px;
   padding: 20px 16px 24px;
 }
 
-/* .inbox-contact-actions – Call / WhatsApp / Email as square icon buttons side by side (ContactPanel.jsx) */
-.inbox-contact-actions {
+/* .inboxContactActions – Call / WhatsApp / Email as square icon buttons side by side (ContactPanel.jsx) */
+.inboxContactActions {
   padding: 0 16px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
   gap: 10px;
 }
 
-.inbox-contact-action {
+.inboxContactAction {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -899,15 +899,15 @@
   transition: border-color 0.15s, color 0.15s;
 }
 
-.inbox-contact-action:hover,
-.inbox-contact-action:focus-visible {
+.inboxContactAction:hover,
+.inboxContactAction:focus-visible {
   border-color: var(--brand);
   color: var(--brand);
   outline: none;
 }
 
-/* .inbox-contact-details – email / phone / city / company list with divider lines above and below (ContactPanel.jsx) */
-.inbox-contact-details {
+/* .inboxContactDetails – email / phone / city / company list with divider lines above and below (ContactPanel.jsx) */
+.inboxContactDetails {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -917,7 +917,7 @@
 }
 
 /* One detail row: icon + value; long values break onto the next line */
-.inbox-contact-details li {
+.inboxContactDetails li {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -925,13 +925,13 @@
 }
 
 /* Muted icon at the start of each detail row */
-.inbox-contact-details svg {
+.inboxContactDetails svg {
   flex-shrink: 0;
   color: var(--muted-2);
 }
 
-/* .inbox-contact-section – "Conversation", "Labels" and "Previous conversations" blocks; this is their small uppercase heading (ContactPanel.jsx) */
-.inbox-contact-section h3 {
+/* .inboxContactSection – "Conversation", "Labels" and "Previous conversations" blocks; this is their small uppercase heading (ContactPanel.jsx) */
+.inboxContactSection h3 {
   margin-bottom: 10px;
   font-size: 12px;
   font-weight: 700;
@@ -941,7 +941,7 @@
 }
 
 /* "Conversation" section key/value list (Status, Inbox, Assignee, Started) as a 2-column grid */
-.inbox-contact-section dl {
+.inboxContactSection dl {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 8px 12px;
@@ -950,18 +950,18 @@
 }
 
 /* Field name on the left */
-.inbox-contact-section dt {
+.inboxContactSection dt {
   color: var(--muted);
 }
 
 /* Field value, right-aligned */
-.inbox-contact-section dd {
+.inboxContactSection dd {
   margin: 0;
   text-align: right;
 }
 
 /* "Previous conversations" entries – first message of each, in a grey box */
-.inbox-contact-section p {
+.inboxContactSection p {
   padding: 8px 10px;
   border-radius: var(--radius-sm);
   background: var(--surface);
@@ -970,8 +970,8 @@
 
 /* ===== Triage: tag / urgency filters, urgency badges, tag editor, rating (ConversationList, ConversationThread, ContactPanel) ===== */
 
-/* .inbox-filters – compact row of tag / urgency / sort selects under the search box (ConversationList.jsx) */
-.inbox-filters {
+/* .inboxFilters – compact row of tag / urgency / sort selects under the search box (ConversationList.jsx) */
+.inboxFilters {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
@@ -979,38 +979,38 @@
 }
 
 /* Each filter select – smaller than the shared .select so three fit in the 340px column */
-.inbox-filters .select {
+.inboxFilters .select {
   height: 30px;
   padding-left: 8px;
   padding-right: 22px;
   font-size: 12px;
 }
 
-/* .inbox-filter-ad – ad filter select on its own full-width row under the three filters (ConversationList.jsx);
-   with the SLA filter beside it (.has-sla) it takes two of the three columns, the SLA filter the third */
-.inbox-filters .inbox-filter-ad {
+/* .inboxFilterAd – ad filter select on its own full-width row under the three filters (ConversationList.jsx);
+   with the SLA filter beside it (.hasSla) it takes two of the three columns, the SLA filter the third */
+.inboxFilters .inboxFilterAd {
   grid-column: 1 / -1;
 }
 
-/* .inbox-sla – SLA hint after the id / channel line in the thread header; .is-breached turns it red (ConversationThread.jsx) */
-.inbox-sla {
+/* .inboxSla – SLA hint after the id / channel line in the thread header; .isBreached turns it red (ConversationThread.jsx) */
+.inboxSla {
   color: var(--amber);
   font-weight: 600;
 }
 
-.inbox-sla.is-breached {
+.inboxSla.isBreached {
   color: var(--red);
 }
 
-/* .inbox-item-flags – row of "Snoozed until ..." / SLA pills under the preview (ConversationList.jsx) */
-.inbox-item-flags {
+/* .inboxItemFlags – row of "Snoozed until ..." / SLA pills under the preview (ConversationList.jsx) */
+.inboxItemFlags {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
   margin-top: 6px;
 }
 
-.inbox-item-flag {
+.inboxItemFlag {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -1019,8 +1019,8 @@
   font-size: 10px;
 }
 
-/* .inbox-item-ad – "Ad: <title>" pill under the preview of a row that came from a Meta ad (ConversationList.jsx) */
-.inbox-item-ad {
+/* .inboxItemAd – "Ad: <title>" pill under the preview of a row that came from a Meta ad (ConversationList.jsx) */
+.inboxItemAd {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -1034,8 +1034,8 @@
   text-overflow: ellipsis;
 }
 
-/* .inbox-item-priority – urgency pill after the contact name in a row (ConversationList.jsx) */
-.inbox-item-priority {
+/* .inboxItemPriority – urgency pill after the contact name in a row (ConversationList.jsx) */
+.inboxItemPriority {
   height: 18px;
   margin-left: 6px;
   padding: 0 6px;
@@ -1045,72 +1045,72 @@
 
 /* With urgency, assign and resolve in the header, the controls wrap onto a second row (right-aligned) instead of
    squeezing the contact name below 120px */
-.inbox-thread-head {
+.inboxThreadHead {
   flex-wrap: wrap;
   row-gap: 8px;
 }
 
-.inbox-thread-title {
+.inboxThreadTitle {
   min-width: 120px;
 }
 
-.inbox-thread-actions {
+.inboxThreadActions {
   flex-wrap: wrap;
   justify-content: flex-end;
   margin-left: auto;
 }
 
 /* Contact name and "#ID · inbox" stay on one line each (cut with "…") */
-.inbox-thread-title strong,
-.inbox-thread-title span {
+.inboxThreadTitle strong,
+.inboxThreadTitle span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* .inbox-priority – urgency menu in the thread header, tinted by level (ConversationThread.jsx) */
-.inbox-priority {
+/* .inboxPriority – urgency menu in the thread header, tinted by level (ConversationThread.jsx) */
+.inboxPriority {
   max-width: 142px;
 }
 
-.inbox-priority.is-low {
+.inboxPriority.isLow {
   border-color: var(--green-soft);
   background-color: var(--green-soft);
   color: var(--green);
 }
 
-.inbox-priority.is-medium {
+.inboxPriority.isMedium {
   border-color: var(--brand-soft);
   background-color: var(--brand-soft);
   color: var(--brand-text);
 }
 
-.inbox-priority.is-high {
+.inboxPriority.isHigh {
   border-color: var(--amber-soft);
   background-color: var(--amber-soft);
   color: var(--amber);
 }
 
-.inbox-priority.is-urgent {
+.inboxPriority.isUrgent {
   border-color: var(--red-soft);
   background-color: var(--red-soft);
   color: var(--red);
   font-weight: 600;
 }
 
-/* .tag-editor – removable tag chips plus an "add tag" input (ContactPanel.jsx) */
-.tag-editor {
+/* .tagEditor – removable tag chips plus an "add tag" input (ContactPanel.jsx) */
+.tagEditor {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-/* .tag-chip – tag badge with a small × button */
-.tag-chip {
+/* .tagChip – tag badge with a small × button */
+.tagChip {
   padding-right: 4px;
 }
 
-.tag-chip button {
+.tagChip button {
   display: inline-grid;
   place-items: center;
   width: 16px;
@@ -1123,39 +1123,39 @@
   opacity: 0.7;
 }
 
-.tag-chip button:hover:not(:disabled) {
+.tagChip button:hover:not(:disabled) {
   background: rgb(var(--brand-rgb) / 0.18);
   opacity: 1;
 }
 
-/* .tag-editor-input – small text field for a new tag */
-.tag-editor-input {
+/* .tagEditorInput – small text field for a new tag */
+.tagEditorInput {
   height: 32px;
   font-size: 13px;
 }
 
-/* .rating-stars – 5 star icons; filled ones use the amber accent (ContactPanel.jsx) */
-.rating-stars {
+/* .ratingStars – 5 star icons; filled ones use the amber accent (ContactPanel.jsx) */
+.ratingStars {
   display: inline-flex;
   gap: 1px;
   color: var(--line-strong);
 }
 
-.rating-stars .is-on {
+.ratingStars .isOn {
   color: var(--amber);
   fill: currentColor;
 }
 
-/* .rating-comment – the customer's rating comment under the conversation details */
-.inbox-contact-section .rating-comment {
+/* .ratingComment – the customer's rating comment under the conversation details */
+.inboxContactSection .ratingComment {
   margin-top: 8px;
   font-style: italic;
 }
 
 /* ===== Live presence + typing (PresenceBar.jsx, ConversationThread.jsx) ===== */
 
-/* .inbox-presence – thin strip under the thread header: who else is viewing / typing */
-.inbox-presence {
+/* .inboxPresence – thin strip under the thread header: who else is viewing / typing */
+.inboxPresence {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1166,38 +1166,38 @@
   color: var(--ink-2);
 }
 
-/* .is-busy – a teammate is typing a public reply: amber warning so nobody answers twice */
-.inbox-presence.is-busy {
+/* .isBusy – a teammate is typing a public reply: amber warning so nobody answers twice */
+.inboxPresence.isBusy {
   background: var(--amber-softer);
   color: var(--amber);
 }
 
-.inbox-presence strong {
+.inboxPresence strong {
   font-weight: 600;
 }
 
-.inbox-presence svg {
+.inboxPresence svg {
   vertical-align: -2px;
 }
 
 /* Overlapping small avatars of the other viewers */
-.inbox-presence-avatars {
+.inboxPresenceAvatars {
   display: inline-flex;
 }
 
-.inbox-presence-avatars .avatar + .avatar {
+.inboxPresenceAvatars .avatar + .avatar {
   margin-left: -8px;
   box-shadow: 0 0 0 2px var(--white);
 }
 
-/* .typing-bubble – three bouncing dots while the customer is typing */
-.typing-bubble {
+/* .typingBubble – three bouncing dots while the customer is typing */
+.typingBubble {
   display: inline-flex;
   gap: 4px;
   padding: 12px 14px;
 }
 
-.typing-bubble i {
+.typingBubble i {
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -1205,11 +1205,11 @@
   animation: typing-dot 1.2s infinite ease-in-out;
 }
 
-.typing-bubble i:nth-child(2) {
+.typingBubble i:nth-child(2) {
   animation-delay: 0.15s;
 }
 
-.typing-bubble i:nth-child(3) {
+.typingBubble i:nth-child(3) {
   animation-delay: 0.3s;
 }
 
@@ -1227,7 +1227,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .typing-bubble i {
+  .typingBubble i {
     animation: none;
   }
 
@@ -1244,12 +1244,12 @@
 }
 
 /* Bottom row now holds "Quick reply" on the left and Send on the right */
-.composer-actions {
+.composerActions {
   justify-content: space-between;
 }
 
-/* .quick-picker – floating list above the composer */
-.quick-picker {
+/* .quickPicker – floating list above the composer */
+.quickPicker {
   position: absolute;
   bottom: calc(100% + 6px);
   left: 0;
@@ -1263,7 +1263,7 @@
   box-shadow: var(--shadow);
 }
 
-.quick-picker-head {
+.quickPickerHead {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1276,20 +1276,20 @@
   color: var(--muted);
 }
 
-.quick-picker-head span {
+.quickPickerHead span {
   text-transform: none;
   letter-spacing: 0;
   font-weight: 500;
 }
 
-.quick-picker-empty {
+.quickPickerEmpty {
   padding: 12px;
   font-size: 13px;
   color: var(--muted);
 }
 
 /* One quick reply: shortcut code on the left, text preview (one line) on the right */
-.quick-picker-item {
+.quickPickerItem {
   display: flex;
   align-items: baseline;
   gap: 10px;
@@ -1301,38 +1301,38 @@
   font-size: 13px;
 }
 
-.quick-picker-item code {
+.quickPickerItem code {
   flex-shrink: 0;
   font-size: 12px;
   font-weight: 700;
   color: var(--brand-dark);
 }
 
-.quick-picker-item span {
+.quickPickerItem span {
   overflow: hidden;
   color: var(--muted);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.quick-picker-item.is-active {
+.quickPickerItem.isActive {
   background: var(--brand-softer);
 }
 
 /* Laptops (≤1200px): narrower list column; the contact panel becomes a drawer that slides over the thread (toggle in the thread header) */
 @media (max-width: 1200px) {
   .inbox,
-  .inbox.is-contact-hidden {
+  .inbox.isContactHidden {
     position: relative;
     grid-template-columns: var(--inbox-list-w, 300px) 0 minmax(0, 1fr);
     overflow: hidden;
   }
 
-  .inbox-resizer.is-contact {
+  .inboxResizer.isContact {
     display: none;
   }
 
-  .inbox-contact {
+  .inboxContact {
     position: absolute;
     inset: 0 0 0 auto;
     z-index: 20;
@@ -1341,47 +1341,47 @@
   }
 
   /* the list column is 300px here: tighter selects so the three filter selects show their full labels */
-  .inbox-filters {
+  .inboxFilters {
     gap: 4px;
   }
 
-  .inbox-filters .select {
+  .inboxFilters .select {
     padding-left: 6px;
     padding-right: 16px;
   }
 }
 
-/* Tablets/phones (≤760px): one panel at a time – list OR thread (toggled by .is-thread-open from Conversations.jsx),
+/* Tablets/phones (≤760px): one panel at a time – list OR thread (toggled by .isThreadOpen from Conversations.jsx),
    back button shown, outline header buttons ("Assign to me" / "Reopen") hidden, tighter spacing and wider bubbles */
 @media (max-width: 760px) {
   .inbox,
-  .inbox.is-contact-hidden {
+  .inbox.isContactHidden {
     grid-template-columns: minmax(0, 1fr);
     height: 100%;
   }
 
-  .inbox-resizer {
+  .inboxResizer {
     display: none;
   }
 
-  .inbox.is-thread-open .inbox-list,
-  .inbox:not(.is-thread-open) .inbox-thread {
+  .inbox.isThreadOpen .inboxList,
+  .inbox:not(.isThreadOpen) .inboxThread {
     display: none;
   }
 
-  .inbox-back {
+  .inboxBack {
     display: inline-grid;
   }
 
-  .inbox-thread-head {
+  .inboxThreadHead {
     padding: 10px 12px;
   }
 
-  .inbox-thread-actions .btn-outline {
+  .inboxThreadActions .btnOutline {
     display: none;
   }
 
-  .inbox-messages {
+  .inboxMessages {
     padding: 16px 12px;
   }
 
@@ -1402,38 +1402,38 @@
 }
 
 /* Links inside a solid brand bubble (a teammate's reply) take the bubble's text colour so they stay readable */
-.message.is-agent:not(.is-private) .message-text a {
+.message.isAgent:not(.isPrivate) .messageText a {
   color: inherit;
 }
 
-/* .composer-recipients – To / Cc / Bcc of an email reply (Reply all, Forward, Add Cc / Bcc) above the text box (ConversationThread.jsx) */
-.composer-recipients {
+/* .composerRecipients – To / Cc / Bcc of an email reply (Reply all, Forward, Add Cc / Bcc) above the text box (ConversationThread.jsx) */
+.composerRecipients {
   display: flex;
   flex-direction: column;
   gap: 4px;
   padding: 6px 10px 0;
 }
 
-.composer-recipients-title {
+.composerRecipientsTitle {
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: 12px;
 }
 
-.composer-recipient {
+.composerRecipient {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 13px;
 }
 
-.composer-recipient span {
+.composerRecipient span {
   flex: 0 0 32px;
   color: var(--muted);
 }
 
-.composer-recipient input {
+.composerRecipient input {
   flex: 1;
   min-width: 0;
   height: 30px;
@@ -1448,7 +1448,7 @@
 /* ===== Messaging area fit =====
    The composer never shrinks or leaves the window, the messages take what is left and scroll on their own, and a mail uses the
    whole width of the thread (up to a readable 940px) instead of a narrow bubble beside empty space. */
-.inbox-messages {
+.inboxMessages {
   padding: 20px 24px 12px;
   overscroll-behavior: contain;
 }
@@ -1463,12 +1463,12 @@
   overflow-y: auto;
 }
 
-.message.is-mail {
+.message.isMail {
   width: 100%;
   max-width: 100%;
 }
 
-.message.is-mail .message-bubble {
+.message.isMail .messageBubble {
   flex: 1 1 auto;
   width: 100%;
   min-width: 0;
@@ -1480,8 +1480,8 @@
   }
 }
 
-/* .inbox-item-assignee – who the conversation is assigned to (or "Unassigned") as a small chip in each list row (ConversationList.jsx) */
-.inbox-item-assignee {
+/* .inboxItemAssignee – who the conversation is assigned to (or "Unassigned") as a small chip in each list row (ConversationList.jsx) */
+.inboxItemAssignee {
   display: inline-flex;
   align-items: center;
   gap: 3px;
@@ -1494,12 +1494,12 @@
 /* ===== Fluid fit for small windows =====
    Paddings, the composer and the message area scale with the window, so on a short or narrow screen the messages keep most of the
    height instead of a big reply box and wide margins taking it. */
-.inbox-messages {
+.inboxMessages {
   min-height: 0;
   padding: clamp(8px, 2vw, 24px) clamp(8px, 2vw, 24px) 12px;
 }
 
-.inbox-thread-head {
+.inboxThreadHead {
   padding: clamp(8px, 1.4vw, 14px) clamp(10px, 2vw, 20px);
 }
 
@@ -1512,12 +1512,12 @@
   max-height: clamp(64px, 22vh, 240px);
 }
 
-.message.is-mail .message-bubble {
+.message.isMail .messageBubble {
   padding: clamp(6px, 1.2vw, 12px);
 }
 
 @media (max-height: 700px) {
-  .composer-tabs button {
+  .composerTabs button {
     padding-block: 4px;
   }
 
@@ -1525,7 +1525,7 @@
     max-height: 18vh;
   }
 
-  .inbox-day {
+  .inboxDay {
     margin-block: 4px;
   }
 }
@@ -1537,14 +1537,14 @@
 }
 
 @media (max-height: 700px) {
-  .inbox-thread-actions .select,
-  .inbox-thread-actions .btn {
+  .inboxThreadActions .select,
+  .inboxThreadActions .btn {
     height: 34px;
     min-height: 34px;
     padding-block: 0;
   }
 
-  .composer-actions {
+  .composerActions {
     padding: 4px 8px 6px;
   }
 }
@@ -1552,13 +1552,13 @@
 /* Small laptops / tablets (761–1100px): the list column shrinks with the window (never under 240px) so the thread keeps its room */
 @media (min-width: 761px) and (max-width: 1100px) {
   .inbox,
-  .inbox.is-contact-hidden {
+  .inbox.isContactHidden {
     grid-template-columns: clamp(240px, 32vw, var(--inbox-list-w, 300px)) 0 minmax(0, 1fr);
   }
 }
 
 /* Values in the Conversation list are right-aligned, including the channel badge in the "Inbox" row */
-.inbox-contact-section dd {
+.inboxContactSection dd {
   display: flex;
   align-items: center;
   justify-content: flex-end;

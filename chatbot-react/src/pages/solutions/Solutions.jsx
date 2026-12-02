@@ -34,12 +34,12 @@ export default function Solutions() {
   return (
     <>
       {/* Section: page hero with HERO_STATS numbers */}
-      <section className="page-hero pixel-bg">
+      <section className="pageHero pixelBg">
         <div className="container">
           <span className="eyebrow">{t('nav.solutions')}</span>
-          <h1 className="display-1">{t('solutions.title')}</h1>
+          <h1 className="display1">{t('solutions.title')}</h1>
           <p className="lead">{t('solutions.lead')}</p>
-          <div className="solutions-stats">
+          <div className="solutionsStats">
             {HERO_STATS.map((stat) => (
               <div key={stat.id}>
                 <strong>{stat.value}</strong>
@@ -51,16 +51,16 @@ export default function Solutions() {
       </section>
 
       {/* Section: industry tiles and the IndustryShowcase conversation demo */}
-      <section className="section-tight">
+      <section className="sectionTight">
         <div className="container">
-          <div className="solutions-industries">
+          <div className="solutionsIndustries">
             {INDUSTRIES.map((item) => {
               const Icon = INDUSTRY_ICONS[item.id]
               return (
                 <button
                   key={item.id}
                   type="button"
-                  className={item.id === industry ? 'solution-tile card is-active' : 'solution-tile card'}
+                  className={item.id === industry ? 'solutionTile card isActive' : 'solutionTile card'}
                   onClick={() => selectIndustry(item.id)}
                 >
                   <Icon size={22} />
@@ -75,23 +75,23 @@ export default function Solutions() {
       </section>
 
       {/* Section: use-case cards from USE_CASES */}
-      <section className="section section-muted">
+      <section className="section sectionMuted">
         <div className="container">
-          <div className="section-heading">
+          <div className="sectionHeading">
             <span className="eyebrow">{t('solutions.useCasesEyebrow')}</span>
-            <h2 className="display-2">{t('solutions.useCasesTitle')}</h2>
+            <h2 className="display2">{t('solutions.useCasesTitle')}</h2>
           </div>
-          <div className="feature-cards">
+          <div className="featureCards">
             {t('solutions.useCases', { returnObjects: true }).map((useCase, index) => {
               const Icon = USE_CASE_ICONS[index]
               return (
-                <article key={useCase.title} className="feature-card card">
-                  <span className="feature-card-icon">
+                <article key={useCase.title} className="featureCard card">
+                  <span className="featureCardIcon">
                     <Icon size={20} />
                   </span>
                   <h3>{useCase.title}</h3>
                   <p>{useCase.text}</p>
-                  <Link to={urls.contactUs} className="link text-sm">
+                  <Link to={urls.contactUs} className="link textSm">
                     {t('solutions.talkExpert')}
                   </Link>
                 </article>

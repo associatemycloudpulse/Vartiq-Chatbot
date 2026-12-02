@@ -99,11 +99,11 @@ export default function MetaChannelSetupModal({ channel, status, onClose, onChan
   const update = (field) => (event) => setForm((current) => ({ ...current, [field]: event.target.value }))
   return (
     <Modal title={status.connected ? setup.name : t('settings.connectName', { name: setup.name })} onClose={onClose} wide>
-      <div className="email-layout">
-      <div className="email-info">
+      <div className="emailLayout">
+      <div className="emailInfo">
       {summary && (
-        <div className="messenger-connected">
-          <span className="badge badge-green tag-dot">{t('settings.connected')}</span>
+        <div className="messengerConnected">
+          <span className="badge badgeGreen tagDot">{t('settings.connected')}</span>
           <div>
             <strong>{summary.title}</strong>
             <span>
@@ -111,18 +111,18 @@ export default function MetaChannelSetupModal({ channel, status, onClose, onChan
               {status.connectedAt && ` · ${t('settings.connectedAgo', { time: relativeTime(status.connectedAt) })}`}
             </span>
           </div>
-          <button type="button" className="btn btn-danger btn-sm" onClick={disconnect} disabled={Boolean(busy)}>
+          <button type="button" className="btn btnDanger btnSm" onClick={disconnect} disabled={Boolean(busy)}>
             {busy === 'disconnect' && <ButtonSpinner />}
             <span>{t('settings.disconnect')}</span>
           </button>
         </div>
       )}
 
-      <ol className="messenger-steps">
+      <ol className="messengerSteps">
         <li>
           <SetupStep i18nKey="settings.messenger.step1" />
           {!status.webhookUrl && (
-            <p className="messenger-warning">
+            <p className="messengerWarning">
               <TriangleAlert size={15} /> {t('settings.messenger.noPublicUrl')}
             </p>
           )}
@@ -141,10 +141,10 @@ export default function MetaChannelSetupModal({ channel, status, onClose, onChan
       </ol>
       </div>
 
-      <form className="form email-form" onSubmit={connect} noValidate>
+      <form className="form emailForm" onSubmit={connect} noValidate>
         {setup.fields.map((field) => (
-          <label className="form-field" key={field.name}>
-            <span className="form-label">{t(field.label)}</span>
+          <label className="formField" key={field.name}>
+            <span className="formLabel">{t(field.label)}</span>
             <input
               className="input"
               type={field.secret ? 'password' : 'text'}
@@ -155,11 +155,11 @@ export default function MetaChannelSetupModal({ channel, status, onClose, onChan
             />
           </label>
         ))}
-        <div className="btn-row is-end">
-          <button type="button" className="btn btn-outline" onClick={onClose}>
+        <div className="btnRow isEnd">
+          <button type="button" className="btn btnOutline" onClick={onClose}>
             {t('common.cancel')}
           </button>
-          <button type="submit" className="btn btn-primary" disabled={Boolean(busy)}>
+          <button type="submit" className="btn btnPrimary" disabled={Boolean(busy)}>
             {busy === 'connect' && <ButtonSpinner />}
             <span>{status.connected ? t('settings.updateKeys') : t(setup.submitLabel)}</span>
           </button>

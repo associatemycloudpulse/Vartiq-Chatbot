@@ -5,16 +5,16 @@
  * Shown on: Home page (pages/home/Home.jsx) and Solutions page (pages/solutions/Solutions.jsx)
  */
 
-/* .industry-tabs – 4-column row of industry tab buttons (role="tablist") (IndustryShowcase.jsx) */
-.industry-tabs {
+/* .industryTabs – 4-column row of industry tab buttons (role="tablist") (IndustryShowcase.jsx) */
+.industryTabs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
   margin-bottom: 16px;
 }
 
-/* .industry-tabs button – a single industry tab, e.g. "01 E-commerce" */
-.industry-tabs button {
+/* .industryTabs button – a single industry tab, e.g. "01 E-commerce" */
+.industryTabs button {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -28,50 +28,50 @@
   color: var(--muted);
 }
 
-/* .industry-tabs button span – the small "01", "02"… number inside a tab */
-.industry-tabs button span {
+/* .industryTabs button span – the small "01", "02"… number inside a tab */
+.industryTabs button span {
   font-size: 12px;
   color: var(--muted-2);
 }
 
-/* .industry-tabs button.is-active – the currently selected industry tab: brand border, tint and focus ring */
-.industry-tabs button.is-active {
+/* .industryTabs button.isActive – the currently selected industry tab: brand border, tint and focus ring */
+.industryTabs button.isActive {
   border-color: var(--brand);
   background: var(--brand-softer);
   box-shadow: 0 0 0 3px rgb(var(--brand-rgb) / 0.1);
   color: var(--ink);
 }
 
-/* .industry-tabs button.is-active span – number of the selected tab turns brand colour */
-.industry-tabs button.is-active span {
+/* .industryTabs button.isActive span – number of the selected tab turns brand colour */
+.industryTabs button.isActive span {
   color: var(--brand);
 }
 
-/* .industry-body – the big card under the tabs: copy on the left, sample chat on the right (IndustryShowcase.jsx) */
-.industry-body {
+/* .industryBody – the big card under the tabs: copy on the left, sample chat on the right (IndustryShowcase.jsx) */
+.industryBody {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 40px;
   padding: 40px;
 }
 
-/* .industry-copy – left column: label, title, description, check list and buttons (IndustryShowcase.jsx) */
-.industry-copy {
+/* .industryCopy – left column: label, title, description, check list and buttons (IndustryShowcase.jsx) */
+.industryCopy {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-/* .industry-actions – "Book a demo" and "Explore <industry>" buttons row (IndustryShowcase.jsx) */
-.industry-actions {
+/* .industryActions – "Book a demo" and "Explore <industry>" buttons row (IndustryShowcase.jsx) */
+.industryActions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 8px;
 }
 
-/* .industry-chat – right column: mock chat window for the selected industry (IndustryShowcase.jsx) */
-.industry-chat {
+/* .industryChat – right column: mock chat window for the selected industry (IndustryShowcase.jsx) */
+.industryChat {
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -80,8 +80,8 @@
   background: var(--surface);
 }
 
-/* .industry-chat-head – chat header with the customer's avatar, name and channel (IndustryShowcase.jsx) */
-.industry-chat-head {
+/* .industryChatHead – chat header with the customer's avatar, name and channel (IndustryShowcase.jsx) */
+.industryChatHead {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -90,20 +90,20 @@
   background: var(--white);
 }
 
-/* .industry-chat-head div – stacks the customer name above "via <channel>" */
-.industry-chat-head div {
+/* .industryChatHead div – stacks the customer name above "via <channel>" */
+.industryChatHead div {
   display: flex;
   flex-direction: column;
 }
 
-/* .industry-chat-head span – the small "via <channel>" text (skips the avatar span) */
-.industry-chat-head span:not(.avatar) {
+/* .industryChatHead span – the small "via <channel>" text (skips the avatar span) */
+.industryChatHead span:not(.avatar) {
   font-size: 12px;
   color: var(--muted);
 }
 
-/* .industry-chat-thread – list of sample messages; re-mounted per industry so they animate in again (IndustryShowcase.jsx) */
-.industry-chat-thread {
+/* .industryChatThread – list of sample messages; re-mounted per industry so they animate in again (IndustryShowcase.jsx) */
+.industryChatThread {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -111,8 +111,8 @@
   padding: 18px 16px;
 }
 
-/* .industry-msg – a customer message bubble, pops in using the global pop-in animation (IndustryShowcase.jsx) */
-.industry-msg {
+/* .industryMsg – a customer message bubble, pops in using the global pop-in animation (IndustryShowcase.jsx) */
+.industryMsg {
   max-width: 82%;
   padding: 10px 12px;
   border: 1px solid var(--line);
@@ -123,26 +123,26 @@
   animation: pop-in 0.25s ease both;
 }
 
-/* .industry-msg.is-bot – AI agent reply bubble: right aligned, brand coloured */
-.industry-msg.is-bot {
+/* .industryMsg.isBot – AI agent reply bubble: right aligned, brand coloured */
+.industryMsg.isBot {
   align-self: flex-end;
   border-color: transparent;
   background: var(--brand);
   color: var(--on-brand);
 }
 
-/* .industry-msg:nth-child(2) – 2nd message pops in a little later */
-.industry-msg:nth-child(2) {
+/* .industryMsg:nth-child(2) – 2nd message pops in a little later */
+.industryMsg:nth-child(2) {
   animation-delay: 0.15s;
 }
 
-/* .industry-msg:nth-child(3) – 3rd message pops in later still (staggered effect) */
-.industry-msg:nth-child(3) {
+/* .industryMsg:nth-child(3) – 3rd message pops in later still (staggered effect) */
+.industryMsg:nth-child(3) {
   animation-delay: 0.3s;
 }
 
-/* .industry-msg-author – "<agent> · AI agent" label at the top of a bot bubble (IndustryShowcase.jsx) */
-.industry-msg-author {
+/* .industryMsgAuthor – "<agent> · AI agent" label at the top of a bot bubble (IndustryShowcase.jsx) */
+.industryMsgAuthor {
   display: block;
   margin-bottom: 2px;
   font-size: 11px;
@@ -150,8 +150,8 @@
   opacity: 0.8;
 }
 
-/* .industry-chat-status – green "Resolved by your team" footer of the chat (IndustryShowcase.jsx) */
-.industry-chat-status {
+/* .industryChatStatus – green "Resolved by your team" footer of the chat (IndustryShowcase.jsx) */
+.industryChatStatus {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -165,13 +165,13 @@
 
 /* @media (max-width: 991px) – tablets/phones: tabs go 2 per row and the card stacks copy above the chat */
 @media (max-width: 991px) {
-  /* .industry-tabs – 2-column tab grid */
-  .industry-tabs {
+  /* .industryTabs – 2-column tab grid */
+  .industryTabs {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* .industry-body – single column with smaller padding */
-  .industry-body {
+  /* .industryBody – single column with smaller padding */
+  .industryBody {
     grid-template-columns: 1fr;
     padding: 24px;
   }

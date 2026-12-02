@@ -4,25 +4,25 @@
  * Styles: the wider card and the locked password step of the invitation page (the verification cards are in components/shared/Verification).
  */
 
-/* .auth-card-wide – the invitation card is wider than the sign-in card: it holds two verification cards and a password form */
-.auth-card.auth-card-wide {
+/* .authCardWide – the invitation card is wider than the sign-in card: it holds two verification cards and a password form */
+.authCard.authCardWide {
   width: min(560px, 100%);
 }
 
-.invite-password {
+.invitePassword {
   margin-top: 24px;
   padding-top: 20px;
   border-top: 1px solid var(--line);
 }
 
-.invite-password h2 {
+.invitePassword h2 {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
 /* The fieldset is only a way to disable every field at once: no border or padding of its own. */
-.invite-fieldset {
+.inviteFieldset {
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -32,11 +32,11 @@
   border: 0;
 }
 
-.invite-fieldset:disabled {
+.inviteFieldset:disabled {
   opacity: 0.55;
 }
 
-.invite-rules {
+.inviteRules {
   display: grid;
   gap: 4px;
   margin: 0;
@@ -46,12 +46,12 @@
   color: var(--muted);
 }
 
-.invite-rules li {
+.inviteRules li {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.invite-rules li.is-ok {
+.inviteRules li.isOk {
   color: var(--green);
 }

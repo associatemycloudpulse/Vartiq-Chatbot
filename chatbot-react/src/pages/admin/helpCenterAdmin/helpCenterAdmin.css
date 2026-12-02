@@ -1,19 +1,19 @@
 /*
  * helpCenterAdmin.css – styles for the dashboard "Help Center" admin screen (article list table).
  * Imported by: pages/admin/helpCenterAdmin/HelpCenterAdmin.jsx (route urls.helpCenterAdmin).
- * The table itself uses the shared .table / .table-card classes from assets/css/style.css.
+ * The table itself uses the shared .table / .tableCard classes from assets/css/style.css.
  */
 
 /* Title cell of each article row – takes all spare width; max-width: 0 lets the text inside truncate (HelpCenterAdmin.jsx) */
-.table td.hc-admin-title {
+.table td.hcAdminTitle {
   width: 100%;
   min-width: 180px;
   max-width: 0;
 }
 
 /* Article title (<strong>) and excerpt (<span>) – each on its own line, cut off with "…" when too long */
-.hc-admin-title strong,
-.hc-admin-title span {
+.hcAdminTitle strong,
+.hcAdminTitle span {
   display: block;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -21,39 +21,39 @@
 }
 
 /* Smaller, muted article excerpt under the title */
-.hc-admin-title span {
+.hcAdminTitle span {
   margin-top: 2px;
   font-size: 13px;
   color: var(--muted);
 }
 
-/* .hc-preview – the article as visitors will read it, inside the editor's Preview tab (ArticleEditor.jsx) */
-.hc-preview {
+/* .hcPreview – the article as visitors will read it, inside the editor's Preview tab (ArticleEditor.jsx) */
+.hcPreview {
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding: 8px 2px 16px;
 }
 
-.hc-preview p {
+.hcPreview p {
   margin: 0;
   line-height: 1.7;
 }
 
-/* .hc-delete – "Delete" button of the editor, pushed to the left and shown in red (ArticleEditor.jsx) */
-.btn.hc-delete {
+/* .hcDelete – "Delete" button of the editor, pushed to the left and shown in red (ArticleEditor.jsx) */
+.btn.hcDelete {
   margin-right: auto;
   border-color: var(--red-line);
   color: var(--red);
 }
 
-/* .hc-admin-votes – thumbs-up / thumbs-down counts next to the views (HelpCenterAdmin.jsx) */
-.hc-admin-votes {
+/* .hcAdminVotes – thumbs-up / thumbs-down counts next to the views (HelpCenterAdmin.jsx) */
+.hcAdminVotes {
   white-space: nowrap;
 }
 
-/* .hc-cat-list / .hc-cat-row / .hc-cat-actions / .hc-cat-new – the category manager (CategoryManager.jsx) */
-.hc-cat-list {
+/* .hcCatList / .hcCatRow / .hcCatActions / .hcCatNew – the category manager (CategoryManager.jsx) */
+.hcCatList {
   display: flex;
   flex-direction: column;
   margin: 0 0 16px;
@@ -61,7 +61,7 @@
   list-style: none;
 }
 
-.hc-cat-row {
+.hcCatRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -70,43 +70,43 @@
   border-bottom: 1px solid var(--line);
 }
 
-.hc-cat-row > div:first-child {
+.hcCatRow > div:first-child {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-.hc-cat-row.is-editing {
+.hcCatRow.isEditing {
   flex-wrap: wrap;
 }
 
-.hc-cat-row.is-editing .input {
+.hcCatRow.isEditing .input {
   flex: 1 1 180px;
 }
 
-.hc-cat-actions {
+.hcCatActions {
   display: flex;
   gap: 4px;
 }
 
-.hc-cat-new {
+.hcCatNew {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.hc-cat-new .input {
+.hcCatNew .input {
   flex: 1 1 180px;
 }
 
-/* .status-toggle – clickable Published/Draft badge button in each row that switches the article status (HelpCenterAdmin.jsx) */
-.status-toggle {
+/* .statusToggle – clickable Published/Draft badge button in each row that switches the article status (HelpCenterAdmin.jsx) */
+.statusToggle {
   border: 0;
   text-transform: capitalize;
   cursor: pointer;
 }
 
 /* Hover: slightly darken the status badge to show it is clickable */
-.status-toggle:hover {
+.statusToggle:hover {
   filter: brightness(0.95);
 }

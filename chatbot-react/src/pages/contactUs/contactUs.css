@@ -5,34 +5,34 @@
  * Colors come from the theme tokens in assets/css/style.css (dark mode handled there).
  */
 
-/* .contact-page – the outer <section>; adds extra space at the top of the page (ContactUs.jsx) */
-.contact-page {
+/* .contactPage – the outer <section>; adds extra space at the top of the page (ContactUs.jsx) */
+.contactPage {
   padding-top: 72px;
 }
 
-/* .contact-grid – two equal columns: copy on the left, form card on the right (ContactUs.jsx) */
-.contact-grid {
+/* .contactGrid – two equal columns: copy on the left, form card on the right (ContactUs.jsx) */
+.contactGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 56px;
   align-items: start;
 }
 
-/* .contact-copy – left column stacking eyebrow, heading, lead text, perks and email (ContactUs.jsx) */
-.contact-copy {
+/* .contactCopy – left column stacking eyebrow, heading, lead text, perks and email (ContactUs.jsx) */
+.contactCopy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 20px;
 }
 
-/* Page heading (.display-1) inside the left column – slightly smaller than the global size so it fits half width */
-.contact-copy .display-1 {
+/* Page heading (.display1) inside the left column – slightly smaller than the global size so it fits half width */
+.contactCopy .display1 {
   font-size: clamp(36px, 4.4vw, 52px);
 }
 
-/* .contact-perks – <ul> list of demo benefits under the heading (ContactUs.jsx) */
-.contact-perks {
+/* .contactPerks – <ul> list of demo benefits under the heading (ContactUs.jsx) */
+.contactPerks {
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -40,13 +40,13 @@
 }
 
 /* One perk row: icon badge + text side by side */
-.contact-perks li {
+.contactPerks li {
   display: flex;
   gap: 14px;
 }
 
 /* Square brand-tinted icon badge at the start of each perk */
-.contact-perks li > span {
+.contactPerks li > span {
   display: grid;
   flex-shrink: 0;
   place-items: center;
@@ -58,13 +58,13 @@
 }
 
 /* Muted description text under each perk title */
-.contact-perks p {
+.contactPerks p {
   margin-top: 2px;
   color: var(--muted);
 }
 
-/* .contact-email – "or email us at …" line with a mail icon (ContactUs.jsx) */
-.contact-email {
+/* .contactEmail – "or email us at …" line with a mail icon (ContactUs.jsx) */
+.contactEmail {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -72,20 +72,20 @@
   color: var(--muted);
 }
 
-/* The email address link inside .contact-email, shown in brand color */
-.contact-email a {
+/* The email address link inside .contactEmail, shown in brand color */
+.contactEmail a {
   color: var(--brand);
   font-weight: 600;
 }
 
-/* .contact-card – the right-column card holding the demo request form (ContactUs.jsx) */
-.contact-card {
+/* .contactCard – the right-column card holding the demo request form (ContactUs.jsx) */
+.contactCard {
   padding: 32px;
   box-shadow: var(--shadow-lg);
 }
 
-/* .contact-success – "Request received" message shown in the card after the form is submitted (ContactUs.jsx) */
-.contact-success {
+/* .contactSuccess – "Request received" message shown in the card after the form is submitted (ContactUs.jsx) */
+.contactSuccess {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -95,13 +95,13 @@
 }
 
 /* Green check icon at the top of the success message */
-.contact-success > svg {
+.contactSuccess > svg {
   color: var(--green);
 }
 
 /* Tablets and below (≤991px): stack copy and form card into a single column */
 @media (max-width: 991px) {
-  .contact-grid {
+  .contactGrid {
     grid-template-columns: 1fr;
     gap: 40px;
   }
@@ -109,7 +109,7 @@
 
 /* Small phones (≤520px): reduce the form card padding */
 @media (max-width: 520px) {
-  .contact-card {
+  .contactCard {
     padding: 22px;
   }
 }

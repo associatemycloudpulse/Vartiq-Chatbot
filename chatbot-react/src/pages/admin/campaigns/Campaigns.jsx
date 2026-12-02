@@ -85,74 +85,74 @@ export default function Campaigns() {
 
   return (
     <div className="page">
-      <div className="page-header">
+      <div className="pageHeader">
         <div>
           <h1>{t('admin.nav.campaigns')}</h1>
           <p>{t('campaigns.subtitle')}</p>
         </div>
-        <div className="btn-row">
-          <Link to={urls.campaignReports} className="btn btn-outline">
+        <div className="btnRow">
+          <Link to={urls.campaignReports} className="btn btnOutline">
             <ChartColumn size={16} aria-hidden="true" /> {t('campaigns.reports.open')}
           </Link>
-          <button type="button" className="btn btn-outline" onClick={() => setImporting(true)}>
+          <button type="button" className="btn btnOutline" onClick={() => setImporting(true)}>
             <Upload size={16} aria-hidden="true" /> {t('campaignImport.button')}
           </button>
-          <button type="button" className="btn btn-primary" onClick={() => setCreating(true)}>
+          <button type="button" className="btn btnPrimary" onClick={() => setCreating(true)}>
             <Plus size={16} /> {t('campaigns.new')}
           </button>
         </div>
       </div>
 
-      <div className="card table-card">
+      <div className="card tableCard">
         {loading ? (
-          <div className="lazy-loader">
+          <div className="lazyLoader">
             <Loader label={t('campaigns.loading')} />
           </div>
         ) : campaigns.length === 0 ? (
-          <div className="empty-state">
+          <div className="emptyState">
             <Megaphone />
             <strong>{t('campaigns.empty')}</strong>
-            <span className="muted text-sm">{t('campaigns.emptyText')}</span>
+            <span className="muted textSm">{t('campaigns.emptyText')}</span>
           </div>
         ) : (
-          <div className="table-wrap">
+          <div className="tableWrap">
             <table className="table">
               <thead>
                 <tr>
                   <th>{t('campaigns.campaign')}</th>
-                  <th className="hide-xs">{t('campaigns.objective')}</th>
+                  <th className="hideXs">{t('campaigns.objective')}</th>
                   <th>{t('campaigns.adSets')}</th>
-                  <th className="hide-sm">{t('campaigns.sent')}</th>
-                  <th className="hide-sm">{t('campaigns.failed')}</th>
-                  <th className="hide-xs">{t('team.created')}</th>
+                  <th className="hideSm">{t('campaigns.sent')}</th>
+                  <th className="hideSm">{t('campaigns.failed')}</th>
+                  <th className="hideXs">{t('team.created')}</th>
                   <th aria-label={t('team.actions')} />
                 </tr>
               </thead>
               <tbody>
                 {campaigns.map((campaign) => (
-                  <tr key={campaign.id} className="is-clickable" onClick={() => navigate(`${urls.campaigns}/${campaign.id}`)}>
+                  <tr key={campaign.id} className="isClickable" onClick={() => navigate(`${urls.campaigns}/${campaign.id}`)}>
                     <td>
-                      <div className="campaign-name">
+                      <div className="campaignName">
                         <Link to={`${urls.campaigns}/${campaign.id}`} onClick={(event) => event.stopPropagation()}>
                           {campaign.name}
                         </Link>
-                        {campaign.running && <span className="badge badge-violet">{t('campaigns.adSetStatus.running')}</span>}
+                        {campaign.running && <span className="badge badgeViolet">{t('campaigns.adSetStatus.running')}</span>}
                       </div>
-                      {campaign.description && <span className="muted text-sm">{campaign.description}</span>}
+                      {campaign.description && <span className="muted textSm">{campaign.description}</span>}
                     </td>
-                    <td className="hide-xs">
-                      <span className="badge badge-blue">{objectiveLabel(campaign.objective)}</span>
+                    <td className="hideXs">
+                      <span className="badge badgeBlue">{objectiveLabel(campaign.objective)}</span>
                     </td>
                     <td>{campaign.adSetCount}</td>
-                    <td className="hide-sm">
+                    <td className="hideSm">
                       {campaign.stats.sent} / {campaign.stats.total}
                     </td>
-                    <td className="hide-sm">{campaign.stats.failed}</td>
-                    <td className="hide-xs muted nowrap">{relativeTime(campaign.createdAt)}</td>
+                    <td className="hideSm">{campaign.stats.failed}</td>
+                    <td className="hideXs muted nowrap">{relativeTime(campaign.createdAt)}</td>
                     <td>
                       <button
                         type="button"
-                        className="icon-btn"
+                        className="iconBtn"
                         aria-label={t('common.deleteName', { name: campaign.name })}
                         disabled={campaign.running}
                         onClick={(event) => {

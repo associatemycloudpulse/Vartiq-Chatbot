@@ -135,10 +135,10 @@ export default function ConfirmationModal({
 
   // The dim background cancels too, unless the request is running; clicks inside the box stay inside.
   return createPortal(
-    <div className="confirm-backdrop" onMouseDown={(event) => (event.stopPropagation(), !busy && onClose())}>
+    <div className="confirmBackdrop" onMouseDown={(event) => (event.stopPropagation(), !busy && onClose())}>
       <form
         ref={dialogRef}
-        className="confirm-modal"
+        className="confirmModal"
         role="alertdialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -148,27 +148,27 @@ export default function ConfirmationModal({
         onSubmit={onSubmit}
         noValidate
       >
-        <div className="confirm-head">
-          <span className={danger ? 'confirm-icon is-danger' : 'confirm-icon'} aria-hidden="true">
+        <div className="confirmHead">
+          <span className={danger ? 'confirmIcon isDanger' : 'confirmIcon'} aria-hidden="true">
             <Icon size={22} />
           </span>
           <div>
             <h2 id={titleId}>{title}</h2>
-            {recordType && <span className="confirm-kind">{recordType}</span>}
+            {recordType && <span className="confirmKind">{recordType}</span>}
           </div>
         </div>
 
-        <div className="confirm-body" id={bodyId}>
+        <div className="confirmBody" id={bodyId}>
           {message && <p>{message}</p>}
-          {recordName && <p className="confirm-record">{recordName}</p>}
+          {recordName && <p className="confirmRecord">{recordName}</p>}
 
           {impacts.length > 0 && (
-            <div className="confirm-impact">
+            <div className="confirmImpact">
               <strong>{t('confirmModal.alsoAffected')}</strong>
               <ul>
                 {impacts.map(({ label, count }) => (
                   <li key={label}>
-                    <span className="confirm-count">{count}</span> {label}
+                    <span className="confirmCount">{count}</span> {label}
                   </li>
                 ))}
               </ul>
@@ -176,16 +176,16 @@ export default function ConfirmationModal({
           )}
 
           {reasons.filter(Boolean).length > 0 && (
-            <ul className="confirm-reasons">
+            <ul className="confirmReasons">
               {reasons.filter(Boolean).map((reason, index) => (
                 <li key={index}>{reason}</li>
               ))}
             </ul>
           )}
-          {irreversible && <p className="confirm-irreversible">{t('confirmModal.irreversible')}</p>}
+          {irreversible && <p className="confirmIrreversible">{t('confirmModal.irreversible')}</p>}
 
           {requireText && (
-            <label className="confirm-type">
+            <label className="confirmType">
               <span>{t('confirmModal.typeToConfirm', { name: requireText })}</span>
               <input
                 ref={inputRef}
@@ -201,17 +201,17 @@ export default function ConfirmationModal({
           )}
 
           {error && (
-            <p className="confirm-error" role="alert">
+            <p className="confirmError" role="alert">
               {error}
             </p>
           )}
         </div>
 
-        <div className="confirm-actions">
-          <button ref={safeButtonRef} type="button" className="btn btn-outline" onClick={onClose} disabled={busy}>
+        <div className="confirmActions">
+          <button ref={safeButtonRef} type="button" className="btn btnOutline" onClick={onClose} disabled={busy}>
             {cancelLabel ?? t('common.cancel')}
           </button>
-          <button type="submit" className={danger ? 'btn confirm-danger' : 'btn btn-primary'} disabled={busy || !confirmed}>
+          <button type="submit" className={danger ? 'btn confirmDanger' : 'btn btnPrimary'} disabled={busy || !confirmed}>
             {busy && <ButtonSpinner />}
             <span>{confirmLabel ?? t('common.confirm')}</span>
           </button>

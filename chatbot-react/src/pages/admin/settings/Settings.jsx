@@ -80,7 +80,7 @@ function InboxesTab() {
   const whatsapp = channels?.whatsapp
 
   return (
-    <div className="settings-list">
+    <div className="settingsList">
       {CHANNELS.map(({ id, icon: Icon, comingSoon }) => {
         const name = t(`channels.${id}`)
         const detail = t(`settings.inboxes.${id}`)
@@ -91,8 +91,8 @@ function InboxesTab() {
           (id === 'whatsapp' && whatsapp?.connected) ||
           (id === 'email' && email?.connected)
         return (
-          <div key={id} className="settings-item">
-            <span className="feature-card-icon">
+          <div key={id} className="settingsItem">
+            <span className="featureCardIcon">
               <Icon size={18} />
             </span>
             <div>
@@ -109,12 +109,12 @@ function InboxesTab() {
                         : detail}
               </span>
             </div>
-            {connected && <span className="badge badge-green tag-dot">{t('settings.connected')}</span>}
+            {connected && <span className="badge badgeGreen tagDot">{t('settings.connected')}</span>}
             {comingSoon && <span className="badge">{t('common.comingSoon')}</span>}
             {id === 'messenger' && (
               <button
                 type="button"
-                className="btn btn-outline btn-sm"
+                className="btn btnOutline btnSm"
                 disabled={!messenger}
                 onClick={() => setShowMessenger(true)}
               >
@@ -122,14 +122,14 @@ function InboxesTab() {
               </button>
             )}
             {id === 'whatsapp' && whatsapp?.connected && (
-              <button type="button" className="btn btn-outline btn-sm" onClick={() => setShowTemplates(true)}>
+              <button type="button" className="btn btnOutline btnSm" onClick={() => setShowTemplates(true)}>
                 {t('settings.templates')}
               </button>
             )}
             {(id === 'instagram' || id === 'whatsapp') && (
               <button
                 type="button"
-                className="btn btn-outline btn-sm"
+                className="btn btnOutline btnSm"
                 disabled={!channels?.[id]}
                 onClick={() => setMetaChannel(id)}
               >
@@ -137,7 +137,7 @@ function InboxesTab() {
               </button>
             )}
             {id === 'email' && (
-              <button type="button" className="btn btn-outline btn-sm" disabled={!email} onClick={() => setShowEmail(true)}>
+              <button type="button" className="btn btnOutline btnSm" disabled={!email} onClick={() => setShowEmail(true)}>
                 {email?.connected ? t('settings.manage') : t('settings.connect')}
               </button>
             )}
@@ -242,34 +242,34 @@ function TeamTab() {
     })
 
   return (
-    <div className="settings-list">
-      <p className="text-sm muted settings-team-link">
+    <div className="settingsList">
+      <p className="textSm muted settingsTeamLink">
         <Trans i18nKey="settings.team.manageHint" components={{ link: <Link to={urls.team} className="link" /> }} />
       </p>
-      <form className="form settings-form settings-invite-form" onSubmit={onInvite} noValidate>
-        <div className="form-row">
-          <label className="form-field">
-            <span className="form-label">{t('common.name')}</span>
-            <input className={errors.name ? 'input has-error' : 'input'} value={form.name} onChange={update('name')} placeholder={t('settings.team.namePlaceholder')} />
-            {errors.name && <span className="field-error">{t(errors.name)}</span>}
+      <form className="form settingsForm settingsInviteForm" onSubmit={onInvite} noValidate>
+        <div className="formRow">
+          <label className="formField">
+            <span className="formLabel">{t('common.name')}</span>
+            <input className={errors.name ? 'input hasError' : 'input'} value={form.name} onChange={update('name')} placeholder={t('settings.team.namePlaceholder')} />
+            {errors.name && <span className="fieldError">{t(errors.name)}</span>}
           </label>
-          <label className="form-field">
-            <span className="form-label">{t('common.email')}</span>
-            <input type="email" className={errors.email ? 'input has-error' : 'input'} value={form.email} onChange={update('email')} placeholder="agent@example.com" />
-            {errors.email && <span className="field-error">{t(errors.email)}</span>}
+          <label className="formField">
+            <span className="formLabel">{t('common.email')}</span>
+            <input type="email" className={errors.email ? 'input hasError' : 'input'} value={form.email} onChange={update('email')} placeholder="agent@example.com" />
+            {errors.email && <span className="fieldError">{t(errors.email)}</span>}
           </label>
         </div>
-        <label className="form-field">
-          <span className="form-label">{t('common.mobile')}</span>
+        <label className="formField">
+          <span className="formLabel">{t('common.mobile')}</span>
           <input type="tel" className="input" value={form.phone} onChange={update('phone')} placeholder={t('common.optional')} />
         </label>
-        <button type="submit" className="btn btn-primary settings-invite" disabled={saving}>
+        <button type="submit" className="btn btnPrimary settingsInvite" disabled={saving}>
           {saving ? <ButtonSpinner /> : <Plus size={16} />}
           <span>{t('settings.team.invite')}</span>
         </button>
       </form>
       {team.map((member) => (
-        <div className="settings-item" key={member.id}>
+        <div className="settingsItem" key={member.id}>
           <Avatar name={member.name} />
           <div>
             <strong>{member.name}</strong>
@@ -280,7 +280,7 @@ function TeamTab() {
           </div>
           <span className="badge">{t(`roles.${normalizeRole(member.role)}`, { defaultValue: normalizeRole(member.role) })}</span>
           {member.role === 'agent' && member.id !== user?.id && (
-            <button type="button" className="btn btn-danger btn-sm" onClick={() => onRemove(member)}>
+            <button type="button" className="btn btnDanger btnSm" onClick={() => onRemove(member)}>
               <span>{t('common.remove')}</span>
             </button>
           )}
@@ -303,7 +303,7 @@ export default function Settings() {
   return (
     <div className="page">
       {/* Section: page header */}
-      <div className="page-header">
+      <div className="pageHeader">
         <div>
           <h1>{t('admin.nav.settings')}</h1>
           <p>{t('settings.subtitle')}</p>
@@ -311,21 +311,21 @@ export default function Settings() {
       </div>
       {/* Section: tab bar + active tab content */}
       <div className="card">
-        <div className="tabs settings-tabs" role="tablist">
+        <div className="tabs settingsTabs" role="tablist">
           {TABS.map((item) => (
             <button
               key={item.id}
               type="button"
               role="tab"
               aria-selected={tab === item.id}
-              className={tab === item.id ? 'is-active' : ''}
+              className={tab === item.id ? 'isActive' : ''}
               onClick={() => setTab(item.id)}
             >
               {t(item.label)}
             </button>
           ))}
         </div>
-        <div className="settings-body">
+        <div className="settingsBody">
           {tab === 'general' && <GeneralTab />}
           {tab === 'inboxes' && <InboxesTab />}
           {tab === 'team' && <TeamTab />}

@@ -40,12 +40,12 @@ export default function CustomerLogin() {
 
   return (
     <div className="signin">
-      <div className="signin-card">
+      <div className="signinCard">
         <>
-            <div className="signin-head">
-              <div className="signin-head-role is-active">
+            <div className="signinHead">
+              <div className="signinHeadRole isActive">
                 <h1>{t('auth.customer.title')}</h1>
-                <p className="signin-sub">{t('auth.customer.subtitle')}</p>
+                <p className="signinSub">{t('auth.customer.subtitle')}</p>
               </div>
             </div>
             <LoginForm role={ROLE} onSignedIn={finish} />

@@ -42,20 +42,20 @@ function ConversationsPanel() {
   const contact = contactFor(active.contactId)
 
   return (
-    <div className="pp-conversations">
+    <div className="ppConversations">
       {/* Section: conversation list (first 5) */}
-      <div className="pp-list">
-        <div className="pp-list-head">
+      <div className="ppList">
+        <div className="ppListHead">
           <strong>{t('inbox.title')}</strong>
-          <span className="badge badge-blue">{t('status.open')}</span>
+          <span className="badge badgeBlue">{t('status.open')}</span>
         </div>
         {CONVERSATIONS.slice(0, 5).map((conversation, index) => {
           const person = contactFor(conversation.contactId)
           return (
-            <div key={conversation.id} className={index === 0 ? 'pp-list-item is-active' : 'pp-list-item'}>
+            <div key={conversation.id} className={index === 0 ? 'ppListItem isActive' : 'ppListItem'}>
               <Avatar name={person.name} size="sm" />
               <div>
-                <span className="pp-meta">
+                <span className="ppMeta">
                   {t(`channels.${conversation.inbox.toLowerCase()}`)} · {timeAgo(conversation.messages.at(-1).createdAt)}
                 </span>
                 <strong>{person.name}</strong>
@@ -67,22 +67,22 @@ function ConversationsPanel() {
       </div>
 
       {/* Section: open conversation thread */}
-      <div className="pp-thread">
-        <div className="pp-thread-head">
+      <div className="ppThread">
+        <div className="ppThreadHead">
           <Avatar name={contact.name} size="sm" />
           <div>
             <strong>{contact.name}</strong>
             <span>#{active.id.slice(2)} · {t(`channels.${active.inbox.toLowerCase()}`)}</span>
           </div>
-          <span className="pp-resolve">{t('thread.resolve')}</span>
+          <span className="ppResolve">{t('thread.resolve')}</span>
         </div>
-        <div className="pp-messages">
+        <div className="ppMessages">
           {active.messages.map((message) => (
-            <div key={message.id} className={message.sender === 'contact' ? 'pp-msg' : 'pp-msg is-out'}>
+            <div key={message.id} className={message.sender === 'contact' ? 'ppMsg' : 'ppMsg isOut'}>
               {messageText(t, active, message)}
             </div>
           ))}
-          <div className="pp-draft">
+          <div className="ppDraft">
             <Lock size={14} />
             <span>
               <Trans i18nKey="preview.note" components={{ b: <b /> }} />
@@ -92,7 +92,7 @@ function ConversationsPanel() {
       </div>
 
       {/* Section: contact details card */}
-      <div className="pp-contact">
+      <div className="ppContact">
         <Avatar name={contact.name} />
         <strong>{contact.name}</strong>
         <span>{contact.company}</span>
@@ -128,10 +128,10 @@ const INSIGHT_TEAM = [
 function InsightsPanel() {
   const { t } = useTranslation()
   return (
-    <div className="pp-agent">
-      <span className="text-sm muted">{t('preview.sampleData')}</span>
+    <div className="ppAgent">
+      <span className="textSm muted">{t('preview.sampleData')}</span>
       {/* Section: headline numbers */}
-      <div className="pp-agent-stats">
+      <div className="ppAgentStats">
         {INSIGHT_STATS.map(([id, value]) => (
           <div key={id}>
             <span>{t(`preview.stats.${id}`)}</span>
@@ -140,14 +140,14 @@ function InsightsPanel() {
         ))}
       </div>
       {/* Section: per-teammate results */}
-      <div className="pp-agent-faqs">
+      <div className="ppAgentFaqs">
         {INSIGHT_TEAM.map(([name, resolved, reply]) => (
-          <div key={name} className="pp-faq">
+          <div key={name} className="ppFaq">
             <div>
               <strong>{name}</strong>
               <p>{t('preview.resolved', { count: resolved })}</p>
             </div>
-            <span className="badge badge-blue">{t('preview.firstReply', { time: reply })}</span>
+            <span className="badge badgeBlue">{t('preview.firstReply', { time: reply })}</span>
           </div>
         ))}
       </div>
@@ -162,7 +162,7 @@ function InsightsPanel() {
 function ContactsPanel() {
   const { t } = useTranslation()
   return (
-    <div className="pp-contacts">
+    <div className="ppContacts">
       <table className="table">
         <thead>
           <tr>
@@ -176,7 +176,7 @@ function ContactsPanel() {
           {CONTACTS.slice(0, 6).map((contact) => (
             <tr key={contact.id}>
               <td>
-                <div className="cell-user">
+                <div className="cellUser">
                   <Avatar name={contact.name} size="sm" />
                   <div>
                     <strong>{contact.name}</strong>
@@ -202,16 +202,16 @@ function ContactsPanel() {
 function HelpPanel() {
   const { t } = useTranslation()
   return (
-    <div className="pp-help">
+    <div className="ppHelp">
       {/* Section: help center hero with search box */}
-      <div className="pp-help-hero">
+      <div className="ppHelpHero">
         <strong>{t('hc.title')}</strong>
-        <div className="pp-help-search">
+        <div className="ppHelpSearch">
           <Search size={16} /> {t('home.hc.sample.searchPlaceholder')}
         </div>
       </div>
       {/* Section: article category grid */}
-      <div className="pp-help-grid">
+      <div className="ppHelpGrid">
         {ARTICLE_CATEGORIES.map((category) => (
           <div key={category.id}>
             <strong>{t(`home.hc.sample.categories.${category.id}`, { defaultValue: category.name })}</strong>
@@ -243,19 +243,19 @@ export default function ProductPreview() {
   const Panel = PANELS[tab]
 
   return (
-    <div className="product-preview">
+    <div className="productPreview">
       {/* Section: tab bar (click sets the active tab) */}
-      <div className="pp-tabs" role="tablist">
+      <div className="ppTabs" role="tablist">
         {TABS.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
             type="button"
             role="tab"
             aria-selected={tab === id}
-            className={tab === id ? 'is-active' : ''}
+            className={tab === id ? 'isActive' : ''}
             onClick={() => setTab(id)}
           >
-            <span className="pp-tab-icon">
+            <span className="ppTabIcon">
               <Icon size={18} />
             </span>
             {t(label)}
@@ -263,7 +263,7 @@ export default function ProductPreview() {
         ))}
       </div>
       {/* Section: mock app window showing the active panel */}
-      <div className="pp-window">
+      <div className="ppWindow">
         <Panel />
       </div>
     </div>

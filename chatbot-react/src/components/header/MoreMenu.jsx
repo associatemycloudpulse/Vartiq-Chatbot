@@ -1,7 +1,7 @@
 // MoreMenu: the three-dot (vertical) overflow button of the public header. Its drop-down holds the secondary website
 // preferences: Display preferences (theme) and a link to the Help center. Nothing here calls the API: the theme is saved in the
 // browser (helpers/theme.js).
-// Styled by `components/header/header.css` (.more-menu*). Rendered by `components/header/Header.jsx`.
+// Styled by `components/header/header.css` (.moreMenu*). Rendered by `components/header/Header.jsx`.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { LifeBuoy, Monitor, Moon, MoreVertical, Sun } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -32,7 +32,7 @@ export default function MoreMenu() {
     const onKey = (event) => {
       if (event.key !== 'Escape') return
       setOpen(false)
-      root.current?.querySelector('.more-menu-btn')?.focus()
+      root.current?.querySelector('.moreMenuBtn')?.focus()
     }
     document.addEventListener('pointerdown', onPress)
     document.addEventListener('keydown', onKey)
@@ -43,10 +43,10 @@ export default function MoreMenu() {
   }, [open])
 
   return (
-    <div className="more-menu" ref={root}>
+    <div className="moreMenu" ref={root}>
       <button
         type="button"
-        className="icon-btn more-menu-btn"
+        className="iconBtn moreMenuBtn"
         aria-haspopup="true"
         aria-expanded={open}
         aria-label={t('nav.more')}
@@ -57,11 +57,11 @@ export default function MoreMenu() {
       </button>
 
       {open && (
-        <div className="more-menu-panel" role="group" aria-label={t('nav.more')}>
+        <div className="moreMenuPanel" role="group" aria-label={t('nav.more')}>
           {/* Section: Display preferences (theme) */}
-          <div className="more-menu-row">
-            <span className="more-menu-label">{t('nav.displayPreferences')}</span>
-            <div className="more-menu-themes" role="radiogroup" aria-label={t('nav.displayPreferences')}>
+          <div className="moreMenuRow">
+            <span className="moreMenuLabel">{t('nav.displayPreferences')}</span>
+            <div className="moreMenuThemes" role="radiogroup" aria-label={t('nav.displayPreferences')}>
               {THEME_PREFERENCES.map((option) => {
                 const Icon = THEME_ICONS[option]
                 return (
@@ -72,7 +72,7 @@ export default function MoreMenu() {
                     aria-checked={preference === option}
                     aria-label={t(`theme.${option}`)}
                     title={t(`theme.${option}`)}
-                    className={preference === option ? 'more-menu-theme is-active' : 'more-menu-theme'}
+                    className={preference === option ? 'moreMenuTheme isActive' : 'moreMenuTheme'}
                     onClick={() => setTheme(option)}
                   >
                     <Icon size={16} />
@@ -83,7 +83,7 @@ export default function MoreMenu() {
           </div>
 
           {/* Section: Help center */}
-          <Link to={urls.helpCenter} className="more-menu-link" onClick={() => setOpen(false)}>
+          <Link to={urls.helpCenter} className="moreMenuLink" onClick={() => setOpen(false)}>
             <LifeBuoy size={16} /> {t('nav.helpCenter')}
           </Link>
         </div>

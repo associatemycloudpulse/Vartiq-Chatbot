@@ -75,14 +75,14 @@ export default function OtpInput({ value, onChange, length = 6, hasError, autoFo
   }
 
   return (
-    <div className={hasError ? 'otp has-error' : 'otp'} role="group" aria-label={t('auth.reset.codeLabel')}>
+    <div className={hasError ? 'otp hasError' : 'otp'} role="group" aria-label={t('auth.reset.codeLabel')}>
       {digits.map((digit, index) => (
         <input
           key={index}
           ref={(element) => {
             refs.current[index] = element
           }}
-          className={digit ? 'otp-box is-filled' : 'otp-box'}
+          className={digit ? 'otpBox isFilled' : 'otpBox'}
           type="text"
           inputMode="numeric"
           pattern="[0-9]*"

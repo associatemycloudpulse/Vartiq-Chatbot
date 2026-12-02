@@ -16,35 +16,35 @@ export default function OpenSource() {
   return (
     <section className="section">
       <div className="container">
-        <div className="own-data">
+        <div className="ownData">
           {/* Section: copy, security list and CTA buttons */}
-          <div className="own-data-copy">
+          <div className="ownDataCopy">
             <span className="eyebrow">
               <ShieldCheck size={14} /> {t('home.data.eyebrow')}
             </span>
-            <h2 className="display-2">{t('home.data.title')}</h2>
+            <h2 className="display2">{t('home.data.title')}</h2>
             <p className="lead">{t('home.data.lead')}</p>
             {/* Security bullet points: home.data.points in locales/en.json */}
-            <ul className="check-list">
+            <ul className="checkList">
               {t('home.data.points', { returnObjects: true }).map((item) => (
                 <li key={item}>
                   <Check /> {item}
                 </li>
               ))}
             </ul>
-            <div className="btn-row">
-              <Link to={urls.contactUs} className="btn btn-primary">
+            <div className="btnRow">
+              <Link to={urls.contactUs} className="btn btnPrimary">
                 {t('home.data.talk')}
               </Link>
-              <Link to={urls.pricing} className="btn btn-outline">
+              <Link to={urls.pricing} className="btn btnOutline">
                 {t('home.data.pricing')}
               </Link>
             </div>
           </div>
 
           {/* Section: decorative start-up terminal */}
-          <div className="own-data-terminal" aria-hidden="true">
-            <div className="own-data-terminal-bar">
+          <div className="ownDataTerminal" aria-hidden="true">
+            <div className="ownDataTerminalBar">
               <i />
               <i />
               <i />
@@ -52,14 +52,14 @@ export default function OpenSource() {
             </div>
             <pre>
               <code>
-                <span className="t-muted">$</span> npm start{'\n'}
-                <span className="t-green">✔</span> MongoDB connected{'\n'}
-                <span className="t-green">✔</span> Live chat socket ready{'\n'}
-                <span className="t-green">✔</span> Auto-resolve running{'\n\n'}
-                <span className="t-blue">→</span> Vartiq API listening on port 5000
+                <span className="tMuted">$</span> npm start{'\n'}
+                <span className="tGreen">✔</span> MongoDB connected{'\n'}
+                <span className="tGreen">✔</span> Live chat socket ready{'\n'}
+                <span className="tGreen">✔</span> Auto-resolve running{'\n\n'}
+                <span className="tBlue">→</span> Vartiq API listening on port 5000
               </code>
             </pre>
-            <div className="own-data-stats">
+            <div className="ownDataStats">
               <div>
                 <Server size={18} />
                 <strong>{t('home.data.db')}</strong>

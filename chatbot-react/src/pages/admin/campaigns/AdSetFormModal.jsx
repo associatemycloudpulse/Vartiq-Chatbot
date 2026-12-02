@@ -107,72 +107,72 @@ export default function AdSetFormModal({ campaignId, adSet, onSaved, onClose }) 
 
   return (
     <Modal title={editing ? t('campaigns.adSet.editTitle') : t('campaigns.adSet.new')} onClose={onClose}>
-      <form className="form adset-form" onSubmit={onSubmit} noValidate>
-        <label className="form-field">
-          <span className="form-label">{t('campaigns.adSet.name')}</span>
+      <form className="form adsetForm" onSubmit={onSubmit} noValidate>
+        <label className="formField">
+          <span className="formLabel">{t('campaigns.adSet.name')}</span>
           <input
-            className={errors.name ? 'input has-error' : 'input'}
+            className={errors.name ? 'input hasError' : 'input'}
             value={form.name}
             onChange={update('name')}
             placeholder={t('campaigns.adSet.namePlaceholder')}
             maxLength={120}
             autoFocus
           />
-          {errors.name && <span className="field-error">{t(errors.name)}</span>}
+          {errors.name && <span className="fieldError">{t(errors.name)}</span>}
         </label>
 
         {/* Section: who the email goes to (every contact with an email address, or only those with the tags typed here) */}
-        <label className="form-field">
-          <span className="form-label">{t('campaigns.adSet.tags')}</span>
+        <label className="formField">
+          <span className="formLabel">{t('campaigns.adSet.tags')}</span>
           <input className="input" value={form.labels} onChange={update('labels')} placeholder={t('campaigns.adSet.tagsPlaceholder')} />
         </label>
-        <p className="campaign-reach">
+        <p className="campaignReach">
           {reach === null ? t('campaigns.adSet.counting') : t('campaigns.adSet.reach', { count: reach })}
         </p>
 
         {/* Section: message */}
-        <label className="form-field">
-          <span className="form-label">{t('campaigns.adSet.subject')}</span>
+        <label className="formField">
+          <span className="formLabel">{t('campaigns.adSet.subject')}</span>
           <input
-            className={errors.subject ? 'input has-error' : 'input'}
+            className={errors.subject ? 'input hasError' : 'input'}
             value={form.subject}
             onChange={update('subject')}
             placeholder={t('campaigns.adSet.subjectPlaceholder', PLACEHOLDERS)}
             maxLength={150}
           />
-          {errors.subject && <span className="field-error">{t(errors.subject)}</span>}
+          {errors.subject && <span className="fieldError">{t(errors.subject)}</span>}
         </label>
-        <label className="form-field">
-          <span className="form-label">{t('thread.message')}</span>
+        <label className="formField">
+          <span className="formLabel">{t('thread.message')}</span>
           <textarea
-            className={errors.body ? 'input has-error campaign-textarea' : 'input campaign-textarea'}
+            className={errors.body ? 'input hasError campaignTextarea' : 'input campaignTextarea'}
             value={form.body}
             onChange={update('body')}
             rows={4}
             maxLength={5000}
             placeholder={t('campaigns.adSet.bodyPlaceholder', PLACEHOLDERS)}
           />
-          <span className="muted text-sm">{t('campaigns.adSet.bodyHint', PLACEHOLDERS)}</span>
-          {errors.body && <span className="field-error">{t(errors.body)}</span>}
+          <span className="muted textSm">{t('campaigns.adSet.bodyHint', PLACEHOLDERS)}</span>
+          {errors.body && <span className="fieldError">{t(errors.body)}</span>}
         </label>
 
-        <label className="form-field">
-          <span className="form-label">{t('campaigns.adSet.schedule')}</span>
+        <label className="formField">
+          <span className="formLabel">{t('campaigns.adSet.schedule')}</span>
           <input
             type="datetime-local"
-            className={errors.scheduledAt ? 'input has-error' : 'input'}
+            className={errors.scheduledAt ? 'input hasError' : 'input'}
             value={form.scheduledAt}
             onChange={update('scheduledAt')}
           />
-          <span className="muted text-sm">{t('campaigns.adSet.scheduleHint')}</span>
-          {errors.scheduledAt && <span className="field-error">{t(errors.scheduledAt)}</span>}
+          <span className="muted textSm">{t('campaigns.adSet.scheduleHint')}</span>
+          {errors.scheduledAt && <span className="fieldError">{t(errors.scheduledAt)}</span>}
         </label>
 
-        <div className="btn-row is-end">
-          <button type="button" className="btn btn-outline" onClick={onClose}>
+        <div className="btnRow isEnd">
+          <button type="button" className="btn btnOutline" onClick={onClose}>
             {t('common.cancel')}
           </button>
-          <button type="submit" className="btn btn-primary" disabled={saving}>
+          <button type="submit" className="btn btnPrimary" disabled={saving}>
             {saving && <ButtonSpinner />}
             <span>{editing ? t('common.saveChanges') : t('campaigns.adSet.save')}</span>
           </button>

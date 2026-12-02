@@ -25,25 +25,25 @@ export default function HelpCenterSection() {
   return (
     <section className="section" id="help-center">
       <div className="container">
-        <div className="hc-grid">
+        <div className="hcGrid">
           {/* Section: heading, step tabs and link to the public help center */}
           <div>
-            <div className="section-heading is-left">
+            <div className="sectionHeading isLeft">
               <span className="eyebrow">
                 <BookOpen size={14} /> {t('nav.helpCenter')}
               </span>
-              <h2 className="display-2">{t('home.hc.title')}</h2>
+              <h2 className="display2">{t('home.hc.title')}</h2>
               <p className="lead">{t('home.hc.lead')}</p>
             </div>
 
-            <div className="hc-steps" role="tablist">
+            <div className="hcSteps" role="tablist">
               {HELP_CENTER_STEPS.map((step, index) => (
                 <button
                   key={step}
                   type="button"
                   role="tab"
                   aria-selected={active === step}
-                  className={active === step ? 'hc-step is-active' : 'hc-step'}
+                  className={active === step ? 'hcStep isActive' : 'hcStep'}
                   onClick={() => setActive(step)}
                 >
                   <span>{String(index + 1).padStart(2, '0')}</span>
@@ -54,53 +54,53 @@ export default function HelpCenterSection() {
                 </button>
               ))}
             </div>
-            <Link to={urls.helpCenter} className="btn btn-outline hc-cta">
+            <Link to={urls.helpCenter} className="btn btnOutline hcCta">
               {t('home.hc.visit')} <ArrowRight size={16} />
             </Link>
           </div>
 
           {/* Section: sample help center portal preview */}
-          <div className="hc-portal card">
-            <div className="hc-portal-bar">
+          <div className="hcPortal card">
+            <div className="hcPortalBar">
               <BookOpen size={12} /> /help-center
             </div>
-            <div className="hc-portal-hero">
-              <div className="hc-portal-brand">
+            <div className="hcPortalHero">
+              <div className="hcPortalBrand">
                 <strong>{t('nav.helpCenter')}</strong>
               </div>
               <h3>{t('hc.title')}</h3>
-              <div className="hc-portal-search">
+              <div className="hcPortalSearch">
                 <Search size={16} />
                 {active === 'search' ? t('home.hc.sample.query') : t('home.hc.sample.searchPlaceholder')}
               </div>
             </div>
 
             {active === 'search' ? (
-              <div className="hc-portal-answer">
-                <span className="badge badge-blue">{t('hcAdmin.cat.articles', { count: SAMPLE_VIEWS.length })}</span>
+              <div className="hcPortalAnswer">
+                <span className="badge badgeBlue">{t('hcAdmin.cat.articles', { count: SAMPLE_VIEWS.length })}</span>
                 {t('home.hc.sample.results', { returnObjects: true }).map((title, index) => (
                   <p key={title}>
                     <b>{title}</b>{' '}
-                    <span className="text-sm muted">
+                    <span className="textSm muted">
                       <Eye size={12} /> {SAMPLE_VIEWS[index]}
                     </span>
                   </p>
                 ))}
               </div>
             ) : active === 'feedback' ? (
-              <div className="hc-portal-answer">
-                <span className="badge badge-green">
+              <div className="hcPortalAnswer">
+                <span className="badge badgeGreen">
                   <ThumbsUp size={12} /> {t('home.hc.sample.helpful')}
                 </span>
                 <p>
                   <b>{t('home.hc.sample.results.1')}</b>
                 </p>
-                <span className="text-sm muted">
+                <span className="textSm muted">
                   <Eye size={12} /> {t('home.hc.sample.helpfulStats')}
                 </span>
               </div>
             ) : (
-              <div className="hc-portal-grid">
+              <div className="hcPortalGrid">
                 {ARTICLE_CATEGORIES.map((category, index) => (
                   <div key={category.id}>
                     <strong>{t(`home.hc.sample.categories.${category.id}`, { defaultValue: category.name })}</strong>

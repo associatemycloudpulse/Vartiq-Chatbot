@@ -9,6 +9,8 @@ import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import { useAsyncAction } from 'helpers/asyncAction'
 import { updateAvailability } from 'store/thunks/authThunk'
+import { cap } from 'helpers/classNames'
+
 
 // Options in display order; labels are `availability.<value>` in locales/en.json. Used in: this file.
 const OPTIONS = ['online', 'busy', 'offline']
@@ -68,30 +70,30 @@ export default function AvailabilitySwitch() {
       <button
         ref={triggerRef}
         type="button"
-        className={`availability-trigger is-${shown}`}
+        className={`availabilityTrigger is${cap(shown)}`}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={`${t('availability.label')}: ${t(`availability.${shown}`)}`}
         title={t('availability.hint')}
         onClick={() => setOpen((value) => !value)}
       >
-        <span className="availability-dot" aria-hidden="true" />
-        <span className="availability-label">{t(`availability.${shown}`)}</span>
+        <span className="availabilityDot" aria-hidden="true" />
+        <span className="availabilityLabel">{t(`availability.${shown}`)}</span>
         <ChevronDown size={14} aria-hidden="true" />
       </button>
       {open && (
-        <ul className="availability-menu" role="menu" aria-label={t('availability.label')}>
+        <ul className="availabilityMenu" role="menu" aria-label={t('availability.label')}>
           {OPTIONS.map((value) => (
             <li key={value} role="none">
               <button
                 type="button"
                 role="menuitemradio"
                 aria-checked={value === current}
-                className={`availability-option is-${value}`}
+                className={`availabilityOption is${cap(value)}`}
                 onClick={() => pick(value)}
               >
-                <span className="availability-dot" aria-hidden="true" />
-                <span className="availability-option-text">
+                <span className="availabilityDot" aria-hidden="true" />
+                <span className="availabilityOptionText">
                   <span>{t(`availability.${value}`)}</span>
                   {value === 'online' && <small>{t('availability.onlineHint')}</small>}
                 </span>

@@ -1,6 +1,6 @@
 // PhoneInput: a country-code drop-down (flag + dialing code, searchable by country name, ISO code or dialing code) next to a
 // local-number field. It reports one value, the full international number ("+919876543210"), or '' when nothing is typed.
-// Styled by `.phone-input*` classes in `assets/css/style.css`. Rendered by `pages/admin/contacts/ContactFormModal.jsx`.
+// Styled by `.phoneInput*` classes in `assets/css/style.css`. Rendered by `pages/admin/contacts/ContactFormModal.jsx`.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronDown, Search } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -52,10 +52,10 @@ export default function PhoneInput({ value, onChange, hasError = false, id, only
   }
 
   return (
-    <div className={hasError ? 'phone-input has-error' : 'phone-input'} ref={root}>
+    <div className={hasError ? 'phoneInput hasError' : 'phoneInput'} ref={root}>
       <button
         type="button"
-        className="phone-input-country"
+        className="phoneInputCountry"
         aria-haspopup={locked ? undefined : 'listbox'}
         aria-expanded={locked ? undefined : open}
         aria-label={t('phone.country')}
@@ -74,15 +74,15 @@ export default function PhoneInput({ value, onChange, hasError = false, id, only
         type="tel"
         inputMode="tel"
         autoComplete="tel-national"
-        className="phone-input-number"
+        className="phoneInputNumber"
         value={national}
         placeholder={t('phone.placeholder')}
         onChange={(event) => change(country, event.target.value)}
       />
 
       {open && !locked && (
-        <div className="phone-input-panel">
-          <div className="input-icon">
+        <div className="phoneInputPanel">
+          <div className="inputIcon">
             <Search />
             <input
               className="input"
@@ -94,19 +94,19 @@ export default function PhoneInput({ value, onChange, hasError = false, id, only
             />
           </div>
           <ul role="listbox" aria-label={t('phone.country')}>
-            {shown.length === 0 && <li className="phone-input-empty muted text-sm">{t('phone.noMatch')}</li>}
+            {shown.length === 0 && <li className="phoneInputEmpty muted textSm">{t('phone.noMatch')}</li>}
             {shown.map((item) => (
               <li key={item.iso} role="option" aria-selected={item.iso === country}>
                 <button
                   type="button"
-                  className={item.iso === country ? 'phone-input-option is-active' : 'phone-input-option'}
+                  className={item.iso === country ? 'phoneInputOption isActive' : 'phoneInputOption'}
                   onClick={() => {
                     change(item.iso, national)
                     setOpen(false)
                   }}
                 >
                   <span className={`fi fi-${item.iso.toLowerCase()}`} aria-hidden="true" />
-                  <span className="phone-input-name">{item.name}</span>
+                  <span className="phoneInputName">{item.name}</span>
                   <span className="muted">{item.dial}</span>
                 </button>
               </li>

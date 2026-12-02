@@ -17,8 +17,8 @@ import './pricing.css'
  */
 function ComparisonValue({ value }) {
   const { t } = useTranslation()
-  if (value === true) return <Check size={18} className="cmp-yes" aria-label={t('pricing.included')} />
-  if (value === false) return <Minus size={18} className="cmp-no" aria-label={t('pricing.notIncluded')} />
+  if (value === true) return <Check size={18} className="cmpYes" aria-label={t('pricing.included')} />
+  if (value === false) return <Minus size={18} className="cmpNo" aria-label={t('pricing.notIncluded')} />
   return <span>{t(`pricing.values.${value}`, { defaultValue: value })}</span>
 }
 
@@ -34,35 +34,35 @@ export default function Pricing() {
   return (
     <>
       {/* Section: page hero with Monthly / Yearly billing toggle */}
-      <section className="page-hero pixel-bg">
+      <section className="pageHero pixelBg">
         <div className="container">
           <span className="eyebrow">{t('nav.pricing')}</span>
-          <h1 className="display-1">{t('pricing.title')}</h1>
+          <h1 className="display1">{t('pricing.title')}</h1>
           <p className="lead">{t('pricing.lead')}</p>
           <div className="segmented" role="group" aria-label={t('pricing.billingPeriod')}>
             <button
               type="button"
-              className={billing === 'monthly' ? 'is-active' : ''}
+              className={billing === 'monthly' ? 'isActive' : ''}
               onClick={() => setBilling('monthly')}
             >
               {t('pricing.monthly')}
             </button>
-            <button type="button" className={billing === 'yearly' ? 'is-active' : ''} onClick={() => setBilling('yearly')}>
-              {t('pricing.yearly')} <span className="badge badge-green">{t('pricing.save')}</span>
+            <button type="button" className={billing === 'yearly' ? 'isActive' : ''} onClick={() => setBilling('yearly')}>
+              {t('pricing.yearly')} <span className="badge badgeGreen">{t('pricing.save')}</span>
             </button>
           </div>
         </div>
       </section>
 
       {/* Section: plan cards (Enterprise links to contact us, others to sign up) */}
-      <section className="section-tight pricing-plans-section">
-        <div className="container pricing-plans">
+      <section className="sectionTight pricingPlansSection">
+        <div className="container pricingPlans">
           {PLANS.map((plan) => (
-            <article key={plan.id} className={plan.highlighted ? 'plan card is-highlighted' : 'plan card'}>
-              {plan.highlighted && <span className="plan-ribbon">{t('pricing.popular')}</span>}
+            <article key={plan.id} className={plan.highlighted ? 'plan card isHighlighted' : 'plan card'}>
+              {plan.highlighted && <span className="planRibbon">{t('pricing.popular')}</span>}
               <h2>{t(`pricing.plans.${plan.id}.name`)}</h2>
-              <p className="muted text-sm">{t(`pricing.plans.${plan.id}.description`)}</p>
-              <div className="plan-price">
+              <p className="muted textSm">{t(`pricing.plans.${plan.id}.description`)}</p>
+              <div className="planPrice">
                 {plan.price ? (
                   <>
                     <strong>${plan.price[billing]}</strong>
@@ -74,11 +74,11 @@ export default function Pricing() {
               </div>
               <Link
                 to={urls.contactUs}
-                className={plan.highlighted ? 'btn btn-primary btn-block' : 'btn btn-outline btn-block'}
+                className={plan.highlighted ? 'btn btnPrimary btnBlock' : 'btn btnOutline btnBlock'}
               >
                 {t(`pricing.plans.${plan.id}.cta`)}
               </Link>
-              <ul className="check-list plan-features">
+              <ul className="checkList planFeatures">
                 {t(`pricing.plans.${plan.id}.features`, { returnObjects: true }).map((feature) => (
                   <li key={feature}>
                     <Check /> {feature}
@@ -93,11 +93,11 @@ export default function Pricing() {
       {/* Section: Compare plans table from PLAN_COMPARISON */}
       <section className="section">
         <div className="container">
-          <div className="section-heading">
-            <h2 className="display-2">{t('pricing.compare.title')}</h2>
+          <div className="sectionHeading">
+            <h2 className="display2">{t('pricing.compare.title')}</h2>
           </div>
-          <div className="card table-wrap">
-            <table className="cmp-table">
+          <div className="card tableWrap">
+            <table className="cmpTable">
               <thead>
                 <tr>
                   <th>{t('footer.features')}</th>
@@ -124,10 +124,10 @@ export default function Pricing() {
       </section>
 
       {/* Section: pricing FAQs in an Accordion */}
-      <section className="section section-muted">
-        <div className="container pricing-faq">
-          <div className="section-heading is-left">
-            <h2 className="display-2">{t('pricing.faqTitle')}</h2>
+      <section className="section sectionMuted">
+        <div className="container pricingFaq">
+          <div className="sectionHeading isLeft">
+            <h2 className="display2">{t('pricing.faqTitle')}</h2>
             <p className="lead">
               <Trans i18nKey="pricing.faqLead" components={{ link: <Link to={urls.contactUs} className="link" /> }} />
             </p>

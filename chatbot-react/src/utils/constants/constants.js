@@ -11,10 +11,10 @@ export const VISITOR_TOKEN = 'chatbot-ai-visitor-token'
 // pages/admin/reports/Reports.jsx.
 export const PRIORITIES = [
   { id: 'none', label: 'priority.none', badge: '' },
-  { id: 'low', label: 'priority.low', badge: 'badge-green' },
-  { id: 'medium', label: 'priority.medium', badge: 'badge-blue' },
-  { id: 'high', label: 'priority.high', badge: 'badge-amber' },
-  { id: 'urgent', label: 'priority.urgent', badge: 'badge-red' },
+  { id: 'low', label: 'priority.low', badge: 'badgeGreen' },
+  { id: 'medium', label: 'priority.medium', badge: 'badgeBlue' },
+  { id: 'high', label: 'priority.high', badge: 'badgeAmber' },
+  { id: 'urgent', label: 'priority.urgent', badge: 'badgeRed' },
 ]
 // Urgency → sort rank (higher = more urgent). Used in: store/slices/conversationSlice.js (urgency sort).
 export const PRIORITY_RANK = Object.fromEntries(PRIORITIES.map((priority, index) => [priority.id, index]))

@@ -13,8 +13,8 @@
   max-width: 760px;
 }
 
-/* .legal-body – wrapper for all policy sections, separated from the title by a top border (Legal.jsx) */
-.legal-body {
+/* .legalBody – wrapper for all policy sections, separated from the title by a top border (Legal.jsx) */
+.legalBody {
   display: flex;
   flex-direction: column;
   gap: 28px;
@@ -24,14 +24,14 @@
 }
 
 /* Section headings inside the policy text */
-.legal-body h2 {
+.legalBody h2 {
   margin-bottom: 8px;
   font-size: 19px;
   font-weight: 700;
 }
 
 /* Paragraphs of policy text – larger line height for easier long-form reading */
-.legal-body p {
+.legalBody p {
   font-size: 16px;
   line-height: 1.75;
   color: var(--ink-2);

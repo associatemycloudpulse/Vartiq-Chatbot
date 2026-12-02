@@ -17,7 +17,9 @@ import { VISITOR_TOKEN } from 'utils/constants/constants'
 import { EMAIL_REGEX } from 'utils/constants/regexVariables'
 import { errorToast } from 'utils/toastMessage'
 import ChatRating from './ChatRating'
-import './chatWidget.css'
+import './chatWidget.css'
+import { cap } from 'helpers/classNames'
+
 
 // Empty pre-chat form. Used in: this file (form state).
 const EMPTY_FORM = { name: '', email: '', text: '' }
@@ -216,10 +218,10 @@ export default function ChatWidget() {
   }
 
   return (
-    <div className={open ? 'chat-widget is-open' : 'chat-widget'}>
+    <div className={open ? 'chatWidget isOpen' : 'chatWidget'}>
       {open && (
         <div
-          className="chat-widget-panel"
+          className="chatWidgetPanel"
           role="dialog"
           aria-label={t('widget.chatWithUs')}
           onKeyDown={(event) => {
@@ -227,51 +229,51 @@ export default function ChatWidget() {
           }}
         >
           {/* Section: panel header – support icon, title, online status and the close button */}
-          <div className="chat-widget-header">
-            <span className="chat-widget-team" aria-hidden="true">
+          <div className="chatWidgetHeader">
+            <span className="chatWidgetTeam" aria-hidden="true">
               <Headset size={20} />
             </span>
-            <div className="chat-widget-header-text">
+            <div className="chatWidgetHeaderText">
               <strong>{t('widget.title')}</strong>
-              <span className="chat-widget-status">
-                <i className={reconnecting ? 'online-dot is-down' : 'online-dot'} aria-hidden="true" />
+              <span className="chatWidgetStatus">
+                <i className={reconnecting ? 'onlineDot isDown' : 'onlineDot'} aria-hidden="true" />
                 {reconnecting ? t(connection === 'offline' ? 'widget.offline' : 'widget.reconnecting') : `${t('widget.online')} · ${t('widget.hereToHelp')}`}
               </span>
             </div>
-            <button type="button" className="chat-widget-close" aria-label={t('widget.minimise')} onClick={() => dispatch(toggleWidget())}>
+            <button type="button" className="chatWidgetClose" aria-label={t('widget.minimise')} onClick={() => dispatch(toggleWidget())}>
               <X size={18} aria-hidden="true" />
             </button>
           </div>
 
           {status === 'loading' && !conversation ? (
-            <div className="chat-widget-thread chat-widget-loading">{t('widget.loading')}</div>
+            <div className="chatWidgetThread chatWidgetLoading">{t('widget.loading')}</div>
           ) : conversation ? (
             <>
               {/* Section: message thread (visitor on the right, agents on the left) */}
-              <div className="chat-widget-thread" ref={threadRef}>
-                <div className="widget-bubble is-agent">
-                  <span className="widget-author">{t('widget.supportTeam')}</span>
+              <div className="chatWidgetThread" ref={threadRef}>
+                <div className="widgetBubble isAgent">
+                  <span className="widgetAuthor">{t('widget.supportTeam')}</span>
                   <p>{t('widget.greeting', { name: conversation.contactName })}</p>
                 </div>
                 {messages.map((message) => (
                   <div
                     key={message.id}
-                    className={`widget-bubble is-${message.sender}${message.pending ? ' is-pending' : ''}${message.failed ? ' is-failed' : ''}`}
+                    className={`widgetBubble is${cap(message.sender)}${message.pending ? ' isPending' : ''}${message.failed ? ' isFailed' : ''}`}
                   >
-                    {message.sender === 'agent' && <span className="widget-author">{message.author}</span>}
+                    {message.sender === 'agent' && <span className="widgetAuthor">{message.author}</span>}
                     <MessageText text={message.text} />
-                    <span className="widget-time">{message.failed ? t('widget.notSent') : formatClock(message.createdAt)}</span>
+                    <span className="widgetTime">{message.failed ? t('widget.notSent') : formatClock(message.createdAt)}</span>
                   </div>
                 ))}
                 {teamTyping && !resolved && (
-                  <div className="widget-bubble is-agent widget-typing" aria-live="polite" aria-label={t('widget.typing')}>
+                  <div className="widgetBubble isAgent widgetTyping" aria-live="polite" aria-label={t('widget.typing')}>
                     <i />
                     <i />
                     <i />
                   </div>
                 )}
                 {resolved && (
-                  <div className="widget-notice">
+                  <div className="widgetNotice">
                     <Trans
                       i18nKey="widget.resolved"
                       components={{
@@ -289,7 +291,7 @@ export default function ChatWidget() {
 
               {/* Section: message composer (submit calls `send`) */}
               <form
-                className="chat-widget-composer"
+                className="chatWidgetComposer"
                 onSubmit={(event) => {
                   event.preventDefault()
                   send()
@@ -302,7 +304,7 @@ export default function ChatWidget() {
                   aria-label={t('thread.message')}
                   maxLength={1000}
                 />
-                <button type="submit" className="icon-btn" aria-label={t('thread.send')} disabled={!text.trim()}>
+                <button type="submit" className="iconBtn" aria-label={t('thread.send')} disabled={!text.trim()}>
                   <Send size={18} />
                 </button>
               </form>
@@ -310,7 +312,7 @@ export default function ChatWidget() {
           ) : (
             /* Section: pre-chat form (name, email, first message) shown before the chat starts */
             <form
-              className="chat-widget-start"
+              className="chatWidgetStart"
               noValidate
               aria-busy={starting}
               onSubmit={(event) => {
@@ -319,16 +321,16 @@ export default function ChatWidget() {
               }}
             >
               {/* Only the fields scroll; the Start conversation button stays pinned in the footer, so it is never cut off by error messages */}
-              <div className="chat-widget-start-body">
-              <div className="chat-widget-welcome">
+              <div className="chatWidgetStartBody">
+              <div className="chatWidgetWelcome">
                 <h2>{t('widget.welcomeTitle')}</h2>
                 <p>{t('widget.intro')}</p>
               </div>
-              <div className="chat-widget-field">
+              <div className="chatWidgetField">
                 <label htmlFor={`${formId}-name`}>{t('common.name')}</label>
                 <input
                   id={`${formId}-name`}
-                  className={errors.name ? 'input has-error' : 'input'}
+                  className={errors.name ? 'input hasError' : 'input'}
                   value={form.name}
                   onChange={updateField('name')}
                   placeholder={t('widget.namePlaceholder')}
@@ -339,16 +341,16 @@ export default function ChatWidget() {
                   aria-describedby={errors.name ? `${formId}-name-error` : undefined}
                 />
                 {errors.name && (
-                  <span id={`${formId}-name-error`} className="field-error" role="alert">
+                  <span id={`${formId}-name-error`} className="fieldError" role="alert">
                     {t(errors.name)}
                   </span>
                 )}
               </div>
-              <div className="chat-widget-field">
+              <div className="chatWidgetField">
                 <label htmlFor={`${formId}-email`}>{t('common.email')}</label>
                 <input
                   id={`${formId}-email`}
-                  className={errors.email ? 'input has-error' : 'input'}
+                  className={errors.email ? 'input hasError' : 'input'}
                   type="email"
                   value={form.email}
                   onChange={updateField('email')}
@@ -360,16 +362,16 @@ export default function ChatWidget() {
                   aria-describedby={errors.email ? `${formId}-email-error` : undefined}
                 />
                 {errors.email && (
-                  <span id={`${formId}-email-error`} className="field-error" role="alert">
+                  <span id={`${formId}-email-error`} className="fieldError" role="alert">
                     {t(errors.email)}
                   </span>
                 )}
               </div>
-              <div className="chat-widget-field is-grow">
+              <div className="chatWidgetField isGrow">
                 <label htmlFor={`${formId}-text`}>{t('thread.message')}</label>
                 <textarea
                   id={`${formId}-text`}
-                  className={errors.text ? 'input has-error' : 'input'}
+                  className={errors.text ? 'input hasError' : 'input'}
                   rows={4}
                   value={form.text}
                   onChange={updateField('text')}
@@ -380,14 +382,14 @@ export default function ChatWidget() {
                   aria-describedby={errors.text ? `${formId}-text-error` : undefined}
                 />
                 {errors.text && (
-                  <span id={`${formId}-text-error`} className="field-error" role="alert">
+                  <span id={`${formId}-text-error`} className="fieldError" role="alert">
                     {t(errors.text)}
                   </span>
                 )}
               </div>
               </div>
-              <div className="chat-widget-start-footer">
-                <button type="submit" className="btn btn-primary btn-block chat-widget-submit" disabled={starting}>
+              <div className="chatWidgetStartFooter">
+                <button type="submit" className="btn btnPrimary btnBlock chatWidgetSubmit" disabled={starting}>
                   {starting ? <ButtonSpinner /> : <Send size={16} aria-hidden="true" />}
                   <span>{starting ? t('widget.starting') : t('widget.start')}</span>
                 </button>
@@ -400,13 +402,13 @@ export default function ChatWidget() {
       {/* Section: floating launcher button that opens/closes the panel (badge = unread agent replies) */}
       <button
         type="button"
-        className="chat-widget-launcher"
+        className="chatWidgetLauncher"
         aria-label={open ? t('widget.minimise') : t('widget.chatWithUs')}
         onClick={() => dispatch(toggleWidget())}
       >
         {open ? <ChevronDown size={22} /> : <MessageCircle size={22} />}
         {!open && unread > 0 && (
-          <b className="chat-widget-unread" aria-label={t('widget.newReplies', { count: unread })}>
+          <b className="chatWidgetUnread" aria-label={t('widget.newReplies', { count: unread })}>
             {unread}
           </b>
         )}

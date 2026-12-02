@@ -25,13 +25,13 @@ const NO_FILTERS = { action: '', actor: '', target: '', from: '', to: '' }
 
 // Badge colour per group of actions. Used in: this file (rows).
 const CATEGORY_BADGE = {
-  auth: 'badge-amber',
-  workspace: 'badge-red',
-  channel: 'badge-violet',
-  agent: 'badge-blue',
-  conversation: 'badge-blue',
-  demo_request: 'badge-green',
-  demo_account: 'badge-green',
+  auth: 'badgeAmber',
+  workspace: 'badgeRed',
+  channel: 'badgeViolet',
+  agent: 'badgeBlue',
+  conversation: 'badgeBlue',
+  demo_request: 'badgeGreen',
+  demo_account: 'badgeGreen',
 }
 
 // Actors the server names itself (not an account): shown translated. Used in: this file (rows).
@@ -136,16 +136,16 @@ export default function ActivityLog() {
 
   return (
     <div className="page">
-      <div className="page-header">
+      <div className="pageHeader">
         <div>
           <h1>{t('admin.nav.activityLog')}</h1>
           <p>{t('audit.subtitle')}</p>
         </div>
       </div>
 
-      <div className="card table-card">
-        <div className="toolbar audit-toolbar">
-          <label className="audit-field">
+      <div className="card tableCard">
+        <div className="toolbar auditToolbar">
+          <label className="auditField">
             <span>{t('audit.action')}</span>
             <select className="input" value={filters.action} onChange={update('action')}>
               <option value="">{t('audit.allActions')}</option>
@@ -156,61 +156,61 @@ export default function ActivityLog() {
               ))}
             </select>
           </label>
-          <label className="audit-field">
+          <label className="auditField">
             <span>{t('audit.actor')}</span>
             <input className="input" value={filters.actor} onChange={update('actor')} placeholder={t('audit.actorPlaceholder')} maxLength={100} />
           </label>
-          <label className="audit-field">
+          <label className="auditField">
             <span>{t('audit.target')}</span>
             <input className="input" value={filters.target} onChange={update('target')} placeholder={t('audit.targetPlaceholder')} maxLength={100} />
           </label>
-          <label className="audit-field">
+          <label className="auditField">
             <span>{t('audit.from')}</span>
             <input className="input" type="date" value={filters.from} max={filters.to || undefined} onChange={update('from')} />
           </label>
-          <label className="audit-field">
+          <label className="auditField">
             <span>{t('audit.to')}</span>
             <input className="input" type="date" value={filters.to} min={filters.from || undefined} onChange={update('to')} />
           </label>
           {Object.values(filters).some(Boolean) && (
-            <button type="button" className="btn btn-sm btn-outline" onClick={() => setFilters(NO_FILTERS)}>
+            <button type="button" className="btn btnSm btnOutline" onClick={() => setFilters(NO_FILTERS)}>
               {t('audit.reset')}
             </button>
           )}
         </div>
 
         {loading ? (
-          <div className="lazy-loader">
+          <div className="lazyLoader">
             <Loader label={t('audit.loading')} />
           </div>
         ) : page.status === 'failed' ? (
-          <div className="empty-state" role="alert">
+          <div className="emptyState" role="alert">
             <CircleAlert />
             <strong>{t('audit.loadFailed')}</strong>
-            <span className="text-sm">{t(page.error)}</span>
-            <button type="button" className="btn btn-outline btn-sm" onClick={() => setRefresh((count) => count + 1)}>
+            <span className="textSm">{t(page.error)}</span>
+            <button type="button" className="btn btnOutline btnSm" onClick={() => setRefresh((count) => count + 1)}>
               {t('common.tryAgain')}
             </button>
           </div>
         ) : page.entries.length === 0 ? (
-          <div className="empty-state">
+          <div className="emptyState">
             <ScrollText />
             <strong>{filtered ? t('audit.noMatch') : t('audit.empty')}</strong>
-            <span className="muted text-sm">{filtered ? t('audit.noMatchHint') : t('audit.emptyHint')}</span>
+            <span className="muted textSm">{filtered ? t('audit.noMatchHint') : t('audit.emptyHint')}</span>
           </div>
         ) : (
-          <ul className="audit-list">
+          <ul className="auditList">
             {page.entries.map((entry) => {
               const category = categoryOf(entry.action)
               const facts = metaParts(entry.meta)
               return (
-                <li key={entry.id} className="audit-item">
-                  <div className="audit-main">
+                <li key={entry.id} className="auditItem">
+                  <div className="auditMain">
                     <span className={`badge ${CATEGORY_BADGE[category] ?? ''}`}>{t(`audit.categories.${category}`, { defaultValue: category })}</span>
                     <strong>{t(actionKey(entry.action), { defaultValue: entry.action })}</strong>
-                    <span className="muted text-sm nowrap audit-time">{formatDateTime(entry.createdAt)}</span>
+                    <span className="muted textSm nowrap auditTime">{formatDateTime(entry.createdAt)}</span>
                   </div>
-                  <div className="text-sm audit-who">
+                  <div className="textSm auditWho">
                     <span>
                       {PSEUDO_ACTORS.includes(entry.actorLabel) ? t(`audit.actors.${entry.actorLabel}`) : entry.actorLabel || t('audit.actors.system')}
                     </span>
@@ -221,9 +221,9 @@ export default function ActivityLog() {
                     </span>
                   </div>
                   {(facts.length > 0 || entry.ip) && (
-                    <div className="audit-facts muted text-sm">
+                    <div className="auditFacts muted textSm">
                       {facts.map(({ key: name, value }) => (
-                        <span key={name} className="audit-fact">
+                        <span key={name} className="auditFact">
                           {t(`audit.meta.${name}`, { defaultValue: name })}:{' '}
                           {Array.isArray(value)
                             ? value.map((item) => fact('values', item)).join(', ')
@@ -236,7 +236,7 @@ export default function ActivityLog() {
                                   : fact('values', value)}
                         </span>
                       ))}
-                      {entry.ip && <span className="audit-fact">IP: {entry.ip}</span>}
+                      {entry.ip && <span className="auditFact">IP: {entry.ip}</span>}
                     </div>
                   )}
                 </li>
@@ -245,7 +245,7 @@ export default function ActivityLog() {
           </ul>
         )}
         {!loading && page.status === 'ready' && page.nextCursor && (
-          <button type="button" className="btn btn-outline btn-sm audit-load-more" disabled={loadingMore} onClick={loadMore}>
+          <button type="button" className="btn btnOutline btnSm auditLoadMore" disabled={loadingMore} onClick={loadMore}>
             {loadingMore ? t('common.loading') : t('audit.loadMore')}
           </button>
         )}

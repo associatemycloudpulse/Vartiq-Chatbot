@@ -93,8 +93,8 @@ export default function LoginForm({ role, onSignedIn }) {
 
   return (
     <form className="form" onSubmit={onSubmit} noValidate>
-      <div className="form-field">
-        <label className="form-label" htmlFor={emailId}>
+      <div className="formField">
+        <label className="formLabel" htmlFor={emailId}>
           {t('common.email')}
         </label>
         <input
@@ -102,21 +102,21 @@ export default function LoginForm({ role, onSignedIn }) {
           type="email"
           name="email"
           autoComplete="email"
-          className={errors.email ? 'input has-error' : 'input'}
+          className={errors.email ? 'input hasError' : 'input'}
           value={email}
           onChange={update('email', setEmail)}
           placeholder={ROLE_COPY[role].placeholder}
           aria-invalid={Boolean(errors.email)}
         />
-        {errors.email && <span className="field-error">{t(errors.email)}</span>}
+        {errors.email && <span className="fieldError">{t(errors.email)}</span>}
       </div>
 
-      <div className="form-field">
-        <div className="auth-row">
-          <label className="form-label" htmlFor={passwordId}>
+      <div className="formField">
+        <div className="authRow">
+          <label className="formLabel" htmlFor={passwordId}>
             {t('common.password')}
           </label>
-          <Link to={urls.forgotPassword} state={{ portal: role }} className="link text-sm">
+          <Link to={urls.forgotPassword} state={{ portal: role }} className="link textSm">
             {t('auth.forgotPassword')}
           </Link>
         </div>
@@ -129,19 +129,19 @@ export default function LoginForm({ role, onSignedIn }) {
           onChange={update('password', setPassword)}
           placeholder={t('auth.passwordPlaceholder')}
         />
-        {errors.password && <span className="field-error">{t(errors.password)}</span>}
+        {errors.password && <span className="fieldError">{t(errors.password)}</span>}
       </div>
 
-      <label className="checkbox signin-remember">
+      <label className="checkbox signinRemember">
         <input type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} />
         {t('auth.rememberMe')}
       </label>
 
-      <div className="signin-live" aria-live="polite">
-        {alert && <p className="signin-alert">{alert}</p>}
+      <div className="signinLive" aria-live="polite">
+        {alert && <p className="signinAlert">{alert}</p>}
       </div>
 
-      <button type="submit" className="btn btn-lg btn-block signin-submit" disabled={busy}>
+      <button type="submit" className="btn btnLg btnBlock signinSubmit" disabled={busy}>
         {submitting && <ButtonSpinner />}
         <span>{cooldown.locked ? t('auth.tryAgainIn', { seconds: cooldown.secondsLeft }) : t('nav.signIn')}</span>
       </button>

@@ -50,9 +50,9 @@ export default function SignatureSection() {
   }
 
   return (
-    <section className="profile-panel" aria-labelledby="profile-signature-title">
+    <section className="profilePanel" aria-labelledby="profile-signature-title">
       <ProfileSectionHead id="profile-signature-title" icon={PenLine} title={t('profile.signature.title')} intro={t('profile.signature.intro')} />
-      <form className="form profile-form" onSubmit={onSubmit} noValidate>
+      <form className="form profileForm" onSubmit={onSubmit} noValidate>
         <label className="checkbox">
           <input
             type="checkbox"
@@ -64,8 +64,8 @@ export default function SignatureSection() {
           />
           <span>{t('profile.signature.toggle')}</span>
         </label>
-        <label className="form-field">
-          <span className="form-label">{t('profile.signature.label')}</span>
+        <label className="formField">
+          <span className="formLabel">{t('profile.signature.label')}</span>
           <textarea
             className="input"
             rows={4}
@@ -77,22 +77,22 @@ export default function SignatureSection() {
             }}
             placeholder={t('profile.signature.placeholder')}
           />
-          <span className="muted text-sm">{t('profile.signature.count', { count: text.length, max: MAX_LENGTH })}</span>
+          <span className="muted textSm">{t('profile.signature.count', { count: text.length, max: MAX_LENGTH })}</span>
         </label>
         {enabled && text.trim() && (
-          <div className="signature-preview" aria-label={t('profile.signature.preview')}>
+          <div className="signaturePreview" aria-label={t('profile.signature.preview')}>
             <span>{t('profile.signature.preview')}</span>
             <p>{t('profile.signature.previewReply')}</p>
             <p>{text.trim()}</p>
           </div>
         )}
         {serverError && (
-          <span className="field-error" role="alert">
+          <span className="fieldError" role="alert">
             {t(serverError)}
           </span>
         )}
         <div>
-          <button type="submit" className="btn btn-primary" disabled={saving}>
+          <button type="submit" className="btn btnPrimary" disabled={saving}>
             {saving && <ButtonSpinner />}
             <span>{t('profile.signature.save')}</span>
           </button>

@@ -1,5 +1,5 @@
 // LazyLoader: full-area centered loading spinner shown while a page is loading.
-// Styled by `.lazy-loader` in `components/shared/Loader/loader.css`. Rendered by `routes/index.jsx`,
+// Styled by `.lazyLoader` in `components/shared/Loader/loader.css`. Rendered by `routes/index.jsx`,
 // `pages/logout/Logout.jsx` and `pages/helpCenter/article/Article.jsx`.
 import Loader from './Loader'
 
@@ -10,7 +10,7 @@ import Loader from './Loader'
  */
 export default function LazyLoader() {
   return (
-    <div className="lazy-loader">
+    <div className="lazyLoader">
       <Loader />
     </div>
   )

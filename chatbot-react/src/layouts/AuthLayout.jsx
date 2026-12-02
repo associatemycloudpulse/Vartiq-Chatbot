@@ -24,21 +24,21 @@ export default function AuthLayout({ children }) {
   const [role, setRole] = useState(location.pathname === urls.customerLogin || location.state?.portal === 'customer' ? 'customer' : 'staff')
 
   return (
-    <div className="auth-layout">
+    <div className="authLayout">
       {/* Section: left column – logo, theme toggle, auth page (Outlet) and legal text */}
-      <div className="auth-main">
-        <div className="auth-top">
+      <div className="authMain">
+        <div className="authTop">
           {/* The customer pages take the logo back to the landing page. The staff sign-in is its own closed portal: its logo does nothing,
               so it never links out to the website or anywhere else. */}
           <Logo to={role === 'customer' ? urls.home : null} />
-          <div className="auth-top-actions">
+          <div className="authTopActions">
             <ThemeToggle />
           </div>
         </div>
-        <div className="auth-form-wrap">
+        <div className="authFormWrap">
           {children ?? <Outlet context={{ role, setRole }} />}
         </div>
-        <p className="auth-legal">
+        <p className="authLegal">
           <Trans
             i18nKey="auth.legal"
             components={{ terms: <Link to="/terms-of-service" />, privacy: <Link to="/privacy-policy" /> }}

@@ -30,7 +30,9 @@ import {
 } from 'helpers/contactImport'
 import { checkContacts, importContacts } from 'store/thunks/contactThunk'
 import { successToast } from 'utils/toastMessage'
-import './contacts.css'
+import './contacts.css'
+import { cap } from 'helpers/classNames'
+
 
 // Columns of the template, with whether each is required. Used in: this file (columns table).
 const COLUMNS = IMPORT_FIELDS.map((field) => ({ field, required: REQUIRED_FIELDS.includes(field) }))
@@ -166,20 +168,20 @@ export default function ContactImportModal({ defaultTag = '', onImported, onClos
 
   return (
     <Modal title={t('contactImport.title')} onClose={importing || checking ? () => {} : onClose} wide>
-      <div className="form import-form">
+      <div className="form importForm">
         {/* Section: template downloads + which columns are required (step 1) */}
         {!mapStep && (
-        <div className="import-templates">
-          <p className="muted text-sm">{t('contactImport.intro')}</p>
-          <div className="btn-row">
-            <a className="btn btn-outline btn-sm" href="/templates/contacts-template.xlsx" download>
+        <div className="importTemplates">
+          <p className="muted textSm">{t('contactImport.intro')}</p>
+          <div className="btnRow">
+            <a className="btn btnOutline btnSm" href="/templates/contacts-template.xlsx" download>
               <Download size={14} /> {t('contactImport.templateExcel')}
             </a>
-            <a className="btn btn-outline btn-sm" href="/templates/contacts-template.csv" download>
+            <a className="btn btnOutline btnSm" href="/templates/contacts-template.csv" download>
               <Download size={14} /> {t('contactImport.templateCsv')}
             </a>
           </div>
-          <table className="table import-columns">
+          <table className="table importColumns">
             <thead>
               <tr>
                 <th>{t('contactImport.column')}</th>
@@ -192,10 +194,10 @@ export default function ContactImportModal({ defaultTag = '', onImported, onClos
                 <tr key={field}>
                   <td>
                     <strong>{t(`contactImport.fields.${field}.title`)}</strong>
-                    {required && <span className="import-required"> *</span>}
+                    {required && <span className="importRequired"> *</span>}
                   </td>
                   <td>
-                    <span className={required ? 'badge badge-amber' : 'badge'}>{required ? t('contactImport.requiredYes') : t('contactImport.requiredNo')}</span>
+                    <span className={required ? 'badge badgeAmber' : 'badge'}>{required ? t('contactImport.requiredYes') : t('contactImport.requiredNo')}</span>
                   </td>
                   <td className="muted">{t(`contactImport.fields.${field}.help`)}</td>
                 </tr>
@@ -208,7 +210,7 @@ export default function ContactImportModal({ defaultTag = '', onImported, onClos
         {/* Section: file picker (click or drop) (step 1) */}
         {!mapStep && (
         <div
-          className="import-drop"
+          className="importDrop"
           role="button"
           tabIndex={0}
           onClick={() => fileInput.current?.click()}
@@ -221,7 +223,7 @@ export default function ContactImportModal({ defaultTag = '', onImported, onClos
         >
           {fileName ? <FileSpreadsheet size={28} /> : <UploadCloud size={28} />}
           <strong>{fileName || t('contactImport.drop')}</strong>
-          <span className="muted text-sm">{t('contactImport.dropHint')}</span>
+          <span className="muted textSm">{t('contactImport.dropHint')}</span>
           <input
             ref={fileInput}
             type="file"
@@ -236,17 +238,17 @@ export default function ContactImportModal({ defaultTag = '', onImported, onClos
         </div>
         )}
 
-        {readError && <p className="field-error">{t(readError)}</p>}
-        {table && !mapStep && <p className="campaign-reach">{t('contactImport.noRows')}</p>}
+        {readError && <p className="fieldError">{t(readError)}</p>}
+        {table && !mapStep && <p className="campaignReach">{t('contactImport.noRows')}</p>}
 
         {/* Section: step 2 – mapping (every column to a field, skipped columns, sample of the result) */}
         {step === 'map' && !result && (
-          <div className="import-map">
-            <p className="muted text-sm">
+          <div className="importMap">
+            <p className="muted textSm">
               <FileSpreadsheet size={14} /> <strong>{fileName}</strong> · {t('contactImport.mapIntro')}
             </p>
 
-            <table className="table import-columns">
+            <table className="table importColumns">
               <thead>
                 <tr>
                   <th>{t('contactImport.fileColumn')}</th>
@@ -260,7 +262,7 @@ export default function ContactImportModal({ defaultTag = '', onImported, onClos
                     <td>
                       <strong>{columnName(column)}</strong>
                     </td>
-                    <td className="muted import-sample">{samples[column] || '—'}</td>
+                    <td className="muted importSample">{samples[column] || '—'}</td>
                     <td>
                       <select
                         className="input"
@@ -285,13 +287,13 @@ export default function ContactImportModal({ defaultTag = '', onImported, onClos
             </table>
 
             {missing.length > 0 && (
-              <p className="field-error">{t('contactImport.mapMissing', { fields: missing.map((field) => t(`contactImport.fields.${field}.title`)).join(', ') })}</p>
+              <p className="fieldError">{t('contactImport.mapMissing', { fields: missing.map((field) => t(`contactImport.fields.${field}.title`)).join(', ') })}</p>
             )}
 
             {/* Unmatched columns: they are left out of the import */}
             {skipped.length > 0 && (
-              <div className="import-unmatched">
-                <span className="muted text-sm">{t('contactImport.unmatched', { count: skipped.length })}</span>{' '}
+              <div className="importUnmatched">
+                <span className="muted textSm">{t('contactImport.unmatched', { count: skipped.length })}</span>{' '}
                 {skipped.map((column) => (
                   <span key={column} className="badge">
                     {columnName(column)}
@@ -302,9 +304,9 @@ export default function ContactImportModal({ defaultTag = '', onImported, onClos
 
             {/* Sample of the contacts the mapping gives */}
             {rowCount > 0 && mappedColumns.length > 0 && (
-              <div className="import-preview">
-                <span className="form-label">{t('contactImport.preview', { count: Math.min(PREVIEW_ROWS, rowCount) })}</span>
-                <table className="table import-columns">
+              <div className="importPreview">
+                <span className="formLabel">{t('contactImport.preview', { count: Math.min(PREVIEW_ROWS, rowCount) })}</span>
+                <table className="table importColumns">
                   <thead>
                     <tr>
                       {mappedColumns.map((column) => (
@@ -325,18 +327,18 @@ export default function ContactImportModal({ defaultTag = '', onImported, onClos
               </div>
             )}
 
-            {!missing.length && <p className="campaign-reach">{rowCount ? t('contactImport.found', { count: rowCount }) : t('contactImport.noRows')}</p>}
+            {!missing.length && <p className="campaignReach">{rowCount ? t('contactImport.found', { count: rowCount }) : t('contactImport.noRows')}</p>}
           </div>
         )}
 
         {/* Section: step 3 – preview (cards, filters, status table, invalid-records download) */}
         {step === 'preview' && !result && (
-          <div className="import-map">
-            <p className="muted text-sm">
+          <div className="importMap">
+            <p className="muted textSm">
               <FileSpreadsheet size={14} /> <strong>{fileName}</strong> · {t('contactImport.previewIntro')}
             </p>
 
-            <div className="import-cards">
+            <div className="importCards">
               {[
                 ['total', 'total'],
                 ['valid', 'valid'],
@@ -344,19 +346,19 @@ export default function ContactImportModal({ defaultTag = '', onImported, onClos
                 ['duplicate', 'duplicates'],
                 ['existing', 'existing'],
               ].map(([key, label]) => (
-                <div key={key} className={`import-card import-card-${key}`}>
+                <div key={key} className={`importCard importCard${cap(key)}`}>
                   <strong>{counts[key]}</strong>
                   <span>{t(`contactImport.cards.${label}`)}</span>
                 </div>
               ))}
             </div>
 
-            <div className="import-filters" role="group" aria-label={t('contactImport.filterLabel')}>
+            <div className="importFilters" role="group" aria-label={t('contactImport.filterLabel')}>
               {PREVIEW_FILTERS.map((name) => (
                 <button
                   key={name}
                   type="button"
-                  className={filter === name ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm'}
+                  className={filter === name ? 'btn btnPrimary btnSm' : 'btn btnOutline btnSm'}
                   aria-pressed={filter === name}
                   disabled={importing}
                   onClick={() => {
@@ -368,14 +370,14 @@ export default function ContactImportModal({ defaultTag = '', onImported, onClos
                 </button>
               ))}
               {counts.invalid + counts.duplicate > 0 && (
-                <button type="button" className="btn btn-outline btn-sm import-download" onClick={downloadInvalid}>
+                <button type="button" className="btn btnOutline btnSm importDownload" onClick={downloadInvalid}>
                   <Download size={14} /> {t('contactImport.downloadInvalid', { count: counts.invalid + counts.duplicate })}
                 </button>
               )}
             </div>
 
-            <div className="import-status-wrap">
-              <table className="table import-columns">
+            <div className="importStatusWrap">
+              <table className="table importColumns">
                 <thead>
                   <tr>
                     <th>{t('contactImport.statusTable.row')}</th>
@@ -394,13 +396,13 @@ export default function ContactImportModal({ defaultTag = '', onImported, onClos
                       <td>{entry.phone || '—'}</td>
                       <td>
                         {entry.status === 'valid' && (
-                          <span className={entry.existing ? 'badge badge-blue' : 'badge badge-green'}>
+                          <span className={entry.existing ? 'badge badgeBlue' : 'badge badgeGreen'}>
                             {entry.existing ? t('contactImport.status.existing') : t('contactImport.status.valid')}
                           </span>
                         )}
-                        {entry.status === 'invalid' && <span className="badge badge-red">{t('contactImport.status.invalid')}</span>}
-                        {entry.status === 'duplicate' && <span className="badge badge-amber">{t('contactImport.status.duplicate')}</span>}
-                        {entry.reason && <span className="muted text-sm"> {t(`contactImport.reason.${entry.reason}`)}</span>}
+                        {entry.status === 'invalid' && <span className="badge badgeRed">{t('contactImport.status.invalid')}</span>}
+                        {entry.status === 'duplicate' && <span className="badge badgeAmber">{t('contactImport.status.duplicate')}</span>}
+                        {entry.reason && <span className="muted textSm"> {t(`contactImport.reason.${entry.reason}`)}</span>}
                       </td>
                     </tr>
                   ))}
@@ -415,40 +417,40 @@ export default function ContactImportModal({ defaultTag = '', onImported, onClos
               </table>
             </div>
             {visible.length > shown && (
-              <button type="button" className="btn btn-outline btn-sm" onClick={() => setShown((count) => count + TABLE_PAGE)}>
+              <button type="button" className="btn btnOutline btnSm" onClick={() => setShown((count) => count + TABLE_PAGE)}>
                 {t('contactImport.showMore', { shown: Math.min(shown, visible.length), total: visible.length })}
               </button>
             )}
 
-            {counts.valid === 0 && <p className="field-error">{t('contactImport.nothingValid')}</p>}
+            {counts.valid === 0 && <p className="fieldError">{t('contactImport.nothingValid')}</p>}
           </div>
         )}
 
         {/* Section: tag + progress + result */}
         {step === 'preview' && importRows.length > 0 && !result && (
-          <label className="form-field">
-            <span className="form-label">{t('contactImport.tag')}</span>
+          <label className="formField">
+            <span className="formLabel">{t('contactImport.tag')}</span>
             <input className="input" value={tag} maxLength={40} disabled={importing} onChange={(event) => setTag(event.target.value)} />
-            <span className="muted text-sm">{t('contactImport.tagHint')}</span>
+            <span className="muted textSm">{t('contactImport.tagHint')}</span>
           </label>
         )}
 
         {importing && (
-          <div className="import-progress" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
+          <div className="importProgress" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
             <div style={{ width: `${percent}%` }} />
             <span>{t('contactImport.progress', { sent, total: importRows.length })}</span>
           </div>
         )}
 
         {result && (
-          <div className="import-result">
+          <div className="importResult">
             <p>
-              <span className="badge badge-green">{t('contactImport.created', { count: result.created })}</span>{' '}
-              <span className="badge badge-blue">{t('contactImport.updated', { count: result.updated })}</span>{' '}
-              {result.skipped > 0 && <span className="badge badge-amber">{t('contactImport.skipped', { count: result.skipped })}</span>}
+              <span className="badge badgeGreen">{t('contactImport.created', { count: result.created })}</span>{' '}
+              <span className="badge badgeBlue">{t('contactImport.updated', { count: result.updated })}</span>{' '}
+              {result.skipped > 0 && <span className="badge badgeAmber">{t('contactImport.skipped', { count: result.skipped })}</span>}
             </p>
             {result.errors.length > 0 && (
-              <ul className="import-errors">
+              <ul className="importErrors">
                 {result.errors.slice(0, MAX_LISTED_ERRORS).map((error) => (
                   <li key={`${error.row}-${error.reason}`}>
                     {t('contactImport.errorRow', { row: error.row, reason: t(`contactImport.reason.${error.reason}`), email: error.email || '—' })}
@@ -460,29 +462,29 @@ export default function ContactImportModal({ defaultTag = '', onImported, onClos
           </div>
         )}
 
-        <div className="btn-row is-end">
+        <div className="btnRow isEnd">
           {step === 'map' && !result && (
-            <button type="button" className="btn btn-ghost" onClick={chooseAnother} disabled={checking}>
+            <button type="button" className="btn btnGhost" onClick={chooseAnother} disabled={checking}>
               <ArrowLeft size={14} /> {t('contactImport.back')}
             </button>
           )}
           {step === 'preview' && !result && (
-            <button type="button" className="btn btn-ghost" onClick={() => setPreview(null)} disabled={importing}>
+            <button type="button" className="btn btnGhost" onClick={() => setPreview(null)} disabled={importing}>
               <ArrowLeft size={14} /> {t('contactImport.backToMapping')}
             </button>
           )}
-          <button type="button" className="btn btn-outline" onClick={onClose} disabled={importing || checking}>
+          <button type="button" className="btn btnOutline" onClick={onClose} disabled={importing || checking}>
             {result ? t('common.close') : t('common.cancel')}
           </button>
           {!result && step === 'map' && (
-            <button type="button" className="btn btn-primary" disabled={!canPreview} onClick={() => runCheck()}>
+            <button type="button" className="btn btnPrimary" disabled={!canPreview} onClick={() => runCheck()}>
               {checking && <ButtonSpinner />}
               <span>{t('contactImport.next')}</span>
               {!checking && <ArrowRight size={14} />}
             </button>
           )}
           {!result && step === 'preview' && (
-            <button type="button" className="btn btn-primary" disabled={!canImport} onClick={() => runImport()}>
+            <button type="button" className="btn btnPrimary" disabled={!canImport} onClick={() => runImport()}>
               {importing && <ButtonSpinner />}
               <span>{t('contactImport.start', { count: importRows.length })}</span>
             </button>

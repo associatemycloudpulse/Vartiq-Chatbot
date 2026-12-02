@@ -1,7 +1,7 @@
 // General tab of Settings: the workspace name, the language the server answers in, the auto-resolve rule that
 // closes conversations nobody has written in for a while (optionally telling the customer first), and the SLA targets
 // (how fast the team should reply first and resolve).
-// Styled by ./settings.css (.settings-form, .settings-rule) and the shared form styles.
+// Styled by ./settings.css (.settingsForm, .settingsRule) and the shared form styles.
 // Rendered by pages/admin/settings/Settings.jsx when the "General" tab is active.
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -151,7 +151,7 @@ export default function GeneralTab() {
     }
   }, [dispatch])
 
-  if (loadError) return <p className="field-error">{t(loadError)}</p>
+  if (loadError) return <p className="fieldError">{t(loadError)}</p>
   if (!form) return <Loader label={t('settings.general.loading')} />
 
   const rule = form.autoResolve
@@ -206,16 +206,16 @@ export default function GeneralTab() {
   }
 
   return (
-    <form className="form settings-form" onSubmit={onSubmit} noValidate>
+    <form className="form settingsForm" onSubmit={onSubmit} noValidate>
       {/* Section: workspace name and language */}
-      <div className="form-row">
-        <label className="form-field">
-          <span className="form-label">{t('settings.general.workspaceName')}</span>
-          <input className={errors.name ? 'input has-error' : 'input'} name="name" value={form.name} onChange={update('name')} maxLength={80} />
-          {errors.name && <span className="field-error">{t(errors.name)}</span>}
+      <div className="formRow">
+        <label className="formField">
+          <span className="formLabel">{t('settings.general.workspaceName')}</span>
+          <input className={errors.name ? 'input hasError' : 'input'} name="name" value={form.name} onChange={update('name')} maxLength={80} />
+          {errors.name && <span className="fieldError">{t(errors.name)}</span>}
         </label>
-        <label className="form-field">
-          <span className="form-label">{t('settings.general.language')}</span>
+        <label className="formField">
+          <span className="formLabel">{t('settings.general.language')}</span>
           <select className="select" name="language" value={form.language} onChange={update('language')}>
             {languages.map((code) => (
               <option key={code} value={code}>
@@ -227,7 +227,7 @@ export default function GeneralTab() {
       </div>
 
       {/* Section: auto-resolve rule */}
-      <fieldset className="settings-rule">
+      <fieldset className="settingsRule">
         <legend>{t('thread.autoResolve')}</legend>
         <label className="checkbox">
           <input type="checkbox" checked={rule.enabled} onChange={updateRule('enabled')} />
@@ -236,11 +236,11 @@ export default function GeneralTab() {
 
         {rule.enabled && (
           <>
-            <div className="form-field">
-              <span className="form-label">{t('settings.general.resolveAfter')}</span>
-              <div className="settings-rule-period">
+            <div className="formField">
+              <span className="formLabel">{t('settings.general.resolveAfter')}</span>
+              <div className="settingsRulePeriod">
                 <input
-                  className={errors.autoResolve ? 'input has-error' : 'input'}
+                  className={errors.autoResolve ? 'input hasError' : 'input'}
                   inputMode="numeric"
                   value={rule.value}
                   onChange={updateRule('value')}
@@ -255,9 +255,9 @@ export default function GeneralTab() {
                 </select>
               </div>
               {errors.autoResolve && (
-                <span className="field-error">{t(errors.autoResolve, { min: MIN_MINUTES, max: MAX_DAYS })}</span>
+                <span className="fieldError">{t(errors.autoResolve, { min: MIN_MINUTES, max: MAX_DAYS })}</span>
               )}
-              <span className="muted text-sm">{t('settings.general.withoutMessage')}</span>
+              <span className="muted textSm">{t('settings.general.withoutMessage')}</span>
             </div>
 
             <label className="checkbox">
@@ -265,10 +265,10 @@ export default function GeneralTab() {
               <span>{t('settings.general.ignoreWaiting')}</span>
             </label>
 
-            <label className="form-field">
-              <span className="form-label">{t('settings.general.closingMessage')}</span>
+            <label className="formField">
+              <span className="formLabel">{t('settings.general.closingMessage')}</span>
               <textarea className="textarea" rows={3} maxLength={MESSAGE_MAX} value={rule.message} onChange={updateRule('message')} />
-              <span className="muted text-sm">
+              <span className="muted textSm">
                 {t('settings.general.closingHint')} {rule.message.length}/{MESSAGE_MAX}
               </span>
             </label>
@@ -277,7 +277,7 @@ export default function GeneralTab() {
       </fieldset>
 
       {/* Section: SLA targets */}
-      <fieldset className="settings-rule">
+      <fieldset className="settingsRule">
         <legend>SLA</legend>
         <label className="checkbox">
           <input type="checkbox" checked={sla.enabled} onChange={updateSla("enabled")} />
@@ -290,11 +290,11 @@ export default function GeneralTab() {
               { field: 'first', label: t('settings.general.firstWithin'), hint: t('settings.general.firstHint') },
               { field: 'resolve', label: t('settings.general.resolveWithin'), hint: t('settings.general.resolveHint') },
             ].map(({ field, label, hint }) => (
-              <div className="form-field" key={field}>
-                <span className="form-label">{label}</span>
-                <div className="settings-rule-period">
+              <div className="formField" key={field}>
+                <span className="formLabel">{label}</span>
+                <div className="settingsRulePeriod">
                   <input
-                    className={errors.sla && slaError(sla[field]) ? "input has-error" : "input"}
+                    className={errors.sla && slaError(sla[field]) ? "input hasError" : "input"}
                     inputMode="numeric"
                     value={sla[field].value}
                     onChange={updateSla(field, "value")}
@@ -308,33 +308,33 @@ export default function GeneralTab() {
                     ))}
                   </select>
                 </div>
-                <span className="muted text-sm">{hint}</span>
+                <span className="muted textSm">{hint}</span>
               </div>
             ))}
-            {errors.sla && <span className="field-error">{t(errors.sla)}</span>}
+            {errors.sla && <span className="fieldError">{t(errors.sla)}</span>}
           </>
         )}
       </fieldset>
 
       {/* Section: assignment rules (the most open conversations one agent may hold) */}
-      <fieldset className="settings-rule">
+      <fieldset className="settingsRule">
         <legend>{t('settings.general.assignment')}</legend>
-        <label className="form-field">
-          <span className="form-label">{t('settings.general.maxActive')}</span>
+        <label className="formField">
+          <span className="formLabel">{t('settings.general.maxActive')}</span>
           <input
-            className={errors.maxActive ? 'input has-error' : 'input'}
+            className={errors.maxActive ? 'input hasError' : 'input'}
             inputMode="numeric"
             value={form.maxActive}
             onChange={update('maxActive')}
             maxLength={3}
           />
-          <span className="muted text-sm">{t('settings.general.maxActiveHint')}</span>
-          {errors.maxActive && <span className="field-error">{t(errors.maxActive, { min: ACTIVE_MIN, max: ACTIVE_MAX })}</span>}
+          <span className="muted textSm">{t('settings.general.maxActiveHint')}</span>
+          {errors.maxActive && <span className="fieldError">{t(errors.maxActive, { min: ACTIVE_MIN, max: ACTIVE_MAX })}</span>}
         </label>
       </fieldset>
 
       <div>
-        <button type="submit" className="btn btn-primary" disabled={saving}>
+        <button type="submit" className="btn btnPrimary" disabled={saving}>
           {saving && <ButtonSpinner />}
           <span>{t('settings.general.save')}</span>
         </button>

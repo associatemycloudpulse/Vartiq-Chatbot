@@ -7,8 +7,8 @@
  * Sizes: panel 380px x up to 580px on desktop and tablet; on phones the open panel fills the screen with a small safe margin.
  */
 
-/* .chat-widget – fixed bottom-right wrapper that stacks the chat panel above the launcher button (ChatWidget.jsx) */
-.chat-widget {
+/* .chatWidget – fixed bottom-right wrapper that stacks the chat panel above the launcher button (ChatWidget.jsx) */
+.chatWidget {
   position: fixed;
   right: 24px;
   bottom: 24px;
@@ -19,8 +19,8 @@
   gap: 12px;
 }
 
-/* .chat-widget-launcher – clean round button with a message-circle icon that opens / closes the panel (ChatWidget.jsx) */
-.chat-widget-launcher {
+/* .chatWidgetLauncher – clean round button with a message-circle icon that opens / closes the panel (ChatWidget.jsx) */
+.chatWidgetLauncher {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -42,25 +42,25 @@
 }
 
 /* Hover: a small, smooth grow – no glow, no pulsing ring */
-.chat-widget-launcher:hover {
+.chatWidgetLauncher:hover {
   box-shadow: var(--shadow-lg);
   filter: brightness(0.94);
   transform: scale(1.06);
 }
 
-.chat-widget-launcher:active {
+.chatWidgetLauncher:active {
   transform: scale(0.97);
 }
 
-.chat-widget-launcher:focus-visible,
-.chat-widget-close:focus-visible {
+.chatWidgetLauncher:focus-visible,
+.chatWidgetClose:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 3px;
 }
 
-/* .chat-widget-panel – the open chat window (role="dialog"): header, then the form or the thread + composer.
+/* .chatWidgetPanel – the open chat window (role="dialog"): header, then the form or the thread + composer.
    It is as tall as its content up to 580px, then the thread scrolls inside it, so a short form leaves no empty space. */
-.chat-widget-panel {
+.chatWidgetPanel {
   display: flex;
   flex-direction: column;
   width: 380px;
@@ -76,8 +76,8 @@
   animation: pop-in 0.25s var(--ease-out);
 }
 
-/* .chat-widget-header – solid brand bar: support icon, title + online status, close button (ChatWidget.jsx) */
-.chat-widget-header {
+/* .chatWidgetHeader – solid brand bar: support icon, title + online status, close button (ChatWidget.jsx) */
+.chatWidgetHeader {
   display: flex;
   flex-shrink: 0;
   align-items: center;
@@ -87,8 +87,8 @@
   color: var(--on-brand);
 }
 
-/* .chat-widget-team – rounded square holding the headset icon */
-.chat-widget-team {
+/* .chatWidgetTeam – rounded square holding the headset icon */
+.chatWidgetTeam {
   display: grid;
   flex-shrink: 0;
   place-items: center;
@@ -100,8 +100,8 @@
   color: var(--on-brand);
 }
 
-/* .chat-widget-header-text – the title above the status line; takes the free width so the close button sits at the far end */
-.chat-widget-header-text {
+/* .chatWidgetHeaderText – the title above the status line; takes the free width so the close button sits at the far end */
+.chatWidgetHeaderText {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -109,7 +109,7 @@
   min-width: 0;
 }
 
-.chat-widget-header-text strong {
+.chatWidgetHeaderText strong {
   overflow: hidden;
   font-size: 15px;
   font-weight: 600;
@@ -118,8 +118,8 @@
   white-space: nowrap;
 }
 
-/* .chat-widget-status – "● Online · We're here to help" */
-.chat-widget-status {
+/* .chatWidgetStatus – "● Online · We're here to help" */
+.chatWidgetStatus {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -132,8 +132,8 @@
   white-space: nowrap;
 }
 
-/* .online-dot – small solid dot with a soft ring: the "online" indicator */
-.online-dot {
+/* .onlineDot – small solid dot with a soft ring: the "online" indicator */
+.onlineDot {
   flex-shrink: 0;
   width: 8px;
   height: 8px;
@@ -144,13 +144,13 @@
 }
 
 /* The connection dropped: the dot loses its ring and turns a hollow amber-ish outline so it no longer reads as "online" */
-.online-dot.is-down {
+.onlineDot.isDown {
   background: transparent;
   box-shadow: inset 0 0 0 2px var(--on-brand);
 }
 
-/* .chat-widget-close – 32px close / minimise button in the header */
-.chat-widget-close {
+/* .chatWidgetClose – 32px close / minimise button in the header */
+.chatWidgetClose {
   display: grid;
   flex-shrink: 0;
   place-items: center;
@@ -165,18 +165,18 @@
   transition: background 0.15s;
 }
 
-.chat-widget-close:hover {
+.chatWidgetClose:hover {
   background: rgb(255 255 255 / 0.16); /* fallback for Safari < 16.2 (no color-mix) */
   background: color-mix(in srgb, var(--on-brand) 16%, transparent);
 }
 
-.chat-widget-header .chat-widget-close:focus-visible {
+.chatWidgetHeader .chatWidgetClose:focus-visible {
   outline-color: var(--on-brand);
   outline-offset: -2px;
 }
 
-/* .chat-widget-thread – scrollable message list inside the panel (ChatWidget.jsx) */
-.chat-widget-thread {
+/* .chatWidgetThread – scrollable message list inside the panel (ChatWidget.jsx) */
+.chatWidgetThread {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
@@ -188,8 +188,8 @@
   background: var(--bg);
 }
 
-/* .widget-bubble – a single chat message bubble in the thread (ChatWidget.jsx) */
-.widget-bubble {
+/* .widgetBubble – a single chat message bubble in the thread (ChatWidget.jsx) */
+.widgetBubble {
   max-width: 84%;
   padding: 10px 12px;
   border-radius: 12px;
@@ -198,8 +198,8 @@
   overflow-wrap: anywhere;
 }
 
-/* .widget-bubble.is-agent – support team reply bubble: left aligned, card colour with a border */
-.widget-bubble.is-agent {
+/* .widgetBubble.isAgent – support team reply bubble: left aligned, card colour with a border */
+.widgetBubble.isAgent {
   align-self: flex-start;
   border: 1px solid var(--line);
   border-bottom-left-radius: 4px;
@@ -207,8 +207,8 @@
   color: var(--ink);
 }
 
-/* .widget-bubble.is-contact – visitor's own message bubble: right aligned, solid brand colour */
-.widget-bubble.is-contact {
+/* .widgetBubble.isContact – visitor's own message bubble: right aligned, solid brand colour */
+.widgetBubble.isContact {
   align-self: flex-end;
   border-bottom-right-radius: 4px;
   background: var(--brand-strong);
@@ -216,22 +216,22 @@
 }
 
 /* List markers inside the visitor's brand-coloured bubble use the text colour */
-.widget-bubble.is-contact li::marker {
+.widgetBubble.isContact li::marker {
   color: currentColor;
 }
 
-/* .is-pending – visitor message still being sent: slightly faded */
-.widget-bubble.is-pending {
+/* .isPending – visitor message still being sent: slightly faded */
+.widgetBubble.isPending {
   opacity: 0.65;
 }
 
-/* .is-failed – visitor message that could not be sent: red outline */
-.widget-bubble.is-failed {
+/* .isFailed – visitor message that could not be sent: red outline */
+.widgetBubble.isFailed {
   outline: 2px solid var(--red);
 }
 
-/* .widget-author – agent name above a support reply (ChatWidget.jsx) */
-.widget-author {
+/* .widgetAuthor – agent name above a support reply (ChatWidget.jsx) */
+.widgetAuthor {
   display: block;
   margin-bottom: 2px;
   font-size: 12px;
@@ -239,16 +239,16 @@
   color: var(--brand-text);
 }
 
-/* .widget-time – small clock time (or "Not sent") under a message (ChatWidget.jsx) */
-.widget-time {
+/* .widgetTime – small clock time (or "Not sent") under a message (ChatWidget.jsx) */
+.widgetTime {
   display: block;
   margin-top: 4px;
   font-size: 11px;
   opacity: 0.75;
 }
 
-/* .widget-notice – centred note under a resolved conversation with a "start a new chat" link (ChatWidget.jsx) */
-.widget-notice {
+/* .widgetNotice – centred note under a resolved conversation with a "start a new chat" link (ChatWidget.jsx) */
+.widgetNotice {
   align-self: center;
   max-width: 92%;
   font-size: 12px;
@@ -257,8 +257,8 @@
   color: var(--muted);
 }
 
-/* .widget-notice button – inline text link that starts a new chat */
-.widget-notice button {
+/* .widgetNotice button – inline text link that starts a new chat */
+.widgetNotice button {
   padding: 0;
   border: 0;
   background: none;
@@ -267,16 +267,16 @@
   text-decoration: underline;
 }
 
-/* .chat-widget-loading – centred "Loading your chat…" text while a saved chat is restored */
-.chat-widget-loading {
+/* .chatWidgetLoading – centred "Loading your chat…" text while a saved chat is restored */
+.chatWidgetLoading {
   align-items: center;
   justify-content: center;
   font-size: 14px;
   color: var(--muted);
 }
 
-/* .chat-widget-start – the welcome + pre-chat form (name, email, first message) shown before the chat starts (ChatWidget.jsx) */
-.chat-widget-start {
+/* .chatWidgetStart – the welcome + pre-chat form (name, email, first message) shown before the chat starts (ChatWidget.jsx) */
+.chatWidgetStart {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
@@ -285,8 +285,8 @@
   background: var(--white);
 }
 
-/* .chat-widget-start-body – the fields: the only part of the form that scrolls (when the panel is short or error messages make it longer) */
-.chat-widget-start-body {
+/* .chatWidgetStartBody – the fields: the only part of the form that scrolls (when the panel is short or error messages make it longer) */
+.chatWidgetStartBody {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
@@ -297,15 +297,15 @@
   overscroll-behavior: contain;
 }
 
-/* .chat-widget-start-footer – holds the submit button, pinned under the fields with a hairline above (like the chat composer) */
-.chat-widget-start-footer {
+/* .chatWidgetStartFooter – holds the submit button, pinned under the fields with a hairline above (like the chat composer) */
+.chatWidgetStartFooter {
   flex-shrink: 0;
   padding: 12px 20px 16px;
   border-top: 1px solid var(--line);
 }
 
-/* .chat-widget-welcome – friendly heading and one short line under it */
-.chat-widget-welcome h2 {
+/* .chatWidgetWelcome – friendly heading and one short line under it */
+.chatWidgetWelcome h2 {
   margin: 0 0 4px;
   font-family: var(--font-display);
   font-size: 18px;
@@ -315,33 +315,33 @@
   color: var(--ink);
 }
 
-.chat-widget-welcome p {
+.chatWidgetWelcome p {
   margin: 0;
   font-size: 14px;
   line-height: 1.5;
   color: var(--muted);
 }
 
-/* .chat-widget-field – label, control and error message stacked with an even gap */
-.chat-widget-field {
+/* .chatWidgetField – label, control and error message stacked with an even gap */
+.chatWidgetField {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.chat-widget-field label {
+.chatWidgetField label {
   font-size: 13px;
   font-weight: 600;
   color: var(--ink-2);
 }
 
 /* Every control is 40px tall (the shared .input); the message box is a comfortable fixed-width area that grows only downward */
-.chat-widget-field .input {
+.chatWidgetField .input {
   height: var(--control-md);
   font-size: 14px;
 }
 
-.chat-widget-field textarea.input {
+.chatWidgetField textarea.input {
   height: auto;
   min-height: 96px;
   padding: 10px 12px;
@@ -350,20 +350,20 @@
   max-height: 200px;
 }
 
-.chat-widget-field .input:disabled {
+.chatWidgetField .input:disabled {
   background: var(--surface-2);
   color: var(--muted);
   cursor: not-allowed;
 }
 
-/* .chat-widget-submit – "Start conversation": solid brand fill, 44px, full width; the shared .btn gives the hover, disabled and spinner states */
-.chat-widget-submit {
+/* .chatWidgetSubmit – "Start conversation": solid brand fill, 44px, full width; the shared .btn gives the hover, disabled and spinner states */
+.chatWidgetSubmit {
   height: 44px;
   font-size: 15px;
 }
 
-/* .chat-widget-unread – badge on the launcher with the number of new agent replies */
-.chat-widget-unread {
+/* .chatWidgetUnread – badge on the launcher with the number of new agent replies */
+.chatWidgetUnread {
   position: absolute;
   top: -4px;
   right: -4px;
@@ -380,8 +380,8 @@
   color: var(--bg);
 }
 
-/* .chat-widget-composer – bottom form with the message field and send button (ChatWidget.jsx) */
-.chat-widget-composer {
+/* .chatWidgetComposer – bottom form with the message field and send button (ChatWidget.jsx) */
+.chatWidgetComposer {
   display: flex;
   flex-shrink: 0;
   align-items: center;
@@ -391,8 +391,8 @@
   background: var(--white);
 }
 
-/* .chat-widget-composer input – the message field: bordered, with the shared focus ring */
-.chat-widget-composer input {
+/* .chatWidgetComposer input – the message field: bordered, with the shared focus ring */
+.chatWidgetComposer input {
   flex: 1;
   min-width: 0;
   height: var(--control-md);
@@ -408,18 +408,18 @@
     box-shadow 0.15s;
 }
 
-.chat-widget-composer input::placeholder {
+.chatWidgetComposer input::placeholder {
   color: var(--muted-2);
 }
 
-.chat-widget-composer input:focus {
+.chatWidgetComposer input:focus {
   border-color: var(--brand);
   background: var(--white);
   box-shadow: var(--focus-ring);
 }
 
-/* .chat-widget-composer .icon-btn – the send button: a solid brand square */
-.chat-widget-composer .icon-btn {
+/* .chatWidgetComposer .iconBtn – the send button: a solid brand square */
+.chatWidgetComposer .iconBtn {
   flex-shrink: 0;
   width: var(--control-md);
   height: var(--control-md);
@@ -428,14 +428,14 @@
   color: var(--on-brand);
 }
 
-.chat-widget-composer .icon-btn:hover:not(:disabled) {
+.chatWidgetComposer .iconBtn:hover:not(:disabled) {
   background: var(--brand-strong);
   color: var(--on-brand);
   filter: brightness(0.92);
 }
 
 /* disabled: the input is empty – a quiet grey square, clearly not clickable */
-.chat-widget-composer .icon-btn:disabled {
+.chatWidgetComposer .iconBtn:disabled {
   background: var(--surface-2);
   color: var(--muted-2);
   cursor: not-allowed;
@@ -444,23 +444,23 @@
 /* @media (max-width: 520px) – phones: the open panel is a near full-screen sheet with a small safe margin (notch / home bar aware),
    the launcher moves clear of the bottom edge and hides while the panel is open (the header has the close button). */
 @media (max-width: 520px) {
-  .chat-widget {
+  .chatWidget {
     right: 16px;
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   }
 
-  .chat-widget.is-open {
+  .chatWidget.isOpen {
     inset: 0;
     align-items: stretch;
     padding: max(8px, env(safe-area-inset-top, 0px)) max(8px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px))
       max(8px, env(safe-area-inset-left, 0px));
   }
 
-  .chat-widget.is-open .chat-widget-launcher {
+  .chatWidget.isOpen .chatWidgetLauncher {
     display: none;
   }
 
-  .chat-widget.is-open .chat-widget-panel {
+  .chatWidget.isOpen .chatWidgetPanel {
     flex: 1;
     width: 100%;
     max-width: none;
@@ -468,25 +468,25 @@
     border-radius: 16px;
   }
 
-  .chat-widget-thread {
+  .chatWidgetThread {
     min-height: 0;
   }
 
   /* the message box takes the height that is left, so the full-screen sheet has no empty band under the form and the button stays at the bottom */
-  .chat-widget-field.is-grow {
+  .chatWidgetField.isGrow {
     flex: 1 1 auto;
     min-height: 0;
   }
 
-  .chat-widget-field.is-grow textarea.input {
+  .chatWidgetField.isGrow textarea.input {
     flex: 1 1 auto;
     max-height: none;
     resize: none;
   }
 
   /* 16px fields: iOS does not zoom the page when one is focused */
-  .chat-widget-field .input,
-  .chat-widget-composer input {
+  .chatWidgetField .input,
+  .chatWidgetComposer input {
     font-size: 16px;
   }
 }
@@ -494,34 +494,34 @@
 /* Touch screens: close and send are 44px (the minimum comfortable tap target on iOS / Android) */
 @media (pointer: coarse) {
   /* 16px fields on every touch screen (iPad too): iOS Safari zooms the page when a smaller field is focused */
-  .chat-widget-field .input,
-  .chat-widget-composer input {
+  .chatWidgetField .input,
+  .chatWidgetComposer input {
     font-size: 16px;
   }
 
-  .chat-widget-close {
+  .chatWidgetClose {
     width: 44px;
     height: 44px;
     margin: -6px -8px -6px 0;
   }
 
-  .chat-widget-composer input,
-  .chat-widget-composer .icon-btn {
+  .chatWidgetComposer input,
+  .chatWidgetComposer .iconBtn {
     height: 44px;
   }
 
-  .chat-widget-composer .icon-btn {
+  .chatWidgetComposer .iconBtn {
     width: 44px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chat-widget-panel {
+  .chatWidgetPanel {
     animation: none;
   }
 
-  .chat-widget-launcher,
-  .chat-widget-launcher:hover {
+  .chatWidgetLauncher,
+  .chatWidgetLauncher:hover {
     transform: none;
     transition: none;
   }
@@ -529,14 +529,14 @@
 
 /* ===== "Support is typing" dots and the rating card (ChatWidget.jsx, ChatRating.jsx) ===== */
 
-/* .widget-typing – agent-side bubble holding three bouncing dots */
-.widget-typing {
+/* .widgetTyping – agent-side bubble holding three bouncing dots */
+.widgetTyping {
   display: inline-flex;
   gap: 4px;
   padding: 12px 14px;
 }
 
-.widget-typing i {
+.widgetTyping i {
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -544,11 +544,11 @@
   animation: widget-typing-dot 1.2s infinite ease-in-out;
 }
 
-.widget-typing i:nth-child(2) {
+.widgetTyping i:nth-child(2) {
   animation-delay: 0.15s;
 }
 
-.widget-typing i:nth-child(3) {
+.widgetTyping i:nth-child(3) {
   animation-delay: 0.3s;
 }
 
@@ -566,13 +566,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .widget-typing i {
+  .widgetTyping i {
     animation: none;
   }
 }
 
-/* .widget-rating – card under a resolved chat asking for 1–5 stars and an optional comment (ChatRating.jsx) */
-.widget-rating {
+/* .widgetRating – card under a resolved chat asking for 1–5 stars and an optional comment (ChatRating.jsx) */
+.widgetRating {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -586,24 +586,24 @@
   text-align: center;
 }
 
-/* .is-done – thank-you line once rated */
-.widget-rating.is-done {
+/* .isDone – thank-you line once rated */
+.widgetRating.isDone {
   color: var(--muted);
 }
 
-.widget-rating textarea {
+.widgetRating textarea {
   width: 100%;
   font-size: 13px;
   resize: none;
 }
 
 /* Row of five star buttons; filled up to the hovered / chosen one */
-.widget-rating-stars {
+.widgetRatingStars {
   display: flex;
   gap: 2px;
 }
 
-.widget-rating-stars button {
+.widgetRatingStars button {
   display: grid;
   place-items: center;
   padding: 2px;
@@ -613,26 +613,26 @@
   transition: transform 0.15s var(--ease-out), color 0.15s;
 }
 
-.widget-rating-stars button:hover {
+.widgetRatingStars button:hover {
   transform: scale(1.12);
 }
 
-.widget-rating-stars button.is-on {
+.widgetRatingStars button.isOn {
   color: var(--amber);
 }
 
-.widget-rating-stars button.is-on svg {
+.widgetRatingStars button.isOn svg {
   fill: currentColor;
 }
 
-.widget-rating-stars button:focus-visible {
+.widgetRatingStars button:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
   border-radius: 6px;
 }
 
-/* .widget-rating-caption – word for the hovered / chosen score */
-.widget-rating-caption {
+/* .widgetRatingCaption – word for the hovered / chosen score */
+.widgetRatingCaption {
   min-height: 18px;
   font-size: 12px;
   color: var(--muted);

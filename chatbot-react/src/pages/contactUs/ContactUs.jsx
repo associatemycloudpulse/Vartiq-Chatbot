@@ -75,16 +75,16 @@ export default function ContactUs() {
   }
 
   return (
-    <section className="section pixel-bg contact-page">
-      <div className="container contact-grid">
+    <section className="section pixelBg contactPage">
+      <div className="container contactGrid">
         {/* Section: intro copy, perks list and sales email */}
-        <div className="contact-copy">
+        <div className="contactCopy">
           <span className="eyebrow">
             <MessageCircle size={14} /> {t('nav.requestDemo')}
           </span>
-          <h1 className="display-1">{t('contact.title')}</h1>
+          <h1 className="display1">{t('contact.title')}</h1>
           <p className="lead">{t('contact.lead')}</p>
-          <ul className="contact-perks">
+          <ul className="contactPerks">
             {PERKS.map(({ id, icon: Icon }) => (
               <li key={id}>
                 <span>
@@ -97,63 +97,63 @@ export default function ContactUs() {
               </li>
             ))}
           </ul>
-          <p className="contact-email">
+          <p className="contactEmail">
             <Mail size={16} /> {t('contact.preferEmail')} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           </p>
         </div>
 
         {/* Section: success panel after submit, otherwise the demo request form */}
-        <div className="card contact-card">
+        <div className="card contactCard">
           {demoStatus === 'succeeded' ? (
-            <div className="contact-success">
+            <div className="contactSuccess">
               <CircleCheck size={44} />
-              <h2 className="display-3">{t('contact.received')}</h2>
+              <h2 className="display3">{t('contact.received')}</h2>
               <p className="muted">{t('contact.receivedText')}</p>
-              <button type="button" className="btn btn-outline" onClick={() => dispatch(resetDemoRequest())}>
+              <button type="button" className="btn btnOutline" onClick={() => dispatch(resetDemoRequest())}>
                 {t('contact.another')}
               </button>
             </div>
           ) : (
             <form className="form" onSubmit={onSubmit} noValidate>
-              <div className="form-row">
-                <label className="form-field">
-                  <span className="form-label">{t('common.fullName')}</span>
+              <div className="formRow">
+                <label className="formField">
+                  <span className="formLabel">{t('common.fullName')}</span>
                   <input
-                    className={errors.name ? 'input has-error' : 'input'}
+                    className={errors.name ? 'input hasError' : 'input'}
                     value={form.name}
                     onChange={update('name')}
                     placeholder={t('contacts.namePlaceholder')}
                     aria-invalid={Boolean(errors.name)}
                   />
-                  {errors.name && <span className="field-error">{t(errors.name)}</span>}
+                  {errors.name && <span className="fieldError">{t(errors.name)}</span>}
                 </label>
-                <label className="form-field">
-                  <span className="form-label">{t('contact.workEmail')}</span>
+                <label className="formField">
+                  <span className="formLabel">{t('contact.workEmail')}</span>
                   <input
                     type="email"
-                    className={errors.email ? 'input has-error' : 'input'}
+                    className={errors.email ? 'input hasError' : 'input'}
                     value={form.email}
                     onChange={update('email')}
                     placeholder="example@gmail.com"
                     aria-invalid={Boolean(errors.email)}
                   />
-                  {errors.email && <span className="field-error">{t(errors.email)}</span>}
+                  {errors.email && <span className="fieldError">{t(errors.email)}</span>}
                 </label>
               </div>
-              <div className="form-row">
-                <label className="form-field">
-                  <span className="form-label">{t('contacts.company')}</span>
+              <div className="formRow">
+                <label className="formField">
+                  <span className="formLabel">{t('contacts.company')}</span>
                   <input
-                    className={errors.company ? 'input has-error' : 'input'}
+                    className={errors.company ? 'input hasError' : 'input'}
                     value={form.company}
                     onChange={update('company')}
                     placeholder={t('contacts.companyPlaceholder')}
                     aria-invalid={Boolean(errors.company)}
                   />
-                  {errors.company && <span className="field-error">{t(errors.company)}</span>}
+                  {errors.company && <span className="fieldError">{t(errors.company)}</span>}
                 </label>
-                <label className="form-field">
-                  <span className="form-label">{t('contact.teamSize')}</span>
+                <label className="formField">
+                  <span className="formLabel">{t('contact.teamSize')}</span>
                   <select className="select" value={form.teamSize} onChange={update('teamSize')}>
                     {TEAM_SIZES.map((size) => (
                       <option key={size} value={size}>
@@ -163,22 +163,22 @@ export default function ContactUs() {
                   </select>
                 </label>
               </div>
-              <label className="form-field">
-                <span className="form-label">{t('contact.whatToSee')}</span>
+              <label className="formField">
+                <span className="formLabel">{t('contact.whatToSee')}</span>
                 <textarea
-                  className={errors.message ? 'textarea has-error' : 'textarea'}
+                  className={errors.message ? 'textarea hasError' : 'textarea'}
                   value={form.message}
                   onChange={update('message')}
                   placeholder={t('contact.messagePlaceholder')}
                   aria-invalid={Boolean(errors.message)}
                 />
-                {errors.message && <span className="field-error">{t(errors.message)}</span>}
+                {errors.message && <span className="fieldError">{t(errors.message)}</span>}
               </label>
-              <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={demoStatus === 'loading'}>
+              <button type="submit" className="btn btnPrimary btnLg btnBlock" disabled={demoStatus === 'loading'}>
                 {demoStatus === 'loading' && <ButtonSpinner />}
                 <span>{t('nav.requestDemo')}</span>
               </button>
-              <p className="text-xs muted">{t('contact.noSpam')}</p>
+              <p className="textXs muted">{t('contact.noSpam')}</p>
             </form>
           )}
         </div>

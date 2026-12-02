@@ -12,7 +12,9 @@ import { changePassword } from 'store/thunks/authThunk'
 import { PASSWORD_REGEX } from 'utils/constants/regexVariables'
 import { validationMessage } from 'utils/constants/validationMessage'
 import { successToast } from 'utils/toastMessage'
-import ProfileSectionHead from './ProfileSectionHead'
+import ProfileSectionHead from './ProfileSectionHead'
+import { cap } from 'helpers/classNames'
+
 
 const EMPTY = { currentPassword: '', newPassword: '', confirmPassword: '' }
 
@@ -82,44 +84,44 @@ export default function PasswordSection() {
   }
 
   return (
-    <section className="profile-panel" aria-labelledby="profile-password-title">
+    <section className="profilePanel" aria-labelledby="profile-password-title">
       <ProfileSectionHead id="profile-password-title" icon={KeyRound} title={t('profile.changePassword')} intro={t('profile.password.intro')} />
-      <form className="form profile-form" onSubmit={onSubmit} noValidate>
-        <label className="form-field">
-          <span className="form-label">{t('profile.currentPassword')}</span>
+      <form className="form profileForm" onSubmit={onSubmit} noValidate>
+        <label className="formField">
+          <span className="formLabel">{t('profile.currentPassword')}</span>
           <PasswordInput autoComplete="current-password" value={form.currentPassword} hasError={Boolean(errors.currentPassword)} onChange={update('currentPassword')} />
-          {errors.currentPassword && <span className="field-error">{t(errors.currentPassword)}</span>}
+          {errors.currentPassword && <span className="fieldError">{t(errors.currentPassword)}</span>}
         </label>
 
-        <div className="profile-divider" />
+        <div className="profileDivider" />
 
-        <div className="form-row">
-          <label className="form-field">
-            <span className="form-label">{t('auth.reset.newPassword')}</span>
+        <div className="formRow">
+          <label className="formField">
+            <span className="formLabel">{t('auth.reset.newPassword')}</span>
             <PasswordInput autoComplete="new-password" value={form.newPassword} hasError={Boolean(errors.newPassword)} onChange={update('newPassword')} />
-            {errors.newPassword && <span className="field-error">{t(errors.newPassword)}</span>}
+            {errors.newPassword && <span className="fieldError">{t(errors.newPassword)}</span>}
           </label>
-          <label className="form-field">
-            <span className="form-label">{t('auth.reset.confirmPassword')}</span>
+          <label className="formField">
+            <span className="formLabel">{t('auth.reset.confirmPassword')}</span>
             <PasswordInput autoComplete="new-password" value={form.confirmPassword} hasError={Boolean(errors.confirmPassword) || mismatch} onChange={update('confirmPassword')} />
             {mismatch ? (
-              <span className="field-error" role="alert">
+              <span className="fieldError" role="alert">
                 {t(validationMessage.passwordMismatch)}
               </span>
             ) : matches ? (
-              <span className="field-ok">
+              <span className="fieldOk">
                 <Check size={14} aria-hidden="true" /> {t('profile.password.match')}
               </span>
             ) : (
-              errors.confirmPassword && <span className="field-error">{t(errors.confirmPassword)}</span>
+              errors.confirmPassword && <span className="fieldError">{t(errors.confirmPassword)}</span>
             )}
           </label>
         </div>
 
         {/* Section: strength bar and the checklist, updating as the new password is typed */}
-        <div className="pw-rules">
-          <div className={`pw-meter is-${strength}`} role="status" aria-live="polite">
-            <div className="pw-meter-bar">
+        <div className="pwRules">
+          <div className={`pwMeter is${cap(strength)}`} role="status" aria-live="polite">
+            <div className="pwMeterBar">
               <span style={{ width: `${(passed / RULES.length) * 100}%` }} />
             </div>
             <strong>{strength === 'none' ? t('profile.password.rulesTitle') : t(`profile.password.${strength}`)}</strong>
@@ -128,7 +130,7 @@ export default function PasswordSection() {
             {RULES.map((rule) => {
               const ok = rule.test(form.newPassword)
               return (
-                <li key={rule.id} className={ok ? 'is-ok' : ''}>
+                <li key={rule.id} className={ok ? 'isOk' : ''}>
                   {ok ? <Check size={14} aria-hidden="true" /> : <Circle size={14} aria-hidden="true" />}
                   {t(rule.label)}
                 </li>
@@ -138,12 +140,12 @@ export default function PasswordSection() {
         </div>
 
         {serverError && (
-          <span className="field-error" role="alert">
+          <span className="fieldError" role="alert">
             {t(serverError)}
           </span>
         )}
         <div>
-          <button type="submit" className="btn btn-primary" disabled={saving || mismatch}>
+          <button type="submit" className="btn btnPrimary" disabled={saving || mismatch}>
             {saving && <ButtonSpinner />}
             <span>{t('profile.changePassword')}</span>
           </button>

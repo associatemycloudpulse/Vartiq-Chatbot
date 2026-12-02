@@ -12,13 +12,13 @@
   border-top: 1px solid var(--line);
 }
 
-/* .accordion-item – one question/answer row with a bottom divider (Accordion.jsx) */
-.accordion-item {
+/* .accordionItem – one question/answer row with a bottom divider (Accordion.jsx) */
+.accordionItem {
   border-bottom: 1px solid var(--line);
 }
 
-/* .accordion-trigger – full-width question button that opens/closes the answer (Accordion.jsx) */
-.accordion-trigger {
+/* .accordionTrigger – full-width question button that opens/closes the answer (Accordion.jsx) */
+.accordionTrigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -33,20 +33,20 @@
   color: var(--ink);
 }
 
-/* .accordion-trigger svg – the chevron icon on the right of the question */
-.accordion-trigger svg {
+/* .accordionTrigger svg – the chevron icon on the right of the question */
+.accordionTrigger svg {
   flex-shrink: 0;
   color: var(--muted);
   transition: transform 0.2s;
 }
 
-/* .accordion-item.is-open .accordion-trigger svg – open item: chevron flips to point up */
-.accordion-item.is-open .accordion-trigger svg {
+/* .accordionItem.isOpen .accordionTrigger svg – open item: chevron flips to point up */
+.accordionItem.isOpen .accordionTrigger svg {
   transform: rotate(180deg);
 }
 
-/* .accordion-panel – the answer paragraph shown under an open question (Accordion.jsx) */
-.accordion-panel {
+/* .accordionPanel – the answer paragraph shown under an open question (Accordion.jsx) */
+.accordionPanel {
   padding: 0 32px 20px 0;
   line-height: 1.65;
   color: var(--muted);

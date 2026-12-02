@@ -1,5 +1,5 @@
 // Avatar: small round badge showing a person's picture, or their initials on a colour picked from their name, or a bot icon.
-// Styled by global `.avatar` / `.avatar-sm` / `.avatar-lg` classes in `assets/css/style.css` (no own CSS file).
+// Styled by global `.avatar` / `.avatarSm` / `.avatarLg` classes in `assets/css/style.css` (no own CSS file).
 // Rendered across the site and dashboard – see the `Avatar` component comment below for the full list.
 import { Bot } from 'lucide-react'
 import { initials } from 'helpers/formatTime'
@@ -32,7 +32,7 @@ function colorFor(name = '') {
  * `pages/admin/reports/Reports.jsx`, `pages/admin/settings/Settings.jsx`
  */
 export default function Avatar({ name, size = 'md', bot = false, src = '' }) {
-  // Extra size class: none for 'md', otherwise ' avatar-sm' / ' avatar-lg'.
+  // Extra size class: none for 'md', otherwise ' avatarSm' / ' avatarLg'.
   const sizeClass = size === 'md' ? '' : ` avatar-${size}`
 
   // Bot variant: gradient background with a bot icon.
@@ -48,7 +48,7 @@ export default function Avatar({ name, size = 'md', bot = false, src = '' }) {
   if (typeof src === 'string' && SAFE_IMAGE.test(src)) {
     return (
       <span className={`avatar${sizeClass}`} aria-hidden="true">
-        <img className="avatar-img" src={src} alt="" />
+        <img className="avatarImg" src={src} alt="" />
       </span>
     )
   }

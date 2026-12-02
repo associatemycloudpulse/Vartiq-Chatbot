@@ -1,15 +1,15 @@
 /* Styles for pages/admin/activityLog/ActivityLog.jsx. Cards, toolbar, badges and buttons come from assets/css/style.css. */
 
-/* .audit-toolbar – the filters: a labelled field each, wrapping onto more lines on narrow screens */
-.audit-toolbar {
+/* .auditToolbar – the filters: a labelled field each, wrapping onto more lines on narrow screens */
+.auditToolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 12px;
 }
 
-/* .audit-field – a small label above one filter */
-.audit-field {
+/* .auditField – a small label above one filter */
+.auditField {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -19,15 +19,15 @@
   color: var(--muted, inherit);
 }
 
-/* .audit-list – the stack of entries */
-.audit-list {
+/* .auditList – the stack of entries */
+.auditList {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* .audit-item – one entry: what happened, who did it to what, and the extra facts */
-.audit-item {
+/* .auditItem – one entry: what happened, who did it to what, and the extra facts */
+.auditItem {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -35,33 +35,33 @@
   border-top: 1px solid var(--line);
 }
 
-/* .audit-main – badge, action and time on one line; the time sits at the right */
-.audit-main {
+/* .auditMain – badge, action and time on one line; the time sits at the right */
+.auditMain {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
 
-.audit-time {
+.auditTime {
   margin-left: auto;
 }
 
-/* .audit-who – actor and target; long labels wrap instead of widening the page */
-.audit-who {
+/* .auditWho – actor and target; long labels wrap instead of widening the page */
+.auditWho {
   overflow-wrap: anywhere;
 }
 
-/* .audit-facts – the extra facts and the IP address, one after another */
-.audit-facts {
+/* .auditFacts – the extra facts and the IP address, one after another */
+.auditFacts {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 14px;
   overflow-wrap: anywhere;
 }
 
-/* .audit-load-more – "Load more" button under the last entry */
-.audit-load-more {
+/* .auditLoadMore – "Load more" button under the last entry */
+.auditLoadMore {
   display: flex;
   margin: 14px auto;
 }

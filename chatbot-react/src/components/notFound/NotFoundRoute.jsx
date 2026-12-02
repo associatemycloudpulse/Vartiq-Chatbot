@@ -13,20 +13,20 @@ import { urls } from 'routes/url'
 export default function NotFoundRoute() {
   const { t } = useTranslation()
   return (
-    <section className="section pixel-bg">
-      <div className="container section-heading">
+    <section className="section pixelBg">
+      <div className="container sectionHeading">
         {/* Section: 404 badge, heading and message */}
         <span className="eyebrow">
           <MessageCircle size={14} /> {t('errors.notFoundBadge')}
         </span>
-        <h1 className="display-1">{t('errors.notFoundTitle')}</h1>
+        <h1 className="display1">{t('errors.notFoundTitle')}</h1>
         <p className="lead">{t('errors.notFoundText')}</p>
         {/* Section: navigation buttons */}
-        <div className="btn-row is-center">
-          <Link to={urls.home} className="btn btn-primary btn-lg">
+        <div className="btnRow isCenter">
+          <Link to={urls.home} className="btn btnPrimary btnLg">
             <ArrowLeft size={18} /> {t('errors.backHome')}
           </Link>
-          <Link to={urls.helpCenter} className="btn btn-outline btn-lg">
+          <Link to={urls.helpCenter} className="btn btnOutline btnLg">
             {t('errors.visitHelp')}
           </Link>
         </div>

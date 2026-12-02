@@ -6,15 +6,15 @@
  */
 
 
-/* .report-cards – summary numbers, five across when there is room */
-.report-cards {
+/* .reportCards – summary numbers, five across when there is room */
+.reportCards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 16px;
   margin-bottom: 24px;
 }
 
-.report-card {
+.reportCard {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -25,24 +25,24 @@
   box-shadow: var(--shadow-card);
 }
 
-.report-card span {
+.reportCard span {
   font-weight: 600;
   color: var(--muted);
 }
 
-.report-card strong {
+.reportCard strong {
   font-size: 32px;
   font-weight: 700;
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
 }
 
-.report-card small {
+.reportCard small {
   color: var(--muted);
 }
 
-/* .report-box – a titled card that holds a table or list */
-.report-box {
+/* .reportBox – a titled card that holds a table or list */
+.reportBox {
   margin-bottom: 24px;
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
@@ -51,12 +51,12 @@
   overflow: hidden;
 }
 
-.report-box-head {
+.reportBoxHead {
   padding: 16px 20px;
   border-bottom: 1px solid var(--line);
 }
 
-.report-box-head h2 {
+.reportBoxHead h2 {
   margin: 0;
   font-family: inherit;
   font-size: 16px;
@@ -65,26 +65,26 @@
   font-weight: var(--fw-semi);
 }
 
-/* .report-table-box – the table scrolls sideways inside its card */
-.report-table-box {
+/* .reportTableBox – the table scrolls sideways inside its card */
+.reportTableBox {
   overflow-x: auto;
 }
 
-.report-table {
+.reportTable {
   width: 100%;
   min-width: 860px;
   border-collapse: collapse;
 }
 
-.report-table th,
-.report-table td {
+.reportTable th,
+.reportTable td {
   padding: 12px 16px;
   border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: middle;
 }
 
-.report-table thead th {
+.reportTable thead th {
   background: var(--surface2);
   font-size: 12px;
   font-weight: 600;
@@ -92,56 +92,56 @@
   color: var(--muted);
 }
 
-.report-table tbody th {
+.reportTable tbody th {
   font-weight: 500;
 }
 
-.report-table tbody th small {
+.reportTable tbody th small {
   display: block;
   margin-top: 2px;
   font-weight: 400;
 }
 
-.report-table tbody tr:last-child th,
-.report-table tbody tr:last-child td {
+.reportTable tbody tr:last-child th,
+.reportTable tbody tr:last-child td {
   border-bottom: 0;
 }
 
-.report-table .is-number {
+.reportTable .isNumber {
   text-align: right;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
-.report-table .is-warn {
+.reportTable .isWarn {
   font-weight: 700;
   color: var(--warn);
 }
 
-.report-link {
+.reportLink {
   font-weight: 600;
   color: var(--accent-soft-ink);
 }
 
-.report-link:hover {
+.reportLink:hover {
   text-decoration: underline;
 }
 
-.report-name {
+.reportName {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
 
-/* .report-reasons – each failure reason with how many emails it hit */
-.report-reasons {
+/* .reportReasons – each failure reason with how many emails it hit */
+.reportReasons {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.report-reasons li {
+.reportReasons li {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -149,21 +149,21 @@
   padding: 12px 20px;
 }
 
-.report-reasons li + li {
+.reportReasons li + li {
   border-top: 1px solid var(--line);
 }
 
-.report-reasons strong {
+.reportReasons strong {
   font-variant-numeric: tabular-nums;
   color: var(--warn);
 }
 
-.report-note {
+.reportNote {
   margin: 0;
 }
 
 @media (max-width: 640px) {
-  .report-cards {
+  .reportCards {
     gap: 12px;
   }
 }

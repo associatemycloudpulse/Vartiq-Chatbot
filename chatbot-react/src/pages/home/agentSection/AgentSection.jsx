@@ -10,9 +10,9 @@ import './agentSection.css'
 // Sample conversations shown for the "One shared inbox" step (message: `home.inbox.sample.chats`). Invented names, for
 // the demo only.
 const SAMPLE_CHATS = [
-  { name: 'Priya', channel: 'messenger', status: 'open', tone: 'badge-blue' },
-  { name: 'Arjun', channel: 'website', status: 'pending', tone: 'badge-amber' },
-  { name: 'Kavya', channel: 'website', status: 'resolved', tone: 'badge-green' },
+  { name: 'Priya', channel: 'messenger', status: 'open', tone: 'badgeBlue' },
+  { name: 'Arjun', channel: 'website', status: 'pending', tone: 'badgeAmber' },
+  { name: 'Kavya', channel: 'website', status: 'resolved', tone: 'badgeGreen' },
 ]
 
 // Shortcuts of the sample saved replies shown for the "quick replies" step (texts: `home.inbox.sample.replies`).
@@ -30,9 +30,9 @@ function StepVisual({ step }) {
   if (step === 'inbox') {
     const texts = t('home.inbox.sample.chats', { returnObjects: true })
     return (
-      <div className="agent-visual-list">
+      <div className="agentVisualList">
         {SAMPLE_CHATS.map((chat, index) => (
-          <div key={chat.name} className="agent-source">
+          <div key={chat.name} className="agentSource">
             <Avatar name={chat.name} size="sm" />
             <div>
               <strong>{chat.name}</strong>
@@ -50,8 +50,8 @@ function StepVisual({ step }) {
   if (step === 'reply') {
     const texts = t('home.inbox.sample.replies', { returnObjects: true, ...FIRST_NAME })
     return (
-      <div className="agent-visual-list">
-        <div className="agent-source">
+      <div className="agentVisualList">
+        <div className="agentSource">
           <Zap size={18} />
           <div>
             <strong>{t('home.inbox.sample.typeSlash')}</strong>
@@ -59,8 +59,8 @@ function StepVisual({ step }) {
           </div>
         </div>
         {SAMPLE_REPLIES.map((shortcut, index) => (
-          <div key={shortcut} className="agent-source">
-            <span className="badge badge-violet">{shortcut}</span>
+          <div key={shortcut} className="agentSource">
+            <span className="badge badgeViolet">{shortcut}</span>
             <div>
               <span>{texts[index]}</span>
             </div>
@@ -72,8 +72,8 @@ function StepVisual({ step }) {
 
   if (step === 'notes') {
     return (
-      <div className="agent-visual-notes">
-        <div className="agent-contact">
+      <div className="agentVisualNotes">
+        <div className="agentContact">
           <Avatar name="Nisha" />
           <div>
             <strong>Nisha</strong>
@@ -81,7 +81,7 @@ function StepVisual({ step }) {
           </div>
         </div>
         {t('home.inbox.sample.notes', { returnObjects: true }).map((note) => (
-          <div key={note} className="agent-note">
+          <div key={note} className="agentNote">
             <StickyNote size={16} />
             <span>{note}</span>
             <em>
@@ -89,10 +89,10 @@ function StepVisual({ step }) {
             </em>
           </div>
         ))}
-        <div className="agent-note">
+        <div className="agentNote">
           <Inbox size={16} />
           <span>
-            <span className="badge badge-blue tag-dot">#vip</span> <span className="badge badge-amber">{t('priority.urgent')}</span>
+            <span className="badge badgeBlue tagDot">#vip</span> <span className="badge badgeAmber">{t('priority.urgent')}</span>
           </span>
           <em>{t('home.inbox.sample.tagUrgency')}</em>
         </div>
@@ -101,13 +101,13 @@ function StepVisual({ step }) {
   }
 
   return (
-    <div className="agent-visual-suggest">
-      <span className="badge badge-violet">
+    <div className="agentVisualSuggest">
+      <span className="badge badgeViolet">
         <Clock size={12} /> {t('thread.autoResolve')}
       </span>
       <strong>{t('home.inbox.sample.resolveTitle')}</strong>
       <p>{t('home.inbox.sample.resolveMessage')}</p>
-      <span className="text-sm muted">{t('home.inbox.sample.resolveHint')}</span>
+      <span className="textSm muted">{t('home.inbox.sample.resolveHint')}</span>
     </div>
   )
 }
@@ -125,27 +125,27 @@ export default function AgentSection() {
     <section className="section" id="team-inbox">
       <div className="container">
         {/* Section: heading */}
-        <div className="section-heading">
+        <div className="sectionHeading">
           <span className="eyebrow">
             <Inbox size={14} /> {t('footer.teamInbox')}
           </span>
-          <h2 className="display-2">{t('home.inbox.title')}</h2>
+          <h2 className="display2">{t('home.inbox.title')}</h2>
           <p className="lead">{t('home.inbox.lead')}</p>
         </div>
 
         {/* Section: step tabs on the left, visual for the selected step on the right */}
-        <div className="agent-steps">
-          <div className="agent-step-list" role="tablist">
+        <div className="agentSteps">
+          <div className="agentStepList" role="tablist">
             {INBOX_STEPS.map((item, index) => (
               <button
                 key={item}
                 type="button"
                 role="tab"
                 aria-selected={step === item}
-                className={step === item ? 'agent-step is-active' : 'agent-step'}
+                className={step === item ? 'agentStep isActive' : 'agentStep'}
                 onClick={() => setStep(item)}
               >
-                <span className="agent-step-num">{String(index + 1).padStart(2, '0')}</span>
+                <span className="agentStepNum">{String(index + 1).padStart(2, '0')}</span>
                 <span>
                   <strong>{t(`home.inbox.steps.${item}.title`)}</strong>
                   <span>{t(`home.inbox.steps.${item}.text`)}</span>
@@ -153,16 +153,16 @@ export default function AgentSection() {
               </button>
             ))}
           </div>
-          <div className="agent-visual card">
+          <div className="agentVisual card">
             <StepVisual key={step} step={step} />
           </div>
         </div>
 
         {/* Section: feature cards */}
-        <div className="feature-cards">
+        <div className="featureCards">
           {INBOX_CARDS.map((card) => (
-            <article key={card} className="feature-card card">
-              <span className="feature-card-tag">{t(`home.inbox.cards.${card}.tag`)}</span>
+            <article key={card} className="featureCard card">
+              <span className="featureCardTag">{t(`home.inbox.cards.${card}.tag`)}</span>
               <h3>{t(`home.inbox.cards.${card}.title`)}</h3>
               <p>{t(`home.inbox.cards.${card}.text`)}</p>
             </article>

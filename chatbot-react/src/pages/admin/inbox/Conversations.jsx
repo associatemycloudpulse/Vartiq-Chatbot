@@ -43,7 +43,7 @@ export default function Conversations() {
   const hasConversations = useSelector((store) => store.conversation.conversations.length > 0)
   // Currently open conversation (selectActiveConversation selector in conversationSlice.js).
   const active = useSelector(selectActiveConversation)
-  // Mobile only: true shows the thread instead of the list (adds .is-thread-open).
+  // Mobile only: true shows the thread instead of the list (adds .isThreadOpen).
   const [showThread, setShowThread] = useState(false)
   // Widths of the list and contact panels, the collapsed contact panel and the drag state (useInboxLayout.js).
   const panels = useInboxLayout()
@@ -62,7 +62,7 @@ export default function Conversations() {
   // Show a full-page loader while the first fetch is pending.
   if (!hasConversations && (status === 'idle' || status === 'loading')) {
     return (
-      <div className="lazy-loader">
+      <div className="lazyLoader">
         <Loader label={t('inbox.loading')} />
       </div>
     )
@@ -78,7 +78,7 @@ export default function Conversations() {
   const contactOpen = narrow ? drawerOpen : !layout.collapsed
   const toggleContact = narrow ? () => setDrawerOpen((open) => !open) : panels.toggleContact
   const contactShown = Boolean(active) && contactOpen
-  const className = ['inbox', showThread && 'is-thread-open', panels.resizing && 'is-resizing', !contactShown && 'is-contact-hidden']
+  const className = ['inbox', showThread && 'isThreadOpen', panels.resizing && 'isResizing', !contactShown && 'isContactHidden']
     .filter(Boolean)
     .join(' ')
 
@@ -87,7 +87,7 @@ export default function Conversations() {
   const layoutTools = narrow ? (
     <button
       type="button"
-      className="icon-btn inbox-layout-btn"
+      className="iconBtn inboxLayoutBtn"
       aria-label={t(contactOpen ? 'inbox.hideContact' : 'inbox.showContact')}
       aria-pressed={contactOpen}
       title={t(contactOpen ? 'inbox.hideContact' : 'inbox.showContact')}
@@ -99,7 +99,7 @@ export default function Conversations() {
     !panels.isDefault && (
       <button
         type="button"
-        className="icon-btn inbox-layout-btn"
+        className="iconBtn inboxLayoutBtn"
         aria-label={t('inbox.resetLayout')}
         title={t('inbox.resetLayout')}
         onClick={panels.resetLayout}

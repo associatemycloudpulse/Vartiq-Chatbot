@@ -109,12 +109,12 @@ export default function PersonalDetails() {
   }
 
   return (
-    <section className="profile-panel" aria-labelledby="profile-details-title">
+    <section className="profilePanel" aria-labelledby="profile-details-title">
       <ProfileSectionHead id="profile-details-title" icon={UserRound} title={t('profile.details')} intro={t('profile.detailsIntro')} />
       {/* Section: profile picture; saved as soon as it is chosen */}
-      <div className="profile-photo">
+      <div className="profilePhoto">
         {user?.avatar ? (
-          <button type="button" className="profile-photo-open" aria-label={t('profile.photo.view')} onClick={() => setViewing(true)}>
+          <button type="button" className="profilePhotoOpen" aria-label={t('profile.photo.view')} onClick={() => setViewing(true)}>
             <Avatar name={user?.name ?? ''} src={user.avatar} size="lg" />
           </button>
         ) : (
@@ -122,14 +122,14 @@ export default function PersonalDetails() {
         )}
         <div>
           <strong>{t('profile.photo.title')}</strong>
-          <span className="muted text-sm">{t('profile.photo.hint')}</span>
-          <div className="profile-buttons">
-            <button type="button" className="btn btn-outline btn-sm" disabled={savingPhoto} onClick={() => photoInput.current?.click()}>
+          <span className="muted textSm">{t('profile.photo.hint')}</span>
+          <div className="profileButtons">
+            <button type="button" className="btn btnOutline btnSm" disabled={savingPhoto} onClick={() => photoInput.current?.click()}>
               {savingPhoto && <ButtonSpinner />}
               <span>{user?.avatar ? t('profile.photo.change') : t('profile.photo.upload')}</span>
             </button>
             {user?.avatar && (
-              <button type="button" className="btn btn-ghost btn-sm" disabled={savingPhoto} onClick={() => savePhoto(null)}>
+              <button type="button" className="btn btnGhost btnSm" disabled={savingPhoto} onClick={() => savePhoto(null)}>
                 {t('profile.photo.remove')}
               </button>
             )}
@@ -159,21 +159,21 @@ export default function PersonalDetails() {
         />
       )}
 
-      <form className="form profile-form" onSubmit={onSubmit} noValidate>
-        <div className="form-row">
-          <label className="form-field">
-            <span className="form-label">{t('common.fullName')}</span>
-            <input className={errors.name ? 'input has-error' : 'input'} value={form.name} onChange={update('name')} autoComplete="name" />
-            {errors.name && <span className="field-error">{t(errors.name)}</span>}
+      <form className="form profileForm" onSubmit={onSubmit} noValidate>
+        <div className="formRow">
+          <label className="formField">
+            <span className="formLabel">{t('common.fullName')}</span>
+            <input className={errors.name ? 'input hasError' : 'input'} value={form.name} onChange={update('name')} autoComplete="name" />
+            {errors.name && <span className="fieldError">{t(errors.name)}</span>}
           </label>
-          <label className="form-field">
-            <span className="form-label">{t('common.email')}</span>
-            <input type="email" className={errors.email ? 'input has-error' : 'input'} value={form.email} onChange={update('email')} autoComplete="email" />
-            {errors.email && <span className="field-error">{t(errors.email)}</span>}
+          <label className="formField">
+            <span className="formLabel">{t('common.email')}</span>
+            <input type="email" className={errors.email ? 'input hasError' : 'input'} value={form.email} onChange={update('email')} autoComplete="email" />
+            {errors.email && <span className="fieldError">{t(errors.email)}</span>}
           </label>
         </div>
-        <div className="form-field">
-          <label className="form-label" htmlFor="profile-phone">
+        <div className="formField">
+          <label className="formLabel" htmlFor="profile-phone">
             {t('contacts.phone')}
           </label>
           <PhoneInput
@@ -187,21 +187,21 @@ export default function PersonalDetails() {
               setServerError('')
             }}
           />
-          {errors.phone && <span className="field-error">{t(errors.phone)}</span>}
+          {errors.phone && <span className="fieldError">{t(errors.phone)}</span>}
         </div>
         {isAdmin && (
-          <label className="form-field">
-            <span className="form-label">{t('settings.general.workspaceName')}</span>
+          <label className="formField">
+            <span className="formLabel">{t('settings.general.workspaceName')}</span>
             <input className="input" value={form.workspace} onChange={update('workspace')} />
           </label>
         )}
         {serverError && (
-          <span className="field-error" role="alert">
+          <span className="fieldError" role="alert">
             {t(serverError)}
           </span>
         )}
         <div>
-          <button type="submit" className="btn btn-primary" disabled={saving}>
+          <button type="submit" className="btn btnPrimary" disabled={saving}>
             {saving && <ButtonSpinner />}
             <span>{t('profile.saveDetails')}</span>
           </button>

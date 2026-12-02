@@ -135,7 +135,7 @@ function HtmlView({ html, attachments, showRemote, legacy }) {
       fitWhenLoaded(img, legacy, signal)
       // A picture that is not already a link opens at full size (the frame shows it no taller than 300 px).
       if (!img.closest('a')) {
-        img.classList.add('can-open')
+        img.classList.add('canOpen')
         img.addEventListener('click', () => window.open(url, '_blank', 'noopener,noreferrer'), { signal })
       }
     }
@@ -154,7 +154,7 @@ function HtmlView({ html, attachments, showRemote, legacy }) {
               if (!alive || !PREVIEW_IMAGE.test(blob.type)) return
               const url = URL.createObjectURL(blob)
               urls.push(url)
-              img.classList.remove('is-blocked', 'is-waiting')
+              img.classList.remove('isBlocked', 'isWaiting')
               img.removeAttribute('title')
               show(img, url)
             })
@@ -162,7 +162,7 @@ function HtmlView({ html, attachments, showRemote, legacy }) {
         if (file.size > AUTO_IMAGE_BYTES) {
           // A large picture is not fetched by itself: it waits as a placeholder until the agent clicks it.
           img.removeAttribute('src')
-          img.classList.add('is-blocked', 'is-waiting')
+          img.classList.add('isBlocked', 'isWaiting')
           img.alt = img.alt || file.filename
           img.title = t('email.imageTooLarge', { name: file.filename, size: formatBytes(file.size) })
           img.addEventListener(
@@ -178,13 +178,13 @@ function HtmlView({ html, attachments, showRemote, legacy }) {
         load()
       } else if (img.dataset.remoteSrc) {
         if (showRemote) {
-          img.classList.remove('is-blocked')
+          img.classList.remove('isBlocked')
           img.referrerPolicy = 'no-referrer'
           // A picture the sender's server no longer serves falls back to the same quiet placeholder instead of a broken icon.
-          img.addEventListener('error', () => img.classList.add('is-blocked', 'is-failed'), { once: true, signal })
+          img.addEventListener('error', () => img.classList.add('isBlocked', 'isFailed'), { once: true, signal })
           show(img, img.dataset.remoteSrc)
         } else {
-          img.classList.add('is-blocked')
+          img.classList.add('isBlocked')
         }
       }
     }
@@ -197,7 +197,7 @@ function HtmlView({ html, attachments, showRemote, legacy }) {
     }
   }, [loads, attachments, showRemote, legacy, t])
 
-  return <iframe ref={frameRef} className="email-frame" title={t('email.content')} sandbox={FRAME_SANDBOX} srcDoc={page} onLoad={() => setLoads((count) => count + 1)} />
+  return <iframe ref={frameRef} className="emailFrame" title={t('email.content')} sandbox={FRAME_SANDBOX} srcDoc={page} onLoad={() => setLoads((count) => count + 1)} />
 }
 
 /**
@@ -271,7 +271,7 @@ function Attachments({ files }) {
   }
 
   return (
-    <ul className="email-files" aria-label={t('email.attachments')}>
+    <ul className="emailFiles" aria-label={t('email.attachments')}>
       {files.map((file) => {
         const isPdf = !file.skipped && file.contentType === PREVIEW_PDF
         const isPicture = !file.skipped && PREVIEW_IMAGE.test(file.contentType)
@@ -279,38 +279,38 @@ function Attachments({ files }) {
         // What a click on the name does: the most direct way to see this file.
         const open = isPdf ? openPdf : isPicture ? preview : download
         return (
-          <li key={file.id} className="email-file">
-            <div className="email-file-row">
-              <Icon size={16} aria-hidden="true" className="email-file-icon" />
+          <li key={file.id} className="emailFile">
+            <div className="emailFileRow">
+              <Icon size={16} aria-hidden="true" className="emailFileIcon" />
               {file.skipped ? (
-                <span className="email-file-name">{file.filename}</span>
+                <span className="emailFileName">{file.filename}</span>
               ) : (
-                <button type="button" className="email-file-name" disabled={busy === file.id} onClick={() => open(file)}>
+                <button type="button" className="emailFileName" disabled={busy === file.id} onClick={() => open(file)}>
                   {file.filename}
                 </button>
               )}
-              <span className="email-file-size">{formatBytes(file.size)}</span>
+              <span className="emailFileSize">{formatBytes(file.size)}</span>
               {file.skipped ? (
-                <span className="email-file-skipped">{t('email.tooLarge')}</span>
+                <span className="emailFileSkipped">{t('email.tooLarge')}</span>
               ) : (
                 <>
                   {isPdf && (
-                    <button type="button" className="email-link-btn" disabled={busy === file.id} onClick={() => openPdf(file)}>
+                    <button type="button" className="emailLinkBtn" disabled={busy === file.id} onClick={() => openPdf(file)}>
                       <Eye size={13} aria-hidden="true" /> {t('email.open')}
                     </button>
                   )}
                   {isPicture && (
-                    <button type="button" className="email-link-btn" disabled={busy === file.id} onClick={() => preview(file)}>
+                    <button type="button" className="emailLinkBtn" disabled={busy === file.id} onClick={() => preview(file)}>
                       <Eye size={13} aria-hidden="true" /> {previews[file.id] ? t('email.hidePreview') : t('email.preview')}
                     </button>
                   )}
-                  <button type="button" className="email-link-btn" disabled={busy === file.id} onClick={() => download(file)}>
+                  <button type="button" className="emailLinkBtn" disabled={busy === file.id} onClick={() => download(file)}>
                     <Download size={13} aria-hidden="true" /> {t('email.download')}
                   </button>
                 </>
               )}
             </div>
-            {previews[file.id] && <img className="email-file-preview" src={previews[file.id]} alt={file.filename} />}
+            {previews[file.id] && <img className="emailFilePreview" src={previews[file.id]} alt={file.filename} />}
           </li>
         )
       })}
@@ -332,7 +332,7 @@ function Details({ mail, createdAt }) {
     ['date', [formatDateTime(createdAt)]],
   ].filter(([, values]) => values.length)
   return (
-    <dl className="email-details">
+    <dl className="emailDetails">
       {rows.map(([key, values]) => (
         <div key={key}>
           <dt>{t(`email.${key}`)}</dt>
@@ -368,10 +368,10 @@ export default function EmailBody({ message, onAction }) {
   const incoming = message.sender === 'contact'
 
   return (
-    <div className="email-body">
+    <div className="emailBody">
       {message.mail && (
-        <div className="email-head">
-          <button type="button" className="email-link-btn" aria-expanded={showDetails} onClick={() => setShowDetails((open) => !open)}>
+        <div className="emailHead">
+          <button type="button" className="emailLinkBtn" aria-expanded={showDetails} onClick={() => setShowDetails((open) => !open)}>
             {showDetails ? <ChevronUp size={13} aria-hidden="true" /> : <ChevronDown size={13} aria-hidden="true" />}
             {showDetails ? t('email.hideDetails') : t('email.details')}
           </button>
@@ -380,16 +380,16 @@ export default function EmailBody({ message, onAction }) {
       )}
 
       {hasRemote && !showRemote && (
-        <div className="email-notice" role="status">
+        <div className="emailNotice" role="status">
           <ImageOff size={14} aria-hidden="true" />
           <span>{t('email.imagesBlocked')}</span>
-          <button type="button" className="email-link-btn" onClick={() => setShowRemote(true)}>
+          <button type="button" className="emailLinkBtn" onClick={() => setShowRemote(true)}>
             {t('email.loadImages')}
           </button>
           {senderAddress && (
             <button
               type="button"
-              className="email-link-btn"
+              className="emailLinkBtn"
               onClick={() => {
                 trustSender(senderAddress)
                 setShowRemote(true)
@@ -412,16 +412,16 @@ export default function EmailBody({ message, onAction }) {
 
       {hasQuote && (
         <>
-          <button type="button" className="email-quote-toggle" aria-expanded={showQuoted} onClick={() => setShowQuoted((open) => !open)} title={showQuoted ? t('email.hideQuoted') : t('email.showQuoted')}>
+          <button type="button" className="emailQuoteToggle" aria-expanded={showQuoted} onClick={() => setShowQuoted((open) => !open)} title={showQuoted ? t('email.hideQuoted') : t('email.showQuoted')}>
             •••
           </button>
           {showQuoted &&
             (message.quotedHtml ? (
-              <div className="email-quoted">
+              <div className="emailQuoted">
                 <HtmlView html={message.quotedHtml} attachments={attachments} showRemote={showRemote} legacy={legacy} />
               </div>
             ) : (
-              <div className="email-quoted">
+              <div className="emailQuoted">
                 <MessageText text={message.quotedText} />
               </div>
             ))}
@@ -431,14 +431,14 @@ export default function EmailBody({ message, onAction }) {
       {listed.length > 0 && <Attachments files={listed} />}
 
       {incoming && onAction && (
-        <div className="email-actions">
-          <button type="button" className="email-link-btn" onClick={() => onAction('reply')}>
+        <div className="emailActions">
+          <button type="button" className="emailLinkBtn" onClick={() => onAction('reply')}>
             <Reply size={13} aria-hidden="true" /> {t('email.reply')}
           </button>
-          <button type="button" className="email-link-btn" onClick={() => onAction('replyAll')}>
+          <button type="button" className="emailLinkBtn" onClick={() => onAction('replyAll')}>
             <ReplyAll size={13} aria-hidden="true" /> {t('email.replyAll')}
           </button>
-          <button type="button" className="email-link-btn" onClick={() => onAction('forward')}>
+          <button type="button" className="emailLinkBtn" onClick={() => onAction('forward')}>
             <Forward size={13} aria-hidden="true" /> {t('email.forward')}
           </button>
         </div>

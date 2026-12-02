@@ -7,7 +7,9 @@ import { useTranslation } from 'react-i18next'
 import Avatar from 'components/shared/Avatar/Avatar'
 import { timeAgo } from 'helpers/formatTime'
 import { channelParts } from 'pages/admin/reports/insightFormat'
-import Sparkline from 'pages/admin/reports/Sparkline'
+import Sparkline from 'pages/admin/reports/Sparkline'
+import { cap } from 'helpers/classNames'
+
 
 const DELTA_ICONS = { up: ArrowUp, down: ArrowDown, flat: Minus }
 
@@ -20,19 +22,19 @@ export function InsightKpi({ label, value, detail, delta, spark }) {
   const { t } = useTranslation()
   const Icon = delta ? DELTA_ICONS[delta.direction] : null
   return (
-    <div className="dash-kpi">
-      <span className="dash-kpi-label">{label}</span>
-      <div className="dash-kpi-main">
+    <div className="dashKpi">
+      <span className="dashKpiLabel">{label}</span>
+      <div className="dashKpiMain">
         <strong>{value}</strong>
         {spark && <Sparkline values={spark} />}
       </div>
-      <div className="dash-kpi-foot">
+      <div className="dashKpiFoot">
         {delta ? (
-          <span className={`dash-delta is-${delta.tone}`}>
+          <span className={`dashDelta is${cap(delta.tone)}`}>
             <Icon size={12} aria-hidden="true" /> {delta.text}
           </span>
         ) : (
-          <span className="dash-delta is-none">{t('reports.noEarlier')}</span>
+          <span className="dashDelta isNone">{t('reports.noEarlier')}</span>
         )}
         {detail && <small>{detail}</small>}
       </div>
@@ -48,22 +50,22 @@ export function InsightKpi({ label, value, detail, delta, spark }) {
 export function ChannelShare({ channels }) {
   const { t } = useTranslation()
   const parts = channelParts(channels ?? [])
-  if (parts.length === 0) return <p className="dash-note">{t('reports.noChannels')}</p>
+  if (parts.length === 0) return <p className="dashNote">{t('reports.noChannels')}</p>
   return (
-    <ul className="share-list">
+    <ul className="shareList">
       {parts.map((part) => (
         <li key={part.key}>
-          <div className="share-row">
-            <span className="share-name">
-              <i className={`share-dot ${part.slot ? `is-slot-${part.slot}` : 'is-other'}`} aria-hidden="true" />
+          <div className="shareRow">
+            <span className="shareName">
+              <i className={`shareDot ${part.slot ? `isSlot${cap(part.slot)}` : 'isOther'}`} aria-hidden="true" />
               {part.label}
             </span>
-            <span className="share-value">
+            <span className="shareValue">
               <strong>{part.percent}%</strong> <small>({part.value.toLocaleString()})</small>
             </span>
           </div>
-          <div className="share-track" aria-hidden="true">
-            <span className={`share-fill ${part.slot ? `is-slot-${part.slot}` : 'is-other'}`} style={{ width: `${part.percent}%` }} />
+          <div className="shareTrack" aria-hidden="true">
+            <span className={`shareFill ${part.slot ? `isSlot${cap(part.slot)}` : 'isOther'}`} style={{ width: `${part.percent}%` }} />
           </div>
         </li>
       ))}
@@ -79,18 +81,18 @@ export function ChannelShare({ channels }) {
 export function AttentionTable({ items, onOpen }) {
   const { t } = useTranslation()
   return (
-    <div className="dash-table-box">
-      <table className="dash-table attention-table">
+    <div className="dashTableBox">
+      <table className="dashTable attentionTable">
         <thead>
           <tr>
             <th scope="col">{t('dashboard.attentionCols.customer')}</th>
             <th scope="col">{t('dashboard.attentionCols.channel')}</th>
             <th scope="col">{t('dashboard.attentionCols.waiting')}</th>
-            <th scope="col" className="hide-sm">
+            <th scope="col" className="hideSm">
               {t('dashboard.attentionCols.message')}
             </th>
             <th scope="col">
-              <span className="sr-only">{t('dashboard.attentionCols.open')}</span>
+              <span className="srOnly">{t('dashboard.attentionCols.open')}</span>
             </th>
           </tr>
         </thead>
@@ -100,23 +102,23 @@ export function AttentionTable({ items, onOpen }) {
             return (
               <tr key={conversation.id}>
                 <th scope="row">
-                  <span className="team-who">
+                  <span className="teamWho">
                     <Avatar name={conversation.contact.name} size="sm" />
-                    <span className="attention-who">
+                    <span className="attentionWho">
                       <strong>{conversation.contact.name}</strong>
                       {conversation.contact.company && <span>{conversation.contact.company}</span>}
                     </span>
                   </span>
                 </th>
                 <td>
-                  <span className="attention-channel">{t(`channels.${conversation.inbox?.toLowerCase()}`, { defaultValue: conversation.inbox })}</span>
+                  <span className="attentionChannel">{t(`channels.${conversation.inbox?.toLowerCase()}`, { defaultValue: conversation.inbox })}</span>
                 </td>
-                <td className="attention-wait">{timeAgo(waitingSince)}</td>
-                <td className="hide-sm attention-snippet" title={conversation.lastPublicMessage?.text ?? ''}>
+                <td className="attentionWait">{timeAgo(waitingSince)}</td>
+                <td className="hideSm attentionSnippet" title={conversation.lastPublicMessage?.text ?? ''}>
                   {conversation.lastPublicMessage?.text || '—'}
                 </td>
-                <td className="is-number">
-                  <button type="button" className="attention-open" onClick={() => onOpen(conversation)} aria-label={t('dashboard.attentionOpenFor', { name: conversation.contact.name })}>
+                <td className="isNumber">
+                  <button type="button" className="attentionOpen" onClick={() => onOpen(conversation)} aria-label={t('dashboard.attentionOpenFor', { name: conversation.contact.name })}>
                     {t('dashboard.attentionCols.open')} <ArrowRight size={14} aria-hidden="true" />
                   </button>
                 </td>

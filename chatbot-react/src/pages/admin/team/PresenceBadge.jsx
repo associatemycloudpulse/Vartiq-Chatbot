@@ -7,9 +7,9 @@ import { useSelector } from 'react-redux'
 
 // Badge classes per presence. Used in: this file.
 const TONE = {
-  online: 'badge badge-green tag-dot',
-  busy: 'badge badge-amber tag-dot',
-  offline: 'badge badge-red tag-dot',
+  online: 'badge badgeGreen tagDot',
+  busy: 'badge badgeAmber tagDot',
+  offline: 'badge badgeRed tagDot',
 }
 
 /**

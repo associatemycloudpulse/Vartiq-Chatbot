@@ -36,12 +36,12 @@ const FILTERS = [
 
 // Badge colour and label (translation key) per status; the open ones can still be decided. Used in: this file (rows).
 const STATUS_BADGE = {
-  new: ['badge-amber', 'demo.new'],
-  contacted: ['badge-blue', 'demo.contacted'],
-  approved: ['badge-green', 'demo.approved'],
-  rejected: ['badge-red', 'demo.rejected'],
-  expired: ['badge-violet', 'demo.expired'],
-  revoked: ['badge-red', 'demo.revoked'],
+  new: ['badgeAmber', 'demo.new'],
+  contacted: ['badgeBlue', 'demo.contacted'],
+  approved: ['badgeGreen', 'demo.approved'],
+  rejected: ['badgeRed', 'demo.rejected'],
+  expired: ['badgeViolet', 'demo.expired'],
+  revoked: ['badgeRed', 'demo.revoked'],
 }
 const OPEN_STATUSES = ['new', 'contacted']
 
@@ -271,16 +271,16 @@ export default function DemoRequests() {
 
   return (
     <div className="page">
-      <div className="page-header">
+      <div className="pageHeader">
         <div>
           <h1>{t('admin.nav.demoRequests')}</h1>
           <p>{t('demo.subtitle', { new: counts.new, total: counts.all })}</p>
         </div>
       </div>
 
-      <div className="card table-card">
+      <div className="card tableCard">
         <div className="toolbar">
-          <div className="input-icon">
+          <div className="inputIcon">
             <Search />
             <input
               className="input"
@@ -290,14 +290,14 @@ export default function DemoRequests() {
               aria-label={t('demo.searchLabel')}
             />
           </div>
-          <div className="demo-filters" role="tablist">
+          <div className="demoFilters" role="tablist">
             {FILTERS.map((item) => (
               <button
                 key={item.value}
                 type="button"
                 role="tab"
                 aria-selected={filter === item.value}
-                className={filter === item.value ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline'}
+                className={filter === item.value ? 'btn btnSm btnPrimary' : 'btn btnSm btnOutline'}
                 onClick={() => setFilter(item.value)}
               >
                 {t(item.label)}
@@ -307,43 +307,43 @@ export default function DemoRequests() {
         </div>
 
         {loading ? (
-          <div className="lazy-loader">
+          <div className="lazyLoader">
             <Loader label={t('demo.loading')} />
           </div>
         ) : requests.length === 0 ? (
-          <div className="empty-state">
+          <div className="emptyState">
             <MailQuestion />
             <strong>{counts.all ? t('demo.noMatch') : t('demo.empty')}</strong>
-            <span className="muted text-sm">{t('demo.emptyHint')}</span>
+            <span className="muted textSm">{t('demo.emptyHint')}</span>
           </div>
         ) : (
-          <ul className="demo-list">
+          <ul className="demoList">
             {requests.map((item) => {
               const open = openId === item.id
               const busy = busyId === item.id
               const decidable = OPEN_STATUSES.includes(item.status)
               const trail = history?.id === item.id ? history : null
               return (
-                <li key={item.id} className={item.status === 'new' ? 'demo-item is-new' : 'demo-item'}>
-                  <div className="demo-row">
+                <li key={item.id} className={item.status === 'new' ? 'demoItem isNew' : 'demoItem'}>
+                  <div className="demoRow">
                     <Avatar name={item.name} size="sm" />
-                    <button type="button" className="demo-summary" onClick={() => setOpenId(open ? null : item.id)} aria-expanded={open}>
+                    <button type="button" className="demoSummary" onClick={() => setOpenId(open ? null : item.id)} aria-expanded={open}>
                       <strong>{item.name}</strong>
-                      <span className="muted text-sm">
+                      <span className="muted textSm">
                         {item.company}
                         {item.teamSize ? ` · ${t('demo.people', { size: item.teamSize })}` : ''} · {item.email}
                       </span>
                     </button>
-                    <span className="muted text-sm nowrap hide-xs">{formatDateTime(item.createdAt)}</span>
+                    <span className="muted textSm nowrap hideXs">{formatDateTime(item.createdAt)}</span>
                     <span className={`badge ${STATUS_BADGE[item.status]?.[0] ?? ''}`}>{t(STATUS_BADGE[item.status]?.[1] ?? 'demo.new')}</span>
                   </div>
 
                   {open && (
-                    <div className="demo-detail">
-                      <p className="demo-message">{item.message}</p>
-                      {item.reviewNote && <p className="muted text-sm">{t('demo.reviewNote', { note: item.reviewNote })}</p>}
+                    <div className="demoDetail">
+                      <p className="demoMessage">{item.message}</p>
+                      {item.reviewNote && <p className="muted textSm">{t('demo.reviewNote', { note: item.reviewNote })}</p>}
                       {item.account && (
-                        <p className="muted text-sm">
+                        <p className="muted textSm">
                           {item.account.status !== 'active'
                             ? t('demo.accountInactive')
                             : item.account.expired
@@ -351,16 +351,16 @@ export default function DemoRequests() {
                               : t('demo.accountUntil', { date: formatDateTime(item.account.expiresAt) })}
                         </p>
                       )}
-                      <div className="btn-row">
+                      <div className="btnRow">
                         <a
-                          className="btn btn-primary btn-sm"
+                          className="btn btnPrimary btnSm"
                           href={`mailto:${item.email}?subject=${encodeURIComponent('Your Vartiq demo request')}`}
                         >
                           <Mail size={14} /> {t('demo.replyEmail')}
                         </a>
                         {decidable && (
                           <>
-                            <button type="button" className="btn btn-outline btn-sm" disabled={busy} onClick={() => toggleStatus(item)}>
+                            <button type="button" className="btn btnOutline btnSm" disabled={busy} onClick={() => toggleStatus(item)}>
                               {item.status === 'new' ? (
                                 <>
                                   <CheckCircle2 size={14} /> {t('demo.markContacted')}
@@ -371,12 +371,12 @@ export default function DemoRequests() {
                                 </>
                               )}
                             </button>
-                            <button type="button" className="btn btn-primary btn-sm" disabled={busy} onClick={() => onApprove(item)}>
+                            <button type="button" className="btn btnPrimary btnSm" disabled={busy} onClick={() => onApprove(item)}>
                               <CircleCheck size={14} /> {t('demo.approve')}
                             </button>
                             <button
                               type="button"
-                              className="btn btn-outline btn-sm"
+                              className="btn btnOutline btnSm"
                               disabled={busy}
                               onClick={() => setRejecting(rejecting?.id === item.id ? null : { id: item.id, reason: '' })}
                             >
@@ -385,17 +385,17 @@ export default function DemoRequests() {
                           </>
                         )}
                         {item.status === 'approved' && (
-                          <button type="button" className="btn btn-outline btn-sm" disabled={busy} onClick={() => onRevoke(item)}>
+                          <button type="button" className="btn btnOutline btnSm" disabled={busy} onClick={() => onRevoke(item)}>
                             <Ban size={14} /> {t('demo.revoke')}
                           </button>
                         )}
-                        <button type="button" className="btn btn-danger btn-sm" disabled={busy} onClick={() => onDelete(item)}>
+                        <button type="button" className="btn btnDanger btnSm" disabled={busy} onClick={() => onDelete(item)}>
                           <Trash2 size={14} /> {t('common.delete')}
                         </button>
                       </div>
 
                       {decidable && rejecting?.id === item.id && (
-                        <div className="demo-reject">
+                        <div className="demoReject">
                           <textarea
                             className="input"
                             rows={2}
@@ -405,31 +405,31 @@ export default function DemoRequests() {
                             placeholder={t('demo.rejectReason')}
                             aria-label={t('demo.rejectReason')}
                           />
-                          <div className="btn-row">
-                            <button type="button" className="btn btn-danger btn-sm" disabled={busy} onClick={() => onReject(item)}>
+                          <div className="btnRow">
+                            <button type="button" className="btn btnDanger btnSm" disabled={busy} onClick={() => onReject(item)}>
                               {t('demo.rejectConfirm')}
                             </button>
-                            <button type="button" className="btn btn-outline btn-sm" onClick={() => setRejecting(null)}>
+                            <button type="button" className="btn btnOutline btnSm" onClick={() => setRejecting(null)}>
                               {t('demo.rejectCancel')}
                             </button>
                           </div>
                         </div>
                       )}
 
-                      <div className="demo-history">
-                        <strong className="text-sm">{t('demo.history')}</strong>
+                      <div className="demoHistory">
+                        <strong className="textSm">{t('demo.history')}</strong>
                         {!trail ? (
-                          <span className="muted text-sm">{t('demo.historyLoading')}</span>
+                          <span className="muted textSm">{t('demo.historyLoading')}</span>
                         ) : trail.status === 'failed' ? (
-                          <span className="muted text-sm" role="alert">
+                          <span className="muted textSm" role="alert">
                             {t('demo.historyFailed')}
                           </span>
                         ) : trail.entries.length === 0 ? (
-                          <span className="muted text-sm">{t('demo.historyEmpty')}</span>
+                          <span className="muted textSm">{t('demo.historyEmpty')}</span>
                         ) : (
                           <ul>
                             {trail.entries.map((entry) => (
-                              <li key={entry.id} className="text-sm">
+                              <li key={entry.id} className="textSm">
                                 <span>{t(AUDIT_LABEL[entry.action] ?? 'demo.audit.created')}</span>
                                 <span className="muted">
                                   {' · '}
@@ -448,7 +448,7 @@ export default function DemoRequests() {
           </ul>
         )}
         {!loading && nextCursor && (
-          <button type="button" className="btn btn-outline btn-sm demo-load-more" disabled={loadingMore} onClick={() => load(nextCursor)}>
+          <button type="button" className="btn btnOutline btnSm demoLoadMore" disabled={loadingMore} onClick={() => load(nextCursor)}>
             {loadingMore ? t('common.loading') : t('demo.loadMore')}
           </button>
         )}

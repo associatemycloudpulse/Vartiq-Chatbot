@@ -109,36 +109,36 @@ export default function ContactFormModal({ contact, onClose }) {
     <Modal title={editing ? t('contacts.edit') : t('contacts.add')} onClose={onClose}>
       <form className="form" onSubmit={onSubmit} noValidate>
         {/* Section: name + email */}
-        <div className="form-row">
-          <label className="form-field">
-            <span className="form-label">{t('common.name')}</span>
+        <div className="formRow">
+          <label className="formField">
+            <span className="formLabel">{t('common.name')}</span>
             <input
-              className={errors.name ? 'input has-error' : 'input'}
+              className={errors.name ? 'input hasError' : 'input'}
               value={form.name}
               onChange={update('name')}
               placeholder={t('contacts.namePlaceholder')}
               aria-invalid={Boolean(errors.name)}
               autoFocus
             />
-            {errors.name && <span className="field-error">{t(errors.name)}</span>}
+            {errors.name && <span className="fieldError">{t(errors.name)}</span>}
           </label>
-          <label className="form-field">
-            <span className="form-label">{editing ? t('contacts.emailOptional') : t('common.email')}</span>
+          <label className="formField">
+            <span className="formLabel">{editing ? t('contacts.emailOptional') : t('common.email')}</span>
             <input
               type="email"
-              className={errors.email ? 'input has-error' : 'input'}
+              className={errors.email ? 'input hasError' : 'input'}
               value={form.email}
               onChange={update('email')}
               placeholder="example@gmail.com"
               aria-invalid={Boolean(errors.email)}
             />
-            {errors.email && <span className="field-error">{t(errors.email)}</span>}
+            {errors.email && <span className="fieldError">{t(errors.email)}</span>}
           </label>
         </div>
 
         {/* Section: phone */}
-        <div className="form-field">
-          <label className="form-label" htmlFor="contact-phone">
+        <div className="formField">
+          <label className="formLabel" htmlFor="contact-phone">
             {t('contacts.phone')}
           </label>
           <PhoneInput
@@ -151,14 +151,14 @@ export default function ContactFormModal({ contact, onClose }) {
               setPhoneError('')
             }}
           />
-          {phoneError && <span className="field-error">{t(phoneError)}</span>}
+          {phoneError && <span className="fieldError">{t(phoneError)}</span>}
         </div>
 
         {/* Section: contact content – optional extra customer information; its exact business meaning is still to be confirmed */}
-        <label className="form-field">
-          <span className="form-label">{t('contacts.contactContent')}</span>
+        <label className="formField">
+          <span className="formLabel">{t('contacts.contactContent')}</span>
           <textarea
-            className="input contact-notes-input"
+            className="input contactNotesInput"
             value={form.contactContent}
             onChange={update('contactContent')}
             rows={3}
@@ -168,10 +168,10 @@ export default function ContactFormModal({ contact, onClose }) {
         </label>
 
         {/* Section: private notes */}
-        <label className="form-field">
-          <span className="form-label">{t('contactPanel.notes')}</span>
+        <label className="formField">
+          <span className="formLabel">{t('contactPanel.notes')}</span>
           <textarea
-            className="input contact-notes-input"
+            className="input contactNotesInput"
             value={form.notes}
             onChange={update('notes')}
             rows={3}
@@ -179,11 +179,11 @@ export default function ContactFormModal({ contact, onClose }) {
           />
         </label>
 
-        <div className="btn-row is-end">
-          <button type="button" className="btn btn-outline" onClick={onClose}>
+        <div className="btnRow isEnd">
+          <button type="button" className="btn btnOutline" onClick={onClose}>
             {t('common.cancel')}
           </button>
-          <button type="submit" className="btn btn-primary" disabled={saving}>
+          <button type="submit" className="btn btnPrimary" disabled={saving}>
             {saving && <ButtonSpinner />}
             <span>{editing ? t('common.saveChanges') : t('contacts.save')}</span>
           </button>

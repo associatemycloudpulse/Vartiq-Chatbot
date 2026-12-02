@@ -2,7 +2,7 @@
  * loader.css
  * Imported by: components/shared/Loader/Loader.jsx
  * Styles: loading indicators – the inline spinner + label (<Loader />), the small button spinner (<ButtonSpinner />)
- *         and the centred full-area wrapper (.lazy-loader, used by LazyLoader.jsx)
+ *         and the centred full-area wrapper (.lazyLoader, used by LazyLoader.jsx)
  * Shown on: route loading fallback (routes/index.jsx), dashboard/help center lists while data loads,
  *           and inside submit buttons on auth, contact, settings and dashboard forms
  */
@@ -23,8 +23,8 @@
   color: var(--brand);
 }
 
-/* .lazy-loader – centres the loader in a tall area (LazyLoader.jsx, plus Conversations, Contacts, HelpCenterAdmin, HelpCenter .jsx) */
-.lazy-loader {
+/* .lazyLoader – centres the loader in a tall area (LazyLoader.jsx, plus Conversations, Contacts, HelpCenterAdmin, HelpCenter .jsx) */
+.lazyLoader {
   display: grid;
   place-items: center;
   min-height: 50vh;

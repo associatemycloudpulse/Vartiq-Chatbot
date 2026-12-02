@@ -62,15 +62,15 @@ export default function Article() {
   }
 
   return (
-    <div className="container article-layout">
-      <article className="article-body">
+    <div className="container articleLayout">
+      <article className="articleBody">
         <nav className="breadcrumbs" aria-label={t('hc.breadcrumb')}>
           <Link to={urls.helpCenter}>{t('nav.helpCenter')}</Link>
           <ChevronRight size={14} />
           <Link to={`${urls.helpCenter}?category=${category?.id}`}>{category?.name}</Link>
         </nav>
-        <h1 className="display-2">{article.title}</h1>
-        <div className="article-meta">
+        <h1 className="display2">{article.title}</h1>
+        <div className="articleMeta">
           <span>{t('reports.updated', { time: formatDate(article.updatedAt) })}</span>
           <span>
             <Clock size={14} /> {t('hc.minRead', { count: readMinutes })}
@@ -79,21 +79,21 @@ export default function Article() {
             <Eye size={14} /> {t('hc.views', { count: article.views, value: article.views.toLocaleString() })}
           </span>
         </div>
-        <div className="article-content">
+        <div className="articleContent">
           {article.body.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
-        <div className="article-feedback card">
+        <div className="articleFeedback card">
           {voted ? (
             <p>{t('hc.feedbackDone')}</p>
           ) : (
             <>
               <p>{t('hc.helpful')}</p>
-              <button type="button" className="btn btn-outline btn-sm" onClick={() => vote(true)}>
+              <button type="button" className="btn btnOutline btnSm" onClick={() => vote(true)}>
                 <ThumbsUp size={14} /> {t('hc.yes')}
               </button>
-              <button type="button" className="btn btn-outline btn-sm" onClick={() => vote(false)}>
+              <button type="button" className="btn btnOutline btnSm" onClick={() => vote(false)}>
                 <ThumbsDown size={14} /> {t('common.no')}
               </button>
             </>
@@ -102,9 +102,9 @@ export default function Article() {
       </article>
 
       {/* Section: sidebar with related articles from the same category */}
-      <aside className="article-aside">
+      <aside className="articleAside">
         <h2>{t('hc.moreIn', { name: category?.name })}</h2>
-        {related.length === 0 && <p className="muted text-sm">{t('hc.noOther')}</p>}
+        {related.length === 0 && <p className="muted textSm">{t('hc.noOther')}</p>}
         {related.map((item) => (
           <Link key={item.id} to={`${urls.helpCenter}/${item.slug}`}>
             {item.title}

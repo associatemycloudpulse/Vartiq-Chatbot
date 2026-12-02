@@ -44,11 +44,11 @@ export function CopyField({ label, value }) {
     }
   }
   return (
-    <div className="messenger-copy">
-      <span className="form-label">{label}</span>
+    <div className="messengerCopy">
+      <span className="formLabel">{label}</span>
       <div>
         <code>{value}</code>
-        <button type="button" className="icon-btn" aria-label={t('settings.copy', { label })} onClick={copy}>
+        <button type="button" className="iconBtn" aria-label={t('settings.copy', { label })} onClick={copy}>
           <Copy size={15} />
         </button>
       </div>
@@ -99,11 +99,11 @@ export default function MessengerSetupModal({ messenger, onClose, onChange }) {
 
   return (
     <Modal title={messenger.connected ? 'Facebook Messenger' : t('settings.messenger.connectTitle')} onClose={onClose} wide>
-      <div className="email-layout">
-      <div className="email-info">
+      <div className="emailLayout">
+      <div className="emailInfo">
       {messenger.connected && (
-        <div className="messenger-connected">
-          <span className="badge badge-green tag-dot">{t('settings.connected')}</span>
+        <div className="messengerConnected">
+          <span className="badge badgeGreen tagDot">{t('settings.connected')}</span>
           <div>
             <strong>{messenger.pageName}</strong>
             <span>
@@ -111,7 +111,7 @@ export default function MessengerSetupModal({ messenger, onClose, onChange }) {
               {messenger.connectedAt && ` · ${t('settings.connectedAgo', { time: relativeTime(messenger.connectedAt) })}`}
             </span>
           </div>
-          <button type="button" className="btn btn-danger btn-sm" onClick={disconnect} disabled={Boolean(busy)}>
+          <button type="button" className="btn btnDanger btnSm" onClick={disconnect} disabled={Boolean(busy)}>
             {busy === 'disconnect' && <ButtonSpinner />}
             <span>{t('settings.disconnect')}</span>
           </button>
@@ -119,11 +119,11 @@ export default function MessengerSetupModal({ messenger, onClose, onChange }) {
       )}
 
       {/* Setup steps: settings.messenger.step1-4 in locales/en.json (<b>, <code> and <a> mark the formatted parts) */}
-      <ol className="messenger-steps">
+      <ol className="messengerSteps">
         <li>
           <SetupStep i18nKey="settings.messenger.step1" />
           {!messenger.webhookUrl && (
-            <p className="messenger-warning">
+            <p className="messengerWarning">
               <TriangleAlert size={15} /> {t('settings.messenger.noPublicUrl')}
             </p>
           )}
@@ -142,9 +142,9 @@ export default function MessengerSetupModal({ messenger, onClose, onChange }) {
       </ol>
       </div>
 
-      <form className="form email-form" onSubmit={connect} noValidate>
-        <label className="form-field">
-          <span className="form-label">{t('settings.messenger.pageToken')}</span>
+      <form className="form emailForm" onSubmit={connect} noValidate>
+        <label className="formField">
+          <span className="formLabel">{t('settings.messenger.pageToken')}</span>
           <input
             className="input"
             type="password"
@@ -154,15 +154,15 @@ export default function MessengerSetupModal({ messenger, onClose, onChange }) {
             placeholder={messenger.connected ? t('settings.pasteNewToken') : 'EAAB…'}
           />
         </label>
-        <label className="form-field">
-          <span className="form-label">{t('settings.appSecret')}</span>
+        <label className="formField">
+          <span className="formLabel">{t('settings.appSecret')}</span>
           <input className="input" type="password" autoComplete="off" value={form.appSecret} onChange={update('appSecret')} />
         </label>
-        <div className="btn-row is-end">
-          <button type="button" className="btn btn-outline" onClick={onClose}>
+        <div className="btnRow isEnd">
+          <button type="button" className="btn btnOutline" onClick={onClose}>
             {t('common.cancel')}
           </button>
-          <button type="submit" className="btn btn-primary" disabled={Boolean(busy)}>
+          <button type="submit" className="btn btnPrimary" disabled={Boolean(busy)}>
             {busy === 'connect' && <ButtonSpinner />}
             <span>{messenger.connected ? t('settings.updateKeys') : t('settings.messenger.connectPage')}</span>
           </button>

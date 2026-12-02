@@ -1,5 +1,5 @@
 // Category manager modal: add, rename and delete the help center categories that articles are filed under.
-// Styled by ./helpCenterAdmin.css (.hc-cat-*) and the shared form / button styles.
+// Styled by ./helpCenterAdmin.css (.hcCat*) and the shared form / button styles.
 // Rendered by pages/admin/helpCenterAdmin/HelpCenterAdmin.jsx ("Categories" button).
 import { useState } from 'react'
 import { Check, Pencil, Plus, Trash2, X } from 'lucide-react'
@@ -73,11 +73,11 @@ export default function CategoryManager({ categories, articles, onClose }) {
 
   return (
     <Modal title={t('hcAdmin.categories')} onClose={onClose}>
-      <ul className="hc-cat-list">
+      <ul className="hcCatList">
         {categories.map((category) => {
           const count = countFor(category.id)
           return editing?.id === category.id ? (
-            <li key={category.id} className="hc-cat-row is-editing">
+            <li key={category.id} className="hcCatRow isEditing">
               <input
                 className="input"
                 value={editing.name}
@@ -94,28 +94,28 @@ export default function CategoryManager({ categories, articles, onClose }) {
                 placeholder={t('hcAdmin.cat.descriptionPlaceholder')}
                 aria-label={t('hcAdmin.cat.description')}
               />
-              <div className="hc-cat-actions">
-                <button type="button" className="icon-btn" aria-label={t('common.save')} disabled={busy === category.id || editing.name.trim().length < 2} onClick={() => save(editing, category.id)}>
+              <div className="hcCatActions">
+                <button type="button" className="iconBtn" aria-label={t('common.save')} disabled={busy === category.id || editing.name.trim().length < 2} onClick={() => save(editing, category.id)}>
                   <Check size={16} />
                 </button>
-                <button type="button" className="icon-btn" aria-label={t('common.cancel')} onClick={() => setEditing(null)}>
+                <button type="button" className="iconBtn" aria-label={t('common.cancel')} onClick={() => setEditing(null)}>
                   <X size={16} />
                 </button>
               </div>
             </li>
           ) : (
-            <li key={category.id} className="hc-cat-row">
+            <li key={category.id} className="hcCatRow">
               <div>
                 <strong>{category.name}</strong>
-                <span className="muted text-sm">
+                <span className="muted textSm">
                   {t('hcAdmin.cat.articles', { count })}
                   {category.description ? ` · ${category.description}` : ''}
                 </span>
               </div>
-              <div className="hc-cat-actions">
+              <div className="hcCatActions">
                 <button
                   type="button"
-                  className="icon-btn"
+                  className="iconBtn"
                   aria-label={t('hcAdmin.cat.rename', { name: category.name })}
                   onClick={() => setEditing({ id: category.id, name: category.name, description: category.description ?? '' })}
                 >
@@ -123,7 +123,7 @@ export default function CategoryManager({ categories, articles, onClose }) {
                 </button>
                 <button
                   type="button"
-                  className="icon-btn"
+                  className="iconBtn"
                   aria-label={t('common.deleteName', { name: category.name })}
                   title={count ? t('hcAdmin.cat.notEmpty') : t('common.delete')}
                   disabled={count > 0 || busy === category.id}
@@ -135,12 +135,12 @@ export default function CategoryManager({ categories, articles, onClose }) {
             </li>
           )
         })}
-        {categories.length === 0 && <li className="muted text-sm">{t('hcAdmin.cat.empty')}</li>}
+        {categories.length === 0 && <li className="muted textSm">{t('hcAdmin.cat.empty')}</li>}
       </ul>
 
       {/* Section: add a category */}
       <form
-        className="hc-cat-new"
+        className="hcCatNew"
         onSubmit={(event) => {
           event.preventDefault()
           save(draft, 'new')
@@ -162,7 +162,7 @@ export default function CategoryManager({ categories, articles, onClose }) {
           placeholder={t('hcAdmin.cat.descriptionPlaceholder')}
           aria-label={t('hcAdmin.cat.newDescription')}
         />
-        <button type="submit" className="btn btn-primary" disabled={busy === 'new' || draft.name.trim().length < 2} title={draft.name.trim().length < 2 ? t('hcAdmin.cat.nameShort') : undefined}>
+        <button type="submit" className="btn btnPrimary" disabled={busy === 'new' || draft.name.trim().length < 2} title={draft.name.trim().length < 2 ? t('hcAdmin.cat.nameShort') : undefined}>
           <Plus size={16} /> {t('hcAdmin.cat.add')}
         </button>
       </form>

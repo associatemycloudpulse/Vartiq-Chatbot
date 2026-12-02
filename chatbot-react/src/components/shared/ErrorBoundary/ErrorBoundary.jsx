@@ -49,19 +49,19 @@ export default class ErrorBoundary extends Component {
     return (
       <Translation>
         {(t) => (
-          <section className="section pixel-bg">
-            <div className="container section-heading">
-              <h1 className="display-1">{t('errors.crashTitle')}</h1>
+          <section className="section pixelBg">
+            <div className="container sectionHeading">
+              <h1 className="display1">{t('errors.crashTitle')}</h1>
               <p className="lead">{t('errors.crashText')}</p>
-              <div className="btn-row is-center">
-                <button type="button" className="btn btn-primary btn-lg" onClick={() => this.setState({ error: null })}>
+              <div className="btnRow isCenter">
+                <button type="button" className="btn btnPrimary btnLg" onClick={() => this.setState({ error: null })}>
                   <RefreshCw size={18} /> {t('common.tryAgain')}
                 </button>
-                <button type="button" className="btn btn-outline btn-lg" onClick={() => window.location.reload()}>
+                <button type="button" className="btn btnOutline btnLg" onClick={() => window.location.reload()}>
                   {t('errors.reload')}
                 </button>
                 {/* Plain link: the router may be part of what failed. */}
-                <a href="/" className="btn btn-outline btn-lg">
+                <a href="/" className="btn btnOutline btnLg">
                   {t('errors.backHome')}
                 </a>
               </div>

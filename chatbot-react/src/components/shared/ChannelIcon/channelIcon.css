@@ -4,16 +4,16 @@
  * and the dark theme.
  */
 
-/* .channel-chip – the badge plus an optional name, in one line */
-.channel-chip {
+/* .channelChip – the badge plus an optional name, in one line */
+.channelChip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-width: 0;
 }
 
-/* .channel-icon – round badge holding the icon; size comes from --channel-size */
-.channel-icon {
+/* .channelIcon – round badge holding the icon; size comes from --channel-size */
+.channelIcon {
   --channel-color: var(--brand);
   display: inline-flex;
   flex: none;
@@ -26,28 +26,28 @@
   color: var(--channel-color);
 }
 
-.channel-icon.is-website {
+.channelIcon.isWebsite {
   --channel-color: #10b981;
 }
 
-.channel-icon.is-whatsapp {
+.channelIcon.isWhatsapp {
   --channel-color: #16a34a;
 }
 
-.channel-icon.is-messenger {
+.channelIcon.isMessenger {
   --channel-color: #0a7cff;
 }
 
-.channel-icon.is-instagram {
+.channelIcon.isInstagram {
   --channel-color: #d6336c;
 }
 
-.channel-icon.is-email {
+.channelIcon.isEmail {
   --channel-color: #64748b;
 }
 
 /* Channel name next to the badge */
-.channel-name {
+.channelName {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

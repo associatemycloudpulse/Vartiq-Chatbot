@@ -8,6 +8,8 @@ import { Link } from 'react-router-dom'
 import ProductPreview from 'components/productPreview/ProductPreview'
 import { urls } from 'routes/url'
 import './hero.css'
+import { cap } from 'helpers/classNames'
+
 
 // Channels the hero chat sample cycles through (order matters for useChannelCycle; label: `home.hero.channels.<id>`)
 const CHANNELS = ['website', 'messenger']
@@ -54,46 +56,46 @@ function HeroStage() {
   const lines = t(`home.hero.scripts.${channel}`, { returnObjects: true })
 
   return (
-    <div className="hero-stage" aria-hidden="true">
+    <div className="heroStage" aria-hidden="true">
       {/* Section: soft glow behind the chat card */}
-      <div className="hero-glow" />
+      <div className="heroGlow" />
 
       {/* Section: channel chips (active one highlighted) */}
       {CHANNELS.map((id) => (
-        <span key={id} className={`hero-chip is-${id}${id === channel ? ' is-active' : ''}`}>
+        <span key={id} className={`heroChip is${cap(id)}${id === channel ? ' isActive' : ''}`}>
           <i /> {t(`home.hero.channels.${id}`)}
         </span>
       ))}
 
       {/* Section: chat window; the key on the body restarts the message animation when the channel changes */}
-      <div className="hero-chat">
-        <div className="hero-chat-head">
-          <span className="hero-chat-avatar">{script.company[0]}</span>
+      <div className="heroChat">
+        <div className="heroChatHead">
+          <span className="heroChatAvatar">{script.company[0]}</span>
           <div>
             <strong>{script.company}</strong>
             <span>{t('widget.supportTeam')}</span>
           </div>
-          <span className="hero-live">
+          <span className="heroLive">
             <i /> {t('reports.live')}
           </span>
         </div>
 
-        <div className="hero-chat-body" key={channel}>
+        <div className="heroChatBody" key={channel}>
           {script.from.map((from, index) => (
-            <p key={index} className={`hero-msg is-${from}`} style={{ '--i': index }}>
+            <p key={index} className={`heroMsg is${cap(from)}`} style={{ '--i': index }}>
               {lines[index]}
             </p>
           ))}
-          <span className="hero-typing" style={{ '--i': script.from.length }}>
+          <span className="heroTyping" style={{ '--i': script.from.length }}>
             <i />
             <i />
             <i />
           </span>
         </div>
 
-        <div className="hero-chat-input">
+        <div className="heroChatInput">
           <span>{t('home.hero.typeReply')}</span>
-          <span className="hero-chat-send">
+          <span className="heroChatSend">
             <ArrowUp size={16} />
           </span>
         </div>
@@ -112,26 +114,26 @@ export default function Hero() {
     <>
       {/* Section: headline, CTA buttons and the animated HeroStage */}
       <section className="hero">
-        <div className="hero-grid-floor" aria-hidden="true" />
-        <div className="container hero-inner">
-          <div className="hero-copy">
-            <Link to={`${urls.features}#team-inbox`} className="hero-announce">
-              <span className="hero-announce-tag">{t('reports.new')}</span>
+        <div className="heroGridFloor" aria-hidden="true" />
+        <div className="container heroInner">
+          <div className="heroCopy">
+            <Link to={`${urls.features}#team-inbox`} className="heroAnnounce">
+              <span className="heroAnnounceTag">{t('reports.new')}</span>
               {t('home.hero.announce')}
               <ArrowRight size={16} />
             </Link>
 
-            <h1 className="hero-title">
-              <Trans i18nKey="home.hero.title" components={{ em: <span className="text-gradient" /> }} />
+            <h1 className="heroTitle">
+              <Trans i18nKey="home.hero.title" components={{ em: <span className="textGradient" /> }} />
             </h1>
-            <p className="hero-lead">{t('home.hero.lead')}</p>
+            <p className="heroLead">{t('home.hero.lead')}</p>
 
-            <div className="btn-row">
-              <Link to={urls.contactUs} className="btn btn-primary btn-lg">
+            <div className="btnRow">
+              <Link to={urls.contactUs} className="btn btnPrimary btnLg">
                 {t('home.hero.startTrial')} <ArrowRight size={18} />
               </Link>
-              <Link to={urls.contactUs} className="btn btn-glass btn-lg hero-demo-btn">
-                <span className="hero-play">
+              <Link to={urls.contactUs} className="btn btnGlass btnLg heroDemoBtn">
+                <span className="heroPlay">
                   <Play size={12} fill="currentColor" />
                 </span>
                 {t('home.hero.bookDemo')}
@@ -139,7 +141,7 @@ export default function Hero() {
             </div>
 
             {/* Section: small reassurance line under the buttons */}
-            <p className="hero-trust-note">
+            <p className="heroTrustNote">
               <Check size={14} /> {t('home.hero.noCard')}
             </p>
 
@@ -150,15 +152,15 @@ export default function Hero() {
       </section>
 
       {/* Section: product tour using ProductPreview (components/productPreview), inside a browser-style frame */}
-      <section className="section-tight hero-product">
+      <section className="sectionTight heroProduct">
         <div className="container">
-          <div className="section-heading">
+          <div className="sectionHeading">
             <span className="eyebrow">{t('home.hero.tour')}</span>
-            <h2 className="display-2">{t('home.hero.tourTitle')}</h2>
+            <h2 className="display2">{t('home.hero.tourTitle')}</h2>
             <p className="lead">{t('home.hero.tourLead')}</p>
           </div>
-          <div className="hero-browser">
-            <div className="hero-browser-bar" aria-hidden="true">
+          <div className="heroBrowser">
+            <div className="heroBrowserBar" aria-hidden="true">
               <i />
               <i />
               <i />

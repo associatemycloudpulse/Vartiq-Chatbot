@@ -13,7 +13,9 @@ import { updatePreferences } from 'store/thunks/authThunk'
 import { successToast } from 'utils/toastMessage'
 import AvailabilitySwitch from './AvailabilitySwitch'
 import ProfileMenu from './ProfileMenu'
-import './adminHeader.css'
+import './adminHeader.css'
+import { cap } from 'helpers/classNames'
+
 
 // Page title translation key per admin path (locales/en.json "admin.nav").
 const TITLE_BY_PATH = {
@@ -72,23 +74,23 @@ export default function AdminHeader() {
 
   return (
     <header className="topbar">
-      <nav className="topbar-crumbs" aria-label={t('admin.breadcrumb')}>
-        <span className="topbar-chip">{user?.workspace ?? t('admin.workspace')}</span>
+      <nav className="topbarCrumbs" aria-label={t('admin.breadcrumb')}>
+        <span className="topbarChip">{user?.workspace ?? t('admin.workspace')}</span>
         <span aria-hidden="true">/</span>
         <h1>{t(resolveTitle(pathname))}</h1>
       </nav>
 
-      <div className="topbar-actions">
+      <div className="topbarActions">
         {role === DEMO_ROLE && user?.demoExpiresAt && (
-          <span className="badge badge-amber">{t('admin.demoUntil', { date: formatDate(user.demoExpiresAt) })}</span>
+          <span className="badge badgeAmber">{t('admin.demoUntil', { date: formatDate(user.demoExpiresAt) })}</span>
         )}
         {role === AGENT_ROLE && <AvailabilitySwitch />}
-        <span className={`topbar-live is-${liveState}`} role="status">
+        <span className={`topbarLive is${cap(liveState)}`} role="status">
           <span aria-hidden="true" /> {t(`admin.${liveState}`)}
         </span>
         <button
           type="button"
-          className={soundOn ? 'topbar-bell' : 'topbar-bell is-muted'}
+          className={soundOn ? 'topbarBell' : 'topbarBell isMuted'}
           aria-label={t('admin.notificationSound')}
           aria-pressed={soundOn}
           title={t(soundOn ? 'admin.soundIsOn' : 'admin.soundIsOff')}

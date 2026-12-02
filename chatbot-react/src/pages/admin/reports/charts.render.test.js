@@ -29,16 +29,16 @@ describe('TrendChart', () => {
   })
 
   test('one series needs no legend box, and an area sits under it', () => {
-    const series = [{ key: 'median', label: 'Median first reply', short: '', className: 'is-series-7' }]
+    const series = [{ key: 'median', label: 'Median first reply', short: '', className: 'isSeries7' }]
     const out = html(h(TrendChart, { days: days.map((d) => ({ date: d.date, median: 3.5 })), series, area: true, unit: 'minutes', format: (v) => `${v} min` }))
-    expect(out).not.toContain('trend-legend')
-    expect(out).toContain('trend-area')
+    expect(out).not.toContain('trendLegend')
+    expect(out).toContain('trendArea')
     expect(out).toContain('minutes')
     expect(out).toContain('3.5 min')
   })
 
   test('a day without a value leaves a gap, a lone day is a dot, and the table shows a dash', () => {
-    const series = [{ key: 'median', label: 'Median first reply', short: '', className: 'is-series-7' }]
+    const series = [{ key: 'median', label: 'Median first reply', short: '', className: 'isSeries7' }]
     const data = [1, 2, 3, 4, 5].map((n) => ({ date: `2026-03-0${n}`, median: [2, 3, null, 4, null][n - 1] }))
     const out = html(h(TrendChart, { days: data, series, format: (v) => `${v} min` }))
     expect(out).not.toContain('NaN')
@@ -49,7 +49,7 @@ describe('TrendChart', () => {
   })
 
   test('a chart with no values at all still draws a ruler without errors', () => {
-    const series = [{ key: 'median', label: 'Median first reply', short: '', className: 'is-series-7' }]
+    const series = [{ key: 'median', label: 'Median first reply', short: '', className: 'isSeries7' }]
     const out = html(h(TrendChart, { days: [1, 2, 3].map((n) => ({ date: `2026-03-0${n}`, median: null })), series }))
     expect(out).not.toContain('NaN')
     expect(count(out, /<polyline/g)).toBe(0)
@@ -68,11 +68,11 @@ describe('HoursHeatmap', () => {
     hours[1][9] = 8 // Monday 9 AM
     hours[0][21] = 2 // Sunday 9 PM
     const out = html(h(HoursHeatmap, { hours }))
-    expect(count(out, /heat-cell is-level-/g)).toBe(7 * 24 + 5) // the grid plus the five steps of the scale
+    expect(count(out, /heatCell isLevel/g)).toBe(7 * 24 + 5) // the grid plus the five steps of the scale
     expect(out).toContain('Mon 9 AM')
     expect(out).toContain('8 new conversations')
-    expect(out).toContain('is-level-4') // the busiest slot
-    expect(out).toContain('is-level-2') // 2 of 8 = a quarter
+    expect(out).toContain('isLevel4') // the busiest slot
+    expect(out).toContain('isLevel2') // 2 of 8 = a quarter
     expect(count(out, /<tbody>[\s\S]*<\/tbody>/g)).toBe(1)
     expect(count(out, /<tr>/g)).toBe(1 + 2)
   })
@@ -92,8 +92,8 @@ describe('ChannelMix', () => {
       { key: 'WhatsApp', label: 'WhatsApp', conversations: 10 },
     ]
     const out = html(h(ChannelMix, { channels }))
-    expect(out).toContain('is-slot-1')
-    expect(out).toContain('is-slot-3')
+    expect(out).toContain('isSlot1')
+    expect(out).toContain('isSlot3')
     expect(count(out, /<circle/g)).toBe(2) // one ring segment per channel
     expect(out).not.toContain('NaN')
     expect(out).toContain('75%')
@@ -123,8 +123,8 @@ describe('VolumeBars', () => {
     const days = [day(1, 2, 1), day(2, 8, 4), day(3, 0, 0)]
     const out = html(h(VolumeBars, { days, ariaLabel: 'New and resolved' }))
     expect(out).not.toContain('NaN')
-    expect(count(out, /vbar is-series-1/g)).toBe(3)
-    expect(count(out, /vbar is-series-2/g)).toBe(3)
+    expect(count(out, /vbar isSeries1/g)).toBe(3)
+    expect(count(out, /vbar isSeries2/g)).toBe(3)
     expect(out).toContain('height:100%') // 8 is the axis top (8)
     expect(out).toContain('height:50%') // 4 of 8
     expect(out).toContain('New conversations')
@@ -142,20 +142,20 @@ describe('PeriodCards', () => {
     hours[1][10] = 3
     hours[2][19] = 1
     const out = html(h(PeriodCards, { hours }))
-    expect(count(out, /period-card/g)).toBe(4 + 1) // four cards, one with is-busiest
+    expect(count(out, /periodCard/g)).toBe(4 + 1) // four cards, one with isBusiest
     expect(out).toContain('Morning')
     expect(out).toContain('6 AM – 12 PM')
     expect(out).toContain('Evening')
     expect(out).toContain('12 AM – 6 AM') // night: the end of the day wraps to 12 AM
     expect(out).toContain('3 new conversations')
     expect(out).toContain('75%')
-    expect(count(out, /Busiest/g)).toBe(1)
+    expect(count(out, /\bBusiest/g)).toBe(1) // the label only, not the isBusiest class
   })
 })
 
 describe('TrendChart over the hours of a day', () => {
   test('names each point with labelOf, in the axis, tooltip table and aria sentence', () => {
-    const series = [{ key: 'median', label: 'Median first reply', short: '', className: 'is-series-7' }]
+    const series = [{ key: 'median', label: 'Median first reply', short: '', className: 'isSeries7' }]
     const days = Array.from({ length: 24 }, (_, hour) => ({ date: String(hour), median: hour === 9 ? 2 : null }))
     const out = html(h(TrendChart, { days, series, ariaKey: 'reports.hourTrendAria', ariaLabel: 'By hour', labelOf: (point) => 'h' + point.date }))
     expect(out).not.toContain('NaN')

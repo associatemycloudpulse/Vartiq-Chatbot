@@ -5,6 +5,8 @@
 import { Camera, Mail, MessageCircle, MessagesSquare, Phone } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import './channelIcon.css'
+import { cap } from 'helpers/classNames'
+
 
 // Conversation `inbox` name (constant.inbox on the server) -> icon and css modifier. Used in: this file (ChannelIcon).
 export const CHANNELS = {
@@ -26,11 +28,11 @@ export default function ChannelIcon({ inbox, size = 12, withLabel = false }) {
   // Shown name in the current language (locales/en.json "channels"); an unknown inbox keeps its own name.
   const name = CHANNELS[inbox] ? t(`channels.${key}`) : inbox
   return (
-    <span className="channel-chip" title={name}>
-      <span className={`channel-icon is-${key}`} style={{ '--channel-size': `${size + 8}px` }} aria-hidden={withLabel ? 'true' : undefined} aria-label={withLabel ? undefined : name} role={withLabel ? undefined : 'img'}>
+    <span className="channelChip" title={name}>
+      <span className={`channelIcon is${cap(key)}`} style={{ '--channel-size': `${size + 8}px` }} aria-hidden={withLabel ? 'true' : undefined} aria-label={withLabel ? undefined : name} role={withLabel ? undefined : 'img'}>
         <Icon size={size} />
       </span>
-      {withLabel && <span className="channel-name">{name}</span>}
+      {withLabel && <span className="channelName">{name}</span>}
     </span>
   )
 }

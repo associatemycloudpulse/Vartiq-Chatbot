@@ -1,18 +1,18 @@
 /*
  * features.css – page-specific tweaks for the public "Features" page.
  * Imported by: pages/features/Features.jsx (route urls.features).
- * Most of the page uses shared classes from assets/css/style.css (.page-hero, .split, .feature-card …);
+ * Most of the page uses shared classes from assets/css/style.css (.pageHero, .split, .featureCard …);
  * this file only adjusts the inbox split section and the feature card grid.
  */
 
-/* .features-inbox – the "One queue your whole team can work from" .split section; aligns copy and checklist to the bottom (Features.jsx) */
-.features-inbox {
+/* .featuresInbox – the "One queue your whole team can work from" .split section; aligns copy and checklist to the bottom (Features.jsx) */
+.featuresInbox {
   align-items: end;
   margin-bottom: 40px;
 }
 
-/* .features-grid – 3-column grid of .feature-card items in the "Built for teams of every size" section (Features.jsx) */
-.features-grid {
+/* .featuresGrid – 3-column grid of .featureCard items in the "Built for teams of every size" section (Features.jsx) */
+.featuresGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
@@ -20,19 +20,19 @@
 
 /* Tablets (≤991px): feature grid drops to 2 columns */
 @media (max-width: 991px) {
-  .features-grid {
+  .featuresGrid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 /* Phones (≤640px): feature grid becomes a single column */
 @media (max-width: 640px) {
-  .features-grid {
+  .featuresGrid {
     grid-template-columns: 1fr;
   }
 }
 
-/* .feature-card (anchor target) – a footer link such as /features#feature-contacts scrolls to the card; keep it clear of the sticky header */
-.feature-card {
+/* .featureCard (anchor target) – a footer link such as /features#feature-contacts scrolls to the card; keep it clear of the sticky header */
+.featureCard {
   scroll-margin-top: 96px;
 }

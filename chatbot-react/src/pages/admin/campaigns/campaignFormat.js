@@ -11,11 +11,11 @@ export const objectiveLabel = (value) => (OBJECTIVES.includes(value) ? i18n.t(`c
 
 /** Ad-set status -> badge class; the label is `campaigns.adSetStatus.<status>`. Used in: this file (adSetStatus). */
 export const AD_SET_STATUS = {
-  draft: 'badge-blue',
-  scheduled: 'badge-amber',
-  running: 'badge-violet',
-  completed: 'badge-green',
-  cancelled: 'badge-red',
+  draft: 'badgeBlue',
+  scheduled: 'badgeAmber',
+  running: 'badgeViolet',
+  completed: 'badgeGreen',
+  cancelled: 'badgeRed',
 }
 
 /**
@@ -27,8 +27,8 @@ export const AD_SET_STATUS = {
 export const adSetStatus = ({ status, stats }) => {
   if (status === 'completed' && stats.failed > 0) {
     return stats.sent === 0
-      ? { label: i18n.t('campaigns.adSetStatus.failed'), badge: 'badge-red' }
-      : { label: i18n.t('campaigns.adSetStatus.withErrors'), badge: 'badge-amber' }
+      ? { label: i18n.t('campaigns.adSetStatus.failed'), badge: 'badgeRed' }
+      : { label: i18n.t('campaigns.adSetStatus.withErrors'), badge: 'badgeAmber' }
   }
   return AD_SET_STATUS[status] && { label: i18n.t(`campaigns.adSetStatus.${status}`), badge: AD_SET_STATUS[status] }
 }

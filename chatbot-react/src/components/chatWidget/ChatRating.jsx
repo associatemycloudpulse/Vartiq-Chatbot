@@ -1,5 +1,5 @@
 // Rating card shown in the website chat after the team resolves it: 1–5 stars and an optional comment, sent once.
-// Styled by ./chatWidget.css (.widget-rating). Rendered by components/chatWidget/ChatWidget.jsx.
+// Styled by ./chatWidget.css (.widgetRating). Rendered by components/chatWidget/ChatWidget.jsx.
 import { useState } from 'react'
 import { Star } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -24,7 +24,7 @@ export default function ChatRating({ canRate, rating }) {
 
   if (!canRate) {
     return rating ? (
-      <div className="widget-rating is-done">
+      <div className="widgetRating isDone">
         {t('widget.rating.thanks', { score: rating.score })}
       </div>
     ) : null
@@ -42,9 +42,9 @@ export default function ChatRating({ canRate, rating }) {
   }
 
   return (
-    <form className="widget-rating" onSubmit={submit}>
+    <form className="widgetRating" onSubmit={submit}>
       <strong>{t('widget.rating.title')}</strong>
-      <div className="widget-rating-stars" role="radiogroup" aria-label={t('widget.rating.label')} onMouseLeave={() => setHover(0)}>
+      <div className="widgetRatingStars" role="radiogroup" aria-label={t('widget.rating.label')} onMouseLeave={() => setHover(0)}>
         {[1, 2, 3, 4, 5].map((value) => (
           <button
             key={value}
@@ -52,7 +52,7 @@ export default function ChatRating({ canRate, rating }) {
             role="radio"
             aria-checked={score === value}
             aria-label={`${value} – ${t(`widget.rating.score${value}`)}`}
-            className={value <= shown ? 'is-on' : ''}
+            className={value <= shown ? 'isOn' : ''}
             onMouseEnter={() => setHover(value)}
             onClick={() => setScore(value)}
           >
@@ -60,7 +60,7 @@ export default function ChatRating({ canRate, rating }) {
           </button>
         ))}
       </div>
-      <span className="widget-rating-caption">{shown ? t(`widget.rating.score${shown}`) : t('widget.rating.tap')}</span>
+      <span className="widgetRatingCaption">{shown ? t(`widget.rating.score${shown}`) : t('widget.rating.tap')}</span>
       {score > 0 && (
         <>
           <textarea
@@ -72,7 +72,7 @@ export default function ChatRating({ canRate, rating }) {
             placeholder={t('widget.rating.commentPlaceholder')}
             aria-label={t('widget.rating.comment')}
           />
-          <button type="submit" className="btn btn-primary btn-sm" disabled={sending}>
+          <button type="submit" className="btn btnPrimary btnSm" disabled={sending}>
             {sending && <ButtonSpinner />}
             <span>{t('widget.rating.send')}</span>
           </button>

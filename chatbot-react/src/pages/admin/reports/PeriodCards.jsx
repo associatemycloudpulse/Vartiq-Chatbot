@@ -12,15 +12,15 @@ import { hourLabel, periodTotals } from './insightFormat'
 export default function PeriodCards({ hours }) {
   const { t } = useTranslation()
   return (
-    <ul className="period-cards">
+    <ul className="periodCards">
       {periodTotals(hours).map((period) => (
-        <li key={period.id} className={period.busiest ? 'period-card is-busiest' : 'period-card'}>
-          <span className="period-name">
+        <li key={period.id} className={period.busiest ? 'periodCard isBusiest' : 'periodCard'}>
+          <span className="periodName">
             {t(`reports.periods.${period.id}`)}
             <small>{`${hourLabel(period.from)} – ${hourLabel(period.to % 24)}`}</small>
           </span>
           <strong>{t('reports.newConversations', { count: period.count })}</strong>
-          <span className="period-share">
+          <span className="periodShare">
             {period.percent}%{period.busiest && <b>{t('reports.busiestTag')}</b>}
           </span>
         </li>

@@ -8,10 +8,10 @@ import { useTranslation } from 'react-i18next'
  */
 export default function AgentStatusBadge({ status }) {
   const { t } = useTranslation()
-  if (status === 'pending_verification') return <span className="badge badge-violet tag-dot">{t('team.pending')}</span>
+  if (status === 'pending_verification') return <span className="badge badgeViolet tagDot">{t('team.pending')}</span>
   return status === 'active' ? (
-    <span className="badge badge-green tag-dot">{t('team.active')}</span>
+    <span className="badge badgeGreen tagDot">{t('team.active')}</span>
   ) : (
-    <span className="badge tag-dot">{t('team.inactive')}</span>
+    <span className="badge tagDot">{t('team.inactive')}</span>
   )
 }

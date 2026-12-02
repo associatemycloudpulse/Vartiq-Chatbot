@@ -21,9 +21,9 @@ export default function Legal({ page }) {
     <section className="section">
       <div className="container legal">
         <span className="eyebrow">{t('footer.legal')}</span>
-        <h1 className="display-2">{content.title}</h1>
+        <h1 className="display2">{content.title}</h1>
         <p className="muted">{t('legal.updated', { date: formatDate(new Date(`${LEGAL_UPDATED[page]}T00:00:00`)) })}</p>
-        <div className="legal-body">
+        <div className="legalBody">
           {content.sections.map((section, index) => (
             <section key={section.heading}>
               <h2>

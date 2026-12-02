@@ -178,7 +178,7 @@ b {
 
 /* ===== Lists ===== */
 
-/* <ul> – no bullets or indent; lists are styled per component (e.g. .check-list) */
+/* <ul> – no bullets or indent; lists are styled per component (e.g. .checkList) */
 ul {
   margin: 0;
   padding: 0;
