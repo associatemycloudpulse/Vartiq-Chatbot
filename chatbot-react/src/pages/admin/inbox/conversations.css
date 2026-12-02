@@ -785,13 +785,13 @@
 .inbox-contact {
   display: flex;
   flex-direction: column;
-  gap: 20px;
   min-width: 0;
   min-height: 0;
-  padding: 24px 20px;
-  overflow-x: auto;
+  overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
   border-left: 1px solid var(--line);
+  background: var(--white);
 }
 
 /* Collapsed (the column is 0 wide): out of sight and out of the tab order, but still mounted so its tab and data stay */
@@ -801,74 +801,83 @@
   border: 0;
 }
 
-/* .inbox-contact-tabs – "Contact Details" / "Conversation Info" tab bar across the top of the panel (ContactPanel.jsx) */
-.inbox-contact-tabs {
-  display: flex;
-  margin: -24px -20px 0;
-  padding: 0 12px;
+/* .inbox-contact-card – profile card: dark-green banner, title bar with close button, centred avatar / name / place (ContactPanel.jsx) */
+.inbox-contact-card {
+  position: relative;
+  flex-shrink: 0;
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--line);
 }
 
-.inbox-contact-tabs button {
-  position: relative;
-  flex: 1;
-  height: 50px;
-  padding: 0 8px;
-  border: 0;
-  background: transparent;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
-  transition: color 0.2s;
+.inbox-contact-banner {
+  height: 84px;
+  background: linear-gradient(135deg, #0f172a 0%, #14532d 55%, var(--brand) 100%);
 }
 
-.inbox-contact-tabs button:hover {
-  color: var(--ink);
-}
-
-.inbox-contact-tabs button.is-active {
-  color: var(--brand);
-}
-
-/* The open tab's underline */
-.inbox-contact-tabs button.is-active::after {
-  content: '';
+.inbox-contact-bar {
   position: absolute;
-  inset: auto 8px 0;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--brand);
-}
-
-/* .inbox-contact-head – large avatar on the left, name / phone / channel on the right (ContactPanel.jsx) */
-.inbox-contact-head {
+  inset: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: space-between;
+  padding: 10px 12px 0 16px;
+  color: #fff;
 }
 
-.inbox-contact-who {
+.inbox-contact-bar h2 {
+  color: #fff;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semi);
+}
+
+.inbox-contact-bar .icon-btn {
+  width: 30px;
+  height: 30px;
+  box-shadow: none;
+  background: rgb(255 255 255 / 0.18);
+  color: #fff;
+}
+
+.inbox-contact-profile {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
+  align-items: center;
+  gap: 6px;
   min-width: 0;
+  margin-top: -32px;
+  padding: 0 16px 14px;
+  text-align: center;
 }
 
-/* Contact name */
-.inbox-contact-who strong {
-  font-size: 17px;
-  word-break: break-word;
+.inbox-contact-profile .avatar {
+  border: 3px solid var(--white);
 }
 
-/* Phone line under the name (the channel badge below it keeps its own colour) */
-.inbox-contact-who > span {
-  font-size: 13px;
+.inbox-contact-profile strong {
+  max-width: 100%;
+  font-size: var(--fs-panel);
+  overflow-wrap: anywhere;
+}
+
+.inbox-contact-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-small);
   color: var(--muted);
+}
+
+/* .inbox-contact-body – everything under the card; the whole panel scrolls as one */
+.inbox-contact-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 20px 16px 24px;
 }
 
 /* .inbox-contact-actions – Call / WhatsApp / Email as square icon buttons side by side (ContactPanel.jsx) */
 .inbox-contact-actions {
+  padding: 0 16px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
   gap: 10px;
@@ -1310,17 +1319,25 @@
   background: var(--brand-softer);
 }
 
-/* Laptops (≤1200px): narrower list column and the contact panel is hidden (2 columns) */
+/* Laptops (≤1200px): narrower list column; the contact panel becomes a drawer that slides over the thread (toggle in the thread header) */
 @media (max-width: 1200px) {
   .inbox,
   .inbox.is-contact-hidden {
+    position: relative;
     grid-template-columns: var(--inbox-list-w, 300px) 0 minmax(0, 1fr);
+    overflow: hidden;
   }
 
-  .inbox-contact,
-  .inbox-resizer.is-contact,
-  .inbox-layout-tools {
+  .inbox-resizer.is-contact {
     display: none;
+  }
+
+  .inbox-contact {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 20;
+    width: min(360px, 100%);
+    box-shadow: -12px 0 32px rgb(15 23 42 / 0.16);
   }
 
   /* the list column is 300px here: tighter selects so the three filter selects show their full labels */
@@ -1461,4 +1478,15 @@
   .inbox {
     height: 100%;
   }
+}
+
+/* .inbox-item-assignee – who the conversation is assigned to (or "Unassigned") as a small chip in each list row (ConversationList.jsx) */
+.inbox-item-assignee {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

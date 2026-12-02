@@ -360,8 +360,8 @@
   }
 }
 
-/* @media (max-width: 991px) – tablets: sidebar collapses to a 64px icon-only rail */
-@media (max-width: 991px) {
+/* @media (max-width: 1200px) – tablets: sidebar collapses to a 64px icon-only rail */
+@media (max-width: 1200px) {
   /* .dashboard – narrow sidebar column */
   .dashboard {
     grid-template-columns: var(--sidebar-rail-w) minmax(0, 1fr);

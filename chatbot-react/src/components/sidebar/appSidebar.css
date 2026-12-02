@@ -199,8 +199,8 @@
   vertical-align: -2px;
 }
 
-/* @media (max-width: 991px) – tablets: sidebar becomes a 64px icon-only rail (labels, headings, counts and names hidden; groups are told apart by a hairline) */
-@media (max-width: 991px) {
+/* @media (max-width: 1200px) – tablets: sidebar becomes a 64px icon-only rail (labels, headings, counts and names hidden; groups are told apart by a hairline) */
+@media (max-width: 1200px) {
   .app-sidebar {
     align-items: center;
     padding: 12px 8px;

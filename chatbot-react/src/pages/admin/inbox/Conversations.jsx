@@ -21,6 +21,19 @@ import './conversations.css'
  * The list loads further pages and re-filters on the server; the thread loads its own messages.
  * Used in: routes/index.jsx (lazy-loaded route for urls.conversations).
  */
+// True while the window is at most 1200px wide: the contact panel is then a drawer (see conversations.css) closed by default.
+const NARROW_QUERY = '(max-width: 1200px)'
+function useNarrow() {
+  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.matchMedia(NARROW_QUERY).matches)
+  useEffect(() => {
+    const query = window.matchMedia(NARROW_QUERY)
+    const update = () => setNarrow(query.matches)
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+  return narrow
+}
+
 export default function Conversations() {
   const { t } = useTranslation()
   const dispatch = useDispatch()
@@ -34,6 +47,9 @@ export default function Conversations() {
   const [showThread, setShowThread] = useState(false)
   // Widths of the list and contact panels, the collapsed contact panel and the drag state (useInboxLayout.js).
   const panels = useInboxLayout()
+  const narrow = useNarrow()
+  // Narrow screens: whether the contact drawer is open (reset to closed when another conversation opens).
+  const [drawerOpen, setDrawerOpen] = useState(false)
   const { layout, attachBox, style: boxStyle } = panels
   const activeId = active?.id
   const activeUnread = active?.unread ?? 0
@@ -59,7 +75,9 @@ export default function Conversations() {
   }
 
   // Contact panel (and its drag handle) show only for an open conversation, unless the agent collapsed them.
-  const contactShown = Boolean(active) && !layout.collapsed
+  const contactOpen = narrow ? drawerOpen : !layout.collapsed
+  const toggleContact = narrow ? () => setDrawerOpen((open) => !open) : panels.toggleContact
+  const contactShown = Boolean(active) && contactOpen
   const className = ['inbox', showThread && 'is-thread-open', panels.resizing && 'is-resizing', !contactShown && 'is-contact-hidden']
     .filter(Boolean)
     .join(' ')
@@ -77,7 +95,7 @@ export default function Conversations() {
       >
         {layout.collapsed ? <PanelRightOpen size={18} /> : <PanelRightClose size={18} />}
       </button>
-      {!panels.isDefault && (
+      {!narrow && !panels.isDefault && (
         <button
           type="button"
           className="icon-btn inbox-layout-btn"
@@ -118,7 +136,7 @@ export default function Conversations() {
           onDragChange={panels.setResizing}
         />
       )}
-      {active && <ContactPanel conversation={active} />}
+      {active && <ContactPanel conversation={active} onClose={toggleContact} />}
     </div>
   )
 }

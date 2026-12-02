@@ -4,7 +4,7 @@
 // Styled by ./conversations.css (.inbox-list, .inbox-item, .inbox-tabs, .inbox-filters ...).
 // Rendered by pages/admin/inbox/Conversations.jsx.
 import { useEffect, useState } from 'react'
-import { AlarmClock, Flag, Inbox, Megaphone, Search, SlidersHorizontal, Timer } from 'lucide-react'
+import { AlarmClock, Flag, Inbox, Megaphone, Search, SlidersHorizontal, Timer, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import Avatar from 'components/shared/Avatar/Avatar'
@@ -293,15 +293,17 @@ export default function ConversationList({ activeId, onSelect }) {
                       <Megaphone size={10} /> {t('inbox.ad', { name: adName(conversation.adReferral) })}
                     </span>
                   )}
-                  {conversation.labels.length > 0 && (
-                    <div className="inbox-item-labels">
-                      {conversation.labels.map((label) => (
-                        <span key={label} className="badge tag-dot">
-                          #{label}
-                        </span>
-                      ))}
-                    </div>
-                  )}
+                  <div className="inbox-item-labels">
+                    <span className={conversation.assignee ? 'badge inbox-item-assignee' : 'badge badge-amber inbox-item-assignee'}>
+                      <UserRound size={10} />{' '}
+                      {conversation.assignee === 'me' ? t('common.you') : (conversation.assignee ?? t('inbox.tabs.unassigned'))}
+                    </span>
+                    {conversation.labels.map((label) => (
+                      <span key={label} className="badge tag-dot">
+                        #{label}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </button>
             )

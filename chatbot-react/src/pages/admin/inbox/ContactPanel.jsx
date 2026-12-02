@@ -1,6 +1,5 @@
-// Right column of the inbox, in two tabs. Contact Details: the contact with call / WhatsApp / email buttons, details, tags
-// and private notes. Conversation Info: status, assignee and the customer's rating, editable conversation tags and previous
-// threads.
+// Right column of the inbox: one scrolling profile panel (banner card with the contact and call / WhatsApp / email buttons, then
+// conversation info, contact details, tags, private notes and previous threads). Docked on desktop, a drawer on smaller screens.
 // Styled by ./conversations.css (.inbox-contact, .inbox-contact-section, .tag-editor ...).
 // Rendered by pages/admin/inbox/Conversations.jsx when a conversation is open.
 import { useEffect, useState } from 'react'
@@ -113,7 +112,7 @@ function Stars({ score }) {
  * Read-only side panel for the open `conversation` and its contact.
  * Used in: pages/admin/inbox/Conversations.jsx (rendered only when `active` exists).
  */
-export default function ContactPanel({ conversation }) {
+export default function ContactPanel({ conversation, onClose = null }) {
   const { t } = useTranslation()
   const { contact } = conversation
   const dispatch = useDispatch()
@@ -155,136 +154,128 @@ export default function ContactPanel({ conversation }) {
     { id: 'city', Icon: MapPin, value: contact.city },
     { id: 'company', Icon: Building2, value: contact.company },
   ].filter((row) => row.value)
-  // Which of the two tabs is open: the contact's own details, or this conversation's info.
-  const [tab, setTab] = useState('contact')
+  const assignee = conversation.assignee === 'me' ? t('common.you') : (conversation.assignee ?? t('inbox.tabs.unassigned'))
+  const place = [contact.city, contact.company].filter(Boolean).join(' · ')
 
   return (
     <aside className="inbox-contact" aria-label={t('contactPanel.label')}>
-      {/* Section: Contact Details / Conversation Info tabs */}
-      <div className="inbox-contact-tabs" role="tablist">
-        {['contact', 'info'].map((id) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={tab === id}
-            className={tab === id ? 'is-active' : ''}
-            onClick={() => setTab(id)}
-          >
-            {t(id === 'contact' ? 'contactPanel.tabContact' : 'contactPanel.tabInfo')}
-          </button>
-        ))}
+      {/* Section: profile card – banner, close button, avatar, name, place, channel and quick actions */}
+      <div className="inbox-contact-card">
+        <div className="inbox-contact-banner" aria-hidden="true" />
+        <div className="inbox-contact-bar">
+          <h2>{t('contactPanel.label')}</h2>
+          {onClose && (
+            <button type="button" className="icon-btn" aria-label={t('inbox.hideContact')} title={t('inbox.hideContact')} onClick={onClose}>
+              <X size={16} />
+            </button>
+          )}
+        </div>
+        <div className="inbox-contact-profile">
+          <Avatar name={contact.name} size="lg" />
+          <strong>{contact.name}</strong>
+          {place && (
+            <span className="inbox-contact-place">
+              <MapPin size={13} /> {place}
+            </span>
+          )}
+          <ChannelIcon inbox={conversation.inbox} withLabel />
+        </div>
+        {actions.length > 0 && (
+          <div className="inbox-contact-actions">
+            {actions.map(({ id, Icon, label, href, external }) => (
+              <a key={id} className="inbox-contact-action" href={href} {...(external && { target: '_blank', rel: 'noopener noreferrer' })}>
+                <Icon size={16} aria-hidden="true" />
+                <span>{label}</span>
+              </a>
+            ))}
+          </div>
+        )}
       </div>
 
-      {tab === 'contact' && (
-        <>
-          {/* Section: avatar, name, phone and channel */}
-          <div className="inbox-contact-head">
-            <Avatar name={contact.name} size="lg" />
-            <div className="inbox-contact-who">
-              <strong>{contact.name}</strong>
-              {contact.phone && <span>{contact.phone}</span>}
-              <ChannelIcon inbox={conversation.inbox} withLabel />
-            </div>
-          </div>
+      <div className="inbox-contact-body">
+        {/* Section: conversation status, inbox, assignee, start time, rating */}
+        <div className="inbox-contact-section">
+          <h3>{t('contactPanel.conversation')}</h3>
+          <dl>
+            <dt>{t('contactPanel.status')}</dt>
+            <dd>
+              <span className={`badge ${STATUS_BADGE[conversation.status]}`}>
+                {t(`status.${conversation.status}`, { defaultValue: conversation.status })}
+              </span>
+            </dd>
+            <dt>{t('admin.nav.inbox')}</dt>
+            <dd>{t(`channels.${conversation.inbox?.toLowerCase()}`, { defaultValue: conversation.inbox })}</dd>
+            <dt>{t('contactPanel.assignee')}</dt>
+            <dd>{assignee}</dd>
+            <dt>{t('contactPanel.started')}</dt>
+            <dd>{relativeTime(conversation.firstMessage?.createdAt ?? conversation.createdAt)}</dd>
+            {conversation.rating && (
+              <>
+                <dt>{t('rating.customer')}</dt>
+                <dd>
+                  <Stars score={conversation.rating.score} />
+                </dd>
+              </>
+            )}
+          </dl>
+          {conversation.rating?.comment && <p className="text-sm rating-comment">“{conversation.rating.comment}”</p>}
+        </div>
 
-          {/* Section: call / WhatsApp / email buttons */}
-          {actions.length > 0 && (
-            <div className="inbox-contact-actions">
-              {actions.map(({ id, Icon, label, href, external }) => (
-                <a key={id} className="inbox-contact-action" href={href} {...(external && { target: '_blank', rel: 'noopener noreferrer' })}>
-                  <Icon size={18} aria-hidden="true" />
-                  <span>{label}</span>
-                </a>
-              ))}
-            </div>
-          )}
-
-          {/* Section: contact details */}
-          {details.length > 0 && (
+        {/* Section: contact details */}
+        {details.length > 0 && (
+          <div className="inbox-contact-section">
+            <h3>{t('contactPanel.tabContact')}</h3>
             <ul className="inbox-contact-details">
               {details.map(({ id, Icon, value }) => (
                 <li key={id}>
-                  <Icon size={15} /> {value}
+                  <Icon size={15} /> <span>{value}</span>
                 </li>
               ))}
             </ul>
-          )}
-
-          {/* Section: contact tags (from the Contact record) */}
-          <div className="inbox-contact-section">
-            <h3>{t('tags.title')}</h3>
-            <div className="inbox-item-labels">
-              {contactTags.length === 0 && <span className="text-sm muted">{t('tags.none')}</span>}
-              {contactTags.map((label) => (
-                <span key={label} className="badge badge-blue tag-dot">
-                  {label}
-                </span>
-              ))}
-            </div>
           </div>
+        )}
 
-          {/* Section: private notes stored on the contact */}
-          <div className="inbox-contact-section">
-            <h3>{t('contactPanel.notes')}</h3>
-            <p className="text-sm">{contact.notes?.trim() || t('contactPanel.noNotes')}</p>
-          </div>
-        </>
-      )}
-
-      {tab === 'info' && (
-        <>
-      {/* Section: conversation status, inbox, assignee, start time */}
-      <div className="inbox-contact-section">
-        <h3>{t('contactPanel.conversation')}</h3>
-        <dl>
-          <dt>{t('contactPanel.status')}</dt>
-          <dd>
-            <span className={`badge ${STATUS_BADGE[conversation.status]}`}>
-              {t(`status.${conversation.status}`, { defaultValue: conversation.status })}
-            </span>
-          </dd>
-          <dt>{t('admin.nav.inbox')}</dt>
-          <dd>{t(`channels.${conversation.inbox?.toLowerCase()}`, { defaultValue: conversation.inbox })}</dd>
-          <dt>{t('contactPanel.assignee')}</dt>
-          <dd>{conversation.assignee === 'me' ? t('common.you') : (conversation.assignee ?? t('inbox.tabs.unassigned'))}</dd>
-          <dt>{t('contactPanel.started')}</dt>
-          <dd>{relativeTime(conversation.firstMessage?.createdAt ?? conversation.createdAt)}</dd>
-          {conversation.rating && (
-            <>
-              <dt>{t('rating.customer')}</dt>
-              <dd>
-                <Stars score={conversation.rating.score} />
-              </dd>
-            </>
-          )}
-        </dl>
-        {conversation.rating?.comment && <p className="text-sm rating-comment">“{conversation.rating.comment}”</p>}
-      </div>
-
-      {/* Section: editable conversation tags */}
-      <div className="inbox-contact-section">
-        <h3>{t('tags.conversationTags')}</h3>
-        <TagEditor conversation={conversation} />
-      </div>
-
-      {/* Section: previous conversations (first message of each). Admins only: agents cannot load the history. */}
-      {canSeeHistory && (
+        {/* Section: contact tags (from the Contact record) */}
         <div className="inbox-contact-section">
-          <h3>{t('contactPanel.previous')}</h3>
-          {history.length === 0 ? (
-            <span className="text-sm muted">{t('contactPanel.firstConversation')}</span>
-          ) : (
-            history.map((item) => (
-              <p key={item.id} className="text-sm">
-                {item.firstText || item.preview}
-              </p>
-            ))
-          )}
+          <h3>{t('tags.title')}</h3>
+          <div className="inbox-item-labels">
+            {contactTags.length === 0 && <span className="text-sm muted">{t('tags.none')}</span>}
+            {contactTags.map((label) => (
+              <span key={label} className="badge badge-blue tag-dot">
+                {label}
+              </span>
+            ))}
+          </div>
         </div>
-      )}
-        </>
-      )}
+
+        {/* Section: editable conversation tags */}
+        <div className="inbox-contact-section">
+          <h3>{t('tags.conversationTags')}</h3>
+          <TagEditor conversation={conversation} />
+        </div>
+
+        {/* Section: private notes stored on the contact */}
+        <div className="inbox-contact-section">
+          <h3>{t('contactPanel.notes')}</h3>
+          <p className="text-sm">{contact.notes?.trim() || t('contactPanel.noNotes')}</p>
+        </div>
+
+        {/* Section: previous conversations (first message of each). Admins only: agents cannot load the history. */}
+        {canSeeHistory && (
+          <div className="inbox-contact-section">
+            <h3>{t('contactPanel.previous')}</h3>
+            {history.length === 0 ? (
+              <span className="text-sm muted">{t('contactPanel.firstConversation')}</span>
+            ) : (
+              history.map((item) => (
+                <p key={item.id} className="text-sm">
+                  {item.firstText || item.preview}
+                </p>
+              ))
+            )}
+          </div>
+        )}
+      </div>
     </aside>
   )
 }
