@@ -1556,3 +1556,11 @@
     grid-template-columns: clamp(240px, 32vw, var(--inbox-list-w, 300px)) 0 minmax(0, 1fr);
   }
 }
+
+/* Values in the Conversation list are right-aligned, including the channel badge in the "Inbox" row */
+.inbox-contact-section dd {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}

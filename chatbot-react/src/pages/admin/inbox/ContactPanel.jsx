@@ -178,7 +178,6 @@ export default function ContactPanel({ conversation, onClose = null }) {
               <MapPin size={13} /> {place}
             </span>
           )}
-          <ChannelIcon inbox={conversation.inbox} withLabel />
         </div>
         {actions.length > 0 && (
           <div className="inbox-contact-actions">
@@ -204,7 +203,9 @@ export default function ContactPanel({ conversation, onClose = null }) {
               </span>
             </dd>
             <dt>{t('admin.nav.inbox')}</dt>
-            <dd>{t(`channels.${conversation.inbox?.toLowerCase()}`, { defaultValue: conversation.inbox })}</dd>
+            <dd>
+              <ChannelIcon inbox={conversation.inbox} withLabel />
+            </dd>
             <dt>{t('contactPanel.assignee')}</dt>
             <dd>{assignee}</dd>
             <dt>{t('contactPanel.started')}</dt>
