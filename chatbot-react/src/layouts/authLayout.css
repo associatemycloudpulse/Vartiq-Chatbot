@@ -43,9 +43,9 @@
   justify-content: center;
 }
 
-/* .authCard – the form box on ForgotPassword.jsx (the sign-in page has its own .signinCard in pages/auth/signIn/signIn.css); slides up using the global rise-in animation */
+/* .authCard – the form box on ForgotPassword.jsx (the sign-in page has its own .signinCard in pages/auth/signIn/signIn.css); slides up using the global riseIn animation */
 .authCard {
-  animation: rise-in 0.6s var(--ease-out) both;
+  animation: riseIn 0.6s var(--easeOut) both;
 }
 
 /* .authCard – limits the form box to 420px wide */
@@ -55,7 +55,7 @@
 
 /* .authCard h1 – the form heading, e.g. "Sign in to Vartiq" */
 .authCard h1 {
-  font-family: var(--font-display);
+  font-family: var(--fontDisplay);
   font-size: clamp(26px, 4vw, 32px);
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -95,11 +95,11 @@
   height: 4px;
   border-radius: 999px;
   background: var(--line);
-  transition: background 0.3s var(--ease-out);
+  transition: background 0.3s var(--easeOut);
 }
 
 .authSteps li.isDone {
-  background: var(--grad-brand);
+  background: var(--gradBrand);
 }
 
 /* .authNote – the Resend code button under the verify button (ForgotPassword.jsx code step) */
@@ -122,12 +122,12 @@
 .authLegal {
   font-size: 13px;
   text-align: center;
-  color: var(--ink-2);
+  color: var(--ink2);
 }
 
 /* .authLegal a – underlined Terms / Privacy policy links */
 .authLegal a {
-  color: var(--ink-2);
+  color: var(--ink2);
   text-decoration: underline;
 }
 
@@ -139,7 +139,7 @@
   justify-content: center;
   padding: 48px;
   overflow: hidden;
-  background: var(--grad-night);
+  background: var(--gradNight);
 }
 
 /* .authAside::before – faint grid-line pattern over the promo panel, fading out towards the bottom */
@@ -147,7 +147,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--grid-lines);
+  background: var(--gridLines);
   -webkit-mask-image: linear-gradient(to bottom, #000, transparent 80%);
   mask-image: linear-gradient(to bottom, #000, transparent 80%);
 }
@@ -167,7 +167,7 @@
   flex-direction: column;
   gap: 12px;
   padding: 18px;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadowLg);
 }
 
 /* .authPreviewRow – one message row (avatar + bubble) in the sample chat */
@@ -186,7 +186,7 @@
   line-height: 1.5;
 }
 
-/* .authPreviewRow.isContact p – customer's bubble: light grey (--line, because --line-2 equals the card colour in dark mode) */
+/* .authPreviewRow.isContact p – customer's bubble: light grey (--line, because --line2 equals the card colour in dark mode) */
 .authPreviewRow.isContact p {
   background: var(--line);
 }
@@ -198,7 +198,7 @@
 
 /* .authPreviewRow.isTeam p – the team's bubble: soft brand tint */
 .authPreviewRow.isTeam p {
-  background: var(--brand-soft);
+  background: var(--brandSoft);
   color: var(--ink);
 }
 
@@ -245,16 +245,16 @@
    --step is 0, 1, 2 ...; the first line starts after 0.3s */
 .showcaseStep {
   opacity: 0;
-  animation: showcase-in 0.5s var(--ease-out) forwards;
+  animation: showcaseIn 0.5s var(--easeOut) forwards;
   animation-delay: calc(0.3s + var(--step) * 0.5s);
 }
 
 /* The points of the open role fade in again when the role changes */
 .authPoints {
-  animation: showcase-in 0.4s var(--ease-out) both;
+  animation: showcaseIn 0.4s var(--easeOut) both;
 }
 
-@keyframes showcase-in {
+@keyframes showcaseIn {
   from {
     opacity: 0;
     transform: translateY(8px);

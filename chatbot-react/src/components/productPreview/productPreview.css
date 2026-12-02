@@ -10,9 +10,9 @@
 .productPreview {
   padding: 12px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-xl);
-  background: rgb(var(--card-rgb) / 0.8);
-  box-shadow: var(--shadow-lg);
+  border-radius: var(--radiusXl);
+  background: rgb(var(--cardRgb) / 0.8);
+  box-shadow: var(--shadowLg);
   backdrop-filter: blur(6px);
 }
 
@@ -23,7 +23,7 @@
   margin-bottom: 12px;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radiusLg);
   background: var(--surface);
 }
 
@@ -60,14 +60,14 @@
   width: 34px;
   height: 34px;
   border-radius: var(--radius);
-  background: var(--line-2);
+  background: var(--line2);
   color: var(--muted);
 }
 
 /* .ppTabs button.isActive .ppTabIcon – icon box of the selected tab turns brand coloured */
 .ppTabs button.isActive .ppTabIcon {
   background: var(--brand);
-  color: var(--on-brand);
+  color: var(--onBrand);
 }
 
 /* .ppWindow – fixed-height fake app window that shows the active panel (ProductPreview.jsx) */
@@ -75,7 +75,7 @@
   height: 420px;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radiusLg);
   background: var(--white);
   font-size: 13px;
   text-align: left;
@@ -110,12 +110,12 @@
   display: flex;
   gap: 10px;
   padding: 12px 14px;
-  border-bottom: 1px solid var(--line-2);
+  border-bottom: 1px solid var(--line2);
 }
 
 /* .ppListItem.isActive – the first (selected) conversation: tinted with a brand bar on the left */
 .ppListItem.isActive {
-  background: var(--brand-softer);
+  background: var(--brandSofter);
   box-shadow: inset 2px 0 0 var(--brand);
 }
 
@@ -136,7 +136,7 @@
 .ppMeta {
   display: block;
   font-size: 11px;
-  color: var(--muted-2);
+  color: var(--muted2);
 }
 
 /* .ppThread – middle column: the open conversation */
@@ -172,7 +172,7 @@
 .ppResolve {
   padding: 5px 10px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radiusSm);
   font-weight: 600;
 }
 
@@ -190,14 +190,14 @@
   max-width: 78%;
   padding: 9px 12px;
   border-radius: 12px;
-  background: var(--line-2);
+  background: var(--line2);
   line-height: 1.45;
 }
 
 /* .ppMsg.isOut – agent/bot reply bubble (brand tint, right) */
 .ppMsg.isOut {
   align-self: flex-end;
-  background: var(--brand-soft);
+  background: var(--brandSoft);
 }
 
 /* .ppDraft – dashed "Copilot draft" suggestion box pinned to the bottom of the messages */
@@ -206,10 +206,10 @@
   gap: 8px;
   margin-top: auto;
   padding: 10px 12px;
-  border: 1px dashed var(--brand-line);
+  border: 1px dashed var(--brandLine);
   border-radius: 10px;
-  background: var(--brand-softer);
-  color: var(--ink-2);
+  background: var(--brandSofter);
+  color: var(--ink2);
 }
 
 /* .ppDraft svg – violet sparkle icon in the Copilot draft */
@@ -244,7 +244,7 @@
 /* .ppContact dt – small grey detail label ("Email", "Location") */
 .ppContact dt {
   font-size: 11px;
-  color: var(--muted-2);
+  color: var(--muted2);
 }
 
 /* .ppContact dd – detail value; long emails break onto new lines */
@@ -286,7 +286,7 @@
 /* .ppAgentStats strong – big stat value (e.g. 62%) */
 .ppAgentStats strong {
   display: block;
-  font-family: var(--font-display);
+  font-family: var(--fontDisplay);
   font-size: 24px;
 }
 
@@ -306,7 +306,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 12px 14px;
-  border-bottom: 1px solid var(--line-2);
+  border-bottom: 1px solid var(--line2);
 }
 
 /* .ppFaq p – the answer text, cut off with "…" on one line */
@@ -346,13 +346,13 @@
   align-items: center;
   gap: 14px;
   padding: 40px 20px;
-  background: var(--grad-brand);
-  color: var(--on-brand);
+  background: var(--gradBrand);
+  color: var(--onBrand);
 }
 
 /* .ppHelpHero strong – the "How can we help?" heading */
 .ppHelpHero strong {
-  font-family: var(--font-display);
+  font-family: var(--fontDisplay);
   font-size: 26px;
 }
 
@@ -365,7 +365,7 @@
   padding: 11px 14px;
   border-radius: var(--radius);
   background: var(--white);
-  color: var(--muted-2);
+  color: var(--muted2);
 }
 
 /* .ppHelpGrid – 4-column grid of article categories */

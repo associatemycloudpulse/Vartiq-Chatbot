@@ -23,7 +23,7 @@ export default function HelpCenterSection() {
   const [active, setActive] = useState(HELP_CENTER_STEPS[0])
 
   return (
-    <section className="section" id="help-center">
+    <section className="section" id="helpCenter">
       <div className="container">
         <div className="hcGrid">
           {/* Section: heading, step tabs and link to the public help center */}

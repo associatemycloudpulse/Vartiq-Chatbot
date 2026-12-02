@@ -29,7 +29,7 @@ export default function ChannelIcon({ inbox, size = 12, withLabel = false }) {
   const name = CHANNELS[inbox] ? t(`channels.${key}`) : inbox
   return (
     <span className="channelChip" title={name}>
-      <span className={`channelIcon is${cap(key)}`} style={{ '--channel-size': `${size + 8}px` }} aria-hidden={withLabel ? 'true' : undefined} aria-label={withLabel ? undefined : name} role={withLabel ? undefined : 'img'}>
+      <span className={`channelIcon is${cap(key)}`} style={{ '--channelSize': `${size + 8}px` }} aria-hidden={withLabel ? 'true' : undefined} aria-label={withLabel ? undefined : name} role={withLabel ? undefined : 'img'}>
         <Icon size={size} />
       </span>
       {withLabel && <span className="channelName">{name}</span>}

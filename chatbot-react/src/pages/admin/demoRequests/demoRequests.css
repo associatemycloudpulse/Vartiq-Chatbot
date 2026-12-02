@@ -24,7 +24,7 @@
 
 .demoItem.isNew {
   border-left-color: var(--brand);
-  background: var(--brand-softer);
+  background: var(--brandSofter);
 }
 
 /* .demoRow – avatar, name/company, date and status on one line */

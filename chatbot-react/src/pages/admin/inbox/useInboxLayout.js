@@ -75,6 +75,6 @@ export function useInboxLayout() {
   const resetLayout = useCallback(() => setLayout({ list: LIST_WIDTH.def, contact: CONTACT_WIDTH.def, collapsed: false }), [])
 
   const isDefault = layout.list === LIST_WIDTH.def && layout.contact === CONTACT_WIDTH.def && !layout.collapsed
-  const style = { '--inbox-list-w': `${layout.list}px`, '--inbox-contact-w': `${layout.contact}px` }
+  const style = { '--inboxListW': `${layout.list}px`, '--inboxContactW': `${layout.contact}px` }
   return { attachBox, style, layout, isDefault, resizing, setResizing, setWidth, resetWidth, toggleContact, resetLayout, limitsFor }
 }

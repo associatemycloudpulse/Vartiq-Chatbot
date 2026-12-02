@@ -38,7 +38,7 @@ export default function Avatar({ name, size = 'md', bot = false, src = '' }) {
   // Bot variant: gradient background with a bot icon.
   if (bot) {
     return (
-      <span className={`avatar${sizeClass}`} style={{ background: 'var(--grad-brand)' }}>
+      <span className={`avatar${sizeClass}`} style={{ background: 'var(--gradBrand)' }}>
         <Bot size={size === 'sm' ? 14 : 18} />
       </span>
     )

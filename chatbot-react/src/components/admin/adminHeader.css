@@ -11,7 +11,7 @@
   flex-shrink: 0;
   align-items: center;
   gap: 16px;
-  height: var(--topbar-h);
+  height: var(--topbarH);
   padding: 0 24px;
   border-bottom: 1px solid var(--line);
   background: var(--surface);
@@ -24,7 +24,7 @@
   align-items: center;
   gap: 8px;
   min-width: 0;
-  color: var(--muted-2);
+  color: var(--muted2);
 }
 
 .topbarCrumbs h1 {
@@ -72,8 +72,8 @@
   gap: 6px;
   height: 24px;
   padding: 0 8px;
-  border-radius: var(--radius-sm);
-  background: var(--ok-soft);
+  border-radius: var(--radiusSm);
+  background: var(--okSoft);
   font-size: 12px;
   font-weight: 600;
   color: var(--ok);
@@ -89,7 +89,7 @@
 /* Not live: the first connection is being made, or it dropped and is being retried (amber), or the browser has no network (red) */
 .topbarLive.isConnecting,
 .topbarLive.isReconnecting {
-  background: var(--warn-soft);
+  background: var(--warnSoft);
   color: var(--warn);
 }
 
@@ -99,7 +99,7 @@
 }
 
 .topbarLive.isOffline {
-  background: var(--red-soft);
+  background: var(--redSoft);
   color: var(--red);
 }
 
@@ -111,8 +111,8 @@
 .topbarBell {
   display: grid;
   place-items: center;
-  width: var(--control-md);
-  height: var(--control-md);
+  width: var(--controlMd);
+  height: var(--controlMd);
   padding: 0;
   border: 1px solid transparent;
   border-radius: var(--radius);
@@ -133,7 +133,7 @@
 
 /* the sound is off: a quieter look */
 .topbarBell.isMuted {
-  color: var(--muted-2);
+  color: var(--muted2);
 }
 
 .topbarBell:disabled {

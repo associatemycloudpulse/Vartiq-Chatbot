@@ -59,8 +59,8 @@ export default function AgentSessions({ agentId, name }) {
   const list = Array.isArray(sessions) ? sessions : []
 
   return (
-    <section className="teamSessions" aria-labelledby="team-sessions-title">
-      <h4 id="team-sessions-title">
+    <section className="teamSessions" aria-labelledby="teamSessionsTitle">
+      <h4 id="teamSessionsTitle">
         <MonitorSmartphone size={15} /> {t('team.sessions.title')}
         {Array.isArray(sessions) && <span className="muted"> ({list.length})</span>}
       </h4>

@@ -138,11 +138,11 @@ export default function ContactFormModal({ contact, onClose }) {
 
         {/* Section: phone */}
         <div className="formField">
-          <label className="formLabel" htmlFor="contact-phone">
+          <label className="formLabel" htmlFor="contactPhone">
             {t('contacts.phone')}
           </label>
           <PhoneInput
-            id="contact-phone"
+            id="contactPhone"
             value={form.phone}
             hasError={Boolean(phoneError)}
             onChange={(phone, country) => {

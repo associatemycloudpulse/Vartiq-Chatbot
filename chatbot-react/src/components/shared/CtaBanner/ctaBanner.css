@@ -15,11 +15,11 @@
   gap: 32px;
   padding: 56px;
   overflow: hidden;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radiusXl);
   border: 1px solid rgb(255 255 255 / 0.08);
-  background: var(--grad-night);
-  color: var(--on-night);
-  box-shadow: var(--shadow-lg);
+  background: var(--gradNight);
+  color: var(--onNight);
+  box-shadow: var(--shadowLg);
 }
 
 /* .ctaBanner::after – decorative grid-line pattern fading in from the right edge */
@@ -27,7 +27,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--grid-lines);
+  background: var(--gridLines);
   -webkit-mask-image: linear-gradient(to left, #000, transparent 70%);
   mask-image: linear-gradient(to left, #000, transparent 70%);
   pointer-events: none;
@@ -42,7 +42,7 @@
 /* .ctaBanner .display2 – the banner headline (title prop) */
 .ctaBanner .display2 {
   max-width: 620px;
-  color: var(--on-night);
+  color: var(--onNight);
 }
 
 /* .ctaBanner p – the supporting sentence under the headline (text prop) */

@@ -142,12 +142,12 @@ export default function AgentFormModal({ agent, onClose, onSaved }) {
 
           {/* Section: phone (country code + number) */}
           <div className="formField">
-            <label className="formLabel" htmlFor="agent-phone">
+            <label className="formLabel" htmlFor="agentPhone">
               {t('contacts.phone')}{' '}
               <span className="muted">({t('common.optional')})</span>
             </label>
             <PhoneInput
-              id="agent-phone"
+              id="agentPhone"
               onlyCountry={PHONE_COUNTRY}
               value={form.phone}
               hasError={Boolean(errors.phone)}

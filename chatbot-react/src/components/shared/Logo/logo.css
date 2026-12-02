@@ -10,7 +10,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-display);
+  font-family: var(--fontDisplay);
   font-size: 24px;
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -20,7 +20,7 @@
 /* .logoMark – the gradient "V" + chat-bubble SVG icon (LogoMark in Logo.jsx; also used in AppSidebar.jsx) */
 .logoMark {
   flex-shrink: 0;
-  transition: transform 0.5s var(--ease-out);
+  transition: transform 0.5s var(--easeOut);
 }
 
 /* .logo.isStatic – the logo that is not a link (staff sign-in): it does not react to the mouse */
@@ -35,5 +35,5 @@
 
 /* .logo.isLight – white wordmark for dark backgrounds, applied by <Logo light /> (Logo.jsx; no page passes `light` yet) */
 .logo.isLight {
-  color: var(--on-night);
+  color: var(--onNight);
 }

@@ -13,7 +13,7 @@
   margin-top: 24px;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radiusLg);
   background: var(--line);
 }
 
@@ -27,7 +27,7 @@
 
 /* Big stat number */
 .solutionsStats strong {
-  font-family: var(--font-display);
+  font-family: var(--fontDisplay);
   font-size: 28px;
   letter-spacing: -0.03em;
 }
@@ -81,7 +81,7 @@
 /* .isActive – the currently selected industry tile gets a brand border and soft glow ring */
 .solutionTile.isActive {
   border-color: var(--brand);
-  box-shadow: 0 0 0 3px rgb(var(--brand-rgb) / 0.12);
+  box-shadow: 0 0 0 3px rgb(var(--brandRgb) / 0.12);
 }
 
 /* Hides IndustryShowcase's own tab buttons on this page, because the tiles above already act as the tabs */

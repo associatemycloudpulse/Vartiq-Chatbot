@@ -58,7 +58,7 @@
   align-items: center;
   gap: 14px;
   padding: 14px 0;
-  border-bottom: 1px solid var(--line-2);
+  border-bottom: 1px solid var(--line2);
 }
 
 /* Channel icon in an inbox row – removes the default margin of the shared .featureCardIcon */
@@ -97,7 +97,7 @@
 .settingsInviteForm {
   margin-bottom: 8px;
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--line-2);
+  border-bottom: 1px solid var(--line2);
 }
 
 /* .settingsInvite – "Invite" button, kept at the left instead of stretching (TeamTab in Settings.jsx) */
@@ -179,7 +179,7 @@
   padding-left: 20px;
   font-size: 14px;
   line-height: 1.55;
-  color: var(--ink-2);
+  color: var(--ink2);
 }
 
 /* Inline code (commands, env names) inside the steps */
@@ -187,7 +187,7 @@
 .messengerCopy code {
   padding: 1px 6px;
   border-radius: 6px;
-  background: var(--line-2);
+  background: var(--line2);
   font-size: 12.5px;
   word-break: break-all;
 }
@@ -252,7 +252,7 @@
 .quickReplyShortcut span {
   font-size: 18px;
   font-weight: 700;
-  color: var(--brand-dark);
+  color: var(--brandDark);
 }
 
 /* .quickReplyPlaceholders – clickable placeholder chips under the reply text */
@@ -269,8 +269,8 @@
 }
 
 .quickReplyPlaceholders .badge:hover {
-  background: var(--brand-soft);
-  color: var(--brand-dark);
+  background: var(--brandSoft);
+  color: var(--brandDark);
 }
 
 /* .quickReplyCode – the /shortcut at the start of a saved row */
@@ -278,7 +278,7 @@
   flex-shrink: 0;
   min-width: 110px;
   font-weight: 700;
-  color: var(--brand-dark);
+  color: var(--brandDark);
 }
 
 /* .quickReplyText – the saved text, at most two lines in the list */
@@ -287,7 +287,7 @@
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  color: var(--ink-2);
+  color: var(--ink2);
 }
 
 @media (max-width: 640px) {
@@ -343,7 +343,7 @@
 /* .templateRow – one template: head line (name, status, language, delete), the message and notes */
 .templateRow {
   padding: 12px 0;
-  border-bottom: 1px solid var(--line-2);
+  border-bottom: 1px solid var(--line2);
 }
 
 .templateRowHead {
@@ -376,7 +376,7 @@
   overflow: hidden;
   margin: 6px 0 0;
   font-size: 13px;
-  color: var(--ink-2);
+  color: var(--ink2);
   white-space: pre-wrap;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
@@ -392,9 +392,9 @@
 /* .templatePreview – the message as the customer will see it, with the sample values filled in */
 .templatePreview {
   padding: 10px 12px;
-  border: 1px solid var(--brand-line);
+  border: 1px solid var(--brandLine);
   border-radius: 10px;
-  background: var(--brand-softer);
+  background: var(--brandSofter);
   font-size: 13px;
   white-space: pre-wrap;
 }

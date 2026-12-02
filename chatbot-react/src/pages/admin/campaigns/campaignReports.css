@@ -20,9 +20,9 @@
   gap: 4px;
   padding: 18px 20px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-card);
+  border-radius: var(--radiusCard);
   background: var(--surface);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadowCard);
 }
 
 .reportCard span {
@@ -45,9 +45,9 @@
 .reportBox {
   margin-bottom: 24px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-card);
+  border-radius: var(--radiusCard);
   background: var(--surface);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadowCard);
   overflow: hidden;
 }
 
@@ -61,8 +61,8 @@
   font-family: inherit;
   font-size: 16px;
   font-weight: 700;
-  font-size: var(--fs-card);
-  font-weight: var(--fw-semi);
+  font-size: var(--fsCard);
+  font-weight: var(--fwSemi);
 }
 
 /* .reportTableBox – the table scrolls sideways inside its card */
@@ -120,7 +120,7 @@
 
 .reportLink {
   font-weight: 600;
-  color: var(--accent-soft-ink);
+  color: var(--accentSoftInk);
 }
 
 .reportLink:hover {

@@ -12,7 +12,7 @@
   position: relative;
   padding: 72px 0 64px;
   overflow: hidden;
-  background: var(--grad-night);
+  background: var(--gradNight);
   text-align: center;
 }
 
@@ -21,7 +21,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--grid-lines);
+  background: var(--gridLines);
   -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
   mask-image: linear-gradient(to bottom, #000, transparent);
 }
@@ -38,21 +38,21 @@
 /* "Help center" eyebrow pill – brand-green tinted, fully rounded version for the dark background (a white tint read as a grey button) */
 .hcHero .eyebrow {
   padding: 6px 14px;
-  border-color: rgb(var(--brand-rgb) / 0.45);
+  border-color: rgb(var(--brandRgb) / 0.45);
   border-radius: 999px;
-  background: rgb(var(--brand-rgb) / 0.16);
-  color: var(--on-night);
+  background: rgb(var(--brandRgb) / 0.16);
+  color: var(--onNight);
 }
 
 /* Book icon in the brand green, so the pill reads as a label and not as a control */
 .hcHero .eyebrow svg {
   flex-shrink: 0;
-  color: var(--brand-light);
+  color: var(--brandLight);
 }
 
 /* Hero heading in light text on the dark background */
 .hcHero .display1 {
-  color: var(--on-night);
+  color: var(--onNight);
 }
 
 /* .hcSearch – wrapper of the article search box in the hero (HelpCenter.jsx) */
@@ -67,7 +67,7 @@
   border: 0;
   border-radius: var(--radius);
   font-size: 16px;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadowLg);
 }
 
 /* .hcCategories – 4-column grid of category filter cards (HelpCenter.jsx) */
@@ -98,7 +98,7 @@
 /* .isActive – the currently selected category gets a brand border and soft glow ring */
 .hcCategory.isActive {
   border-color: var(--brand);
-  box-shadow: 0 0 0 3px rgb(var(--brand-rgb) / 0.12);
+  box-shadow: 0 0 0 3px rgb(var(--brandRgb) / 0.12);
 }
 
 /* Category name */
@@ -140,7 +140,7 @@
   align-items: center;
   gap: 16px;
   padding: 18px 22px;
-  border-bottom: 1px solid var(--line-2);
+  border-bottom: 1px solid var(--line2);
 }
 
 /* No divider under the last article row */
@@ -150,7 +150,7 @@
 
 /* Hover: light brand tint on the article row */
 .hcArticleRow:hover {
-  background: var(--brand-softer);
+  background: var(--brandSofter);
 }
 
 /* Title + excerpt block of a row; takes the remaining width */
@@ -170,7 +170,7 @@
 
 /* Chevron arrow at the end of each row */
 .hcArticleRow > svg {
-  color: var(--muted-2);
+  color: var(--muted2);
 }
 
 /* .hcArticleViews – eye icon + view count on each article row (HelpCenter.jsx) */
@@ -190,8 +190,8 @@
   gap: 24px;
   margin-top: 48px;
   padding: 28px 32px;
-  background: var(--brand-softer);
-  border-color: var(--brand-line);
+  background: var(--brandSofter);
+  border-color: var(--brandLine);
 }
 
 /* Small gap between the "Still need help?" heading and its text */
@@ -257,7 +257,7 @@
   padding: 28px 0;
   font-size: 17px;
   line-height: 1.75;
-  color: var(--ink-2);
+  color: var(--ink2);
 }
 
 /* .articleFeedback – "Was this article helpful?" card with Yes / No buttons (Article.jsx) */
@@ -286,11 +286,10 @@
 .articleAside h2 {
   font-size: 14px;
   font-weight: 700;
-  text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--muted);
-  font-size: var(--fs-body);
-  font-weight: var(--fw-semi);
+  font-size: var(--fsBody);
+  font-weight: var(--fwSemi);
 }
 
 /* Each related-article link, shown as a bordered box */

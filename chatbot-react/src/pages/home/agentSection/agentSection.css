@@ -1,7 +1,7 @@
 /*
  * agentSection.css
  * Imported by: src/pages/home/agentSection/AgentSection.jsx
- * Styles the "Team inbox" section of the home page (id="team-inbox", rendered by Home.jsx right after Hero and
+ * Styles the "Team inbox" section of the home page (id="teamInbox", rendered by Home.jsx right after Hero and
  * before Omnichannel).
  * Parts: step tabs + sample visual (inbox / reply / notes / resolve) and the outcome bars some pages reuse.
  * The feature cards at the bottom use global .featureCard styles.
@@ -31,7 +31,7 @@
   gap: 16px;
   padding: 18px 20px;
   border: 1px solid transparent;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radiusLg);
   background: transparent;
   text-align: left;
   transition: background 0.15s, border-color 0.15s;
@@ -51,10 +51,10 @@
 
 /* .agentStepNum – "01", "02"… number at the left of each step tab (grey by default) */
 .agentStepNum {
-  font-family: var(--font-display);
+  font-family: var(--fontDisplay);
   font-size: 15px;
   font-weight: 700;
-  color: var(--muted-2);
+  color: var(--muted2);
 }
 
 /* Number turns brand colour on the active step */
@@ -89,14 +89,14 @@
   min-height: 380px;
   padding: 32px;
   background:
-    radial-gradient(circle at 20% 0%, rgb(var(--brand-rgb) / 0.08), transparent 50%),
+    radial-gradient(circle at 20% 0%, rgb(var(--brandRgb) / 0.08), transparent 50%),
     var(--surface);
 }
 
-/* The current StepVisual root: capped width, pops in (global pop-in keyframes) whenever the step changes */
+/* The current StepVisual root: capped width, pops in (global popIn keyframes) whenever the step changes */
 .agentVisual > div {
   width: min(420px, 100%);
-  animation: pop-in 0.2s ease;
+  animation: popIn 0.2s ease;
 }
 
 /* ===== "learn" step visual: list of synced knowledge sources ===== */
@@ -145,7 +145,7 @@
   gap: 12px;
   padding: 18px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radiusLg);
   background: var(--white);
   box-shadow: var(--shadow);
 }
@@ -182,7 +182,7 @@
   gap: 10px;
   padding: 10px 12px;
   border-radius: var(--radius);
-  background: var(--amber-soft);
+  background: var(--amberSoft);
   font-size: 14px;
 }
 

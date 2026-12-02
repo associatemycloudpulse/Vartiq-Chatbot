@@ -43,7 +43,7 @@
 /* .hcDelete – "Delete" button of the editor, pushed to the left and shown in red (ArticleEditor.jsx) */
 .btn.hcDelete {
   margin-right: auto;
-  border-color: var(--red-line);
+  border-color: var(--redLine);
   color: var(--red);
 }
 

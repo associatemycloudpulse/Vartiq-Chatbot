@@ -81,8 +81,8 @@ export default function NotificationSection() {
   }
 
   return (
-    <section className="profilePanel" aria-labelledby="profile-notify-title">
-      <ProfileSectionHead id="profile-notify-title" icon={BellRing} title={t('profile.notifications')} intro={t('profile.notificationsIntro')} />
+    <section className="profilePanel" aria-labelledby="profileNotifyTitle">
+      <ProfileSectionHead id="profileNotifyTitle" icon={BellRing} title={t('profile.notifications')} intro={t('profile.notificationsIntro')} />
       <form className="form profileForm" onSubmit={onSubmit} noValidate>
         <label className="checkbox">
           <input type="checkbox" checked={form.enabled} onChange={update('enabled')} />

@@ -15,7 +15,7 @@
   margin-left: 6px;
   font-size: 12px;
   font-weight: 600;
-  color: var(--muted-2);
+  color: var(--muted2);
 }
 
 /* Count on the selected filter follows its darker text */
@@ -25,7 +25,7 @@
 
 /* .teamEmail – email column; long addresses wrap instead of widening the table (Team.jsx) */
 .teamEmail {
-  color: var(--ink-2);
+  color: var(--ink2);
   word-break: break-word;
 }
 
@@ -51,7 +51,7 @@
 /* .teamDanger – the Deactivate icon button turns red on hover (Team.jsx) */
 .teamDanger:hover:not(:disabled) {
   color: var(--red);
-  background: var(--red-soft);
+  background: var(--redSoft);
 }
 
 /* Disabled row buttons (already inactive / request running) */
@@ -76,7 +76,7 @@
 }
 
 .teamPasswordMode {
-  background: var(--bg-soft, rgb(var(--brand-rgb) / 0.06));
+  background: var(--bgSoft, rgb(var(--brandRgb) / 0.06));
 }
 
 .teamPasswordMode button {
@@ -87,21 +87,21 @@
 
 /* The dialog is drawn outside .adminPanel, so the chosen option is styled here: solid accent chip, white text. */
 .teamPasswordMode button.isActive {
-  background: var(--grad-brand);
-  color: var(--on-brand);
-  box-shadow: 0 2px 8px rgb(var(--brand-rgb) / 0.3);
+  background: var(--gradBrand);
+  color: var(--onBrand);
+  box-shadow: 0 2px 8px rgb(var(--brandRgb) / 0.3);
 }
 
 .teamPasswordMode button:hover:not(.isActive) {
-  background: rgb(var(--brand-rgb) / 0.1);
+  background: rgb(var(--brandRgb) / 0.1);
   color: var(--ink);
 }
 
 /* .teamFormError – server error above the form buttons, in a soft red box (AgentFormModal.jsx) */
 .teamFormError {
   padding: 10px 12px;
-  border-radius: var(--radius-sm);
-  background: var(--red-soft);
+  border-radius: var(--radiusSm);
+  background: var(--redSoft);
 }
 
 /* .teamDetails – stacked content of the agent details dialog (AgentDetailsModal.jsx) */
@@ -121,8 +121,8 @@
 .teamDetailsHead h3 {
   margin-bottom: 4px;
   font-size: 18px;
-  font-size: var(--fs-panel);
-  font-weight: var(--fw-semi);
+  font-size: var(--fsPanel);
+  font-weight: var(--fwSemi);
 }
 
 /* .teamDetailsSync – "loading the latest details" / error + retry line */
@@ -136,7 +136,7 @@
 /* .teamDetailsList – label / value rows with dividers (AgentDetailsModal.jsx) */
 .teamDetailsList {
   margin: 0;
-  border-top: 1px solid var(--line-2);
+  border-top: 1px solid var(--line2);
 }
 
 .teamDetailsList > div {
@@ -144,7 +144,7 @@
   grid-template-columns: 130px minmax(0, 1fr);
   gap: 12px;
   padding: 10px 0;
-  border-bottom: 1px solid var(--line-2);
+  border-bottom: 1px solid var(--line2);
   font-size: 14px;
 }
 

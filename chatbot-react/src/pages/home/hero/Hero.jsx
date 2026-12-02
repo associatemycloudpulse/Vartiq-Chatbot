@@ -117,7 +117,7 @@ export default function Hero() {
         <div className="heroGridFloor" aria-hidden="true" />
         <div className="container heroInner">
           <div className="heroCopy">
-            <Link to={`${urls.features}#team-inbox`} className="heroAnnounce">
+            <Link to={`${urls.features}#teamInbox`} className="heroAnnounce">
               <span className="heroAnnounceTag">{t('reports.new')}</span>
               {t('home.hero.announce')}
               <ArrowRight size={16} />

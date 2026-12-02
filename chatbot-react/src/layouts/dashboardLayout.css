@@ -9,7 +9,7 @@
 /* .dashboard – 2-column grid: 240px sidebar + main content, full screen height (AdminLayout.jsx) */
 .dashboard {
   display: grid;
-  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  grid-template-columns: var(--sidebarW) minmax(0, 1fr);
   height: 100vh;
   height: 100dvh;
   background: var(--white);
@@ -56,25 +56,25 @@
 .availabilityTrigger:focus-visible {
   outline: none;
   border-color: var(--brand);
-  box-shadow: 0 0 0 3px rgb(var(--brand-rgb) / 0.15);
+  box-shadow: 0 0 0 3px rgb(var(--brandRgb) / 0.15);
 }
 
 /* The pill takes its status colour: green Online, yellow Busy, red Offline (listed after :hover so the colour stays) */
 .availabilityTrigger.isOnline {
   border-color: color-mix(in srgb, var(--green) 45%, transparent);
-  background: var(--green-soft);
+  background: var(--greenSoft);
   color: var(--green);
 }
 
 .availabilityTrigger.isBusy {
-  border-color: var(--amber-line);
-  background: var(--amber-soft);
+  border-color: var(--amberLine);
+  background: var(--amberSoft);
   color: var(--amber);
 }
 
 .availabilityTrigger.isOffline {
-  border-color: var(--red-line);
-  background: var(--red-soft);
+  border-color: var(--redLine);
+  background: var(--redSoft);
   color: var(--red);
 }
 
@@ -120,7 +120,7 @@
   width: 100%;
   padding: 8px 10px;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radiusSm);
   background: none;
   color: var(--ink);
   font-size: 14px;
@@ -188,12 +188,12 @@
 
 /* .pageHeader h1 – the dashboard page title */
 .pageHeader h1 {
-  font-family: var(--font-display);
+  font-family: var(--fontDisplay);
   font-size: 26px;
   font-weight: 700;
   letter-spacing: -0.03em;
-  font-size: var(--fs-page);
-  font-weight: var(--fw-bold);
+  font-size: var(--fsPage);
+  font-weight: var(--fwBold);
 }
 
 /* .pageHeader p – short description under the page title */
@@ -233,7 +233,7 @@
 .statCard strong {
   display: block;
   margin-top: 6px;
-  font-family: var(--font-display);
+  font-family: var(--fontDisplay);
   font-size: 28px;
   letter-spacing: -0.03em;
 }
@@ -263,7 +263,6 @@
   font-size: 12px;
   font-weight: 600;
   text-align: left;
-  text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--muted);
   white-space: nowrap;
@@ -272,7 +271,7 @@
 /* .table td – body cells with a light divider line */
 .table td {
   padding: 12px 16px;
-  border-bottom: 1px solid var(--line-2);
+  border-bottom: 1px solid var(--line2);
   vertical-align: middle;
 }
 
@@ -289,7 +288,7 @@
 /* tr.isClickable:hover / tr.isSelected – row highlight on mouse over, and for the selected contact (Contacts.jsx) */
 .table tbody tr.isClickable:hover,
 .table tbody tr.isSelected {
-  background: var(--brand-softer);
+  background: var(--brandSofter);
 }
 
 /* .cellUser – table cell with avatar + name + subtitle (Contacts.jsx, Reports.jsx, ProductPreview.jsx) */
@@ -363,7 +362,7 @@
 @media (max-width: 1200px) {
   /* .dashboard – narrow sidebar column */
   .dashboard {
-    grid-template-columns: var(--sidebar-rail-w) minmax(0, 1fr);
+    grid-template-columns: var(--sidebarRailW) minmax(0, 1fr);
   }
 }
 
@@ -385,6 +384,26 @@
 
 /* @media (max-width: 640px) – phones: sidebar moves to a bottom tab bar, page padding shrinks */
 @media (max-width: 640px) {
+  /* Tables fit the screen instead of scrolling sideways: tighter cells, long emails / names wrap, the avatar keeps its round shape
+     (the Contacts table showed a cut-off first column and a scroll bar) */
+  .table th,
+  .table td {
+    padding: 10px 12px;
+  }
+
+  .cellUser {
+    min-width: 0;
+  }
+
+  .cellUser .avatar {
+    flex-shrink: 0;
+  }
+
+  .cellUser strong,
+  .cellUser div span {
+    overflow-wrap: anywhere;
+  }
+
   /* .dashboard – single column; row 1 = content, row 2 = bottom nav bar */
   .dashboard {
     /* minmax(0, …) lets the column shrink to the screen; a plain 1fr grows to the bottom tab bar's width and cuts the page off */
@@ -422,8 +441,8 @@
 }
 
 .adminPanel .segmented button.isActive {
-  background: var(--accent-soft);
-  color: var(--accent-soft-ink);
+  background: var(--accentSoft);
+  color: var(--accentSoftInk);
   box-shadow: none;
 }
 

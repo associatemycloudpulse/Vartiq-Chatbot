@@ -9,37 +9,37 @@
 /* Chart colours: slots of the validated data-viz palette, stepped for each surface (the first five checked with the dataviz
    validator against --white: #fbfbff light, #161c2e dark; in light mode slots 3-5 are below 3:1, so every chart that uses
    them also prints its numbers and has a table view). A channel keeps its slot (1 Website, 2 Messenger, 3 WhatsApp,
-   4 Email, 5 Instagram); slot 7 is the first-reply line; --viz-other is the grey of "Other". --heat-0..4 is one blue ramp. */
+   4 Email, 5 Instagram); slot 7 is the first-reply line; --vizOther is the grey of "Other". --heat0..4 is one blue ramp. */
 .insights {
-  --viz-1: #2a78d6;
-  --viz-2: #eb6834;
-  --viz-3: #1baf7a;
-  --viz-4: #eda100;
-  --viz-5: #e87ba4;
-  --viz-7: #6250d6;
-  --viz-other: #898781;
-  --heat-0: var(--line);
-  --heat-1: #b7d3f6;
-  --heat-2: #6da7ec;
-  --heat-3: #2a78d6;
-  --heat-4: #184f95;
-  --delta-good: #006300;
-  --delta-bad: #d03b3b;
+  --viz1: #2a78d6;
+  --viz2: #eb6834;
+  --viz3: #1baf7a;
+  --viz4: #eda100;
+  --viz5: #e87ba4;
+  --viz7: #6250d6;
+  --vizOther: #898781;
+  --heat0: var(--line);
+  --heat1: #b7d3f6;
+  --heat2: #6da7ec;
+  --heat3: #2a78d6;
+  --heat4: #184f95;
+  --deltaGood: #006300;
+  --deltaBad: #d03b3b;
 }
 
 [data-theme='dark'] .insights {
-  --viz-1: #3987e5;
-  --viz-2: #d95926;
-  --viz-3: #199e70;
-  --viz-4: #c98500;
-  --viz-5: #d55181;
-  --viz-7: #9085e9;
-  --heat-1: #184f95;
-  --heat-2: #2a78d6;
-  --heat-3: #5598e7;
-  --heat-4: #9ec5f4;
-  --delta-good: #0ca30c;
-  --delta-bad: #e66767;
+  --viz1: #3987e5;
+  --viz2: #d95926;
+  --viz3: #199e70;
+  --viz4: #c98500;
+  --viz5: #d55181;
+  --viz7: #9085e9;
+  --heat1: #184f95;
+  --heat2: #2a78d6;
+  --heat3: #5598e7;
+  --heat4: #9ec5f4;
+  --deltaGood: #0ca30c;
+  --deltaBad: #e66767;
 }
 
 /* .insightFilters – one row of range controls above everything they scope */
@@ -131,8 +131,8 @@
 .reportCardHead h2 {
   font-size: 16px;
   font-weight: 700;
-  font-size: var(--fs-card);
-  font-weight: var(--fw-semi);
+  font-size: var(--fsCard);
+  font-weight: var(--fwSemi);
 }
 
 /* Numeric table columns: right aligned, aligned digits */
@@ -161,7 +161,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--ink-2);
+  color: var(--ink2);
 }
 
 /* The bar (16px thick, 4px rounded data end, square at the baseline) with its value just past the tip */
@@ -178,7 +178,7 @@
   min-width: 4px;
   max-width: calc(100% - 40px);
   border-radius: 0 4px 4px 0;
-  background: var(--viz-1);
+  background: var(--viz1);
 }
 
 .ratingBarsTrack b {
@@ -195,7 +195,7 @@
   gap: 16px;
   margin-bottom: 8px;
   font-size: 13px;
-  color: var(--ink-2);
+  color: var(--ink2);
 }
 
 .trendLegend span {
@@ -214,24 +214,24 @@
 
 .trendLegend i.isSeries1,
 .trendTooltipRow i.isSeries1 {
-  background: var(--viz-1);
+  background: var(--viz1);
 }
 
 .trendLegend i.isSeries2,
 .trendTooltipRow i.isSeries2 {
-  background: var(--viz-2);
+  background: var(--viz2);
 }
 
 .trendLegend i.isSeries7,
 .trendTooltipRow i.isSeries7 {
-  background: var(--viz-7);
+  background: var(--viz7);
 }
 
 /* .trendPlot – focusable chart box; the tooltip is positioned inside it */
 .trendPlot {
   position: relative;
   width: 100%;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radiusSm);
 }
 
 .trendPlot:focus-visible {
@@ -258,7 +258,7 @@
 }
 
 .trendCrosshair {
-  stroke: var(--line-strong);
+  stroke: var(--lineStrong);
   stroke-width: 1;
   shape-rendering: crispEdges;
 }
@@ -271,15 +271,15 @@
 }
 
 .trendLine.isSeries1 {
-  stroke: var(--viz-1);
+  stroke: var(--viz1);
 }
 
 .trendLine.isSeries2 {
-  stroke: var(--viz-2);
+  stroke: var(--viz2);
 }
 
 .trendLine.isSeries7 {
-  stroke: var(--viz-7);
+  stroke: var(--viz7);
 }
 
 /* .trendArea – soft fill under a single series, in the series colour at low opacity */
@@ -289,7 +289,7 @@
 }
 
 .trendArea.isSeries7 {
-  fill: var(--viz-7);
+  fill: var(--viz7);
 }
 
 /* End / active dots: filled with the series colour, 2px ring in the card surface colour */
@@ -299,20 +299,20 @@
 }
 
 .trendDot.isSeries1 {
-  fill: var(--viz-1);
+  fill: var(--viz1);
 }
 
 .trendDot.isSeries2 {
-  fill: var(--viz-2);
+  fill: var(--viz2);
 }
 
 .trendDot.isSeries7 {
-  fill: var(--viz-7);
+  fill: var(--viz7);
 }
 
 /* Direct end labels use text colour, never the series colour */
 .trendEndLabel {
-  fill: var(--ink-2);
+  fill: var(--ink2);
   font-size: 12px;
   font-weight: 600;
 }
@@ -331,7 +331,7 @@
   min-width: 170px;
   padding: 8px 10px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radiusSm);
   background: var(--white);
   box-shadow: var(--shadow);
   font-size: 12px;
@@ -346,7 +346,7 @@
 
 .trendTooltipDay {
   font-weight: 600;
-  color: var(--ink-2);
+  color: var(--ink2);
 }
 
 .trendTooltipRow {
@@ -409,13 +409,13 @@
   align-items: center;
   gap: 7px;
   padding: 5px 12px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--lineStrong);
   border-radius: 999px;
   background: var(--white);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
-  color: var(--ink-2);
+  color: var(--ink2);
   cursor: pointer;
 }
 
@@ -425,7 +425,7 @@
 }
 
 .insightLiveToggle.isOn {
-  border-color: var(--delta-good);
+  border-color: var(--deltaGood);
   color: var(--ink);
 }
 
@@ -434,21 +434,21 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--viz-other);
+  background: var(--vizOther);
 }
 
 .insightLiveToggle.isOn .insightLiveDot {
-  background: var(--delta-good);
-  animation: insight-pulse 2s ease-in-out infinite;
+  background: var(--deltaGood);
+  animation: insightPulse 2s ease-in-out infinite;
 }
 
-@keyframes insight-pulse {
+@keyframes insightPulse {
   0%,
   100% {
     box-shadow: 0 0 0 0 transparent;
   }
   50% {
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--delta-good) 25%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--deltaGood) 25%, transparent);
   }
 }
 
@@ -465,7 +465,7 @@
 }
 
 .insightUpdated.isFailed {
-  color: var(--delta-bad);
+  color: var(--deltaBad);
 }
 
 /* ===== KPI tiles: shape of the last days + change against the previous period ===== */
@@ -492,7 +492,7 @@
 }
 
 .sparkDot {
-  fill: var(--ink-2);
+  fill: var(--ink2);
   stroke: var(--white);
   stroke-width: 2;
 }
@@ -515,11 +515,11 @@
 }
 
 .insightDelta.isGood {
-  color: var(--delta-good);
+  color: var(--deltaGood);
 }
 
 .insightDelta.isBad {
-  color: var(--delta-bad);
+  color: var(--deltaBad);
 }
 
 .insightDelta.isNone {
@@ -531,7 +531,7 @@
 .heatSummary {
   margin: 0 0 12px;
   font-size: 13px;
-  color: var(--ink-2);
+  color: var(--ink2);
 }
 
 .heatPlot {
@@ -566,27 +566,27 @@
   min-width: 0;
   height: 22px;
   border-radius: 3px;
-  background: var(--heat-0);
+  background: var(--heat0);
 }
 
 .heatCell.isLevel1 {
-  background: var(--heat-1);
+  background: var(--heat1);
 }
 
 .heatCell.isLevel2 {
-  background: var(--heat-2);
+  background: var(--heat2);
 }
 
 .heatCell.isLevel3 {
-  background: var(--heat-3);
+  background: var(--heat3);
 }
 
 .heatCell.isLevel4 {
-  background: var(--heat-4);
+  background: var(--heat4);
 }
 
 .heatCells .heatCell:hover {
-  outline: 2px solid var(--ink-2);
+  outline: 2px solid var(--ink2);
   outline-offset: 0;
 }
 
@@ -608,7 +608,7 @@
   gap: 2px;
   padding: 6px 10px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radiusSm);
   background: var(--white);
   box-shadow: var(--shadow);
   font-size: 12px;
@@ -665,16 +665,16 @@
 
 .mixSeg {
   fill: none;
-  stroke: var(--viz-other);
+  stroke: var(--vizOther);
   stroke-width: 16;
   transition: opacity 0.15s;
 }
 
-.mixSeg.isSlot1 { stroke: var(--viz-1); }
-.mixSeg.isSlot2 { stroke: var(--viz-2); }
-.mixSeg.isSlot3 { stroke: var(--viz-3); }
-.mixSeg.isSlot4 { stroke: var(--viz-4); }
-.mixSeg.isSlot5 { stroke: var(--viz-5); }
+.mixSeg.isSlot1 { stroke: var(--viz1); }
+.mixSeg.isSlot2 { stroke: var(--viz2); }
+.mixSeg.isSlot3 { stroke: var(--viz3); }
+.mixSeg.isSlot4 { stroke: var(--viz4); }
+.mixSeg.isSlot5 { stroke: var(--viz5); }
 
 .mixSeg.isFaded,
 .mixLegend li.isFaded {
@@ -706,27 +706,27 @@
 }
 
 .isSlot1 {
-  background: var(--viz-1);
+  background: var(--viz1);
 }
 
 .isSlot2 {
-  background: var(--viz-2);
+  background: var(--viz2);
 }
 
 .isSlot3 {
-  background: var(--viz-3);
+  background: var(--viz3);
 }
 
 .isSlot4 {
-  background: var(--viz-4);
+  background: var(--viz4);
 }
 
 .isSlot5 {
-  background: var(--viz-5);
+  background: var(--viz5);
 }
 
 .isOther {
-  background: var(--viz-other);
+  background: var(--vizOther);
 }
 
 /* .mixLegend – name, number and share of every part: the numbers are always readable, so colour is never the only cue */
@@ -754,7 +754,7 @@
 
 .mixName {
   overflow: hidden;
-  color: var(--ink-2);
+  color: var(--ink2);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -856,8 +856,8 @@
   border-radius: 3px 3px 0 0;
 }
 
-.vbar.isSeries1 { background: var(--viz-1); }
-.vbar.isSeries2 { background: var(--viz-2); }
+.vbar.isSeries1 { background: var(--viz1); }
+.vbar.isSeries2 { background: var(--viz2); }
 
 .vbarsCol:hover .vbar {
   filter: brightness(1.12);
@@ -892,7 +892,7 @@
 }
 
 .periodCard.isBusiest {
-  border-color: var(--viz-1);
+  border-color: var(--viz1);
 }
 
 .periodName {
@@ -922,6 +922,6 @@
   border-radius: 999px;
   font-size: 11px;
   font-weight: 600;
-  color: var(--viz-1);
-  background: color-mix(in srgb, var(--viz-1) 14%, transparent);
+  color: var(--viz1);
+  background: color-mix(in srgb, var(--viz1) 14%, transparent);
 }

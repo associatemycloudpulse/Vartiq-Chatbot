@@ -84,8 +84,8 @@ export default function PasswordSection() {
   }
 
   return (
-    <section className="profilePanel" aria-labelledby="profile-password-title">
-      <ProfileSectionHead id="profile-password-title" icon={KeyRound} title={t('profile.changePassword')} intro={t('profile.password.intro')} />
+    <section className="profilePanel" aria-labelledby="profilePasswordTitle">
+      <ProfileSectionHead id="profilePasswordTitle" icon={KeyRound} title={t('profile.changePassword')} intro={t('profile.password.intro')} />
       <form className="form profileForm" onSubmit={onSubmit} noValidate>
         <label className="formField">
           <span className="formLabel">{t('profile.currentPassword')}</span>

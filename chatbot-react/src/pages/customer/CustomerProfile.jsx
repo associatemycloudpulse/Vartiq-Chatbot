@@ -22,10 +22,10 @@ export default function CustomerProfile() {
         </div>
       </div>
       <div className="profilePanelWrap">
-        <section className="profilePanel" aria-labelledby="customer-account-title">
+        <section className="profilePanel" aria-labelledby="customerAccountTitle">
           <header className="profileHead">
             <div>
-              <h2 id="customer-account-title">{t('customer.account')}</h2>
+              <h2 id="customerAccountTitle">{t('customer.account')}</h2>
               <p>{t('customer.accountIntro')}</p>
             </div>
           </header>

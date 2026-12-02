@@ -53,7 +53,7 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius);
-  background: var(--brand-soft);
+  background: var(--brandSoft);
   color: var(--brand);
 }
 
@@ -81,7 +81,7 @@
 /* .contactCard – the right-column card holding the demo request form (ContactUs.jsx) */
 .contactCard {
   padding: 32px;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadowLg);
 }
 
 /* .contactSuccess – "Request received" message shown in the card after the form is submitted (ContactUs.jsx) */

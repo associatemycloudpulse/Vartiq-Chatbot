@@ -26,9 +26,9 @@
 /* .ownDataTerminal – dark rounded terminal window on the right (OpenSource.jsx) */
 .ownDataTerminal {
   overflow: hidden;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radiusLg);
   background: #0f172a;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadowLg);
 }
 
 /* .ownDataTerminalBar – terminal title bar holding the three window dots and the "deploy.sh" label (OpenSource.jsx) */
@@ -111,7 +111,7 @@
 /* Stat value ("3 regions", "99.95%") */
 .ownDataStats strong {
   font-size: 18px;
-  color: var(--on-night);
+  color: var(--onNight);
 }
 
 /* Stat caption ("US, EU, India", "Uptime SLA") */

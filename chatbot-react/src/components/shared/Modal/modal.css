@@ -15,7 +15,7 @@
   place-items: center;
   padding: 16px;
   background: rgba(16, 24, 40, 0.45);
-  animation: fade-in 0.15s ease;
+  animation: fadeIn 0.15s ease;
 }
 
 /* .modal – the dialog box itself (role="dialog"), scrolls if its content is taller than the screen (Modal.jsx) */
@@ -25,10 +25,10 @@
   max-height: calc(100dvh - 32px); /* follows the visible area on phones (address bar) */
   overflow: auto;
   scrollbar-width: none; /* hide the scrollbar (Firefox); the dialog still scrolls with wheel / touch */
-  border-radius: var(--radius-lg);
+  border-radius: var(--radiusLg);
   background: var(--white);
-  box-shadow: var(--shadow-lg);
-  animation: pop-in 0.18s ease;
+  box-shadow: var(--shadowLg);
+  animation: popIn 0.18s ease;
 }
 
 /* .modalWide – roomier dialog; shrinks with the screen */
@@ -54,8 +54,8 @@
 .modalHeader h2 {
   font-size: 17px;
   font-weight: 700;
-  font-size: var(--fs-panel);
-  font-weight: var(--fw-semi);
+  font-size: var(--fsPanel);
+  font-weight: var(--fwSemi);
 }
 
 /* .modalBody – padded area holding the dialog's content (the form passed as children) (Modal.jsx) */

@@ -21,14 +21,14 @@
   gap: 6px;
   padding: 4px 12px;
   border-radius: 999px;
-  background: var(--accent-soft);
-  font-size: var(--fs-caption);
-  font-weight: var(--fw-semi);
-  color: var(--accent-soft-ink);
+  background: var(--accentSoft);
+  font-size: var(--fsCaption);
+  font-weight: var(--fwSemi);
+  color: var(--accentSoftInk);
 }
 
 .customerExpiry {
-  font-size: var(--fs-small);
+  font-size: var(--fsSmall);
   color: var(--muted);
 }
 
@@ -42,8 +42,8 @@
 .customerBanner {
   margin: 0;
   padding: 10px 24px;
-  background: var(--warn-soft);
-  font-size: var(--fs-small);
+  background: var(--warnSoft);
+  font-size: var(--fsSmall);
   color: var(--warn);
 }
 
@@ -80,16 +80,16 @@
 
 .customerList button:hover,
 .customerList button.isActive {
-  background: var(--accent-soft);
+  background: var(--accentSoft);
 }
 
 .customerList strong {
-  font-size: var(--fs-body);
+  font-size: var(--fsBody);
 }
 
 .customerList span {
   overflow: hidden;
-  font-size: var(--fs-small);
+  font-size: var(--fsSmall);
   color: var(--muted);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -111,8 +111,8 @@
 
 .customerMsg.isAgent {
   align-self: flex-end;
-  background: var(--accent-soft);
-  color: var(--accent-soft-ink);
+  background: var(--accentSoft);
+  color: var(--accentSoftInk);
 }
 
 .customerComposer {
@@ -122,7 +122,7 @@
   padding: 12px 20px;
   border-top: 1px solid var(--line);
   background: var(--surface2);
-  font-size: var(--fs-small);
+  font-size: var(--fsSmall);
   color: var(--muted);
 }
 
@@ -165,7 +165,7 @@
 }
 
 .customerBar small {
-  font-size: var(--fs-caption);
+  font-size: var(--fsCaption);
   color: var(--muted);
 }
 
@@ -180,7 +180,7 @@
   grid-template-columns: 110px 1fr 44px;
   align-items: center;
   gap: 10px;
-  font-size: var(--fs-small);
+  font-size: var(--fsSmall);
 }
 
 .customerShareTrack {

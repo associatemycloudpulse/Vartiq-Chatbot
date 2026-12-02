@@ -74,7 +74,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-color: var(--lineStrong) transparent;
 }
 
 .appSidebarGroup {
@@ -93,17 +93,16 @@
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 
 .appSidebarChip {
   padding: 1px 6px;
-  border-radius: var(--radius-sm);
-  background: var(--accent-soft);
+  border-radius: var(--radiusSm);
+  background: var(--accentSoft);
   font-size: 10px;
   letter-spacing: 0.04em;
-  color: var(--accent-soft-ink);
+  color: var(--accentSoftInk);
 }
 
 /* .appSidebarNav a – one link (icon + label + optional count), 36px tall */
@@ -117,7 +116,7 @@
   border-radius: var(--radius);
   font-size: 14px;
   font-weight: 500;
-  color: var(--ink-2);
+  color: var(--ink2);
   transition:
     background 0.15s,
     color 0.15s;
@@ -125,8 +124,8 @@
 
 .appSidebarNav a svg {
   flex-shrink: 0;
-  width: var(--icon-md);
-  height: var(--icon-md);
+  width: var(--iconMd);
+  height: var(--iconMd);
   color: var(--muted);
 }
 
@@ -144,8 +143,8 @@
 
 /* .appSidebarNav a.isActive – the current page (NavLink also sets aria-current="page"): tinted row + a 3px bar on its left edge */
 .appSidebarNav a.isActive {
-  background: var(--accent-soft);
-  color: var(--accent-soft-ink);
+  background: var(--accentSoft);
+  color: var(--accentSoftInk);
   font-weight: 600;
 }
 
@@ -161,7 +160,7 @@
 }
 
 .appSidebarNav a.isActive svg {
-  color: var(--accent-soft-ink);
+  color: var(--accentSoftInk);
 }
 
 /* .appSidebarCount – the Unattended number on Inbox, in the warning colours */
@@ -169,8 +168,8 @@
   margin-left: auto;
   min-width: 20px;
   padding: 0 6px;
-  border-radius: var(--radius-sm);
-  background: var(--warn-soft);
+  border-radius: var(--radiusSm);
+  background: var(--warnSoft);
   font-size: 12px;
   font-weight: 600;
   line-height: 20px;
@@ -353,10 +352,10 @@
   max-width: 100%;
   padding: 6px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radiusLg);
   background: var(--surface);
-  box-shadow: var(--shadow-lg);
-  animation: pop-in 0.15s var(--ease-out);
+  box-shadow: var(--shadowLg);
+  animation: popIn 0.15s var(--easeOut);
 }
 
 .sidebarMenuHead {
@@ -406,12 +405,12 @@
 }
 
 .sidebarMenuItem.isCurrent {
-  background: var(--accent-soft);
-  color: var(--accent-soft-ink);
+  background: var(--accentSoft);
+  color: var(--accentSoftInk);
 }
 
 .sidebarMenuItem.isCurrent svg {
-  color: var(--accent-soft-ink);
+  color: var(--accentSoftInk);
 }
 
 .sidebarMenuItem.isLogout,

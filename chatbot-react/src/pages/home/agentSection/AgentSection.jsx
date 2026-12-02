@@ -1,5 +1,5 @@
 // "Team inbox" section: clickable steps with a matching sample visual, and cards for presence, insights and campaigns.
-// Styled by ./agentSection.css. Rendered by pages/home/Home.jsx and pages/features/Features.jsx (anchor #team-inbox).
+// Styled by ./agentSection.css. Rendered by pages/home/Home.jsx and pages/features/Features.jsx (anchor #teamInbox).
 import { useState } from 'react'
 import { Clock, Inbox, Lock, StickyNote, Zap } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -122,7 +122,7 @@ export default function AgentSection() {
   const [step, setStep] = useState(INBOX_STEPS[0])
 
   return (
-    <section className="section" id="team-inbox">
+    <section className="section" id="teamInbox">
       <div className="container">
         {/* Section: heading */}
         <div className="sectionHeading">

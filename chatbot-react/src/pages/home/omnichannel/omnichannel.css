@@ -25,7 +25,7 @@
 /* .omniItem – one accordion card for a channel (Omnichannel.jsx) */
 .omniItem {
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radiusLg);
   background: var(--white);
   transition: box-shadow 0.15s;
 }
@@ -60,10 +60,10 @@
 
 /* .omniNum – "01", "02"… number at the start of each accordion header (Omnichannel.jsx) */
 .omniNum {
-  font-family: var(--font-display);
+  font-family: var(--fontDisplay);
   font-size: 14px;
   font-weight: 700;
-  color: var(--muted-2);
+  color: var(--muted2);
 }
 
 /* .omniChevron – ChevronDown icon at the right of each header; animates its rotation (Omnichannel.jsx) */
@@ -91,16 +91,16 @@
   min-height: 380px;
   padding: 32px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radiusLg);
   background:
-    radial-gradient(circle at 80% 0%, rgb(var(--brand-rgb) / 0.08), transparent 50%),
+    radial-gradient(circle at 80% 0%, rgb(var(--brandRgb) / 0.08), transparent 50%),
     var(--white);
 }
 
-/* The current ChannelVisual: capped width, pops in (global pop-in keyframes) every time the channel changes */
+/* The current ChannelVisual: capped width, pops in (global popIn keyframes) every time the channel changes */
 .omniVisual > * {
   width: min(420px, 100%);
-  animation: pop-in 0.2s ease;
+  animation: popIn 0.2s ease;
 }
 
 /* ===== "social" channel visual: stack of WhatsApp / Instagram message cards ===== */
@@ -120,14 +120,14 @@
   gap: 8px;
   padding: 14px 16px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radiusLg);
   background: var(--white);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadowSm);
 }
 
 /* .isPromo – WhatsApp marketing template card, tinted green */
 .channelCard.isPromo {
-  background: var(--green-soft);
+  background: var(--greenSoft);
 }
 
 /* .isReply – business reply card, right-aligned with brand background (like an outgoing chat bubble) */
@@ -135,7 +135,7 @@
   align-self: flex-end;
   border-color: transparent;
   background: var(--brand);
-  color: var(--on-brand);
+  color: var(--onBrand);
 }
 
 /* "Replying as Acme Store" caption inside the reply card – lighter white so it reads on brand colour */
@@ -150,8 +150,8 @@
 /* .channelWidget – rounded widget window with shadow (Omnichannel.jsx, widget channel) */
 .channelWidget {
   overflow: hidden;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  border-radius: var(--radiusLg);
+  box-shadow: var(--shadowLg);
 }
 
 /* .channelWidgetHead – brand-gradient header with "How can we help?" and reply-time note */
@@ -160,8 +160,8 @@
   flex-direction: column;
   gap: 4px;
   padding: 24px 20px 40px;
-  background: var(--grad-brand);
-  color: var(--on-brand);
+  background: var(--gradBrand);
+  color: var(--onBrand);
 }
 
 /* Widget header title */
@@ -195,7 +195,7 @@
 
 /* .channelWidgetInput – placeholder-style "What can we help you with?" box */
 .channelWidgetInput {
-  color: var(--muted-2);
+  color: var(--muted2);
 }
 
 /* ===== "api" channel visual: dark code snippet ===== */

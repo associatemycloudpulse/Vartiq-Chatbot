@@ -1,6 +1,6 @@
 /*
  * Styles for ChannelIcon (components/shared/ChannelIcon/ChannelIcon.jsx).
- * Each channel has its own colour (--channel-color); the badge background is a light tint of it, so it works on the light
+ * Each channel has its own colour (--channelColor); the badge background is a light tint of it, so it works on the light
  * and the dark theme.
  */
 
@@ -12,38 +12,38 @@
   min-width: 0;
 }
 
-/* .channelIcon – round badge holding the icon; size comes from --channel-size */
+/* .channelIcon – round badge holding the icon; size comes from --channelSize */
 .channelIcon {
-  --channel-color: var(--brand);
+  --channelColor: var(--brand);
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  width: var(--channel-size, 20px);
-  height: var(--channel-size, 20px);
+  width: var(--channelSize, 20px);
+  height: var(--channelSize, 20px);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--channel-color) 16%, transparent);
-  color: var(--channel-color);
+  background: color-mix(in srgb, var(--channelColor) 16%, transparent);
+  color: var(--channelColor);
 }
 
 .channelIcon.isWebsite {
-  --channel-color: #10b981;
+  --channelColor: #10b981;
 }
 
 .channelIcon.isWhatsapp {
-  --channel-color: #16a34a;
+  --channelColor: #16a34a;
 }
 
 .channelIcon.isMessenger {
-  --channel-color: #0a7cff;
+  --channelColor: #0a7cff;
 }
 
 .channelIcon.isInstagram {
-  --channel-color: #d6336c;
+  --channelColor: #d6336c;
 }
 
 .channelIcon.isEmail {
-  --channel-color: #64748b;
+  --channelColor: #64748b;
 }
 
 /* Channel name next to the badge */

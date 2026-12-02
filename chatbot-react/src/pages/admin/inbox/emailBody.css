@@ -94,9 +94,9 @@
   flex-wrap: wrap;
   gap: 8px;
   padding: 6px 10px;
-  border: 1px solid var(--amber-line);
+  border: 1px solid var(--amberLine);
   border-radius: 10px;
-  background: var(--amber-soft);
+  background: var(--amberSoft);
   font-size: 12px;
 }
 

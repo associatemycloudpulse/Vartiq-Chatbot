@@ -19,8 +19,8 @@ describe('the footer Product column', () => {
   test('sends a feature to its own card, or to the larger section named by its anchor', () => {
     const toOf = (id) => productLinks.find((link) => link.label === `features.grid.${id}.title`).to
     expect(toOf('contacts')).toBe('/features#feature-contacts')
-    expect(toOf('inbox')).toBe('/features#team-inbox')
-    expect(toOf('helpCenter')).toBe('/features#help-center')
+    expect(toOf('inbox')).toBe('/features#teamInbox')
+    expect(toOf('helpCenter')).toBe('/features#helpCenter')
   })
 
   test('adding a feature to the list adds its link, with no other change', () => {
@@ -54,7 +54,7 @@ describe('every feature is complete', () => {
   test('every anchor and card id the footer uses exists on the Features page', () => {
     const pages = ['pages/features/Features.jsx', 'pages/home/agentSection/AgentSection.jsx', 'pages/home/helpCenterSection/HelpCenterSection.jsx', 'pages/home/omnichannel/Omnichannel.jsx'].map(source).join('\n')
     expect(pages).toContain('id={`feature-${feature.id}`}')
-    for (const anchor of ['team-inbox', 'help-center', 'omnichannel']) expect(pages).toContain(`id="${anchor}"`)
+    for (const anchor of ['teamInbox', 'helpCenter', 'omnichannel']) expect(pages).toContain(`id="${anchor}"`)
     for (const { anchor } of FEATURE_GRID) if (anchor) expect(pages).toContain(`id="${anchor}"`)
   })
 })

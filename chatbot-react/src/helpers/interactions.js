@@ -1,4 +1,4 @@
-// Global UI micro-interactions done with plain DOM listeners: button ripple effect and fade-in "reveal" on scroll.
+// Global UI micro-interactions done with plain DOM listeners: button ripple effect and fadeIn "reveal" on scroll.
 // Imported by: main.jsx (calls initInteractions once at startup).
 
 // CSS selector of elements that get the click ripple. Used in: this file (handleRipple).

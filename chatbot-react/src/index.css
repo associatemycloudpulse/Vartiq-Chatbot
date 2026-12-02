@@ -123,16 +123,16 @@ p {
 /* Type scale – every size, weight and text colour in the app comes from these, so the same kind of text looks the same on every
    page. Size follows importance: page title > panel title > card title > sub-heading > body > small > caption. */
 :root {
-  --fs-page: 26px; /* h1 of a page */
-  --fs-panel: 18px; /* dialog, drawer and profile titles */
-  --fs-card: 16px; /* card / chart / list-box titles (h2) */
-  --fs-sub: 15px; /* block sub-headings (h3) */
-  --fs-body: 14px; /* normal text, table cells, form fields */
-  --fs-small: 13px; /* secondary text, hints, meta */
-  --fs-caption: 12px; /* badges, small labels, timestamps */
-  --fw-bold: 700; /* page titles and big numbers */
-  --fw-semi: 600; /* every other heading, buttons, labels */
-  --fw-medium: 500; /* names in lists, table headers */
+  --fsPage: 26px; /* h1 of a page */
+  --fsPanel: 18px; /* dialog, drawer and profile titles */
+  --fsCard: 16px; /* card / chart / list-box titles (h2) */
+  --fsSub: 15px; /* block sub-headings (h3) */
+  --fsBody: 14px; /* normal text, table cells, form fields */
+  --fsSmall: 13px; /* secondary text, hints, meta */
+  --fsCaption: 12px; /* badges, small labels, timestamps */
+  --fwBold: 700; /* page titles and big numbers */
+  --fwSemi: 600; /* every other heading, buttons, labels */
+  --fwMedium: 500; /* names in lists, table headers */
 }
 
 /* Headings – one look for every <h1>–<h6> that a component does not restyle: heading font, tight leading, strong ink colour. */
@@ -142,38 +142,38 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-display, inherit);
+  font-family: var(--fontDisplay, inherit);
   line-height: 1.25;
   letter-spacing: -0.015em;
   color: var(--ink);
 }
 
 h1 {
-  font-size: var(--fs-page);
-  font-weight: var(--fw-bold);
+  font-size: var(--fsPage);
+  font-weight: var(--fwBold);
 }
 
 h2 {
-  font-size: var(--fs-card);
-  font-weight: var(--fw-semi);
+  font-size: var(--fsCard);
+  font-weight: var(--fwSemi);
 }
 
 h3 {
-  font-size: var(--fs-sub);
-  font-weight: var(--fw-semi);
+  font-size: var(--fsSub);
+  font-weight: var(--fwSemi);
 }
 
 h4,
 h5,
 h6 {
-  font-size: var(--fs-body);
-  font-weight: var(--fw-semi);
+  font-size: var(--fsBody);
+  font-weight: var(--fwSemi);
 }
 
 /* <strong> is a semibold, not a heavy bold. (Paragraph colour is left to inherit, so text on coloured banners stays readable.) */
 strong,
 b {
-  font-weight: var(--fw-semi);
+  font-weight: var(--fwSemi);
 }
 
 /* ===== Lists ===== */

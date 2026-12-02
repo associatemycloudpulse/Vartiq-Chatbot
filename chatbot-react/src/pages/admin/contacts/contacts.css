@@ -18,7 +18,7 @@
 }
 
 /* .contactDrawer – the <aside> card with the selected contact's details; sticks to the top while scrolling.
-   Uses the pop-in keyframes from assets/css/style.css to animate in (Contacts.jsx) */
+   Uses the popIn keyframes from assets/css/style.css to animate in (Contacts.jsx) */
 .contactDrawer {
   position: sticky;
   top: 16px;
@@ -28,7 +28,7 @@
   gap: 6px;
   padding: 28px 20px 20px;
   text-align: center;
-  animation: pop-in 0.18s ease;
+  animation: popIn 0.18s ease;
 }
 
 /* .contactDrawerClose – the X button in the drawer's top-right corner (Contacts.jsx) */
@@ -42,8 +42,8 @@
 .contactDrawer h2 {
   margin-top: 8px;
   font-size: 18px;
-  font-size: var(--fs-panel);
-  font-weight: var(--fw-semi);
+  font-size: var(--fsPanel);
+  font-weight: var(--fwSemi);
 }
 
 /* List of contact details (email, phone, city, company) with divider lines above and below */
@@ -54,7 +54,7 @@
   width: 100%;
   margin: 16px 0;
   padding: 16px 0;
-  border-block: 1px solid var(--line-2);
+  border-block: 1px solid var(--line2);
   font-size: 14px;
   text-align: left;
   list-style: none;
@@ -71,7 +71,7 @@
 /* Muted icon at the start of each detail row */
 .contactDrawerDetails li svg {
   flex-shrink: 0;
-  color: var(--muted-2);
+  color: var(--muted2);
 }
 
 /* Section blocks inside the drawer (tags, notes, history) */
@@ -89,8 +89,7 @@
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--muted-2);
+  color: var(--muted2);
 }
 
 .contactDrawerSection h3 svg {
@@ -108,7 +107,7 @@
   margin: 0;
   padding: 10px 12px;
   border-radius: 8px;
-  background: var(--surface-2);
+  background: var(--surface2);
   font-size: 13px;
   line-height: 1.45;
   color: var(--text);
@@ -133,7 +132,7 @@
   gap: 4px;
   padding: 10px 12px;
   border-radius: 8px;
-  background: var(--surface-2);
+  background: var(--surface2);
   word-break: break-word;
 }
 
@@ -162,7 +161,7 @@
   width: 100%;
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px solid var(--line-2);
+  border-top: 1px solid var(--line2);
 }
 
 .contactNotesInput {
@@ -211,7 +210,7 @@
   align-items: center;
   gap: 4px;
   padding: 22px 16px;
-  border: 2px dashed var(--line-strong);
+  border: 2px dashed var(--lineStrong);
   border-radius: 12px;
   cursor: pointer;
   text-align: center;
@@ -263,7 +262,7 @@
   flex-direction: column;
   gap: 2px;
   padding: 10px 12px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--lineStrong);
   border-radius: 10px;
 }
 
@@ -319,7 +318,7 @@
   position: relative;
   height: 24px;
   border-radius: 12px;
-  background: rgb(var(--accent-rgb) / 0.15);
+  background: rgb(var(--accentRgb) / 0.15);
   overflow: hidden;
 }
 
@@ -347,4 +346,25 @@
   max-height: 160px;
   overflow: auto;
   font-size: 0.85rem;
+}
+
+/* .contactsTable – on small phones (≤480px, Company / Phone / Location are hidden) the table is fixed-width: the Name column takes
+   what is left and long emails wrap, Last activity gets a set 108px, so nothing scrolls sideways or is cut off (Contacts.jsx) */
+@media (max-width: 480px) {
+  .contactsTable {
+    table-layout: fixed;
+  }
+
+  .contactsTable th:last-child,
+  .contactsTable td:last-child {
+    width: 108px;
+  }
+
+  .contactsTable th {
+    white-space: normal;
+  }
+
+  .contactsTable td.nowrap {
+    white-space: normal;
+  }
 }

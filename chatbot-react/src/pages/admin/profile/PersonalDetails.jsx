@@ -109,8 +109,8 @@ export default function PersonalDetails() {
   }
 
   return (
-    <section className="profilePanel" aria-labelledby="profile-details-title">
-      <ProfileSectionHead id="profile-details-title" icon={UserRound} title={t('profile.details')} intro={t('profile.detailsIntro')} />
+    <section className="profilePanel" aria-labelledby="profileDetailsTitle">
+      <ProfileSectionHead id="profileDetailsTitle" icon={UserRound} title={t('profile.details')} intro={t('profile.detailsIntro')} />
       {/* Section: profile picture; saved as soon as it is chosen */}
       <div className="profilePhoto">
         {user?.avatar ? (
@@ -173,11 +173,11 @@ export default function PersonalDetails() {
           </label>
         </div>
         <div className="formField">
-          <label className="formLabel" htmlFor="profile-phone">
+          <label className="formLabel" htmlFor="profilePhone">
             {t('contacts.phone')}
           </label>
           <PhoneInput
-            id="profile-phone"
+            id="profilePhone"
             value={form.phone}
             hasError={Boolean(errors.phone)}
             onChange={(phone, country) => {

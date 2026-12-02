@@ -474,7 +474,7 @@ export default function ConversationThread({ conversation, onBack, layoutTools =
         <div className="inboxThreadTitle">
           <strong>{contact.name}</strong>
           <span>
-            #{conversation.id.slice(-6).toUpperCase()} · <ChannelIcon inbox={conversation.inbox} withLabel />
+            #{conversation.id.slice(-6)} · <ChannelIcon inbox={conversation.inbox} withLabel />
             {conversation.subject && ` · ${conversation.subject}`}
             {snoozed && conversation.snoozedUntil && ` · ${t('status.snoozed')} ${snoozeLabel(conversation.snoozedUntil)}`}
             {late && <span className={late.tone === 'breached' ? 'inboxSla isBreached' : 'inboxSla'}> · {late.label}</span>}

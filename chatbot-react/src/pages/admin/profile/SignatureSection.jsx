@@ -50,8 +50,8 @@ export default function SignatureSection() {
   }
 
   return (
-    <section className="profilePanel" aria-labelledby="profile-signature-title">
-      <ProfileSectionHead id="profile-signature-title" icon={PenLine} title={t('profile.signature.title')} intro={t('profile.signature.intro')} />
+    <section className="profilePanel" aria-labelledby="profileSignatureTitle">
+      <ProfileSectionHead id="profileSignatureTitle" icon={PenLine} title={t('profile.signature.title')} intro={t('profile.signature.intro')} />
       <form className="form profileForm" onSubmit={onSubmit} noValidate>
         <label className="checkbox">
           <input

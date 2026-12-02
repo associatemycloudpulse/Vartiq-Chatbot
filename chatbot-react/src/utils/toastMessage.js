@@ -24,7 +24,7 @@ toast.onChange(({ id, status }) => {
 // Used in: this file (show).
 const DURATION = { success: 3000, info: 4000, warning: 5000, error: 6000 }
 
-// Slide in from the right and fade out; the keyframes are `toast-slide-in` / `toast-fade-out` in assets/css/style.css.
+// Slide in from the right and fade out; the keyframes are `toastSlideIn` / `toastFadeOut` in assets/css/style.css.
 // Used in: this file (toastContainerProps).
 const ToastTransition = cssTransition({ enter: 'toastEnter', exit: 'toastExit', collapseDuration: 200 })
 

@@ -37,8 +37,8 @@ export default function VerificationSection() {
   }, [dispatch, attempt])
 
   return (
-    <section className="profilePanel" aria-labelledby="profile-verify-title">
-      <ProfileSectionHead id="profile-verify-title" icon={BadgeCheck} title={t('profile.verify.title')} intro={t('profile.verify.intro')} />
+    <section className="profilePanel" aria-labelledby="profileVerifyTitle">
+      <ProfileSectionHead id="profileVerifyTitle" icon={BadgeCheck} title={t('profile.verify.title')} intro={t('profile.verify.intro')} />
       {failed ? (
         <div className="emptyState" role="alert">
           <strong>{t('profile.verify.loadFailed')}</strong>

@@ -165,7 +165,7 @@ export default function Contacts() {
             </div>
           ) : (
             <div className="tableWrap">
-              <table className="table">
+              <table className="table contactsTable">
                 <thead>
                   <tr>
                     <th>{t('common.name')}</th>

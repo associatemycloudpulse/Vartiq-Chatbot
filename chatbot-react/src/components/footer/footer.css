@@ -8,7 +8,7 @@
 /* .siteFooter – outer <footer> with top border and light surface background (Footer.jsx) */
 .siteFooter {
   padding: 72px 0 32px;
-  border-top: 1px solid var(--line-2);
+  border-top: 1px solid var(--line2);
   background: var(--surface);
 }
 
@@ -41,8 +41,8 @@
   font-size: 14px;
   font-weight: 700;
   color: var(--ink);
-  font-size: var(--fs-body);
-  font-weight: var(--fw-semi);
+  font-size: var(--fsBody);
+  font-weight: var(--fwSemi);
 }
 
 /* .footerCol ul – vertical list of links in a column */

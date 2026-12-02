@@ -32,7 +32,7 @@
 /* .isHighlighted – the recommended plan: thick brand border and a brand-tinted shadow */
 .plan.isHighlighted {
   border: 2px solid var(--brand);
-  box-shadow: 0 20px 40px rgb(var(--brand-rgb) / 0.15);
+  box-shadow: 0 20px 40px rgb(var(--brandRgb) / 0.15);
 }
 
 /* .planRibbon – "Most popular" pill sitting on the top edge of the highlighted card (Pricing.jsx) */
@@ -45,12 +45,12 @@
   background: var(--brand);
   font-size: 12px;
   font-weight: 700;
-  color: var(--on-brand);
+  color: var(--onBrand);
 }
 
 /* Plan name heading */
 .plan h2 {
-  font-family: var(--font-display);
+  font-family: var(--fontDisplay);
   font-size: 22px;
   letter-spacing: -0.02em;
 }
@@ -65,7 +65,7 @@
 
 /* Big price amount (or "Custom") */
 .planPrice strong {
-  font-family: var(--font-display);
+  font-family: var(--fontDisplay);
   font-size: clamp(34px, 5vw, 44px);
   letter-spacing: -0.04em;
 }
@@ -79,7 +79,7 @@
 /* .planFeatures – checklist of included features at the bottom of a card, with a divider line above (Pricing.jsx) */
 .planFeatures {
   padding-top: 16px;
-  border-top: 1px solid var(--line-2);
+  border-top: 1px solid var(--line2);
   font-size: 14px;
 }
 
@@ -97,7 +97,7 @@
 .cmpTable th,
 .cmpTable td {
   padding: 16px 20px;
-  border-bottom: 1px solid var(--line-2);
+  border-bottom: 1px solid var(--line2);
   text-align: center;
 }
 
@@ -130,7 +130,7 @@
 
 /* .cmpNo – grey minus icon for a feature that is not included (Pricing.jsx) */
 .cmpNo {
-  color: var(--muted-2);
+  color: var(--muted2);
 }
 
 /* ===== FAQ ===== */
