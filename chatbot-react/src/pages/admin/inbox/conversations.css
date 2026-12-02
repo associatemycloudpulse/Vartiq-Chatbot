@@ -1490,3 +1490,69 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* ===== Fluid fit for small windows =====
+   Paddings, the composer and the message area scale with the window, so on a short or narrow screen the messages keep most of the
+   height instead of a big reply box and wide margins taking it. */
+.inbox-messages {
+  min-height: 0;
+  padding: clamp(8px, 2vw, 24px) clamp(8px, 2vw, 24px) 12px;
+}
+
+.inbox-thread-head {
+  padding: clamp(8px, 1.4vw, 14px) clamp(10px, 2vw, 20px);
+}
+
+.composer {
+  margin: 0 clamp(8px, 2vw, 20px) clamp(8px, 1.6vw, 16px);
+}
+
+.composer textarea {
+  min-height: 0;
+  max-height: clamp(64px, 22vh, 240px);
+}
+
+.message.is-mail .message-bubble {
+  padding: clamp(6px, 1.2vw, 12px);
+}
+
+@media (max-height: 700px) {
+  .composer-tabs button {
+    padding-block: 4px;
+  }
+
+  .composer textarea {
+    max-height: 18vh;
+  }
+
+  .inbox-day {
+    margin-block: 4px;
+  }
+}
+
+/* The reply box starts at about two lines and grows with what is typed (up to the cap above), instead of always reserving three */
+.composer textarea {
+  field-sizing: content;
+  min-height: 44px;
+}
+
+@media (max-height: 700px) {
+  .inbox-thread-actions .select,
+  .inbox-thread-actions .btn {
+    height: 34px;
+    min-height: 34px;
+    padding-block: 0;
+  }
+
+  .composer-actions {
+    padding: 4px 8px 6px;
+  }
+}
+
+/* Small laptops / tablets (761–1100px): the list column shrinks with the window (never under 240px) so the thread keeps its room */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .inbox,
+  .inbox.is-contact-hidden {
+    grid-template-columns: clamp(240px, 32vw, var(--inbox-list-w, 300px)) 0 minmax(0, 1fr);
+  }
+}
