@@ -18,6 +18,7 @@
     "clear:test-data": "node scripts/clearTestData.js",
     "seed:demo": "node scripts/seedDemoData.js",
     "seed:admin": "node scripts/seedAdmin.js",
+    "seed:superadmin": "node scripts/seedSuperAdmin.js",
     "seed:agents": "node scripts/seedAgents.js"
   },
   "author": "Atul Pandey",

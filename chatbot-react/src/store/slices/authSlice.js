@@ -11,6 +11,7 @@ import {
   resetPassword,
   updateAvailability,
   updateAvatar,
+  updateMfa,
   updatePreferences,
   updateProfile,
   verifyResetCode,
@@ -83,6 +84,9 @@ const AuthSlice = createSlice({
       // Sound preferences and the password change answer with the user (the password change
       // also sets a fresh session cookie), so the stored user stays in step with the server.
       .addCase(updatePreferences.fulfilled, (state, action) => {
+        state.user = { ...state.user, ...action.payload }
+      })
+      .addCase(updateMfa.fulfilled, (state, action) => {
         state.user = { ...state.user, ...action.payload }
       })
       // The profile picture (set or removed): the server answers with the user.

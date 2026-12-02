@@ -4,15 +4,15 @@
 // guessing or forged API calls cannot bypass it. No/invalid login -> 401, signed in without permission -> 403.
 // Imported by the dashboard routers, controllers/helpCenterController.js and socket/index.js.
 import { StatusCodes } from 'http-status-codes'
-import constant from '../helpers/constant.js'
+import { effectivePermissions, refreshRestrictions } from '../helpers/rolePermissions.js'
 import sendResponse from '../utils/sendResponse.js'
 import verifyToken from './verifyToken.js'
 
 /**
- * Permissions granted to a role; an unknown role gets none.
+ * Permissions granted to a role (its built-in list minus what Roles & Permissions restricted); an unknown role gets none.
  * Used in: this file (hasPermission).
  */
-const permissionsFor = (role) => (Object.hasOwn(constant.rolePermissions, role) ? constant.rolePermissions[role] : [])
+const permissionsFor = (role) => effectivePermissions(role)
 
 /**
  * True when the user's role grants the permission.
@@ -43,5 +43,9 @@ const requirePermission = (...permissions) => (req, res, next) => {
  */
 export const authorize = (...permissions) => {
   const check = requirePermission(...permissions)
-  return (req, res, next) => verifyToken(req, res, () => check(req, res, next))
+  return (req, res, next) =>
+    verifyToken(req, res, async () => {
+      await refreshRestrictions()
+      check(req, res, next)
+    })
 }

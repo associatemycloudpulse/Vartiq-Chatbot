@@ -180,6 +180,27 @@ const validation = {
     password: yup.string().required().max(128).label(schemaLabels.password),
   }),
 
+  // Used in: routes/role/roleRouter.js (PUT /v1/roles): the role and the permissions it keeps.
+  updateRole: yup.object({
+    role: yup.string().oneOf(Object.values(constant.role)).required(),
+    permissions: yup.array().of(yup.string().max(60).required()).max(60).required(),
+  }),
+
+  // Used in: routes/auth/authRouter.js (POST /v1/auth/mfa/verify and /mfa/resend). The token comes from the sign-in reply.
+  mfaVerify: yup.object({
+    mfaToken: yup.string().max(1000).required(),
+    code: yup.string().trim().matches(/^\d{6}$/,'Enter the 6-digit code.').required(),
+  }),
+  mfaResend: yup.object({
+    mfaToken: yup.string().max(1000).required(),
+  }),
+
+  // Used in: routes/profile/profileRouter.js (PUT /v1/profile/mfa): turn two-step sign-in on or off (the password confirms it).
+  updateMfa: yup.object({
+    enabled: yup.boolean().required(),
+    password: yup.string().required().max(128),
+  }),
+
   // Used in: routes/auth/authRouter.js (POST /v1/auth/refresh). The refresh token is normally in the cookie; the body is for a web app on another site.
   refresh: yup.object({
     refreshToken: yup.string().max(200),

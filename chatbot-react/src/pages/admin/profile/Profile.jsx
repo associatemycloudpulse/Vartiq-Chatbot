@@ -2,15 +2,16 @@
 // address ("?section=password"), so a link or a reload lands on the same one.
 // Styled by ./profile.css (+ shared form / button styles).
 // Rendered by src/routes/index.jsx at urls.profile ('/admin/profile') inside AdminLayout.
-import { BadgeCheck, BellRing, KeyRound, PenLine, ShieldCheck, UserRound } from 'lucide-react'
+import { BadgeCheck, BellRing, KeyRound, PenLine, ShieldCheck, ShieldPlus, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
 import { useViewRole } from 'helpers/viewAs'
-import { ADMIN_ROLE, AGENT_ROLE } from 'routes/url'
+import { isAdminRole } from 'routes/url'
 import NotificationSection from './NotificationSection'
 import PasswordSection from './PasswordSection'
 import PersonalDetails from './PersonalDetails'
 import SignatureSection from './SignatureSection'
+import TwoStepSection from './TwoStepSection'
 import VerificationSection from './VerificationSection'
 import './profile.css'
 
@@ -18,10 +19,10 @@ import './profile.css'
 const SECTIONS = [
   { id: 'details', icon: UserRound, label: 'profile.menu.details', Component: PersonalDetails },
   { id: 'notifications', icon: BellRing, label: 'profile.menu.notifications', Component: NotificationSection },
-  // Only agents answer customers, so only they have a reply signature.
-  { id: 'signature', icon: PenLine, label: 'profile.menu.signature', Component: SignatureSection, roles: [AGENT_ROLE] },
+  { id: 'signature', icon: PenLine, label: 'profile.menu.signature', Component: SignatureSection },
   { id: 'verification', icon: BadgeCheck, label: 'profile.menu.verification', Component: VerificationSection },
   { id: 'password', icon: KeyRound, label: 'profile.menu.password', Component: PasswordSection },
+  { id: 'twoStep', icon: ShieldPlus, label: 'profile.menu.twoStep', Component: TwoStepSection },
 ]
 
 /**
@@ -33,7 +34,7 @@ export default function Profile() {
   const [params, setParams] = useSearchParams()
   // Admin and agent each see their own profile: the admin also names the workspace, the agent only their own details.
   const { role } = useViewRole()
-  const isAdmin = role === ADMIN_ROLE
+  const isAdmin = isAdminRole(role)
   const sections = SECTIONS.filter((section) => !section.roles || section.roles.includes(role))
   const current = sections.find((section) => section.id === params.get('section')) ?? sections[0]
   const { Component } = current
@@ -48,7 +49,7 @@ export default function Profile() {
           <p className="profileRole">
             <ShieldCheck size={15} aria-hidden="true" />
             <span className={isAdmin ? 'profileRoleChip' : 'profileRoleChip isOk'}>
-              {isAdmin ? t('roles.admin') : t('roles.agent')}
+              {t(`roles.${role}`)}
             </span>
             {isAdmin ? t('admin.profileMenu.adminAccess') : t('admin.profileMenu.agentAccess')}
           </p>

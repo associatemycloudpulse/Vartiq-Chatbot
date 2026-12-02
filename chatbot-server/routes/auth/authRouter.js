@@ -18,6 +18,9 @@ authRouter
   // POST /v1/auth/agent/login (public, rate-limited): the agent's own door. Only an active agent gets in: an admin or a demo account gets 403,
   // a pending (invited, no password yet) or unknown account gets the same 401 as a wrong password.
   .post('/auth/agent/login', authLimiter, yupValidator(validation.login), failedLoginLimiter, authController.agentLogin)
+  // POST /v1/auth/mfa/verify and /mfa/resend (public, rate-limited): the second step of a two-step sign-in (emailed 6-digit code).
+  .post('/auth/mfa/verify', authLimiter, yupValidator(validation.mfaVerify), authController.mfaVerify)
+  .post('/auth/mfa/resend', authLimiter, yupValidator(validation.mfaResend), preventDuplicateSubmit, authController.mfaResend)
   // POST /v1/auth/refresh (public, rate-limited): exchange the refresh token for a new access token; the refresh token rotates.
   .post('/auth/refresh', refreshLimiter, yupValidator(validation.refresh), authController.refresh)
   // POST /v1/auth/customer/login (public, rate-limited): approved demo (customer) accounts only; admins and agents get 403.

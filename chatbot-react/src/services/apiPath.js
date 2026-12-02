@@ -25,6 +25,11 @@ export const pathObj = {
   UPDATE_PREFERENCES: 'profile/preferences',
   UPDATE_AVAILABILITY: 'profile/availability',
   UPDATE_AVATAR: 'profile/avatar',
+  UPDATE_MFA: 'profile/mfa',
+  MFA_VERIFY: 'auth/mfa/verify',
+  MFA_RESEND: 'auth/mfa/resend',
+  // pages/admin/roles/RolesPermissions.jsx: Roles & Permissions
+  ROLES: 'roles',
 
   // store/thunks/homeThunk.js: submitDemoRequest (Contact Us form); startWidgetChat, loadWidgetChat,
   // sendWidgetMessage (website live chat with the support team)

@@ -46,11 +46,48 @@ export async function login(role, email, password) {
     throw new LoginError('other', getErrorMessage(err))
   }
 
+  // Two-step sign-in: the password was right and a code was emailed; the form asks for it (verifyMfa) before any session exists.
+  if (data.mfaRequired) return { mfa: data }
+  return { user: startSession(role, data) }
+}
+
+/**
+ * Second step of a two-step sign-in: sends the emailed code with the mfaToken of the first step. Resolves `{ user }`.
+ * Rejects with a LoginError ('other': wrong, expired or locked code; the message is the server's text).
+ * API: POST auth/mfa/verify.
+ * Used in: pages/auth/signIn/LoginForm.jsx.
+ */
+export async function verifyMfa(role, mfaToken, code) {
+  let data
+  try {
+    data = (await apiPost(pathObj.MFA_VERIFY, { mfaToken, code: code.trim() })).data.data
+  } catch (err) {
+    throw new LoginError('other', getErrorMessage(err))
+  }
+  return { user: startSession(role, data) }
+}
+
+/**
+ * Sends the sign-in code again. Resolves with the new { email, expiresMinutes, resendSeconds }.
+ * API: POST auth/mfa/resend. Used in: pages/auth/signIn/LoginForm.jsx.
+ */
+export async function resendMfa(mfaToken) {
+  try {
+    return (await apiPost(pathObj.MFA_RESEND, { mfaToken })).data.data
+  } catch (err) {
+    throw new LoginError('other', getErrorMessage(err))
+  }
+}
+
+/**
+ * Checks the account belongs on this page, keeps the tokens the reply carries (cross-site setup) and renews the short-lived
+ * access token before it ends. Returns the user. Used in: this file (login, verifyMfa).
+ */
+function startSession(role, data) {
   const user = checkRole(role, data.user)
-  // Keep the tokens the reply carries (cross-site setup) and renew the short-lived access token before it ends.
   setSessionTokens(data)
   scheduleRenewal(data.accessExpiresAt)
-  return { user }
+  return user
 }
 
 /**

@@ -20,7 +20,7 @@ import { emitToUser } from '../socket/index.js'
 const { notification: rules, messageSender, userStatus } = constant
 
 // Roles that have an inbox (so can be notified). Used in: this file (inboxUsers).
-const INBOX_ROLES = [constant.role.admin, constant.role.agent]
+const INBOX_ROLES = [constant.role.superAdmin, constant.role.admin, constant.role.agent]
 
 /** One line of text for a notification: whitespace collapsed, cut to the stored length. */
 const preview = (text) => String(text ?? '').replace(/\s+/g, ' ').trim().slice(0, rules.messageMax)

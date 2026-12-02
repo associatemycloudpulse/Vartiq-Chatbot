@@ -159,8 +159,8 @@ export default function ConversationThread({ conversation, onBack, layoutTools =
   // Runs one header action at a time; `headerAction` is its name ('status' | 'assign' | 'priority') while it runs, which
   // disables every header control so Resolve, Unsnooze, Assign and Urgency cannot fire twice or race each other.
   const [runHeader, headerAction] = useAsyncAction((name, work) => work(), { key: (name) => name })
-  // Only agents answer customers (backend: conversation:public_reply). An admin manages the workspace and can only add private notes.
-  const canReply = user?.role !== 'admin'
+  // Answering customers needs the permission conversation:public_reply (agents, admins and superadmins unless Roles & permissions took it away).
+  const canReply = Boolean(user?.permissions?.includes('conversation:public_reply'))
   // Composer mode: 'reply' (sent to customer) or 'note' (private, team only).
   const [mode, setMode] = useState(canReply ? 'reply' : 'note')
   // Active teammates for the assign menu.

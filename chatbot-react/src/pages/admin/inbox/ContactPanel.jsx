@@ -11,7 +11,7 @@ import ChannelIcon from 'components/shared/ChannelIcon/ChannelIcon'
 import { useAsyncAction } from 'helpers/asyncAction'
 import { contactHandle } from 'helpers/contactLabel'
 import { relativeTime } from 'helpers/formatTime'
-import { ADMIN_ROLE, normalizeRole } from 'routes/url'
+import { isAdminRole } from 'routes/url'
 import { selectKnownTags } from 'store/slices/conversationSlice'
 import { fetchContactHistory } from 'store/thunks/contactThunk'
 import { setConversationLabels } from 'store/thunks/conversationThunk'
@@ -117,7 +117,7 @@ export default function ContactPanel({ conversation, onClose = null }) {
   const { contact } = conversation
   const dispatch = useDispatch()
   // Contact history needs the backend's contact:manage permission, which only admins have (agents would get a 403).
-  const canSeeHistory = useSelector((state) => normalizeRole(state.auth.user?.role) === ADMIN_ROLE)
+  const canSeeHistory = useSelector((state) => isAdminRole(state.auth.user?.role))
   // This contact's conversations (POST contacts/history), loaded from the server because the inbox list only holds a page.
   const [historyItems, setHistoryItems] = useState([])
   useEffect(() => {

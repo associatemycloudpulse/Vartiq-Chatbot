@@ -9,7 +9,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Navigate, useLocation } from 'react-router-dom'
 import LazyLoader from 'components/shared/Loader/LazyLoader'
 import { fetchSession } from 'store/thunks/authThunk'
-import { ADMIN_ROLE, DEMO_ROLE, STAFF_ROLES, homeFor, normalizeRole, urls } from './url'
+import { isAdminRole, DEMO_ROLE, STAFF_ROLES, homeFor, normalizeRole, urls } from './url'
 
 /**
  * Admin / agent dashboard shell guard: staff only. A customer (approved demo account) who types a staff URL is sent to their own
@@ -74,7 +74,7 @@ export const StaffOnly = ({ children }) => {
  */
 export const AdminOnly = ({ children }) => {
   const user = useSelector((store) => store.auth.user)
-  if (normalizeRole(user?.role) !== ADMIN_ROLE) return <Navigate to={homeFor(user)} replace />
+  if (!isAdminRole(user?.role)) return <Navigate to={homeFor(user)} replace />
   return children
 }
 

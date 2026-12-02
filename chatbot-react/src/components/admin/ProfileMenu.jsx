@@ -13,7 +13,7 @@ import Avatar from 'components/shared/Avatar/Avatar'
 import ThemePanel from './ThemePanel'
 import { getTheme, setTheme, subscribeTheme } from 'helpers/theme'
 import { useViewRole } from 'helpers/viewAs'
-import { ADMIN_ROLE, profileFor, urls } from 'routes/url'
+import { isAdminRole, profileFor, urls } from 'routes/url'
 import './profileMenu.css'
 
 /**
@@ -27,7 +27,7 @@ export default function ProfileMenu() {
   const [open, setOpen] = useState(false)
   // The theme dialog (admin only). It is drawn on <body> so no header layer can hide it. Used in: the Theme row below.
   const [themeOpen, setThemeOpen] = useState(false)
-  const isAdmin = role === ADMIN_ROLE
+  const isAdmin = isAdminRole(role)
   const root = useRef(null)
   const profilePath = profileFor(user)
   const close = () => setOpen(false)
@@ -59,7 +59,7 @@ export default function ProfileMenu() {
         <Avatar name={user?.name ?? t('common.you')} src={user?.avatar} size="md" />
         <span className="profileTriggerText">
           <strong>{user?.name ?? t('common.you')}</strong>
-          <span>{isAdmin ? t('roles.admin') : t('roles.agent')}</span>
+          <span>{t(`roles.${role}`)}</span>
         </span>
         <ChevronDown size={18} aria-hidden="true" className={open ? 'profileChevron isOpen' : 'profileChevron'} />
       </button>

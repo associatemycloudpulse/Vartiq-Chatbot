@@ -304,13 +304,11 @@ describe('assignment', () => {
 
 describe('admin actions on any conversation', () => {
   for (const key of ['ofA', 'ofB', 'queue', 'named', 'ofAdmin']) {
-    test(`note, status and read on ${key}; a reply to the customer is refused`, async () => {
+    test(`note, status and read on ${key}; an admin may also reply to the customer`, async () => {
       const id = fx.ids[key]
       const auth = as(fx.tokens.admin)
       const reply = await api().post('/v1/conversations/send-message').set(auth).send({ conversationId: id, text: 'Admin reply' })
-      assert.equal(reply.status, 403)
-      assert.match(reply.body.message, /Admins do not reply to customers/)
-      assert.equal(await ctx.models.Message.countDocuments({ conversation: id, sender: 'agent', text: 'Admin reply' }), 0, 'nothing was saved')
+      assert.equal(reply.status, 201)
       assert.equal((await api().post('/v1/conversations/send-message').set(auth).send({ conversationId: id, text: 'Admin note', isPrivate: true })).status, 201)
       assert.equal((await api().post('/v1/conversations/status').set(auth).send({ conversationId: id, status: 'resolved' })).status, 200)
       assert.equal((await api().post('/v1/conversations/read').set(auth).send({ conversationId: id })).status, 200)

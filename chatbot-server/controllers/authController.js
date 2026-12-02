@@ -23,6 +23,7 @@ export const authController = {
    */
   adminLogin: async (req, res) => {
     const result = await authService.adminLogin(req.body, { ip: req.ip, userAgent: req.get('user-agent') })
+    if (result.mfaRequired) return sendResponse(res, StatusCodes.OK, result, req.__('auth.mfa_sent'))
     setSessionCookies(res, result)
     return sendResponse(res, StatusCodes.OK, loginReply(result), req.__('auth.login_success'))
   },
@@ -33,6 +34,7 @@ export const authController = {
    */
   agentLogin: async (req, res) => {
     const result = await authService.agentLogin(req.body, { ip: req.ip, userAgent: req.get('user-agent') })
+    if (result.mfaRequired) return sendResponse(res, StatusCodes.OK, result, req.__('auth.mfa_sent'))
     setSessionCookies(res, result)
     return sendResponse(res, StatusCodes.OK, loginReply(result), req.__('auth.login_success'))
   },
@@ -43,9 +45,25 @@ export const authController = {
    */
   customerLogin: async (req, res) => {
     const result = await authService.customerLogin(req.body, { ip: req.ip, userAgent: req.get('user-agent') })
+    if (result.mfaRequired) return sendResponse(res, StatusCodes.OK, result, req.__('auth.mfa_sent'))
     setSessionCookies(res, result)
     return sendResponse(res, StatusCodes.OK, loginReply(result), req.__('auth.login_success'))
   },
+
+  /**
+   * Second step of a two-step sign-in: the emailed code starts the session (cookies as in adminLogin).
+   * Used in: routes/auth/authRouter.js (POST /v1/auth/mfa/verify).
+   */
+  mfaVerify: async (req, res) => {
+    const result = await authService.mfaVerify(req.body, { ip: req.ip, userAgent: req.get('user-agent') })
+    setSessionCookies(res, result)
+    return sendResponse(res, StatusCodes.OK, loginReply(result), req.__('auth.login_success'))
+  },
+
+  /**
+   * Sends the sign-in code again. Used in: routes/auth/authRouter.js (POST /v1/auth/mfa/resend).
+   */
+  mfaResend: async (req, res) => sendResponse(res, StatusCodes.OK, await authService.mfaResend(req.body), req.__('auth.mfa_sent')),
 
   /**
    * Renews an agent's session: the refresh token (httpOnly cookie, or `refreshToken` in the body for a web app on another site) is exchanged for a new
