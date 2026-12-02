@@ -478,3 +478,9 @@
     grid-template-columns: 64px minmax(0, 1fr);
   }
 }
+
+/* the done-to line that only says "same account as above" is quiet, so the email is not read twice */
+.auditTargetLabel.isMuted {
+  font-style: italic;
+  color: var(--muted);
+}

@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next'
 import { useDispatch } from 'react-redux'
 import Loader from 'components/shared/Loader/Loader'
 import { useLatestRequest } from 'helpers/asyncAction'
-import { formatClock, formatDate, formatDateTime, relativeTime } from 'helpers/formatTime'
+import { formatClock, formatDate, formatDateTime } from 'helpers/formatTime'
 import { isAbortError } from 'services/errorHandler'
 import { fetchAuditLog } from 'store/thunks/auditThunk'
 import { errorToast } from 'utils/toastMessage'
@@ -22,17 +22,6 @@ const FILTER_DELAY_MS = 300
 const AUTO_REFRESH_MS = 30000
 
 const NO_FILTERS = { action: '', actor: '', target: '', from: '', to: '' }
-
-// Badge colour per group of actions. Used in: this file (rows).
-const CATEGORY_BADGE = {
-  auth: 'badgeAmber',
-  workspace: 'badgeRed',
-  channel: 'badgeViolet',
-  agent: 'badgeBlue',
-  conversation: 'badgeBlue',
-  demo_request: 'badgeGreen',
-  demo_account: 'badgeGreen',
-}
 
 // Icon and tint per group of actions: the tint picks the colour of the icon tile (see activityLog.css). Used in: this file (rows).
 const CATEGORY_LOOK = {
@@ -299,6 +288,7 @@ export default function ActivityLog() {
                   const group = categoryOf(entry.action)
                   const { Icon, tone } = CATEGORY_LOOK[group] ?? { Icon: ScrollText, tone: 'toneGray' }
                   const facts = metaParts(entry.meta)
+                  const sameAccount = Boolean(entry.targetLabel) && String(entry.targetLabel).toLowerCase() === String(entry.actorLabel ?? '').toLowerCase()
                   const actor = PSEUDO_ACTORS.includes(entry.actorLabel) ? t(`audit.actors.${entry.actorLabel}`) : entry.actorLabel || t('audit.actors.system')
                   return (
                     <div key={entry.id} className="auditRow auditEntry" role="row">
@@ -308,7 +298,6 @@ export default function ActivityLog() {
                         </span>
                         <div>
                           <strong className="auditTitle">{t(actionKey(entry.action), { defaultValue: entry.action })}</strong>
-                          <span className={`badge ${CATEGORY_BADGE[group] ?? ''}`}>{t(`audit.categories.${group}`, { defaultValue: group })}</span>
                         </div>
                       </div>
                       <div className="auditCell auditCellWho" role="cell" data-label={t('audit.columns.who')}>
@@ -320,7 +309,7 @@ export default function ActivityLog() {
                       <div className="auditCell auditCellTarget" role="cell" data-label={t('audit.columns.target')}>
                         <span className="auditTargetValue">
                           <span className="auditTargetType">{t(`audit.targets.${entry.targetType}`, { defaultValue: entry.targetType })}</span>
-                          <span className="auditTargetLabel">{softBreaks(entry.targetLabel) || '—'}</span>
+                          <span className={sameAccount ? 'auditTargetLabel isMuted' : 'auditTargetLabel'}>{sameAccount ? t('audit.sameAccount') : softBreaks(entry.targetLabel) || '—'}</span>
                         </span>
                       </div>
                       <div className="auditCell auditCellFacts" role="cell" data-label={t('audit.columns.details')}>
@@ -349,7 +338,6 @@ export default function ActivityLog() {
                       </div>
                       <time className="auditCell auditCellTime" role="cell" dateTime={new Date(entry.createdAt).toISOString()} title={formatDateTime(entry.createdAt)}>
                         <strong>{formatClock(entry.createdAt)}</strong>
-                        <span>{relativeTime(new Date(entry.createdAt).getTime())}</span>
                       </time>
                     </div>
                   )

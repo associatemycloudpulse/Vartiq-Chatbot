@@ -1172,7 +1172,7 @@
       "active": "Active",
       "closedToday": "Closed today",
       "avgReply": "Avg reply",
-      "csat": "CSAT",
+      "csat": "Csat",
       "hint": "Avg reply and CSAT cover the last 7 days."
     },
     "team": {
@@ -2288,7 +2288,10 @@
     "allGroups": "All",
     "eventCount_one": "{{count}} event",
     "eventCount_other": "{{count}} events",
+    "sameAccount": "Same account as above",
     "noGroupHint": "Pick another group above, or load more entries.",
+    "columns": { "event": "Event", "who": "Who", "target": "Done to", "details": "Details", "ip": "Ip address", "time": "When" },
+    "stats": { "total": "Events loaded", "recent": "Last 24 hours", "security": "Sign-in and security", "demo": "Demo activity" },
     "yes": "yes",
     "no": "no",
     "none": "none",
