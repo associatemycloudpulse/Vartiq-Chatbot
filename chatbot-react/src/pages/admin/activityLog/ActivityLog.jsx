@@ -3,16 +3,16 @@
 // the next page. Styled by ./activityLog.css (+ shared table / toolbar styles).
 // Rendered at urls.activityLog ('/admin/activity-log') inside AdminLayout, behind AdminOnly (the API refuses other roles too).
 import { useCallback, useEffect, useState } from 'react'
-import { ArrowRight, CircleAlert, Globe, KeyRound, MessagesSquare, Plug, ScrollText, ShieldAlert, UserCheck, UserCog, UserRound, Presentation } from 'lucide-react'
+import { CircleAlert, Clock, Globe, KeyRound, MessagesSquare, Plug, ScrollText, ShieldAlert, UserCheck, UserCog, UserRound, Presentation } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch } from 'react-redux'
 import Loader from 'components/shared/Loader/Loader'
 import { useLatestRequest } from 'helpers/asyncAction'
-import { formatClock, formatDate, formatDateTime } from 'helpers/formatTime'
+import { formatClock, formatDate, formatDateTime, relativeTime } from 'helpers/formatTime'
 import { isAbortError } from 'services/errorHandler'
 import { fetchAuditLog } from 'store/thunks/auditThunk'
 import { errorToast } from 'utils/toastMessage'
-import { actionKey, categoryOf, groupByDay, metaParts } from './auditFormat'
+import { actionKey, categoryOf, groupByDay, metaParts, softBreaks } from './auditFormat'
 import './activityLog.css'
 
 // Wait after the last change of a filter before asking the server. Used in: this file (filter effect).
@@ -147,11 +147,18 @@ export default function ActivityLog() {
   /** Text of a fact's name or value, translated when a translation exists and otherwise shown as it is. */
   const fact = (prefix, value) => (typeof value === 'string' ? t(`audit.${prefix}.${value}`, { defaultValue: value }) : value)
 
-  // How many loaded entries each group has, for the chips; the list below shows the picked group only.
+  // The loaded entries, how many each group has (for the chips) and the numbers of the summary cards.
   const entries = page?.status === 'ready' ? page.entries : []
   const counts = entries.reduce((total, entry) => ({ ...total, [categoryOf(entry.action)]: (total[categoryOf(entry.action)] ?? 0) + 1 }), {})
   const shownEntries = category ? entries.filter((entry) => categoryOf(entry.action) === category) : entries
   const days = groupByDay(shownEntries)
+  const dayAgo = Date.now() - 24 * 60 * 60 * 1000
+  const stats = [
+    { id: 'total', Icon: ScrollText, tone: 'toneBlue', value: entries.length },
+    { id: 'recent', Icon: Clock, tone: 'toneGreen', value: entries.filter((entry) => new Date(entry.createdAt).getTime() >= dayAgo).length },
+    { id: 'security', Icon: ShieldAlert, tone: 'toneAmber', value: (counts.auth ?? 0) + (counts.workspace ?? 0) },
+    { id: 'demo', Icon: Presentation, tone: 'toneViolet', value: (counts.demo_request ?? 0) + (counts.demo_account ?? 0) },
+  ]
 
   /** "Today", "Yesterday" or the date, for the heading of one day of entries. */
   const dayTitle = (day) => {
@@ -159,6 +166,15 @@ export default function ActivityLog() {
     if (daysAgo <= 0) return t('thread.today')
     if (daysAgo === 1) return t('thread.yesterday')
     return formatDate(`${day}T00:00:00`)
+  }
+
+  /** One fact of an entry as text: a list, yes / no, "none", a date or plain / translated text. */
+  const factText = (name, value) => {
+    if (Array.isArray(value)) return value.map((item) => fact('values', item)).join(', ')
+    if (typeof value === 'boolean') return t(value ? 'audit.yes' : 'audit.no')
+    if (value === null) return t('audit.none')
+    if (DATE_FACTS.includes(name)) return formatDateTime(Date.parse(value))
+    return fact('values', value)
   }
 
   return (
@@ -169,6 +185,22 @@ export default function ActivityLog() {
           <p>{t('audit.subtitle')}</p>
         </div>
       </div>
+
+      {entries.length > 0 && (
+        <div className="auditStats">
+          {stats.map(({ id, Icon, tone, value }) => (
+            <div key={id} className="auditStat">
+              <span className={`auditIcon ${tone}`} aria-hidden="true">
+                <Icon size={18} />
+              </span>
+              <div>
+                <strong>{value}</strong>
+                <span>{t(`audit.stats.${id}`)}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
 
       <div className="card tableCard">
         <div className="auditToolbar">
@@ -247,76 +279,82 @@ export default function ActivityLog() {
             <span className="muted textSm">{filtered ? t('audit.noMatchHint') : t('audit.emptyHint')}</span>
           </div>
         ) : (
-          <div className="auditTimeline">
+          <div className="auditTable" role="table" aria-label={t('admin.nav.activityLog')}>
+            <div className="auditRow auditHead" role="row">
+              <span role="columnheader">{t('audit.columns.event')}</span>
+              <span role="columnheader">{t('audit.columns.who')}</span>
+              <span role="columnheader">{t('audit.columns.target')}</span>
+              <span role="columnheader">{t('audit.columns.details')}</span>
+              <span role="columnheader">{t('audit.columns.ip')}</span>
+              <span role="columnheader">{t('audit.columns.time')}</span>
+            </div>
             {days.map(({ day, entries: dayEntries }) => (
-              <section key={day} className="auditDay" aria-label={dayTitle(day)}>
-                <h2 className="auditDayTitle">
-                  {dayTitle(day)} <span>{t('audit.eventCount', { count: dayEntries.length })}</span>
-                </h2>
-                <ul className="auditList">
-                  {dayEntries.map((entry) => {
-                    const group = categoryOf(entry.action)
-                    const { Icon, tone } = CATEGORY_LOOK[group] ?? { Icon: ScrollText, tone: 'toneGray' }
-                    const facts = metaParts(entry.meta)
-                    const actor = PSEUDO_ACTORS.includes(entry.actorLabel) ? t(`audit.actors.${entry.actorLabel}`) : entry.actorLabel || t('audit.actors.system')
-                    return (
-                      <li key={entry.id} className="auditItem">
+              <div key={day} role="rowgroup" aria-label={dayTitle(day)}>
+                <div className="auditDayBand" role="row">
+                  <span role="cell">
+                    {dayTitle(day)} <span>{t('audit.eventCount', { count: dayEntries.length })}</span>
+                  </span>
+                </div>
+                {dayEntries.map((entry) => {
+                  const group = categoryOf(entry.action)
+                  const { Icon, tone } = CATEGORY_LOOK[group] ?? { Icon: ScrollText, tone: 'toneGray' }
+                  const facts = metaParts(entry.meta)
+                  const actor = PSEUDO_ACTORS.includes(entry.actorLabel) ? t(`audit.actors.${entry.actorLabel}`) : entry.actorLabel || t('audit.actors.system')
+                  return (
+                    <div key={entry.id} className="auditRow auditEntry" role="row">
+                      <div className="auditCell auditCellEvent" role="cell">
                         <span className={`auditIcon ${tone}`} aria-hidden="true">
                           <Icon size={18} />
                         </span>
-                        <div className="auditBody">
-                          <div className="auditTitleRow">
-                            <strong className="auditTitle">{t(actionKey(entry.action), { defaultValue: entry.action })}</strong>
-                            <span className={`badge ${CATEGORY_BADGE[group] ?? ''}`}>{t(`audit.categories.${group}`, { defaultValue: group })}</span>
-                          </div>
-                          <p className="auditWho">
-                            <span className="auditActor">
-                              <UserRound size={14} aria-hidden="true" />
-                              {actor}
-                            </span>
-                            <ArrowRight size={14} className="auditArrow" aria-hidden="true" />
-                            <span className="auditTarget">
-                              <span className="auditTargetType">{t(`audit.targets.${entry.targetType}`, { defaultValue: entry.targetType })}</span>
-                              {entry.targetLabel}
-                            </span>
-                          </p>
-                          {(facts.length > 0 || entry.ip) && (
-                            <dl className="auditFacts">
-                              {facts.map(({ key: name, value }) => (
-                                <div key={name} className="auditFact">
-                                  <dt>{t(`audit.meta.${name}`, { defaultValue: name })}</dt>
-                                  <dd>
-                                    {Array.isArray(value)
-                                      ? value.map((item) => fact('values', item)).join(', ')
-                                      : typeof value === 'boolean'
-                                        ? t(value ? 'audit.yes' : 'audit.no')
-                                        : value === null
-                                          ? t('audit.none')
-                                          : DATE_FACTS.includes(name)
-                                            ? formatDateTime(Date.parse(value))
-                                            : fact('values', value)}
-                                  </dd>
-                                </div>
-                              ))}
-                              {entry.ip && (
-                                <div className="auditFact auditIp">
-                                  <dt>
-                                    <Globe size={12} aria-hidden="true" /> IP
-                                  </dt>
-                                  <dd>{entry.ip}</dd>
-                                </div>
-                              )}
-                            </dl>
-                          )}
+                        <div>
+                          <strong className="auditTitle">{t(actionKey(entry.action), { defaultValue: entry.action })}</strong>
+                          <span className={`badge ${CATEGORY_BADGE[group] ?? ''}`}>{t(`audit.categories.${group}`, { defaultValue: group })}</span>
                         </div>
-                        <time className="auditTime" dateTime={new Date(entry.createdAt).toISOString()} title={formatDateTime(entry.createdAt)}>
-                          {formatClock(entry.createdAt)}
-                        </time>
-                      </li>
-                    )
-                  })}
-                </ul>
-              </section>
+                      </div>
+                      <div className="auditCell auditCellWho" role="cell" data-label={t('audit.columns.who')}>
+                        <span className="auditActor">
+                          <UserRound size={14} aria-hidden="true" />
+                          {softBreaks(actor)}
+                        </span>
+                      </div>
+                      <div className="auditCell auditCellTarget" role="cell" data-label={t('audit.columns.target')}>
+                        <span className="auditTargetValue">
+                          <span className="auditTargetType">{t(`audit.targets.${entry.targetType}`, { defaultValue: entry.targetType })}</span>
+                          <span className="auditTargetLabel">{softBreaks(entry.targetLabel) || '—'}</span>
+                        </span>
+                      </div>
+                      <div className="auditCell auditCellFacts" role="cell" data-label={t('audit.columns.details')}>
+                        {facts.length === 0 ? (
+                          <span className="auditNone">—</span>
+                        ) : (
+                          <dl className="auditFacts">
+                            {facts.map(({ key: name, value }) => (
+                              <div key={name} className="auditFact">
+                                <dt>{t(`audit.meta.${name}`, { defaultValue: name })}</dt>
+                                <dd>{factText(name, value)}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                        )}
+                      </div>
+                      <div className="auditCell auditCellIp" role="cell" data-label={t('audit.columns.ip')}>
+                        {entry.ip ? (
+                          <span className="auditIp">
+                            <Globe size={12} aria-hidden="true" />
+                            {entry.ip}
+                          </span>
+                        ) : (
+                          <span className="auditNone">—</span>
+                        )}
+                      </div>
+                      <time className="auditCell auditCellTime" role="cell" dateTime={new Date(entry.createdAt).toISOString()} title={formatDateTime(entry.createdAt)}>
+                        <strong>{formatClock(entry.createdAt)}</strong>
+                        <span>{relativeTime(new Date(entry.createdAt).getTime())}</span>
+                      </time>
+                    </div>
+                  )
+                })}
+              </div>
             ))}
             {shownEntries.length === 0 && (
               <div className="emptyState">

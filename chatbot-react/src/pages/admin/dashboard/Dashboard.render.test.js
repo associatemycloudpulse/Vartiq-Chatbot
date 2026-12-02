@@ -305,7 +305,7 @@ describe('the Team table', () => {
     await mount({ overview: overviewOf() })
     await click(header('Teammate'))
     expect(names()).toEqual(['amit Rao', 'Meera Das', 'Zoya Khan'])
-    await click(header('CSAT'))
+    await click(header('Csat'))
     expect(names()).toEqual(['Zoya Khan', 'amit Rao', 'Meera Das'])
   })
 

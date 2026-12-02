@@ -48,3 +48,9 @@ export const groupByDay = (entries) => {
   }
   return days
 }
+
+/**
+ * Lets a long email wrap after the "@" instead of in the middle of a word (adds an invisible break point there).
+ * Used in: pages/admin/activityLog/ActivityLog.jsx (who and done-to columns).
+ */
+export const softBreaks = (text) => (typeof text === 'string' ? text.replace(/@/g, '@\u200b') : text)
