@@ -187,7 +187,7 @@
 .auditRow {
   display: grid;
   grid-template-columns: var(--auditColumns);
-  align-items: start;
+  align-items: center;
   gap: 8px 16px;
   padding: 12px 16px;
 }
@@ -285,6 +285,7 @@
 }
 
 .auditTargetType {
+  margin-left: -1px;
   padding: 1px 7px;
   border-radius: 6px;
   background: var(--surface2);
@@ -386,6 +387,7 @@
       'target target'
       'facts facts'
       'ip ip';
+    align-items: start;
     padding: 14px 16px;
   }
 
