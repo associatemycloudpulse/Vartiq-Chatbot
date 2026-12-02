@@ -35,7 +35,6 @@
   grid-template-columns: 240px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
-  max-width: 1040px;
 }
 
 /* .profile-menu-list – vertical list of the sections, sticky while the page scrolls */

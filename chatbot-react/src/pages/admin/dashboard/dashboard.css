@@ -8,12 +8,11 @@
   --viz-1: var(--accent);
 }
 
-/* .dashboard-overview – page column, centred, about 1480px wide, 32px padding and 24px between blocks */
+/* .dashboard-overview – page column, fills the content width, 32px padding and 24px between blocks */
 .dashboard-overview {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  max-width: 1480px;
   margin: 0 auto;
   padding: 32px;
 }

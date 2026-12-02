@@ -50,7 +50,6 @@
 .settings-list {
   display: flex;
   flex-direction: column;
-  max-width: 720px;
 }
 
 /* .settings-item – one row: icon/avatar, name + details, then badge/button, with a divider line below (Settings.jsx) */

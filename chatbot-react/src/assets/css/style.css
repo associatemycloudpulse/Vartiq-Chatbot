@@ -130,7 +130,7 @@
 
   /* --- Motion & layout --- */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --container: 1200px;
+  --container: 100%;
 }
 
 /* ===== Dark theme: same names, dark values (set by helpers/theme.js via data-theme="dark") ===== */
@@ -191,9 +191,9 @@
 /* ---------- Layout ---------- */
 /* ===== Layout: page width container and vertical section spacing ===== */
 
-/* .container – centred max-width wrapper (1200px) with side gutters; used across the marketing pages, Header and Footer */
+/* .container – fluid wrapper that fills the window width, with side gutters of 32px up to 120px (scales with the window); used across the marketing pages, Header and Footer */
 .container {
-  width: min(var(--container), 100% - 48px);
+  width: calc(100% - clamp(32px, 4vw, 120px));
   margin-inline: auto;
 }
 

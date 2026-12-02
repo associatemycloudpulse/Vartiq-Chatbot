@@ -5,9 +5,6 @@
  * Colours come from the admin panel tokens in layouts/shellTokens.css.
  */
 
-.report-page {
-  max-width: 1480px;
-}
 
 /* .report-cards – summary numbers, five across when there is room */
 .report-cards {

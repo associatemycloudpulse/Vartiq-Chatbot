@@ -169,10 +169,9 @@
   overflow: hidden;
 }
 
-/* .page – the application container: padded wrapper of a dashboard page, centred and capped on very wide screens */
+/* .page – the application container: padded wrapper of a dashboard page, fills the whole content area at any window size */
 .page {
   width: 100%;
-  max-width: 1440px;
   margin-inline: auto;
   padding: 24px 32px 48px;
 }
