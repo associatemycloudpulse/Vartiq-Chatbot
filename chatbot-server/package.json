@@ -17,7 +17,8 @@
     "migrate:identity": "node scripts/migrateUserIdentity.js",
     "clear:test-data": "node scripts/clearTestData.js",
     "seed:demo": "node scripts/seedDemoData.js",
-    "seed:admin": "node scripts/seedAdmin.js"
+    "seed:admin": "node scripts/seedAdmin.js",
+    "seed:agents": "node scripts/seedAgents.js"
   },
   "author": "Atul Pandey",
   "license": "ISC",
