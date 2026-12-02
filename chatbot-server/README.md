@@ -34,7 +34,7 @@ node --env-file=.env --input-type=module -e "
 import mongoose from 'mongoose'
 import User from './models/user.model.js'
 await mongoose.connect(process.env.MONGO_URI)
-await User.create({ name: 'Admin', email: 'you@example.com', password: 'ChangeMe123!', role: 'admin', workspace: 'Your company' })
+await User.create({ name: 'Admin', email: 'you@example.com', password: '<choose-a-strong-password>', role: 'admin', workspace: 'Your company' })
 await mongoose.disconnect()"
 ```
 
