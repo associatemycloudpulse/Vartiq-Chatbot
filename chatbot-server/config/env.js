@@ -111,6 +111,8 @@ export const env = {
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   // Life of an agent's access token (10 to 15 minutes is the usual range) and of the refresh token that renews it. Used in: services/sessionService.js.
   agentAccessExpiresIn: process.env.AGENT_ACCESS_TOKEN_EXPIRES_IN || '15m',
+  // MFA_ENABLED=false switches the emailed sign-in code off for every account (for a server with no email set up yet). Anything else keeps it on.
+  mfaEnabled: process.env.MFA_ENABLED !== 'false',
   refreshTokenDays: boundedInt('REFRESH_TOKEN_DAYS', 7, 1, 90),
   // How long a website visitor can come back to the same chat. Used in: helpers/helper.js (generateVisitorToken).
   visitorTokenExpiresIn: process.env.VISITOR_TOKEN_EXPIRES_IN || '30d',
