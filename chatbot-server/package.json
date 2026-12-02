@@ -15,7 +15,9 @@
     "migrate:messages": "node scripts/migrateMessages.js",
     "migrate:roles": "node scripts/migrateRoles.js",
     "migrate:identity": "node scripts/migrateUserIdentity.js",
-    "clear:test-data": "node scripts/clearTestData.js"
+    "clear:test-data": "node scripts/clearTestData.js",
+    "seed:demo": "node scripts/seedDemoData.js",
+    "seed:admin": "node scripts/seedAdmin.js"
   },
   "author": "Atul Pandey",
   "license": "ISC",
