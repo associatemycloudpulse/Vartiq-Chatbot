@@ -31,8 +31,40 @@ yarn-error.log*
 # Vercel
 **/.vercel/
 
-# Keys
+# Keys, certificates and credentials
 *.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+**/secrets/
+**/.secrets/
+**/*secret*.json
+**/*credentials*.json
+**/serviceAccount*.json
+**/service-account*.json
+**/firebase-adminsdk*.json
+.netrc
+
+# Local databases, dumps and uploads
+*.sqlite
+*.sqlite3
+*.db
+*.rdb
+*.sql
+*.bak
+**/uploads/
+
+# Process manager / temp
+.pm2/
+*.pid
+*.tmp
+tmp/
 
 # OS files
 .DS_Store
