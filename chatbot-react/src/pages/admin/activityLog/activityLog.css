@@ -194,13 +194,13 @@
 
 .auditHead {
   align-items: center;
-  padding-block: 10px;
+  padding-block: 13px;
   border-bottom: 1px solid var(--line);
   background: var(--surface);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--muted);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--ink);
 }
 
 .auditHead span:last-child {
@@ -422,16 +422,16 @@
   .auditCellFacts,
   .auditCellIp {
     display: grid;
-    grid-template-columns: 76px minmax(0, 1fr);
+    grid-template-columns: 92px minmax(0, 1fr);
     align-items: baseline;
     gap: 8px;
   }
 
   .auditCell[data-label]::before {
     content: attr(data-label);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
     color: var(--muted);
   }
 
@@ -475,7 +475,7 @@
   .auditCellTarget,
   .auditCellFacts,
   .auditCellIp {
-    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-columns: 84px minmax(0, 1fr);
   }
 }
 
