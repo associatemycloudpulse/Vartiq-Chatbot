@@ -82,31 +82,31 @@ export default function Conversations() {
     .filter(Boolean)
     .join(' ')
 
-  // Buttons at the end of the thread header: collapse / expand the contact panel, and restore the default widths once changed.
-  const layoutTools = (
-    <>
+  // Buttons at the end of the thread header. Wide screens: the panel closes with its own X, so only "reset layout" is here (it also
+  // brings a closed panel back). Narrow screens: one button opens / closes the contact drawer.
+  const layoutTools = narrow ? (
+    <button
+      type="button"
+      className="icon-btn inbox-layout-btn"
+      aria-label={t(contactOpen ? 'inbox.hideContact' : 'inbox.showContact')}
+      aria-pressed={contactOpen}
+      title={t(contactOpen ? 'inbox.hideContact' : 'inbox.showContact')}
+      onClick={toggleContact}
+    >
+      {contactOpen ? <PanelRightClose size={18} /> : <PanelRightOpen size={18} />}
+    </button>
+  ) : (
+    !panels.isDefault && (
       <button
         type="button"
         className="icon-btn inbox-layout-btn"
-        aria-label={t(layout.collapsed ? 'inbox.showContact' : 'inbox.hideContact')}
-        aria-pressed={layout.collapsed}
-        title={t(layout.collapsed ? 'inbox.showContact' : 'inbox.hideContact')}
-        onClick={panels.toggleContact}
+        aria-label={t('inbox.resetLayout')}
+        title={t('inbox.resetLayout')}
+        onClick={panels.resetLayout}
       >
-        {layout.collapsed ? <PanelRightOpen size={18} /> : <PanelRightClose size={18} />}
+        <RotateCcw size={16} />
       </button>
-      {!narrow && !panels.isDefault && (
-        <button
-          type="button"
-          className="icon-btn inbox-layout-btn"
-          aria-label={t('inbox.resetLayout')}
-          title={t('inbox.resetLayout')}
-          onClick={panels.resetLayout}
-        >
-          <RotateCcw size={16} />
-        </button>
-      )}
-    </>
+    )
   )
 
   // Layout: list (left) | handle | thread (middle, takes the remaining width; onBack returns to the list on mobile) | handle | contact panel.
@@ -123,7 +123,7 @@ export default function Conversations() {
         onReset={() => panels.resetWidth('list')}
         onDragChange={panels.setResizing}
       />
-      <ConversationThread conversation={active} onBack={() => setShowThread(false)} layoutTools={active ? layoutTools : null} />
+      <ConversationThread conversation={active} onBack={() => setShowThread(false)} layoutTools={active ? layoutTools || null : null} />
       {contactShown && (
         <PanelResizer
           side="contact"
