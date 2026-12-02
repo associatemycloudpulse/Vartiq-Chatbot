@@ -24,7 +24,8 @@ const maskEmail = (email) => email.replace(/^(.).*(@.*)$/, '$1***$2')
  * Used in: services/authService.js (authenticate).
  */
 export const needsMfa = (user) =>
-  user.role === constant.role.superAdmin || (constant.staffRoles.includes(user.role) && Boolean(user.mfaEnabled))
+  env.mfaEnabled &&
+  (user.role === constant.role.superAdmin || (constant.staffRoles.includes(user.role) && Boolean(user.mfaEnabled)))
 
 /**
  * Emails a new code (unless one was sent within the resend wait) and returns what the sign-in screen needs.
