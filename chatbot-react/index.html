@@ -27,6 +27,12 @@
           var theme = saved === 'light' || saved === 'dark' ? saved : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
           document.documentElement.dataset.theme = theme
           if (theme === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111827')
+          // The admin's colour palette (saved by src/helpers/themePalette.js: PALETTE_VARS_KEY): CSS variables for each mode.
+          var palette = JSON.parse(localStorage.getItem('chatbot-ai-palette-vars') || 'null')
+          if (palette && palette[theme]) {
+            for (var name in palette[theme]) document.documentElement.style.setProperty(name, palette[theme][name])
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', palette.meta[theme])
+          }
         } catch (e) {}
       })()
     </script>

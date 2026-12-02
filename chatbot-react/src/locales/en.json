@@ -78,7 +78,44 @@
     "light": "Light theme",
     "dark": "Dark theme",
     "system": "System theme",
-    "switch": "{{current}}. Switch to {{next}}"
+    "switch": "{{current}}. Switch to {{next}}",
+    "palettes": {
+      "emerald": "Emerald",
+      "indigo": "Royal Indigo",
+      "sapphire": "Sapphire",
+      "amethyst": "Amethyst",
+      "rosewood": "Rosewood",
+      "champagne": "Champagne Gold",
+      "teal": "Teal Lagoon",
+      "graphite": "Graphite",
+      "custom": "Custom"
+    },
+    "panel": {
+      "title": "Theme",
+      "appearance": "Appearance",
+      "appearanceHint": "Light, dark, or follow this device. It applies to the website and the dashboard.",
+      "mode": { "light": "Light", "dark": "Dark", "system": "System" },
+      "palettes": "Colour palettes",
+      "palettesHint": "Each palette has a light and a dark version; text colours are adjusted so they stay easy to read.",
+      "custom": "Your own colours",
+      "customHint": "Pick a brand colour and a background for each mode. Backgrounds are kept light or dark so text stays clear.",
+      "brandColour": "Brand colour",
+      "lightBackground": "Light background",
+      "darkBackground": "Dark background",
+      "sampleTitle": "Sample card",
+      "sampleText": "This is how body text looks on a card.",
+      "sampleMuted": "Secondary text looks like this.",
+      "sampleButton": "Button",
+      "readability": "Text readability",
+      "check": {
+        "text": "Text on page",
+        "muted": "Secondary text on cards",
+        "button": "Text on buttons",
+        "link": "Brand-coloured text"
+      },
+      "reset": "Reset to default",
+      "done": "Done"
+    }
   },
   "channels": {
     "website": "Website",
@@ -188,6 +225,7 @@
       "adminAccess": "Full administrative access to all settings",
       "agentAccess": "Restricted to personal profile & quick replies",
       "darkMode": "Dark Mode",
+      "theme": "Theme",
       "security": "Password & security"
     },
     "notificationSound": "Notification sound",

@@ -67,8 +67,8 @@
 
 .profileChevron {
   flex-shrink: 0;
-  width: var(--icon-sm);
-  height: var(--icon-sm);
+  width: var(--iconSm);
+  height: var(--iconSm);
   color: var(--muted);
   transition: transform 0.15s;
 }
@@ -89,11 +89,11 @@
   padding: 6px;
   list-style: none;
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radiusLg);
   background: var(--surface);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadowLg);
   color: var(--text);
-  animation: pop-in 0.15s var(--ease-out);
+  animation: popIn 0.15s var(--easeOut);
 }
 
 /* .profileItem – icon + label (and, on the Dark Mode row, the switch at the end) */
@@ -115,14 +115,34 @@ a.profileItem:hover {
 
 .profileItem > svg {
   flex-shrink: 0;
-  width: var(--icon-md);
-  height: var(--icon-md);
+  width: var(--iconMd);
+  height: var(--iconMd);
   color: var(--muted);
 }
 
 .profileItem.isLogout,
 .profileItem.isLogout > svg {
   color: var(--red);
+}
+
+/* .profileButton – a row that is a button (the Theme row): looks like the other rows, full width */
+button.profileItem {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.profileItem:hover {
+  background: var(--surface2);
+}
+
+.profileRowChevron {
+  margin-left: auto;
+  color: var(--muted);
 }
 
 /* .profileSwitch – the Dark Mode switch: a small track with a knob that slides when it is on */
@@ -135,7 +155,7 @@ a.profileItem:hover {
   padding: 0;
   border: 0;
   border-radius: 10px;
-  background: var(--line-strong);
+  background: var(--lineStrong);
   cursor: pointer;
   transition: background 0.15s;
 }
@@ -175,8 +195,18 @@ a.profileItem:hover {
     position: static;
   }
 
+  .profilePhoneOnly {
+    display: block;
+  }
+
+  .profileLogoutRow {
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px solid var(--line);
+  }
+
   .profileMenu {
-    top: calc(var(--topbar-h) + 8px);
+    top: calc(var(--topbarH) + 8px);
     right: 12px;
     left: 12px;
     width: auto;

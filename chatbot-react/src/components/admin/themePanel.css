@@ -1,0 +1,504 @@
+/*
+ * themePanel.css
+ * Imported by: components/admin/ThemePanel.jsx
+ * Styles: the theme dialog: light / dark / system buttons, the palette cards with their small previews, the custom colour pickers,
+ * a live sample and the contrast checks. Every colour comes from the global design tokens, so the dialog itself stays readable in any palette.
+ */
+
+.themePanel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.themeSection h3 {
+  margin: 0;
+  font-size: var(--textMd);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.themeHint {
+  margin: 4px 0 12px;
+  font-size: var(--textSm);
+  color: var(--muted);
+}
+
+/* .themeModes – three equal buttons: Light, Dark, System */
+.themeModes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.themeMode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ink2);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.themeMode:hover {
+  background: var(--surface2);
+}
+
+.themeMode.isSelected {
+  border-color: var(--brand);
+  background: var(--brandSoft);
+  color: var(--brandText);
+}
+
+.themeMode:focus-visible,
+.paletteCard:focus-visible,
+.themeColour:focus-within {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* .paletteGrid – the palette cards, as many per row as fit */
+.paletteGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 12px;
+}
+
+/* .paletteCard – one palette: a preview (its page, card, text and button in the current mode) over its name */
+.paletteCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radiusLg);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.paletteCard:hover {
+  border-color: var(--lineStrong);
+}
+
+.paletteCard.isSelected {
+  border-color: var(--brand);
+  box-shadow: var(--focusRing);
+}
+
+/* .palettePreview – the palette's page background; the --pv* colours are set on the card from the palette's tokens */
+.palettePreview {
+  display: flex;
+  padding: 10px;
+  border: 1px solid var(--pvLine);
+  border-radius: var(--radius);
+  background: var(--pvBg);
+}
+
+.palettePreviewCard {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--pvLine);
+  border-radius: var(--radiusSm);
+  background: var(--pvCard);
+}
+
+.palettePreviewTitle {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--pvInk);
+}
+
+.palettePreviewLine {
+  height: 4px;
+  width: 70%;
+  border-radius: 2px;
+  background: var(--pvMuted);
+}
+
+.palettePreviewButton {
+  height: 14px;
+  border-radius: 4px;
+  background: var(--pvBrand);
+}
+
+.paletteName {
+  padding: 0 2px 2px;
+  font-size: var(--textSm);
+  font-weight: 600;
+}
+
+.paletteCheck {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--brandStrong);
+  color: var(--onBrand);
+}
+
+/* .themeColours – the three colour pickers */
+.themeColours {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.themeColour {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  cursor: pointer;
+}
+
+.themeColour input[type='color'] {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--lineStrong);
+  border-radius: var(--radius);
+  background: transparent;
+  cursor: pointer;
+}
+
+.themeColourText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--textSm);
+  color: var(--muted);
+}
+
+.themeColourText strong {
+  font-size: var(--textBase);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* .themePreview – the page colour the sample card sits on, so the card's surface, border and text can all be judged in the real colours */
+.themePreview {
+  display: grid;
+  margin-top: 16px;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--radiusLg);
+  background: var(--bg);
+}
+
+/* .themeSample – a live card in the real colours, so the admin sees the text on the new surfaces */
+.themeSample {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: min(100%, 420px);
+  margin-inline: auto;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radiusLg);
+  background: var(--white);
+  box-shadow: var(--shadowSm);
+}
+
+.themeSampleHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.themeSample strong {
+  font-size: var(--textMd);
+  color: var(--ink);
+}
+
+.themeSample p {
+  margin: 0;
+  font-size: var(--textBase);
+  line-height: 1.5;
+  color: var(--ink2);
+}
+
+.themeSampleMuted {
+  font-size: var(--textSm);
+  color: var(--muted);
+}
+
+.themeSampleActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.themeSampleButton {
+  pointer-events: none;
+}
+
+/* .themeChecks – contrast ratios: text on the page, muted text, button text and brand-coloured text */
+.themeChecks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px 24px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.themeChecks li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line2);
+  font-size: var(--textSm);
+  color: var(--ink2);
+}
+
+.themeGrade {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: var(--radiusSm);
+  background: var(--greenSoft);
+  color: var(--green);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.themeGrade.isLow {
+  background: var(--redSoft);
+  color: var(--red);
+}
+
+.themeFooter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 640px) {
+  .themeModes {
+    grid-template-columns: 1fr;
+  }
+
+  .paletteGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .themeFooter .btn {
+    flex: 1;
+  }
+}
+
+/* ===== Two columns, so the whole dialog fits on one screen without scrolling =====
+   Left: appearance and the palette cards. Right: the custom colours, the live sample and the readability checks. On narrow
+   screens the columns stack and the dialog scrolls as before. */
+.themePanel {
+  gap: 16px;
+}
+
+.themeCols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 20px 28px;
+  align-items: start;
+}
+
+.themeColLeft,
+.themeColRight {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.themeHint {
+  margin: 2px 0 8px;
+  font-size: 12px;
+}
+
+.themeMode {
+  min-height: 38px;
+}
+
+.paletteGrid {
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+}
+
+.paletteCard {
+  gap: 6px;
+  padding: 6px;
+}
+
+.palettePreview {
+  padding: 6px;
+}
+
+.palettePreviewCard {
+  gap: 4px;
+  padding: 6px;
+}
+
+.palettePreviewTitle {
+  font-size: 12px;
+}
+
+.paletteName {
+  font-size: 12px;
+}
+
+.paletteCheck {
+  top: 10px;
+  right: 10px;
+  width: 18px;
+  height: 18px;
+}
+
+/* the three colour pickers stack in the narrower right column */
+.themeColours {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.themeColour {
+  padding: 6px 10px;
+}
+
+.themeColour input[type='color'] {
+  width: 32px;
+  height: 32px;
+}
+
+.themePreview {
+  margin-top: 12px;
+  padding: 12px;
+}
+
+.themeSample {
+  gap: 6px;
+  padding: 12px 14px;
+}
+
+.themeSample p {
+  font-size: 13px;
+}
+
+.themeSampleActions {
+  margin-top: 4px;
+}
+
+.themeSampleActions .btn {
+  min-height: 32px;
+  padding-inline: 14px;
+}
+
+.themeChecks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+  margin-top: 10px;
+}
+
+.themeChecks li {
+  padding: 5px 0;
+}
+
+.themeFooter {
+  padding-top: 12px;
+}
+
+@media (max-width: 800px) {
+  .themeCols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .themeChecks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* wider box for this dialog, so the palette cards take two rows and the whole dialog stays under about 600px tall */
+.modalWide:has(.themePanel) {
+  width: min(1080px, 100%);
+}
+
+@media (min-width: 801px) {
+  .paletteGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .paletteName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .themeCols {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+
+  .themeHint {
+    margin-bottom: 6px;
+  }
+}
+
+/* the readability checks sit under the palettes (left column); the three pickers share one row in the right column */
+.themeColLeft .themeChecks {
+  margin-top: 0;
+}
+
+@media (min-width: 801px) {
+  .themeColours {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .themeColour {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .themeColourText strong {
+    font-size: 12px;
+  }
+
+  .themeColourText span {
+    font-size: 11px;
+  }
+}
+
+@media (min-width: 801px) {
+  .paletteName {
+    padding: 0;
+    font-size: 11.5px;
+  }
+}

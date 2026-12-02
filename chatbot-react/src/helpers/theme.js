@@ -2,6 +2,7 @@
 // operating system while the preference is "system", and notifies subscribers.
 // Imported by: components/shared/ThemeToggle/ThemeToggle.jsx.
 import { THEME_KEY } from 'utils/constants/constants'
+import { applyPalette, subscribePalette } from './themePalette'
 
 // Callbacks to run when the theme changes. Used in: this file (setTheme, subscribeTheme).
 const listeners = new Set()
@@ -39,6 +40,8 @@ function applyTheme(preference) {
   const theme = resolveTheme(preference)
   document.documentElement.dataset.theme = theme
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#111827' : '#f8fafc')
+  // The chosen colour palette (helpers/themePalette.js) is worked out for this mode and written over the stylesheet's colours.
+  applyPalette(theme)
   listeners.forEach((listener) => listener())
 }
 
@@ -54,6 +57,12 @@ export function setTheme(preference) {
   }
   applyTheme(preference)
 }
+
+// A new palette (or a changed custom colour) is applied straight away, then the subscribers are told.
+subscribePalette(() => applyTheme(getThemePreference()))
+
+// First paint: index.html already applied the saved palette; this keeps the in-memory state in step with it.
+applyPalette(getTheme())
 
 // While the preference is "system", a change of the operating-system theme updates the page straight away.
 systemDark.addEventListener('change', () => {

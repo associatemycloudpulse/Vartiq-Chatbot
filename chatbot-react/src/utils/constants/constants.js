@@ -26,6 +26,10 @@ export const QUICK_REPLY_PLACEHOLDERS = ['{{contact_name}}', '{{contact_first_na
 export const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL || "sales@vartiq.com"
 // localStorage key for the chosen theme. Used in: helpers/theme.js (also hard-coded in index.html's inline script).
 export const THEME_KEY = 'chatbot-ai-theme'
+// localStorage keys for the colour palette: the choice, and the computed colours of both modes (read by index.html before the first paint).
+// Used in: helpers/themePalette.js (also hard-coded in index.html's inline script).
+export const PALETTE_KEY = 'chatbot-ai-palette'
+export const PALETTE_VARS_KEY = 'chatbot-ai-palette-vars'
 // localStorage key for the inbox panel widths and the collapsed contact panel. Used in: pages/admin/inbox/useInboxLayout.js.
 export const INBOX_LAYOUT_KEY = 'chatbot-ai-inbox-layout'
 
@@ -113,10 +117,10 @@ export const PLAN_COMPARISON = [
 // page that shows the feature in full; without it the link goes to the feature's own card (`#feature-<id>`).
 // Used in: pages/features/Features.jsx, and below (FOOTER_LINKS).
 export const FEATURE_GRID = [
-  { id: 'inbox', icon: 'Inbox', anchor: 'team-inbox' },
+  { id: 'inbox', icon: 'Inbox', anchor: 'teamInbox' },
   { id: 'quickReplies', icon: 'Zap' },
   { id: 'autoResolve', icon: 'Clock' },
-  { id: 'helpCenter', icon: 'BookOpen', anchor: 'help-center' },
+  { id: 'helpCenter', icon: 'BookOpen', anchor: 'helpCenter' },
   { id: 'insights', icon: 'ChartColumn' },
   { id: 'contacts', icon: 'Users' },
   { id: 'campaigns', icon: 'Megaphone' },
