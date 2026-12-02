@@ -96,13 +96,6 @@
   animation: pop-in 0.15s var(--ease-out);
 }
 
-/* The last row (Log out) is set apart by a hairline */
-.profile-menu li:last-child {
-  margin-top: 6px;
-  padding-top: 6px;
-  border-top: 1px solid var(--line);
-}
-
 /* .profile-item – icon + label (and, on the Dark Mode row, the switch at the end) */
 .profile-item {
   display: flex;

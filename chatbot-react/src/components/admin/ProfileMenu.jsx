@@ -1,16 +1,15 @@
-// ProfileMenu: the signed-in user's button in the top bar (picture, name and role; the email address is not shown in the bar) and its drop-down list: My profile, password &
-// security, Help center, a Dark Mode switch and Log out. The menu stays open after the Dark Mode switch is used; Escape or a press
-// outside closes it.
+// ProfileMenu: the signed-in user's button in the top bar (picture, name and role) and its small drop-down, which only holds the Dark
+// Mode switch. My profile, Password & security and Log out are in the sidebar's user card (components/sidebar/SidebarUser.jsx).
+// The menu stays open after the switch is used; Escape or a press outside closes it.
 // Styled by components/admin/profileMenu.css. Rendered by components/admin/AdminHeader.jsx.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { ChevronDown, CircleHelp, LogOut, Moon, ShieldCheck, UserRound } from 'lucide-react'
+import { ChevronDown, Moon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useSelector } from 'react-redux'
-import { Link } from 'react-router-dom'
 import Avatar from 'components/shared/Avatar/Avatar'
 import { getTheme, setTheme, subscribeTheme } from 'helpers/theme'
 import { useViewRole } from 'helpers/viewAs'
-import { ADMIN_ROLE, profileFor, urls } from 'routes/url'
+import { ADMIN_ROLE } from 'routes/url'
 import './profileMenu.css'
 
 /**
@@ -25,8 +24,6 @@ export default function ProfileMenu() {
   const root = useRef(null)
   // The theme that is showing right now ('light' or 'dark', also when the preference is "system").
   const dark = useSyncExternalStore(subscribeTheme, getTheme) === 'dark'
-  // Admins manage the workspace help center; agents read the public one.
-  const helpPath = role === ADMIN_ROLE ? urls.helpCenterAdmin : urls.helpCenter
 
   // While open: close on Escape (focus goes back to the button) or on a press outside the menu.
   useEffect(() => {
@@ -47,8 +44,6 @@ export default function ProfileMenu() {
     }
   }, [open])
 
-  const close = () => setOpen(false)
-
   return (
     <div className="profile" ref={root}>
       <button type="button" className="profile-trigger" aria-haspopup="true" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
@@ -62,24 +57,6 @@ export default function ProfileMenu() {
 
       {open && (
         <ul className="profile-menu" aria-label={t('admin.profileMenu.title')}>
-          <li>
-            <Link to={profileFor(user)} className="profile-item" onClick={close}>
-              <UserRound size={22} aria-hidden="true" />
-              <span>{t('admin.nav.profile')}</span>
-            </Link>
-          </li>
-          <li>
-            <Link to={`${profileFor(user)}?section=password`} className="profile-item" onClick={close}>
-              <ShieldCheck size={22} aria-hidden="true" />
-              <span>{t('admin.profileMenu.security')}</span>
-            </Link>
-          </li>
-          <li>
-            <Link to={helpPath} className="profile-item" onClick={close}>
-              <CircleHelp size={22} aria-hidden="true" />
-              <span>{t('admin.nav.helpCenter')}</span>
-            </Link>
-          </li>
           <li>
             <div className="profile-item">
               <Moon size={22} aria-hidden="true" />
@@ -95,12 +72,6 @@ export default function ProfileMenu() {
                 <span aria-hidden="true" />
               </button>
             </div>
-          </li>
-          <li>
-            <Link to={urls.logout} className="profile-item is-logout">
-              <LogOut size={22} aria-hidden="true" />
-              <span>{t('admin.nav.logout')}</span>
-            </Link>
           </li>
         </ul>
       )}

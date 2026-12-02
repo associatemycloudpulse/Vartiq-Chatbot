@@ -1,14 +1,14 @@
 // AppSidebar: admin panel left navigation — brand with the current role, grouped page links, and a card with the signed-in user.
-// Sign out and the theme / language choices live in the top bar's profile menu (components/admin/ProfileMenu.jsx).
+// The user card at the bottom opens My profile, Password & security and Log out (SidebarUser.jsx); the Dark Mode switch is in the top bar.
 // Styled by components/sidebar/appSidebar.css. Rendered by layouts/AdminLayout.jsx.
-import { BookOpen, ChartColumn, Inbox, Megaphone, MailQuestion, LayoutDashboard, ScrollText, Settings, ShieldCheck, UserCog, Users } from 'lucide-react'
+import { BookOpen, ChartColumn, Inbox, Megaphone, MailQuestion, LayoutDashboard, ScrollText, Settings, UserCog, Users } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useSelector } from 'react-redux'
 import { Link, NavLink } from 'react-router-dom'
-import Avatar from 'components/shared/Avatar/Avatar'
 import { LogoMark } from 'components/shared/Logo/Logo'
 import { useViewRole } from 'helpers/viewAs'
 import { ADMIN_ROLE, homeFor, urls } from 'routes/url'
+import SidebarUser from './SidebarUser'
 import './appSidebar.css'
 
 /**
@@ -94,19 +94,7 @@ export default function AppSidebar() {
         ))}
       </nav>
 
-      <div className="app-sidebar-user">
-        <Avatar name={user?.name ?? t('common.you')} src={user?.avatar} size="md" />
-        <div>
-          <strong>{user?.name ?? t('common.you')}</strong>
-          <span title={user?.email}>
-            {user?.email ?? (
-              <>
-                <ShieldCheck size={13} aria-hidden="true" /> {isAdmin ? t('admin.nav.adminAccess') : t('admin.nav.agentAccess')}
-              </>
-            )}
-          </span>
-        </div>
-      </div>
+      <SidebarUser user={user} isAdmin={isAdmin} />
     </aside>
   )
 }

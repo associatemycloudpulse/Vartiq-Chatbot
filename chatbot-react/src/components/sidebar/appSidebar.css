@@ -262,8 +262,7 @@
     border-right: 0;
   }
 
-  .app-sidebar-brand,
-  .app-sidebar-user {
+  .app-sidebar-brand {
     display: none;
   }
 
@@ -300,5 +299,168 @@
     width: auto;
     height: 3px;
     border-radius: 0 0 2px 2px;
+  }
+}
+
+/* ===== User card + its menu (SidebarUser.jsx) =====
+   The card at the bottom is a button; its menu opens above it with My profile, Password & security and Log out. */
+.sidebar-profile {
+  position: relative;
+  flex-shrink: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.app-sidebar-user.is-button {
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-sidebar-user.is-button:hover,
+.app-sidebar-user.is-button[aria-expanded='true'] {
+  background: var(--surface2);
+}
+
+.app-sidebar-user.is-button:focus-visible,
+.sidebar-menu-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sidebar-profile-chevron {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.sidebar-menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: min(264px, calc(100vw - 24px));
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  animation: pop-in 0.15s var(--ease-out);
+}
+
+.sidebar-menu-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 4px;
+  padding: 8px 10px 10px;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.3;
+}
+
+.sidebar-menu-head strong {
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-menu-head small {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.sidebar-menu-item svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.sidebar-menu-item:hover {
+  background: var(--surface2);
+}
+
+.sidebar-menu-item.is-current {
+  background: var(--accent-soft);
+  color: var(--accent-soft-ink);
+}
+
+.sidebar-menu-item.is-current svg {
+  color: var(--accent-soft-ink);
+}
+
+.sidebar-menu-item.is-logout,
+.sidebar-menu-item.is-logout svg {
+  color: var(--red);
+}
+
+.sidebar-menu-item.is-logout {
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+/* Icon rail (≤1200px): only the picture shows; the menu opens to the right of the rail */
+@media (max-width: 1200px) {
+  .app-sidebar-user.is-button {
+    justify-content: center;
+    width: auto;
+    padding: 6px;
+  }
+
+  .sidebar-profile-chevron {
+    display: none;
+  }
+
+  .sidebar-profile {
+    padding-top: 8px;
+  }
+
+  .sidebar-menu {
+    left: 0;
+  }
+}
+
+/* Phones (≤640px): the user card is the last tab of the bottom bar; the menu opens above it, pinned to the right edge */
+@media (max-width: 640px) {
+  .sidebar-profile {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .app-sidebar-user.is-button {
+    display: flex;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .sidebar-menu {
+    right: 0;
+    left: auto;
+    bottom: calc(100% + 10px);
   }
 }
