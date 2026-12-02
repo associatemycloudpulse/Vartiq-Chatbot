@@ -9,6 +9,7 @@ import User from '../models/user.model.js'
 import { jobId } from '../queues/queue.js'
 import { auditService } from './auditService.js'
 import { deliverEmail } from './mailService.js'
+import { mfaService, needsMfa } from './mfaService.js'
 import { sessionService } from './sessionService.js'
 
 // A bcrypt hash of nothing in particular, compared against when the email has no account (see authenticate).
@@ -54,6 +55,9 @@ const authenticate = async ({ email, password }, allowedRoles, deniedKey, { ip, 
     throw helper.httpError(StatusCodes.FORBIDDEN, deniedKey)
   }
 
+  // Superadmins always, admins and agents who turned it on: a code is emailed and the session starts only after it is entered.
+  if (needsMfa(user)) return mfaService.begin(user)
+
   user.lastLoginAt = new Date()
   await user.save()
   if (user.role === constant.role.demo) await note('demo_account.login')
@@ -69,6 +73,21 @@ export const authService = {
    * Used in: controllers/authController.js (adminLogin, POST /v1/auth/admin/login).
    */
   adminLogin: (body, context) => authenticate(body, constant.staffRoles, 'auth.admin_only', context),
+
+  /**
+   * Second step of a sign-in: checks the emailed code and starts the session. Used in: controllers/authController.js (mfaVerify).
+   */
+  mfaVerify: async (body, { ip, userAgent } = {}) => {
+    const user = await mfaService.verify(body, { ip })
+    user.lastLoginAt = new Date()
+    await user.save()
+    return createSession(user, { ip, userAgent })
+  },
+
+  /**
+   * Sends the sign-in code again. Used in: controllers/authController.js (mfaResend).
+   */
+  mfaResend: (body) => mfaService.resend(body),
 
   /**
    * The agent's own sign-in: only an active agent gets in (an admin or demo account is refused with 403 'auth.agent_only').

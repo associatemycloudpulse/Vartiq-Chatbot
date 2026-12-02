@@ -6,6 +6,7 @@ import bcrypt from 'bcryptjs'
 import { parsePhoneNumberFromString } from 'libphonenumber-js'
 import mongoose from 'mongoose'
 import constant from '../helpers/constant.js'
+import { effectivePermissions } from '../helpers/rolePermissions.js'
 import AgentSession from './agentSession.model.js'
 import toClient from './plugins/toClient.js'
 
@@ -88,6 +89,13 @@ const UserSchema = new mongoose.Schema(
       tone: { type: String, enum: constant.profile.tones, default: constant.profile.defaultSound.tone },
       when: { type: String, enum: constant.profile.soundScopes, default: constant.profile.defaultSound.when },
     },
+    // Two-step sign-in (services/mfaService.js): a superadmin always uses it; admins and agents turn it on in their profile.
+    // The emailed sign-in code is kept as an HMAC with its expiry, wrong tries and send time, hidden from queries by default.
+    mfaEnabled: { type: Boolean, default: false },
+    mfaCode: { type: String, select: false },
+    mfaCodeExpires: { type: Date, select: false },
+    mfaCodeAttempts: { type: Number, default: 0, select: false },
+    mfaCodeSentAt: { type: Date, select: false },
     // Invited agents only (status pending_verification): SHA-256 of the token in the invitation link, and when the link stops working.
     // Both are removed when the agent sets a password. Used in: services/invitationService.js, services/teamService.js (sendInvitation).
     inviteTokenHash: { type: String, select: false, index: { unique: true, sparse: true } },
@@ -110,7 +118,7 @@ const UserSchema = new mongoose.Schema(
 
 // Never send password, reset-code or session bookkeeping fields to the client.
 UserSchema.plugin(toClient, {
-  hidden: ['password', 'resetCode', 'resetCodeExpires', 'resetCodeAttempts', 'resetCodeSentAt', 'passwordChangedAt'],
+  hidden: ['password', 'resetCode', 'resetCodeExpires', 'resetCodeAttempts', 'resetCodeSentAt', 'passwordChangedAt', 'mfaCode', 'mfaCodeExpires', 'mfaCodeAttempts', 'mfaCodeSentAt'],
 })
 
 /**
@@ -187,6 +195,10 @@ UserSchema.method('toSession', function toSession() {
     emailVerified: Boolean(this.emailVerified),
     phoneVerified: Boolean(this.phoneVerified),
     role: this.role,
+    // What this role may do right now (after Roles & Permissions), so the app can hide what the API would refuse.
+    permissions: effectivePermissions(this.role),
+    // A superadmin always signs in with a code; the others choose.
+    mfaEnabled: this.role === constant.role.superAdmin || Boolean(this.mfaEnabled),
     workspace: this.workspace,
     availability: this.availability || constant.availability.online,
     // Demo accounts: when access ends (ms), so the app can say so. Absent for everyone else.

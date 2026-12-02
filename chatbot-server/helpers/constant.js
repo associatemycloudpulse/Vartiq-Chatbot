@@ -5,6 +5,9 @@
 // invited inbox teammates store "agent" (never promoted to admin), and "user" only exists on legacy accounts that cannot sign in.
 const role = Object.freeze({
   user: 'user',
+  // Platform owner: everything an admin can do, plus managing the roles & permissions of admins and agents. Created only by
+  // scripts/seedSuperAdmin.js, never by sign-up or invitation.
+  superAdmin: 'superadmin',
   admin: 'admin',
   agent: 'agent',
   // A visitor whose demo request an admin approved: signs in for a limited time and reaches only their own profile.
@@ -56,12 +59,15 @@ const permission = Object.freeze({
   auditView: 'audit:view',
   // The customer (approved demo) dashboard with its sample data (routes/customer). Only the demo role has it: admins and agents do not.
   demoView: 'demo:view',
+  // Roles & Permissions (Settings): restrict what a role may do. A superadmin edits admins and agents, an admin edits agents only.
+  rolesManage: 'roles:manage',
 })
 
 // Role-based access control: what each role may do. Admin has full dashboard access except answering customers, an agent only
 // the inbox features (their assigned conversations and the unassigned queue), and a legacy user no dashboard API at all.
 const rolePermissions = Object.freeze({
-  [role.admin]: Object.freeze(Object.values(permission).filter((name) => name !== permission.conversationPublicReply && name !== permission.demoView)),
+  [role.superAdmin]: Object.freeze(Object.values(permission).filter((name) => name !== permission.demoView)),
+  [role.admin]: Object.freeze(Object.values(permission).filter((name) => name !== permission.demoView)),
   [role.agent]: Object.freeze([
     permission.conversationView,
     permission.conversationQueue,
@@ -135,10 +141,16 @@ const constant = Object.freeze({
   rolePermissions,
   // Roles allowed into the dashboard. Only agents can be assigned a conversation (see role.agent).
   // Used in: services/authService.js, services/teamService.js, services/workspaceService.js.
-  staffRoles: [role.admin, role.agent],
+  staffRoles: [role.superAdmin, role.admin, role.agent],
   // Roles that may sign in at all: staff and approved demo accounts. Demo accounts are NOT staff (never listed as teammates,
   // never assigned conversations). Used in: services/authService.js (adminLogin).
-  loginRoles: [role.admin, role.agent, role.demo],
+  loginRoles: [role.superAdmin, role.admin, role.agent, role.demo],
+  // Permissions that can never be taken away from a role, so nobody is locked out of their own profile.
+  lockedPermissions: [permission.profileManage],
+  // Who may restrict which role in Roles & Permissions (a superadmin is never restricted; an admin edits agents only).
+  roleEditors: { [role.admin]: [role.superAdmin], [role.agent]: [role.superAdmin, role.admin] },
+  // Sign-in codes (MFA): same shape as resetCode below. Used in: services/mfaService.js.
+  mfa: { length: 6, expiresMinutes: 10, maxAttempts: 5, resendSeconds: 60, tokenMinutes: 15 },
   // Roles of the customer sign-in (/v1/auth/customer/login): approved demo accounts only. Used in: services/authService.js (customerLogin).
   customerRoles: [role.demo],
   // Only active users can sign in. Used in: models/user.model.js, services/authService.js, middleware/verifyToken.js.

@@ -23,7 +23,7 @@ export const urls = {
   // The dashboard entry. A visitor who is not signed in sees the staff sign-in there, and nothing on the public website
   // links to it (people type the address); signed-in staff are sent on to their own start page. See routes/protectedRoute.jsx.
   loginOptions: '/dashboard',
-  staffLogin: '/dashboard/login', // the one sign-in of admins and agents: the server decides the role, the client only follows it
+  staffLogin: '/login', // the one sign-in of superadmins, admins and agents: the server decides the role, the client only follows it
   forgotPassword: '/forgot-password',
   customerLogin: '/customer/login', // sign-in of approved demo (customer) accounts: its own page, never the staff sign-in
   acceptInvitation: '/accept-invitation', // the link in an agent invitation email
@@ -48,6 +48,7 @@ export const urls = {
   reports: '/dashboard/admin/reports',
   helpCenterAdmin: '/dashboard/admin/help-center',
   team: '/dashboard/admin/team',
+  roles: '/dashboard/admin/roles',
   settings: '/dashboard/admin/settings',
   profile: '/dashboard/admin/profile',
 
@@ -58,10 +59,10 @@ export const urls = {
 
   // Legacy paths (redirect only)
   legacySignIn: '/sign-in',
-  legacyLogin: '/login',
   legacyLoginOptions: '/login-options',
   legacyAdminLogin: '/admin/login', // the old sign-in addresses (also in invitation emails already sent)
   legacyAgentLogin: '/agent/login',
+  legacyDashboardLogin: '/dashboard/login', // the old staff sign-in address: redirects to /login
   legacyDashboardAdminLogin: '/dashboard/admin/login',
   legacyDashboardAgentLogin: '/dashboard/agent/login', // the link in agent invitation emails (the server writes it)
   legacyApp: '/app',
@@ -100,6 +101,7 @@ const PAGE_TITLES = {
   [urls.reports]: 'pageTitle.insights',
   [urls.helpCenterAdmin]: 'pageTitle.helpCenter',
   [urls.team]: 'pageTitle.agents',
+  [urls.roles]: 'pageTitle.roles',
   [urls.settings]: 'pageTitle.settings',
   [urls.profile]: 'pageTitle.profile',
 }
@@ -123,8 +125,12 @@ export const pageTitleKey = (pathname) => {
 export const isPanelPath = (pathname) =>
   [urls.admin, urls.agent].some((area) => pathname === area || pathname.startsWith(`${area}/`)) &&
   pathname !== urls.staffLogin &&
+  pathname !== urls.legacyDashboardLogin &&
   pathname !== urls.legacyDashboardAdminLogin &&
   pathname !== urls.legacyDashboardAgentLogin
+
+/** Platform owner role (must match backend constant.role.superAdmin): everything an admin has, plus Roles & Permissions for admins. */
+export const SUPER_ADMIN_ROLE = 'superadmin'
 
 /** Workspace administrator role (must match backend constant.role.admin). */
 export const ADMIN_ROLE = 'admin'
@@ -136,16 +142,22 @@ export const AGENT_ROLE = 'agent'
 export const DEMO_ROLE = 'demo'
 
 /** Roles allowed into the inbox (must match backend constant.staffRoles). */
-export const STAFF_ROLES = ['admin', 'agent']
+export const STAFF_ROLES = ['superadmin', 'admin', 'agent']
 
 /** Roles that may have a session at all (must match backend constant.loginRoles): staff plus the customer. */
-export const LOGIN_ROLES = ['admin', 'agent', 'demo']
+export const LOGIN_ROLES = ['superadmin', 'admin', 'agent', 'demo']
 
 /** Old public-account role (must match backend constant.role.user). There is no user sign-in any more; only legacy accounts have it. */
 export const USER_ROLE = 'user'
 
 /** Older capitalised roles mapped to their own lowercase role (must match backend constant.legacyRole). */
 const LEGACY_ROLES = { Administrator: 'admin', Agent: AGENT_ROLE, User: USER_ROLE }
+
+/**
+ * True for the roles that use the admin panel: admin and superadmin.
+ * Used in: routes/protectedRoute.jsx (AdminOnly), the sidebar, profile pages and SignIn.
+ */
+export const isAdminRole = (role) => [ADMIN_ROLE, SUPER_ADMIN_ROLE].includes(normalizeRole(role))
 
 /**
  * Maps a stored or older role string to admin, agent or user. Legacy "Agent" becomes agent, never admin.
@@ -161,7 +173,7 @@ export const normalizeRole = (role) => LEGACY_ROLES[role] ?? role
  */
 export const homeFor = (user) => {
   const role = normalizeRole(user?.role)
-  if (role === ADMIN_ROLE) return urls.dashboard
+  if (role === ADMIN_ROLE || role === SUPER_ADMIN_ROLE) return urls.dashboard
   if (role === AGENT_ROLE) return urls.agentInbox
   if (role === DEMO_ROLE) return urls.customerDashboard
   return urls.logout

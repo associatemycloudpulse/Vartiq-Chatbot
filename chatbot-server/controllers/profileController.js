@@ -55,6 +55,14 @@ export const profileController = {
   },
 
   /**
+   * Turns two-step sign-in on or off. Used in: routes/profile/profileRouter.js (PUT /v1/profile/mfa).
+   */
+  updateMfa: async (req, res) => {
+    const user = await profileService.updateMfa(req.user, req.body, { ip: req.ip })
+    sendResponse(res, StatusCodes.OK, user, req.__('auth.mfa_updated'))
+  },
+
+  /**
    * Saves the signed-in user's reply signature and notification-sound choices.
    * Used in: routes/profile/profileRouter.js (PUT /v1/profile/preferences).
    */

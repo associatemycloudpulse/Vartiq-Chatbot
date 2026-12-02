@@ -15,6 +15,7 @@ import marketingRouter from './marketing/marketingRouter.js'
 import notificationRouter from './notification/notificationRouter.js'
 import profileRouter from './profile/profileRouter.js'
 import quickReplyRouter from './quickReply/quickReplyRouter.js'
+import roleRouter from './role/roleRouter.js'
 import reportRouter from './report/reportRouter.js'
 import systemRouter from './system/systemRouter.js'
 import teamRouter from './team/teamRouter.js'
@@ -44,6 +45,7 @@ const apiRouters = [
   customerRouter,
   helpCenterRouter,
   quickReplyRouter,
+  roleRouter,
   reportRouter,
   systemRouter,
   workspaceRouter,

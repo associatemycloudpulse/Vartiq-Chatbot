@@ -23,6 +23,7 @@ profileRouter
   .post('/profile/verify/send', authLimiter, authorize(permission.profileManage), yupValidator(validation.otpSend), preventDuplicateSubmit, profileController.sendVerificationCode)
   .post('/profile/verify/confirm', authLimiter, authorize(permission.profileManage), loadAvatar, yupValidator(validation.otpConfirm), profileController.confirmVerificationCode)
   .put('/profile/update', authorize(permission.profileManage), loadAvatar, yupValidator(validation.updateProfile), profileController.updateProfile)
+  .put('/profile/mfa', authLimiter, authorize(permission.profileManage), loadAvatar, yupValidator(validation.updateMfa), preventDuplicateSubmit, profileController.updateMfa)
   .put('/profile/preferences', authorize(permission.profileManage), loadAvatar, yupValidator(validation.updatePreferences), profileController.updatePreferences)
   // Inbox staff only (an agent's own online / busy / offline switch); demo accounts have no inbox.
   .put('/profile/availability', authorize(permission.conversationView), loadAvatar, yupValidator(validation.updateAvailability), profileController.updateAvailability)

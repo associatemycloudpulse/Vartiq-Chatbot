@@ -24,6 +24,13 @@
     "too_many_reset_emails": "Too many reset codes were requested for this email. Please try again in an hour.",
     "register_success": "Your workspace is ready.",
     "login_success": "Signed in successfully.",
+    "mfa_sent": "We emailed you a sign-in code.",
+    "mfa_expired": "Your sign-in step expired. Sign in again.",
+    "mfa_code_expired": "That code expired. Ask for a new one.",
+    "mfa_code_invalid": "That code is not correct.",
+    "mfa_code_locked": "Too many wrong codes. Sign in again to get a new one.",
+    "mfa_updated": "Two-step sign-in updated.",
+    "mfa_required_superadmin": "Two-step sign-in is always on for a superadmin.",
     "admin_only": "This sign-in is for admin and agent accounts. Demo customers sign in at /customer/login.",
     "agent_only": "This sign-in is for agent accounts. Admins sign in on the admin page.",
     "too_many_login_attempts": "Too many failed sign-in attempts for this account. Wait a few minutes and try again.",
@@ -184,6 +191,11 @@
     "email_exist": "A contact with this email already exists.",
     "unsubscribe_invalid": "This unsubscribe link is not valid. Use the link in the latest email you received.",
     "phone_invalid": "Enter a valid phone number with its country code, for example +919876543210."
+  },
+  "roles": {
+    "saved": "Role permissions saved.",
+    "not_editable": "You cannot change the permissions of this role.",
+    "unknown_permission": "That permission does not belong to this role."
   },
   "team": {
     "invited": "Invitation sent. The agent stays pending until they open the link in the email, verify their email and mobile number and choose a password.",

@@ -31,7 +31,8 @@
     "customerDashboard": "Demo dashboard",
     "customerInbox": "Demo inbox",
     "customerInsights": "Demo insights",
-    "customerProfile": "My account"
+    "customerProfile": "My account",
+    "roles": "Roles & permissions"
   },
   "common": {
     "you": "You",
@@ -72,7 +73,8 @@
     "admin": "Admin",
     "agent": "Agent",
     "user": "User",
-    "demo": "Demo"
+    "demo": "Demo",
+    "superadmin": "Superadmin"
   },
   "theme": {
     "light": "Light theme",
@@ -94,7 +96,11 @@
       "title": "Theme",
       "appearance": "Appearance",
       "appearanceHint": "Light, dark, or follow this device. It applies to the website and the dashboard.",
-      "mode": { "light": "Light", "dark": "Dark", "system": "System" },
+      "mode": {
+        "light": "Light",
+        "dark": "Dark",
+        "system": "System"
+      },
       "palettes": "Colour palettes",
       "palettesHint": "Each palette has a light and a dark version; text colours are adjusted so they stay easy to read.",
       "custom": "Your own colours",
@@ -206,7 +212,8 @@
       },
       "unattendedCount": "{{count}} unattended",
       "adminAccess": "Admin · full access",
-      "agentAccess": "Agent · limited access"
+      "agentAccess": "Agent · limited access",
+      "roles": "Roles & permissions"
     },
     "demoUntil": "Demo access until {{date}}",
     "workspace": "Workspace",
@@ -330,6 +337,14 @@
       "bullet1": "Look around a working dashboard, inbox and insights",
       "bullet2": "Sample data only: nothing is real and nothing can be changed",
       "bullet3": "Your demo has its own account and an end date"
+    },
+    "mfa": {
+      "intro": "We sent a 6-digit code to {{email}}. It expires in {{minutes}} minutes.",
+      "codeLabel": "Sign-in code",
+      "codeInvalid": "Enter the 6-digit code.",
+      "verify": "Verify and sign in",
+      "resend": "Send a new code",
+      "back": "Back to sign in"
     }
   },
   "time": {
@@ -1052,7 +1067,8 @@
       "notifications": "Notifications",
       "password": "Password",
       "signature": "Reply signature",
-      "verification": "Email"
+      "verification": "Email",
+      "twoStep": "Two-step sign-in"
     },
     "detailsIntro": "Your name and email address.",
     "password": {
@@ -1119,6 +1135,17 @@
       "done": "Verified.",
       "loadFailed": "Could not load your verification status.",
       "notDelivered": "Nothing was sent: {{channel}} sending is not set up on this server. In development the code is printed in the server terminal."
+    },
+    "twoStep": {
+      "title": "Two-step sign-in",
+      "intro": "After your password, we email a 6-digit code that you must enter to finish signing in.",
+      "on": "On",
+      "off": "Off",
+      "alwaysOn": "Always on for a superadmin.",
+      "turnOn": "Turn on",
+      "turnOff": "Turn off",
+      "turnedOn": "Two-step sign-in is on.",
+      "turnedOff": "Two-step sign-in is off."
     }
   },
   "weekdays": {
@@ -2347,8 +2374,20 @@
     "eventCount_other": "{{count}} events",
     "sameAccount": "Same account as above",
     "noGroupHint": "Pick another group above, or load more entries.",
-    "columns": { "event": "Event", "who": "Who", "target": "Done to", "details": "Details", "ip": "Ip address", "time": "When" },
-    "stats": { "total": "Events loaded", "recent": "Last 24 hours", "security": "Sign-in and security", "demo": "Demo activity" },
+    "columns": {
+      "event": "Event",
+      "who": "Who",
+      "target": "Done to",
+      "details": "Details",
+      "ip": "Ip address",
+      "time": "When"
+    },
+    "stats": {
+      "total": "Events loaded",
+      "recent": "Last 24 hours",
+      "security": "Sign-in and security",
+      "demo": "Demo activity"
+    },
     "yes": "yes",
     "no": "no",
     "none": "none",
@@ -2522,5 +2561,39 @@
     "alsoAffected": "Also affected",
     "irreversible": "This action cannot be undone.",
     "typeToConfirm": "Type {{name}} to confirm"
+  },
+  "rolesPage": {
+    "permission": {
+      "conversation_view": "See conversations",
+      "conversation_view_all": "See every conversation in the workspace",
+      "conversation_queue": "Pick up unassigned conversations",
+      "conversation_reply": "Add private notes",
+      "conversation_public_reply": "Reply to customers",
+      "conversation_status": "Change conversation status",
+      "conversation_assign": "Assign conversations",
+      "conversation_triage": "Edit tags and urgency",
+      "quickReply_view": "Use quick replies",
+      "quickReply_manage": "Create and edit quick replies",
+      "campaign_manage": "Manage campaigns",
+      "demoRequest_manage": "Manage demo requests",
+      "report_view": "View insights and export",
+      "team_view": "See teammates",
+      "team_manage": "Invite and remove agents",
+      "profile_manage": "Manage own profile",
+      "channel_manage": "Manage channels",
+      "contact_manage": "Manage contacts",
+      "helpCenter_manage": "Manage the help center",
+      "workspace_manage": "Change workspace settings",
+      "automation_manage": "Manage automation rules",
+      "system_view": "View server monitoring",
+      "audit_view": "View the activity log",
+      "roles_manage": "Change roles and permissions"
+    },
+    "intro": "Choose what each role is allowed to do. You can only take permissions away from a role, never give it more than it has.",
+    "none": "You cannot change any role.",
+    "rolesLabel": "Roles",
+    "roleHint": "Untick what the {{role}} role should no longer be able to do.",
+    "locked": "Always on",
+    "saved": "Role permissions saved."
   }
 }

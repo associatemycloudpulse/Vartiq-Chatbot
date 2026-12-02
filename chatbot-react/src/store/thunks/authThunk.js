@@ -105,6 +105,13 @@ export const updatePreferences = createApiThunk('auth/updatePreferences', (body)
  * API: PUT profile/avatar (pathObj.UPDATE_AVATAR).
  * Used in: pages/admin/profile/PersonalDetails.jsx.
  */
+/**
+ * Turns two-step sign-in on or off ({ enabled, password }); the answer is the user.
+ * API: PUT profile/mfa (pathObj.UPDATE_MFA).
+ * Used in: pages/admin/profile/TwoStepSection.jsx.
+ */
+export const updateMfa = createApiThunk('auth/updateMfa', (body) => apiPut(pathObj.UPDATE_MFA, body))
+
 export const updateAvatar = createApiThunk('auth/updateAvatar', (avatar) => apiPut(pathObj.UPDATE_AVATAR, { avatar }))
 
 /**

@@ -1,13 +1,13 @@
 // AppSidebar: admin panel left navigation — brand with the current role, grouped page links, and a card with the signed-in user.
 // The user card at the bottom opens My profile, Password & security and Log out (SidebarUser.jsx); the Dark Mode switch is in the top bar.
 // Styled by components/sidebar/appSidebar.css. Rendered by layouts/AdminLayout.jsx.
-import { BookOpen, ChartColumn, Inbox, Megaphone, MailQuestion, LayoutDashboard, ScrollText, Settings, UserCog, Users } from 'lucide-react'
+import { BookOpen, ChartColumn, Inbox, Megaphone, MailQuestion, LayoutDashboard, ScrollText, Settings, ShieldCheck, UserCog, Users } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useSelector } from 'react-redux'
 import { Link, NavLink } from 'react-router-dom'
 import { LogoMark } from 'components/shared/Logo/Logo'
 import { useViewRole } from 'helpers/viewAs'
-import { ADMIN_ROLE, homeFor, urls } from 'routes/url'
+import { isAdminRole, homeFor, urls } from 'routes/url'
 import SidebarUser from './SidebarUser'
 import './appSidebar.css'
 
@@ -21,7 +21,7 @@ export default function AppSidebar() {
   // Conversations where the customer spoke last: the number shown on Inbox (hidden at 0).
   const unattended = useSelector((store) => store.conversation.overview?.unattended ?? 0)
   const { role } = useViewRole()
-  const isAdmin = role === ADMIN_ROLE
+  const isAdmin = isAdminRole(role)
 
   // Groups of links. The admin pages are the same ones the router allows (routes/index.jsx AdminOnly); an agent gets the inbox
   // and a link to the public help center. `adminChip` puts the small "Admin" tag next to the group name.
@@ -48,6 +48,7 @@ export default function AppSidebar() {
           adminChip: true,
           items: [
             { to: urls.team, label: t('admin.nav.team'), icon: UserCog },
+            ...(user?.permissions?.includes('roles:manage') ? [{ to: urls.roles, label: t('admin.nav.roles'), icon: ShieldCheck }] : []),
             { to: urls.activityLog, label: t('admin.nav.activityLog'), icon: ScrollText },
             { to: urls.helpCenterAdmin, label: t('admin.nav.helpCenter'), icon: BookOpen },
             { to: urls.settings, label: t('admin.nav.settings'), icon: Settings },
@@ -60,7 +61,7 @@ export default function AppSidebar() {
       ]
   // The brand opens the user's own start page inside the app (never the public website).
   const homePath = isAdmin ? homeFor(user) : urls.agentInbox
-  const roleLabel = isAdmin ? t('roles.admin') : t('roles.agent')
+  const roleLabel = t(`roles.${role}`)
 
   return (
     <aside className="appSidebar">

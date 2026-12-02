@@ -42,6 +42,20 @@ export const profileService = {
   },
 
   /**
+   * Turns two-step sign-in on or off for the signed-in user; the password confirms it (400 'profile.password_wrong' otherwise).
+   * A superadmin cannot turn it off (400). Used in: controllers/profileController.js (updateMfa, PUT /v1/profile/mfa).
+   */
+  updateMfa: async (user, { enabled, password }, { ip } = {}) => {
+    const account = await User.findById(user._id).select('+password')
+    if (!account || !(await account.comparePassword(password))) throw helper.httpError(StatusCodes.BAD_REQUEST, 'profile.password_wrong')
+    if (!enabled && account.role === constant.role.superAdmin) throw helper.httpError(StatusCodes.BAD_REQUEST, 'auth.mfa_required_superadmin')
+    account.mfaEnabled = enabled
+    await account.save()
+    await auditService.record({ action: enabled ? 'auth.mfa_enabled' : 'auth.mfa_disabled', actor: user, target: { type: 'user', id: user._id, label: user.email }, ip })
+    return account.toSession()
+  },
+
+  /**
    * Saves the reply signature (with its on/off switch) and the notification-sound choices of the user.
    * Used in: controllers/profileController.js (updatePreferences, PUT /v1/profile/preferences).
    */
@@ -89,7 +103,7 @@ export const profileService = {
     user.email = email
     if (phone && phone !== user.phone && (await User.phoneTaken(phone, user._id))) throw helper.httpError(StatusCodes.CONFLICT, 'auth.phone_exist')
     if (phone !== undefined) user.phone = phone
-    if (workspace && user.role === constant.role.admin) user.workspace = workspace
+    if (workspace && [constant.role.admin, constant.role.superAdmin].includes(user.role)) user.workspace = workspace
     await user.save()
     return user.toSession()
   },

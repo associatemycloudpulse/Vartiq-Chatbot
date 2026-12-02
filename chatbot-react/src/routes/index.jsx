@@ -45,6 +45,7 @@ const ActivityLog = lazy(() => import('pages/admin/activityLog/ActivityLog'))
 const Reports = lazy(() => import('pages/admin/reports/Reports'))
 const HelpCenterAdmin = lazy(() => import('pages/admin/helpCenterAdmin/HelpCenterAdmin'))
 const Team = lazy(() => import('pages/admin/team/Team'))
+const RolesPermissions = lazy(() => import('pages/admin/roles/RolesPermissions'))
 
 const NotFoundRoute = lazy(() => import('components/notFound/NotFoundRoute'))
 
@@ -95,10 +96,9 @@ export const ChatbotRoutes = () => {
       </Route>
 
       <Route path={urls.legacySignIn} element={<Navigate to={urls.loginOptions} replace />} />
-      <Route path={urls.legacyLogin} element={<Navigate to={urls.loginOptions} replace />} />
       <Route path={urls.legacyLoginOptions} element={<Navigate to={urls.loginOptions} replace />} />
       {/* Every older staff sign-in address (also in invitation emails already sent) goes to the one staff sign-in. */}
-      {[urls.legacyAdminLogin, urls.legacyAgentLogin, urls.legacyDashboardAdminLogin, urls.legacyDashboardAgentLogin].map((path) => (
+      {[urls.legacyDashboardLogin, urls.legacyAdminLogin, urls.legacyAgentLogin, urls.legacyDashboardAdminLogin, urls.legacyDashboardAgentLogin].map((path) => (
         <Route key={path} path={path} element={<Navigate to={urls.staffLogin} replace />} />
       ))}
 
@@ -147,6 +147,7 @@ export const ChatbotRoutes = () => {
           <Route path="reports" element={<AdminOnly>{withSuspense(<Reports />)}</AdminOnly>} />
           <Route path="help-center" element={<AdminOnly>{withSuspense(<HelpCenterAdmin />)}</AdminOnly>} />
           <Route path="team" element={<AdminOnly>{withSuspense(<Team />)}</AdminOnly>} />
+          <Route path="roles" element={<AdminOnly>{withSuspense(<RolesPermissions />)}</AdminOnly>} />
           <Route path="settings" element={<AdminOnly>{withSuspense(<Settings />)}</AdminOnly>} />
           <Route path="profile" element={<AdminOnly>{withSuspense(<Profile />)}</AdminOnly>} />
           <Route path="*" element={<AdminOnly><Navigate to={urls.dashboard} replace /></AdminOnly>} />

@@ -10,7 +10,7 @@ import { ButtonSpinner } from 'components/shared/Loader/Loader'
 import { validateLogin } from 'helpers/formValidation'
 import { urls } from 'routes/url'
 import { ROLE_COPY } from 'utils/constants/authContent'
-import { LoginError, login } from './loginApi'
+import { LoginError, login, resendMfa, verifyMfa } from './loginApi'
 import useLoginCooldown from './useLoginCooldown'
 
 // localStorage key of the email kept by "Remember me". Used in: this file (readRemembered, saveRemembered).
@@ -58,6 +58,9 @@ export default function LoginForm({ role, onSignedIn }) {
   // Translation key of the problem under each field ({ email?, password? }), set when a submit is blocked.
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
+  // Second step (two-step sign-in): the answer of the first step ({ mfaToken, email, ... }) and the typed code.
+  const [mfa, setMfa] = useState(null)
+  const [code, setCode] = useState('')
   const cooldown = useLoginCooldown()
   const busy = submitting || cooldown.locked
 
@@ -79,13 +82,84 @@ export default function LoginForm({ role, onSignedIn }) {
       const result = await login(role, email, password)
       cooldown.reset()
       saveRemembered(remember, email.trim())
-      onSignedIn(result.user)
+      if (result.mfa) setMfa(result.mfa)
+      else onSignedIn(result.user)
     } catch (err) {
       if (err instanceof LoginError && err.kind === 'credentials') cooldown.recordFailure()
       setFormError(err instanceof LoginError ? err.message : 'common.somethingWrong')
     } finally {
       setSubmitting(false)
     }
+  }
+
+  const onVerify = async (event) => {
+    event.preventDefault()
+    if (submitting) return
+    setFormError('')
+    if (!/^d{6}$/.test(code.trim())) return setFormError('auth.mfa.codeInvalid')
+    setSubmitting(true)
+    try {
+      const result = await verifyMfa(role, mfa.mfaToken, code)
+      onSignedIn(result.user)
+    } catch (err) {
+      setFormError(err instanceof LoginError ? err.message : 'common.somethingWrong')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  const onResend = async () => {
+    setFormError('')
+    try {
+      setMfa({ ...mfa, ...(await resendMfa(mfa.mfaToken)) })
+      setCode('')
+    } catch (err) {
+      setFormError(err instanceof LoginError ? err.message : 'common.somethingWrong')
+    }
+  }
+
+  // The second step replaces the form: a code sent to the (masked) email.
+  if (mfa) {
+    return (
+      <form className="form" onSubmit={onVerify} noValidate>
+        <p className="textSm">{t('auth.mfa.intro', { email: mfa.email, minutes: mfa.expiresMinutes })}</p>
+        <div className="formField">
+          <label className="formLabel" htmlFor={`${ids}-code`}>
+            {t('auth.mfa.codeLabel')}
+          </label>
+          <input
+            id={`${ids}-code`}
+            className="input"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            maxLength={6}
+            value={code}
+            onChange={(event) => {
+              setCode(event.target.value.replace(/D/g, ''))
+              setFormError('')
+            }}
+            placeholder="123456"
+            autoFocus
+          />
+        </div>
+        <div className="signinLive" aria-live="polite">
+          {formError && <p className="signinAlert">{t(formError)}</p>}
+        </div>
+        <button type="submit" className="btn btnLg btnBlock signinSubmit" disabled={submitting}>
+          {submitting && <ButtonSpinner />}
+          <span>{t('auth.mfa.verify')}</span>
+        </button>
+        <p className="textSm">
+          <button type="button" className="link" onClick={onResend}>
+            {t('auth.mfa.resend')}
+          </button>
+          {' · '}
+          <button type="button" className="link" onClick={() => { setMfa(null); setCode(''); setPassword(''); setFormError('') }}>
+            {t('auth.mfa.back')}
+          </button>
+        </p>
+      </form>
+    )
   }
 
   // While locked the alert says so once (the countdown is only on the button, so screen readers are not spammed).

@@ -5,7 +5,7 @@
 import { useTranslation } from 'react-i18next'
 import { useDispatch } from 'react-redux'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { ADMIN_ROLE, homeFor, normalizeRole, urls } from 'routes/url'
+import { isAdminRole, homeFor, normalizeRole, urls } from 'routes/url'
 import { sessionStarted } from 'store/slices/authSlice'
 import { ROLE_COPY } from 'utils/constants/authContent'
 import { successToast } from 'utils/toastMessage'
@@ -32,7 +32,7 @@ export default function SignIn() {
     // Only an internal admin path is followed: anything else in the saved state is ignored.
     const from = location.state?.from
     const openedApp = from === urls.dashboard || from?.startsWith(`${urls.admin}/`) || from === urls.admin
-    navigate(normalizeRole(user.role) === ADMIN_ROLE && openedApp ? from : homeFor(user), { replace: true })
+    navigate(isAdminRole(user.role) && openedApp ? from : homeFor(user), { replace: true })
   }
 
   return (

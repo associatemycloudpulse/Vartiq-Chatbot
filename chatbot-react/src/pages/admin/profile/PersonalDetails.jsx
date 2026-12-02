@@ -11,7 +11,7 @@ import { useAsyncAction } from 'helpers/asyncAction'
 import { avatarFromCrop, readAvatarFile } from 'helpers/avatarImage'
 import { isValidPhone } from 'helpers/phone'
 import { useViewRole } from 'helpers/viewAs'
-import { ADMIN_ROLE } from 'routes/url'
+import { isAdminRole } from 'routes/url'
 import { updateAvatar, updateProfile } from 'store/thunks/authThunk'
 import { EMAIL_REGEX } from 'utils/constants/regexVariables'
 import { validationMessage } from 'utils/constants/validationMessage'
@@ -29,7 +29,7 @@ export default function PersonalDetails() {
   const dispatch = useDispatch()
   const user = useSelector((store) => store.auth.user)
   // Only an admin sees (and sends) the workspace name; an agent's form has just the personal details.
-  const isAdmin = useViewRole().role === ADMIN_ROLE
+  const isAdmin = isAdminRole(useViewRole().role)
   const [form, setForm] = useState({ name: user?.name ?? '', email: user?.email ?? '', phone: user?.phone ?? '', workspace: user?.workspace ?? '' })
   // Country picked in the phone field, so a changed number is checked against that country's rules.
   const [phoneCountry, setPhoneCountry] = useState(null)
